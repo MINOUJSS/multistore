@@ -35,7 +35,7 @@ function fetchDayra(wilaya_id)
            success: function (response) {
             //    console.log(response);
                $('#inputDayra').html(response);
-               $('#inputBaladia').html('<option value="0" selected>إختر البلدية...</option value="0"><option>...</option>');
+               $('#inputBaladia').html('<option value="0" selected>' + @json(__('store.select_municipality')) + '</option>');
            },
            error: function (xhr) {
                console.log(xhr)
@@ -191,7 +191,7 @@ function selectOption(option) {
 
         // تحديث أسعار التوصيل
         $('#to_home_price, #shipping_price').html(`${to_home_price} `);
-        $('#show_shipping_price').html(`${to_home_price} <sup>د.ج</sup>`)
+        $('#show_shipping_price').html(`${to_home_price} <sup>${@json(__('store.currency'))}</sup>`)
         $('#to_desck_price').html(`${stop_desck_price} `);
 
         // تحديث السعر الإجمالي
@@ -264,7 +264,7 @@ function selectOption(option) {
 // تحديث الأسعار في واجهة المستخدم
 function updatePrices(to_home_price, to_desck_price) {
     $('#to_home_price').html(to_home_price);
-    $('#show_shipping_price').html(`${to_home_price} <sup>د.ج</sup>`);
+    $('#show_shipping_price').html(`${to_home_price} <sup>${@json(__('store.currency'))}</sup>`);
     $('#shipping_price').html(to_home_price);
     $('#to_desck_price').html(to_desck_price.toFixed(2));
 
@@ -277,7 +277,7 @@ function updatePrices(to_home_price, to_desck_price) {
     {
         var to_desck_price=document.getElementById('to_desck_price').innerHTML;
         $('#show_shipping_price').html('');
-        $('#show_shipping_price').html(to_desck_price+' <sup>د.ج</sup>');
+        $('#show_shipping_price').html(to_desck_price+' <sup>' + @json(__('store.currency')) + '</sup>');
         $('#shipping_price').html(to_desck_price);
     }
     //show to home price
@@ -285,7 +285,7 @@ function updatePrices(to_home_price, to_desck_price) {
     {
         var to_home_price=document.getElementById('to_home_price').innerHTML;
         $('#show_shipping_price').html('');
-        $('#show_shipping_price').html(to_home_price+' <sup>د.ج</sup>');
+        $('#show_shipping_price').html(to_home_price+' <sup>' + @json(__('store.currency')) + '</sup>');
         $('#shipping_price').html(to_home_price);
     } 
     

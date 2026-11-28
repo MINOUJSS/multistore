@@ -87,12 +87,12 @@
                     <button class="carousel-control-prev" type="button" data-bs-target="#mainHeroCarousel"
                         data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">السابق</span>
+                        <span class="visually-hidden">{{ __("store.previous") }}</span>
                     </button>
                     <button class="carousel-control-next" type="button" data-bs-target="#mainHeroCarousel"
                         data-bs-slide="next">
                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">التالي</span>
+                        <span class="visually-hidden">{{ __("store.next") }}</span>
                     </button>
                 </div>
             </div>
@@ -150,12 +150,12 @@
                         <div class="col-12 col-sm-6 col-lg-3">
                             <div class="card h-100 shadow-sm border-0 product-card position-relative overflow-hidden">
 
-                                <!-- شارة نفاد الكمية -->
+                                <!-- Out of Stock Badge -->
                                 @if ($product->qty == 0 && $product->product_type == 'physical')
                                     <span class="badge bg-danger position-absolute top-0 start-0 m-2 z-2">{{ __("store.out_of_stock") }}</span>
                                 @endif
 
-                                <!-- صورة المنتج -->
+                                <!-- Product Image -->
                                 <div class="position-relative zoom-hover">
                                     <img src="{{ asset($product->image) }}" class="card-img-top rounded-top"
                                         alt="{{ $product->name }}">
@@ -166,7 +166,7 @@
                                     </button>
                                 </div>
 
-                                <!-- معلومات المنتج -->
+                                <!-- Product Info -->
                                 <div class="card-body d-flex flex-column justify-content-between">
                                     <div>
                                         <h5 class="card-title fw-bold">{{ $product->name }}</h5>
@@ -218,7 +218,7 @@
                                         @endif
                                     </div>
 
-                                    <!-- أزرار الإجراءات -->
+                                    <!-- Action Buttons -->
                                     <div class="d-flex justify-content-between align-items-center gap-2">
                                         <a href="/product/{{ $product->id }}"
                                             class="btn btn-outline-primary btn-sm w-100">{{ __("store.buy_now") }}</a>
@@ -325,23 +325,23 @@
     @if (!empty($categories) && count(get_seller_categories(tenant('id'))) > 0 && $categories_status->value == 'true')
         <section class="featured-products py-5">
             <div class="container">
-                <h2 class="text-center mb-5 fade-in title">الأصناف المميزة</h2>
+                <h2 class="text-center mb-5 fade-in title">{{ __("store.featured_categories") }}</h2>
                 <div class="row g-3 justify-content-center">
 
-                    <!-- كارت "كل الأصناف" -->
+                    <!-- All Categories Card -->
                     <div class="col-6 col-sm-4 col-md-3 col-lg-2">
                         <div class="card text-center shadow-sm border-0 zoom-hover p-2 h-100">
                             <img src="{{ asset('asset/v1/users/store/img/categories/0.png') }}"
-                                class="rounded-circle mx-auto d-block" alt="كل الأصناف" width="80" height="80">
+                                class="rounded-circle mx-auto d-block" alt="{{ __("store.all_categories") }}" width="80" height="80">
                             <div class="card-body p-2">
-                                <h6 class="card-title fw-bold mb-1 small">كل الأصناف</h6>
-                                <p class="text-muted small mb-2">أحدث المنتجات</p>
-                                <a href="/products" class="btn btn-sm btn-outline-primary btn-ripple w-100">عرض</a>
+                                <h6 class="card-title fw-bold mb-1 small">{{ __("store.all_categories") }}</h6>
+                                <p class="text-muted small mb-2">{{ __("store.latest_products") }}</p>
+                                <a href="/products" class="btn btn-sm btn-outline-primary btn-ripple w-100">{{ __("store.view") }}</a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- الكروت الديناميكية -->
+                    <!-- Dynamic Category Cards -->
                     @foreach ($categories as $key => $category)
                         <div class="col-6 col-sm-4 col-md-3 col-lg-2">
                             <div class="card text-center shadow-sm border-0 zoom-hover p-2 h-100">
@@ -352,7 +352,7 @@
                                     <p class="text-muted small mb-2">
                                         {{ Str::limit($category->category->description, 30) }}</p>
                                     <a href="/products-by-category/{{ $category->category_id }}"
-                                        class="btn btn-sm btn-outline-primary btn-ripple w-100">عرض</a>
+                                        class="btn btn-sm btn-outline-primary btn-ripple w-100">{{ __("store.view") }}</a>
                                 </div>
                             </div>
                         </div>
@@ -370,7 +370,7 @@
             <div class="container">
                 <div class="row">
                     <div class="row fqa-container mb-5">
-                        <h2 class="text-center mb-5 title">الاسئلة الشائعة</h2>
+                        <h2 class="text-center mb-5 title">{{ __("store.faq") }}</h2>
                         <div class="accordion" id="accordionPanelsStayOpenExample">
                             @foreach ($faqs as $key => $faq)
                                 @if ($faq->status == 'active')
@@ -410,10 +410,10 @@
 @if (session('success'))
     <script>
         Swal.fire({
-            title: 'نجاح!',
+            title: '{{ __("store.success") }}',
             text: "{{ session('success') }}",
             icon: 'success',
-            confirmButtonText: 'حسنًا'
+            confirmButtonText: '{{ __("store.ok") }}'
         });
     </script>
 @endif

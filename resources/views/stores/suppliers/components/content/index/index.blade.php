@@ -150,8 +150,7 @@
 
                                 <!-- شارة نفاد الكمية -->
                                 @if ($product->qty == 0)
-                                    <span class="badge bg-danger position-absolute top-0 start-0 m-2 z-2">غير
-                                        متوفر</span>
+                                    <span class="badge bg-danger position-absolute top-0 start-0 m-2 z-2">{{ __("store.out_of_stock") }}</span>
                                 @endif
 
                                 <!-- صورة المنتج -->
@@ -330,7 +329,7 @@
                     <div class="col-6 col-sm-4 col-md-3 col-lg-2">
                         <div class="card text-center shadow-sm border-0 zoom-hover p-2 h-100">
                             <img src="{{ asset('asset/v1/users/store/img/categories/0.png') }}"
-                                class="rounded-circle mx-auto d-block" alt="كل الأصناف" width="80" height="80">
+                                class="rounded-circle mx-auto d-block" alt="{{ __("store.all_categories") }}" width="80" height="80">
                             <div class="card-body p-2">
                                 <h6 class="card-title fw-bold mb-1 small">{{ __("store.all_categories") }}</h6>
                                 <p class="text-muted small mb-2">{{ __("store.latest_products") }}</p>
@@ -407,10 +406,10 @@
 @if (session('success'))
     <script>
         Swal.fire({
-            title: 'نجاح!',
+            title: "{{ __('store.success') }}",
             text: "{{ session('success') }}",
             icon: 'success',
-            confirmButtonText: 'حسنًا'
+            confirmButtonText: "{{ __('store.ok') }}"
         });
     </script>
 @endif

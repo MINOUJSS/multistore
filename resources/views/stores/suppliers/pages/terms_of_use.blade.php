@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | شروط الإستخدام
+    {{ tenant('domain') }} | {{ __('store.terms_of_use') }}
 @endsection
 
 @section('style')

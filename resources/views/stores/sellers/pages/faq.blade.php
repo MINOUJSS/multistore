@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | الاسئلة الشائعة
+    {{ tenant('domain') }} | {{ __('store.faq') }}
 @endsection
 
 @section('style')

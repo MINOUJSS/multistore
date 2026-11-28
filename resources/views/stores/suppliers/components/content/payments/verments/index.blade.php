@@ -121,12 +121,12 @@
         <div class="row g-3">
             <div class="col-lg-7 col-md-6">
                 <div class="sticky-top" style="top: 20px; z-index: 1019;">
-                    <h5 class="mb-3"><i class="fas fa-truck me-2"></i>معلومات الشحن</h5>
+                    <h5 class="mb-3"><i class="fas fa-truck me-2"></i>{{ __("store.shipping_information") }}</h5>
                     <form>
                         <div class="row g-3">
                             {{-- test --}}
                             <div class="col-md-6">
-                                <label for="name" class="form-label">الإسم الكامل</label>
+                                <label for="name" class="form-label">{{ __("store.fullname") }}</label>
                                 <input type="name" name="name"
                                     class="form-control @error('name') is-invalid @enderror" id="name"
                                     value="@if (old('name')) {{ old('name') }}@else{{ $order->customer_name }} @endif"
@@ -136,7 +136,7 @@
                                 @enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="phone" class="form-label">رقم الهاتف</label>
+                                <label for="phone" class="form-label">{{ __("store.phone") }}</label>
                                 <input type="phone" name="phone"
                                     class="form-control @error('phone') is-invalid @enderror" id="phone"
                                     value="@if (old('phone')) {{ old('phone') }}@else{{ $order->phone }} @endif"
@@ -146,27 +146,27 @@
                                 @enderror
                             </div>
                             <div class="col-12">
-                                <label for="address" class="form-label">العنوان</label>
+                                <label for="address" class="form-label">{{ __("store.address") }}</label>
                                 <input type="text" name="address"
                                     class="form-control @error('address') is-invalid @enderror" id="address"
                                     value="@if (old('address')) {{ old('address') }}@else{{ $order->shipping_address }} @endif"
-                                    placeholder="الحي، الشارع، رقم المنزل" disabled>
+                                    placeholder="{{ __("store.address_placeholder") }}" disabled>
                                 @error('address')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="col-md-4">
-                                <label for="inputWilaya" class="form-label">الولاية</label>
+                                <label for="inputWilaya" class="form-label">{{ __("store.state") }}</label>
                                 <select id="inputWilaya" name="wilaya"
                                     class="form-select @error('wilaya') is-invalid @enderror" disabled>
-                                    <option value="0" selected>إختر الولاية...</option>
+                                    <option value="0" selected>{{ __("store.select_wilaya") }}</option>
                                     @foreach ($wilayas as $wilaya)
                                         <option value="{{ $wilaya->id }}"
                                             {{ old('wilaya') == $wilaya->id || $order->wilaya_id == $wilaya->id ? 'selected' : '' }}>
-                                            {{ get_wilaya_data($wilaya->id)->ar_name }}
+                                            {{ app()->getLocale() == "ar" ? (get_wilaya_data($wilaya->id)->ar_name ?? get_wilaya_data($wilaya->id)->name) : (get_wilaya_data($wilaya->id)->name ?? get_wilaya_data($wilaya->id)->ar_name) }}
                                         </option>
                                         {{-- <option value="{{ $wilaya->id }}" {{ old('wilaya') == $wilaya->id ? 'selected' : '' }}>
-                              {{ get_wilaya_data($wilaya->id)->ar_name }}
+                              {{ app()->getLocale() == "ar" ? (get_wilaya_data($wilaya->id)->ar_name ?? get_wilaya_data($wilaya->id)->name) : (get_wilaya_data($wilaya->id)->name ?? get_wilaya_data($wilaya->id)->ar_name) }}
                           </option> --}}
                                     @endforeach
                                 </select>
@@ -176,10 +176,10 @@
                                 @enderror
                             </div>
                             <div class="col-md-4">
-                                <label for="inputDayra" class="form-label">الدئرة</label>
+                                <label for="inputDayra" class="form-label">{{ __("store.dayra") }}</label>
                                 <select id="inputDayra" name="dayra"
                                     class="form-select @error('dayrea') is-invalid @enderror" disabled>
-                                    <option value="0" selected>غير محددة ...</option>
+                                    <option value="0" selected>{{ __("store.not_specified") }}</option>
                                     @if ($order->wilaya_id != null)
                                         @foreach (get_wilaya_data($order->wilaya_id)->dayras as $dayra)
                                             <option value="{{ $dayra->id }}"
@@ -197,10 +197,10 @@
                                 @enderror
                             </div>
                             <div class="col-md-4">
-                                <label for="inputBaladia" class="form-label">البلدية</label>
+                                <label for="inputBaladia" class="form-label">{{ __("store.baladia") }}</label>
                                 <select id="inputBaladia" name="baladia"
                                     class="form-select @error('baladia') is-invalid @enderror" disabled>
-                                    <option value="0" selected>غير محددة ...</option>
+                                    <option value="0" selected>{{ __("store.not_specified") }}</option>
 
                                     @if ($order->dayra_id != null && get_dayra_data($order->dayra_id) !== 'هذه الدائرة غير موجودة')
                                         @foreach (get_dayra_data($order->dayra_id)->baladias as $baladia)
@@ -221,7 +221,7 @@
                             {{-- <div class="row mt-3 mb-3">
                     <div class="col-md-12">
                       <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5>التوصيل</h5>
+                        <h5>{{ __("store.delivery") }}</h5>
                       </div>
                       <div id="shipping_method" class="row d-flex justify-content-between align-items-center" style="display: none !important;">
  
@@ -229,8 +229,8 @@
                             <div class="card p-3 text-center border option-card" id="card_home" onclick="selectOption('home');show_to_home_price();countTotalPrice();">
                                 <input class="form-check-input d-none" type="radio" id="to_home" name="shipping_and_point" value="home" 
                                     {{ old('shipping_and_point','home') == 'home' ? 'checked' : '' }}>
-                                <label class="form-check-label fw-bold" for="to_home">التوصيل للمنزل</label>
-                                <p id="to_home_price">00</p><sup> د.ج</sup>
+                                <label class="form-check-label fw-bold" for="to_home">{{ __("store.home_delivery") }}</label>
+                                <p id="to_home_price">00</p><sup> {{ __("store.currency") }}</sup>
                             </div>
                         </div> 
                         
@@ -238,8 +238,8 @@
                           <div class="card p-3 text-center border option-card" id="card_descktop" onclick="selectOption('descktop');show_to_desck_price();countTotalPrice();">
                               <input class="form-check-input d-none" type="radio" id="to_descktop" name="shipping_and_point" value="descktop" 
                                   {{ old('shipping_and_point') == 'descktop' ? 'checked' : '' }}>
-                              <label class="form-check-label fw-bold" for="to_descktop">التوصيل للمكتب</label>
-                              <p id="to_desck_price">00</p><sup> د.ج</sup>
+                              <label class="form-check-label fw-bold" for="to_descktop">{{ __("store.desk_pickup") }}</label>
+                              <p id="to_desck_price">00</p><sup> {{ __("store.currency") }}</sup>
                           </div>
                       </div>
 
@@ -257,12 +257,12 @@
                         </div>
                         
                         <div class="col-md-6">
-                            <label for="phone" class="form-label">رقم الهاتف</label>
+                            <label for="phone" class="form-label">{{ __("store.phone") }}</label>
                             <input type="tel" class="form-control" id="phone" value="{{$order->phone}}" required>
                         </div>
                         
                         <div class="col-12">
-                            <label for="address" class="form-label">العنوان</label>
+                            <label for="address" class="form-label">{{ __("store.address") }}</label>
                             <textarea class="form-control" id="address" rows="2" required></textarea>
                         </div>
                         
@@ -324,7 +324,7 @@
 
             <div class="col-lg-5 col-md-6">
                 <div class="sticky-top" style="top: 20px; z-index: 1019;">
-                    <h5 class="mb-3"><i class="fas fa-receipt me-2"></i>ملخص الطلب</h5>
+                    <h5 class="mb-3"><i class="fas fa-receipt me-2"></i>{{ __("store.order_summary") }}</h5>
                     <div class="order-summary">
                         @php
                             $sub_total = 0;
@@ -339,24 +339,24 @@
                                     <div class="d-flex justify-content-between">
                                         <span class="fw-semibold">{{ $item->product->name }}</span>
                                         {{-- @if (supplier_product_has_discount($item->product->id))
-                                <span>{{$item->product->activeDiscount->discount_amount}}<sup>د.ج</sup></span> <span class="text-decoration-line-through text-danger">{{$item->product->price}}<sup>د.ج</sup></span><sup><span class="text-success"> (-{{$item->product->activeDiscount->discount_percentage}}%)</span></sup>
+                                <span>{{$item->product->activeDiscount->discount_amount}}<sup>{{ __("store.currency") }}</sup></span> <span class="text-decoration-line-through text-danger">{{$item->product->price}}<sup>{{ __("store.currency") }}</sup></span><sup><span class="text-success"> (-{{$item->product->activeDiscount->discount_percentage}}%)</span></sup>
                                 @else
-                                <span>{{$item->product->price}}<sup>د.ج</sup></span>
+                                <span>{{$item->product->price}}<sup>{{ __("store.currency") }}</sup></span>
                                 @endif --}}
 
                                         {{-- @if (supplier_product_has_discount($item->product->id))
                                     <div style="text-align: left;">
-                                        <span>{{$item->product->activeDiscount->discount_amount}}<sup>د.ج</sup></span> 
-                                        <span class="text-decoration-line-through text-danger">{{$item->product->price}}<sup>د.ج</sup></span>
+                                        <span>{{$item->product->activeDiscount->discount_amount}}<sup>{{ __("store.currency") }}</sup></span> 
+                                        <span class="text-decoration-line-through text-danger">{{$item->product->price}}<sup>{{ __("store.currency") }}</sup></span>
                                         <sup><span class="text-success"> (-{{$item->product->activeDiscount->discount_percentage}}%)</span></sup>
                                     </div>
                                 @else --}}
                                         <div style="text-align: left;">
-                                            <span>{{ $item->product->price }}<sup>د.ج</sup></span>
+                                            <span>{{ $item->product->price }}<sup>{{ __("store.currency") }}</sup></span>
                                         </div>
                                         {{-- @endif --}}
                                     </div>
-                                    <small class="text-muted d-block">الكمية: {{ $item->quantity }}</small>
+                                    <small class="text-muted d-block">{{ __("store.quantity") }}: {{ $item->quantity }}</small>
                                     {{-- <small class="text-muted d-block">اللون: أبيض</small> --}}
                                     @if ($item->variation != null)
                                         <small class="text-muted d-block"> {{ $item->variation->sku }}</small>
@@ -388,7 +388,7 @@
                                 <span class="fw-semibold">ماكينة حلاقة</span>
                                 <span>199 ر.س</span>
                             </div>
-                            <small class="text-muted d-block">الكمية: 1</small>
+                            <small class="text-muted d-block">{{ __("store.quantity") }}: 1</small>
                             <small class="text-muted d-block">اللون: فضي</small>
                         </div>
                     </div> --}}
@@ -396,36 +396,36 @@
                         <hr class="my-3">
 
                         <div class="d-flex justify-content-between mb-2">
-                            <span>المجموع الفرعي</span>
+                            <span>{{ __("store.subtotal") }}</span>
                             {{-- @if (supplier_product_has_discount($item->product->id))
-                        <span>{{$item->product->activeDiscount->discount_amount * $item->quantity}} <sup>د.ج</sup></span>
+                        <span>{{$item->product->activeDiscount->discount_amount * $item->quantity}} <sup>{{ __("store.currency") }}</sup></span>
                         @else --}}
-                            <span>{{ $sub_total }} <sup>د.ج</sup></span>
+                            <span>{{ $sub_total }} <sup>{{ __("store.currency") }}</sup></span>
                             {{-- @endif --}}
                         </div>
 
                         <div class="d-flex justify-content-between mb-2">
-                            <span>الشحن</span>
-                            <span>{{ $order->shipping_cost }} <sup>د.ج</sup></span>
+                            <span>{{ __("store.shipping_cost") }}</span>
+                            <span>{{ $order->shipping_cost }} <sup>{{ __("store.currency") }}</sup></span>
                         </div>
 
                         <div class="d-flex justify-content-between mb-3">
-                            <span>الخصم</span>
-                            <span class="text-danger">- {{ $discount }} <sup>د.ج</sup></span>
+                            <span>{{ __("store.discount") }}</span>
+                            <span class="text-danger">- {{ $discount }} <sup>{{ __("store.currency") }}</sup></span>
                             {{-- @if (supplier_product_has_discount($item->product->id))
-                        <span class="text-danger">- {{($item->product->price - $item->product->activeDiscount->discount_amount) * $item->quantity}} <sup>د.ج</sup></span>
+                        <span class="text-danger">- {{($item->product->price - $item->product->activeDiscount->discount_amount) * $item->quantity}} <sup>{{ __("store.currency") }}</sup></span>
                         @else
-                        <span class="text-danger">- 0.00 <sup>د.ج</sup></span>
+                        <span class="text-danger">- 0.00 <sup>{{ __("store.currency") }}</sup></span>
                         @endif --}}
                         </div>
 
                         <div class="d-flex justify-content-between total-price py-2 border-top border-bottom mb-3">
-                            <span>المجموع الكلي</span>
-                            <span>{{ $total + $order->shipping_cost }} <sup>د.ج</sup></span>
+                            <span>{{ __("store.total") }}</span>
+                            <span>{{ $total + $order->shipping_cost }} <sup>{{ __("store.currency") }}</sup></span>
                             {{-- @if (supplier_product_has_discount($item->product->id))
-                        <span>{{($item->product->activeDiscount->discount_amount * $item->quantity) + $order->shipping_cost}} <sup>د.ج</sup></span>
+                        <span>{{($item->product->activeDiscount->discount_amount * $item->quantity) + $order->shipping_cost}} <sup>{{ __("store.currency") }}</sup></span>
                         @else
-                        <span>{{($item->unit_price * $item->quantity) + $order->shipping_cost}} <sup>د.ج</sup></span>
+                        <span>{{($item->unit_price * $item->quantity) + $order->shipping_cost}} <sup>{{ __("store.currency") }}</sup></span>
                         @endif --}}
                         </div>
 
@@ -437,35 +437,35 @@
                     </div> --}}
                         <div class="card shadow-sm border-0 mb-3">
     <div class="card-header text-center">
-        <h5 class="mb-0">🏦 معلومات الحساب البنكي الخاص بالبائع</h5>
+        <h5 class="mb-0">🏦 {{ __("store.seller_bank_account_info") }}</h5>
     </div>
     <div class="card-body bg-light">
         <ul class="list-unstyled mb-0">
-            <li><strong>👤 المستفيد:</strong> {{ get_user_data(tenant('id'))->bank_settings->name }}</li>
-            <li><strong>💳 رقم الحساب (RIP):</strong> {{ get_user_data(tenant('id'))->bank_settings->account_number }}</li>
-            <li><strong>🏛️ البنك:</strong> {{ get_user_data(tenant('id'))->bank_settings->bank_name }}</li>
+            <li><strong>👤 {{ __("store.beneficiary") }}:</strong> {{ get_user_data(tenant('id'))->bank_settings->name }}</li>
+            <li><strong>💳 {{ __("store.rip_account_number") }}:</strong> {{ get_user_data(tenant('id'))->bank_settings->account_number }}</li>
+            <li><strong>🏛️ {{ __("store.bank") }}:</strong> {{ get_user_data(tenant('id'))->bank_settings->bank_name }}</li>
         </ul>
 
         <div class="mt-3 p-3 rounded bg-success text-white shadow-sm">
-            <p class="mb-1"><strong>🆔 معرف البائع:</strong> {{ tenant('id') }}</p>
-            <p class="mb-0"><strong>📦 رقم الطلبية:</strong> {{ $order->order_number }}</p>
+            <p class="mb-1"><strong>🆔 {{ __("store.seller_id") }}:</strong> {{ tenant('id') }}</p>
+            <p class="mb-0"><strong>📦 {{ __("store.order_number") }}:</strong> {{ $order->order_number }}</p>
         </div>
     </div>
 </div>
 
 <div class="card shadow-sm border-0">
     <div class="card-header bg-warning text-dark">
-        <h6 class="mb-0">⚠️ تنبيه هام</h6>
+        <h6 class="mb-0">⚠️ {{ __("store.important_notice") }}</h6>
     </div>
     <div class="card-body bg-light">
         <p class="fw-bold">
-            تضمن المنصة للزبون حق تقديم شكوى رسمية في حالة الضرر من هذه المعاملة عبر اتباع الخطوات التالية:
+            {{ __("store.platform_guarantee_dispute_notice") }}
         </p>
         <ol class="mb-0">
-            <li>📋 انسخ رقم الطلبية، معرف البائع، ورقم الحساب البنكي واحتفظ بهم إلى غاية استلام الطلبية.</li>
-            <li>🚨 في حالة وجود مشكلة، يمكن التبليغ من خلال الرابط التالي:
+            <li>📋 {{ __("store.dispute_step_1") }}</li>
+            <li>🚨 {{ __("store.dispute_step_2") }}
                 <a href="{{ route('site.dispute.create') }}" target="_blank" class="fw-bold text-decoration-underline text-primary">
-                    إضغط هنا لتقديم شكوى
+                    {{ __("store.click_here_file_dispute") }}
                 </a>
             </li>
         </ol>
@@ -482,7 +482,7 @@
                                     <input type="hidden" name="dayra_id" value="{{ $order->dayra_id }}">
                                     <input type="hidden" name="baladia_id" value="{{ $order->baladia_id }}">
                                     <div class="card shadow-sm border-1 mt-3 p-3 mb-3">
-                                        <label for="file" class="form-label mt-3 "><b> إثبات الدفع</B></label>
+                                        <label for="file" class="form-label mt-3 "><b> {{ __("store.payment_proof") }}</b></label>
                                         <input type="file" name="payment_proof" id="payment_proof"
                                             class="form-control mb-3 mt-3 @error('payment_proof') is-invalid @enderror"
                                             accept="application/pdf, image/jpeg, image/png" required>
@@ -494,11 +494,11 @@
                                     @enderror
 
                                     {{-- <button class="btn btn-primary">
-                                <i class="fas fa-check-circle me-2"></i>تأكيد الطلب
+                                <i class="fas fa-check-circle me-2"></i>{{ __("store.confirm_order") }}
                             </button> --}}
                                     <!-- Add any hidden fields or form inputs here if needed -->
                                     <button type="submit" class="btn btn-primary">
-                                        <i class="fas fa-check-circle me-2"></i>تأكيد الطلب
+                                        <i class="fas fa-check-circle me-2"></i>{{ __("store.confirm_order") }}
                                     </button>
                                 </div>
                             </form>
@@ -506,7 +506,7 @@
 
                         <div class="text-center mt-3">
                             <small class="text-muted">
-                                <i class="fas fa-lock me-1"></i>معلومات الدفع مشفرة وآمنة
+                                <i class="fas fa-lock me-1"></i>{{ __("store.encrypted_payment_info") }}
                             </small>
                         </div>
                     </div>

@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | طرق الدفع
+    {{ tenant('domain') }} | {{ __('store.payment_methods') }}
 @endsection
 
 @section('style')

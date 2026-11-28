@@ -66,7 +66,7 @@
                         // Update cart totals in the UI
                         if (data.cart) {
                             document.querySelectorAll('.cart-total-price').forEach(el => {
-                                el.textContent = data.cart.totalPrice.toFixed(2) + ' د.ج';
+                                el.textContent = data.cart.totalPrice.toFixed(2) + ' ' + @json(__('store.currency'));
                             });
                             document.querySelectorAll('.cart-total-qty').forEach(el => {
                                 el.textContent = data.cart.totalQty;
@@ -78,7 +78,7 @@
                                 );
                             if (itemTotalEl) {
                                 const itemPrice = parseFloat(itemTotalEl.dataset.itemPrice);
-                                itemTotalEl.textContent = (itemPrice * newQuantity).toFixed(2) + ' د.ج';
+                                itemTotalEl.textContent = (itemPrice * newQuantity).toFixed(2) + ' ' + @json(__('store.currency'));
                             }
                             // Update cart total in nav bar
                             const navCartQty= document.querySelector('.nav-cart-qty');
@@ -91,7 +91,7 @@
                             const navCartTotal= document.querySelector('.nav-cart-total');
                             if (navCartTotal) {
                                 document.querySelectorAll('.nav-cart-total').forEach(el => {
-                                    el.textContent = data.cart.totalPrice.toFixed(2) + ' د.ج';
+                                    el.textContent = data.cart.totalPrice.toFixed(2) + ' ' + @json(__('store.currency'));
                                 });
                             }
                         }
@@ -101,25 +101,25 @@
                         //     title: 'تم التحديث!',
                         //     text: 'تم تحديث كمية المنتج في السلة',
                         //     icon: 'success',
-                        //     confirmButtonText: 'حسنًا'
+                        //     confirmButtonText: @json(__('store.ok'))
                         // });
                     } else {
                         console.log(data);
                         Swal.fire({
-                            title: 'خطأ!',
-                            text: data.message || 'حدث خطأ أثناء تحديث الكمية',
+                            title: @json(__('store.error')),
+                            text: data.message || @json(__('store.error_updating_quantity')),
                             icon: 'error',
-                            confirmButtonText: 'حسنًا'
+                            confirmButtonText: @json(__('store.ok'))
                         });
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
                     Swal.fire({
-                        title: 'خطأ!',
-                        text: 'حدث خطأ أثناء الاتصال بالخادم',
+                        title: @json(__('store.error')),
+                        text: @json(__('store.server_connection_error')),
                         icon: 'error',
-                        confirmButtonText: 'حسنًا'
+                        confirmButtonText: @json(__('store.ok'))
                     });
                 });
         }

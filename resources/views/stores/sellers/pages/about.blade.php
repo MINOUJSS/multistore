@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | عن المتجر
+    {{ tenant('domain') }} | {{ __('store.about_store') }}
 @endsection
 
 @section('style')

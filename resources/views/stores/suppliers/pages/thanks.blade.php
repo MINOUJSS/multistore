@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | شكراً
+    {{ tenant('domain') }} | {{ __('store.thanks_title') }}
 @endsection
 
 @section('style')

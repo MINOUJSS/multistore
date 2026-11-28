@@ -17,7 +17,7 @@
                     @if (session()->has('cart') && session()->get('cart')->totalQty > 0)
                         @foreach (session()->get('cart')->items as $item)
                             <li class="cart-item mb-3 p-2 border rounded d-flex align-items-center gap-3 flex-wrap">
-                                <img src="{{ $item['image'] }}" alt="إسم المنتج" class="rounded" width="60"
+                                <img src="{{ $item['image'] }}" alt="{{ __("store.product") }}" class="rounded" width="60"
                                     height="60">
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1"><a href="{{ route('tenant.product', $item['id']) }}"
@@ -41,7 +41,7 @@
 
                     <!-- عنصر ثاني -->
                     {{-- <li class="cart-item mb-3 p-2 border rounded d-flex align-items-center gap-3 flex-wrap">
-            <img src="{{asset('asset/v1/users/store')}}/img/logo/store.png" alt="إسم المنتج" class="rounded" width="60" height="60">
+            <img src="{{asset('asset/v1/users/store')}}/img/logo/store.png" alt="{{ __("store.product") }}" class="rounded" width="60" height="60">
             <div class="flex-grow-1">
               <h6 class="mb-1"><a href="#" class="text-decoration-none text-dark">ماكنة حلاقة من النوع الرفيع</a></h6>
               <div class="d-flex justify-content-between align-items-center">

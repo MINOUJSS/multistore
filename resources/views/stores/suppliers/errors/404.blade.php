@@ -1,7 +1,7 @@
 @extends('layouts.users.store.app')
 
 @section('title')
-    {{ tenant('domain') }} | 404 - منتج التوريد غير متوفر
+    {{ tenant('domain') }} | {{ __('store.error_404_title') }}
 @endsection
 
 @section('style')
@@ -49,21 +49,21 @@
 
                     <div class="d-inline-block mx-auto mb-3">
                         <span class="badge bg-secondary text-white px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.85rem;">
-                            خطأ 404
+                            {{ __('store.error_404_badge') }}
                         </span>
                     </div>
 
-                    <h2 class="fw-bold mb-3 title fs-3">عذراً، منتج الجملة أو الصفحة غير متوفرة!</h2>
+                    <h2 class="fw-bold mb-3 title fs-3">{{ __('store.error_404_header') }}</h2>
                     <p class="text-muted mb-4 fs-6 leading-relaxed">
-                        منتج التوريد أو الرابط الذي تبحث عنه في المتجر غير متاح حالياً أو قد تم نقله. يمكنك تصفح كتالوج الجملة للمزيد.
+                        {{ __('store.error_404_desc') }}
                     </p>
 
                     <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                         <a href="{{ route('tenant.products') }}" class="btn btn-primary fw-bold px-4 py-2.5 rounded-pill shadow-sm">
-                            <i class="fa-solid fa-boxes-stacked me-1"></i> كتالوج التوريد
+                            <i class="fa-solid fa-boxes-stacked me-1"></i> {{ __('store.products') }}
                         </a>
                         <a href="{{ route('tenant.store') }}" class="btn btn-outline-primary px-4 py-2.5 rounded-pill">
-                            <i class="fa-solid fa-house me-1"></i> الرئيسية
+                            <i class="fa-solid fa-house me-1"></i> {{ __('store.home') }}
                         </a>
                     </div>
                 </div>

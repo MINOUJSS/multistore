@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | سياسة الخصوصية
+    {{ tenant('domain') }} | {{ __('store.privacy_policy') }}
 @endsection
 
 @section('style')

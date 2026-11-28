@@ -41,7 +41,7 @@
         <!-- بطاقة "كل الأصناف" -->
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="card h-100 shadow-sm border-0 category-card zoom-hover">
-            <img src="{{asset('asset/v1/users/store/img/categories/0.png')}}" class="card-img-top rounded-top" alt="كل الأصناف">
+            <img src="{{asset('asset/v1/users/store/img/categories/0.png')}}" class="card-img-top rounded-top" alt="{{ __("store.all_categories") }}">
             <div class="card-body d-flex flex-column justify-content-between">
               <div>
                 <h5 class="card-title fw-bold">كل الأصناف</h5>
@@ -85,7 +85,7 @@
       <!-- كارت "كل الأصناف" -->
       <div class="col-6 col-sm-4 col-md-3 col-lg-2">
         <div class="card text-center shadow-sm border-0 zoom-hover p-2 h-100">
-          <img src="{{ asset('asset/v1/users/store/img/categories/0.png') }}" class="rounded-circle mx-auto d-block" alt="كل الأصناف" width="80" height="80">
+          <img src="{{ asset('asset/v1/users/store/img/categories/0.png') }}" class="rounded-circle mx-auto d-block" alt="{{ __("store.all_categories") }}" width="80" height="80">
           <div class="card-body p-2">
             <h6 class="card-title fw-bold mb-1 small">{{ __("store.all_categories") }}</h6>
             <p class="text-muted small mb-2">{{ __("store.latest_products") }}</p>

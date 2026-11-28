@@ -16,7 +16,7 @@
                 <tr>
                     <td>
                         <div class="d-flex">
-                            <img src="{{ $item['image'] }}" alt="المنتج" class="product-img rounded ms-3">
+                            <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}" class="product-img rounded ms-3">
                             <div>
                                 <h6 class="mb-1"><a
                                         href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
@@ -29,7 +29,7 @@
                         </div>
                     </td>
 
-                    <td>{{ $item['price'] }} {{ __("store.currency") }}</td>
+                    <td>{{ $item['price'] }} {{ __('store.currency') }}</td>
 
 
                     <td>
@@ -49,7 +49,7 @@
 
                     <td class="item-total" data-product-id="{{ $item['id'] }}" data-variation-id="0"
                             data-attribute-id="0" data-item-price="{{ $item['price'] }}">
-                            {{ number_format($item['price'] * $item['qty'], 2) }} {{ __("store.currency") }}    
+                            {{ number_format($item['price'] * $item['qty'], 2) }} {{ __('store.currency') }}    
                     </td>
 
 
@@ -66,21 +66,21 @@
                         <tr>
                             <td>
                                 <div class="d-flex">
-                                    <img src="{{ $item['image'] }}" alt="المنتج" class="product-img rounded ms-3">
+                                    <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}" class="product-img rounded ms-3">
                                     <div>
                                         <h6 class="mb-1"><a
                                                 href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
                                         </h6>
                                         <small class="text-muted">
                                             {{-- color only --}}
-                                            اللون: <span class="color-swatch"
+                                            {{ __('store.color') }}: <span class="color-swatch"
                                                             style="background-color:{{ $variation['variation']['color'] }}"></span>
                                         </small>
                                     </div>
                                 </div>
                             </td>
 
-                            <td>{{ number_format($item['price'],2) }} {{ __("store.currency") }}</td>
+                            <td>{{ number_format($item['price'],2) }} {{ __('store.currency') }}</td>
 
 
                             <td>
@@ -101,7 +101,7 @@
                             <td class="item-total" data-product-id="{{ $item['id'] }}" data-variation-id="{{ $variation['id'] }}"
                                 data-attribute-id="0" data-item-price="{{ $item['price'] }}">
 
-                                {{ number_format($item['price'] * $variation['qty'],2) }} {{ __("store.currency") }}
+                                {{ number_format($item['price'] * $variation['qty'],2) }} {{ __('store.currency') }}
 
                             </td>
 
@@ -117,7 +117,7 @@
                             <tr>
                                 <td>
                                     <div class="d-flex">
-                                        <img src="{{ $item['image'] }}" alt="المنتج"
+                                        <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}"
                                             class="product-img rounded ms-3">
                                         <div>
                                             <h6 class="mb-1"><a
@@ -130,7 +130,7 @@
                                     </div>
                                 </td>
 
-                                <td>{{ $item['price'] }} {{ __("store.currency") }}</td>
+                                <td>{{ $item['price'] }} {{ __('store.currency') }}</td>
 
 
                                 <td>
@@ -172,7 +172,7 @@
                         <tr>
                             <td>
                                 <div class="d-flex">
-                                    <img src="{{ $item['image'] }}" alt="المنتج" class="product-img rounded ms-3">
+                                    <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}" class="product-img rounded ms-3">
                                     <div>
                                         <h6 class="mb-1"><a
                                                 href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
@@ -186,7 +186,7 @@
                                 </div>
                             </td>
 
-                            <td>{{ number_format($item['price'] + $attribute['attribute']['additional_price'],2) }} {{ __("store.currency") }}</td>
+                            <td>{{ number_format($item['price'] + $attribute['attribute']['additional_price'],2) }} {{ __('store.currency') }}</td>
 
 
                             <td>
@@ -209,7 +209,7 @@
                                 data-attribute-id="{{ $attribute['attribute']['id'] }}"
                                 data-item-price="{{ $item['price'] + $attribute['attribute']['additional_price'] }}">
 
-                                {{ number_format(($item['price'] + $attribute['attribute']['additional_price']) * $attribute['qty'],2) }} {{ __("store.currency") }}
+                                {{ number_format(($item['price'] + $attribute['attribute']['additional_price']) * $attribute['qty'],2) }} {{ __('store.currency') }}
 
                             </td>
 
@@ -225,7 +225,7 @@
                             <tr>
                                 <td>
                                     <div class="d-flex">
-                                        <img src="{{ $item['image'] }}" alt="المنتج"
+                                        <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}"
                                             class="product-img rounded ms-3">
                                         <div>
                                             <h6 class="mb-1"><a
@@ -238,7 +238,7 @@
                                     </div>
                                 </td>
 
-                                <td>{{ $item['price'] }} {{ __("store.currency") }}</td>
+                                <td>{{ $item['price'] }} {{ __('store.currency') }}</td>
 
 
                                 <td>
@@ -283,7 +283,7 @@
                         <tr>
                             <td>
                                 <div class="d-flex">
-                                    <img src="{{ $item['image'] }}" alt="المنتج" class="product-img rounded ms-3">
+                                    <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}" class="product-img rounded ms-3">
                                     <div>
                                         <h6 class="mb-1"><a
                                                 href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
@@ -295,7 +295,7 @@
                                             |varition_id:{{ $item['variation_ids'][$variation_ids[$i]]['id'] }}|attr_id:{{ $attribute['id'] }} --}}
                                     
                                     
-                                            اللون: <span class="color-swatch"
+                                            {{ __('store.color') }}: <span class="color-swatch"
                                                             style="background-color:{{ $variation['variation']['color'] }}"></span>
                                        
 
@@ -309,9 +309,9 @@
                             </td>
                             @if (!empty($attribute['attribute']['additional_price']))
                                 <td>{{ number_format($item['price'] + $attribute['attribute']['additional_price'],2) }}
-                                    {{ __("store.currency") }}</td>
+                                    {{ __('store.currency') }}</td>
                             @else
-                                <td>{{ number_format($item['price'],2) }} {{ __("store.currency") }}</td>
+                                <td>{{ number_format($item['price'],2) }} {{ __('store.currency') }}</td>
                             @endif
 
                             <td>
@@ -341,13 +341,13 @@
                                 @if (!empty($attribute['attribute']['additional_price']))
                                     {{ number_format(($item['price'] + $attribute['attribute']['additional_price']) * $attribute['qty'],2) }}
 
-                                    {{ __("store.currency") }}
+                                    {{ __('store.currency') }}
                                 @else
                                     @if (count($item['variation_ids']) > count($item['attribute_ids']))
                                         {{ number_format($item['price'] * $item['qty'],2) }}
                                     @else
                                         {{ number_format($item['price'] * $attribute['qty'],2) }}
-                                        {{ __("store.currency") }}
+                                        {{ __('store.currency') }}
                                     @endif
                                 @endif
                             </td>
@@ -379,7 +379,7 @@
                             <tr>
                                 <td>
                                     <div class="d-flex">
-                                        <img src="{{ $item['image'] }}" alt="المنتج"
+                                        <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}"
                                             class="product-img rounded ms-3">
                                         <div>
                                             <h6 class="mb-1"><a
@@ -393,7 +393,7 @@
                                     </div>
                                 </td>
 
-                                <td>{{ $item['price'] }} {{ __("store.currency") }}</td>
+                                <td>{{ $item['price'] }} {{ __('store.currency') }}</td>
 
 
                                 <td>
@@ -438,13 +438,13 @@
                 @endphp --}}
             @else
                 <tr>
-                    <td colspan="5" class="text-center">لم يتم التعرف على الحدث</td>
+                    <td colspan="5" class="text-center">{{ __('store.event_not_recognized') }}</td>
                 </tr>
             @endif
         @endforeach
     @else
         <tr>
-            <td colspan="5" class="text-center">لم يتم العثور على منتجات</td>
+            <td colspan="5" class="text-center">{{ __('store.no_products_found') }}</td>
         </tr>
     @endif
 

@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | الشحن و التسليم
+    {{ tenant('domain') }} | {{ __('store.shipping_and_handling') }}
 @endsection
 
 @section('style')

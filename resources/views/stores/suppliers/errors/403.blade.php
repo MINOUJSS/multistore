@@ -1,7 +1,7 @@
 @extends('layouts.users.store.app')
 
 @section('title')
-    {{ tenant('domain') }} | 403 - الوصول محظور
+    {{ tenant('domain') }} | {{ __('store.error_403_title') }}
 @endsection
 
 @section('style')
@@ -49,21 +49,21 @@
 
                     <div class="d-inline-block mx-auto mb-3">
                         <span class="badge bg-warning text-dark px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.85rem;">
-                            خطأ 403
+                            {{ __('store.error_403_badge') }}
                         </span>
                     </div>
 
-                    <h2 class="fw-bold mb-3 title fs-3">غير مصرح بالوصول إلى هذا المحتوى!</h2>
+                    <h2 class="fw-bold mb-3 title fs-3">{{ __('store.error_403_header') }}</h2>
                     <p class="text-muted mb-4 fs-6 leading-relaxed">
-                        لا تملك الصلاحيات المطلوبة لعرض هذه الصفحة أو هذا القسم في متجر التوريد.
+                        {{ __('store.error_403_desc') }}
                     </p>
 
                     <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                         <a href="{{ route('tenant.store') }}" class="btn btn-primary fw-bold px-4 py-2.5 rounded-pill shadow-sm">
-                            <i class="fa-solid fa-house me-1"></i> العودة للمتجر
+                            <i class="fa-solid fa-house me-1"></i> {{ __('store.back_to_store') }}
                         </a>
                         <a href="{{ route('tenant.products') }}" class="btn btn-outline-primary px-4 py-2.5 rounded-pill">
-                            <i class="fa-solid fa-boxes-stacked me-1"></i> الكتالوج
+                            <i class="fa-solid fa-boxes-stacked me-1"></i> {{ __('store.products') }}
                         </a>
                     </div>
                 </div>

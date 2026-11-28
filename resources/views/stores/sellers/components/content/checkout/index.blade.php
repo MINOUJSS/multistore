@@ -228,12 +228,12 @@
                             <div class="row mt-3 mb-3">
                                 <div class="col-md-12">
                                     <div class="d-flex justify-content-between align-items-center mb-4">
-                                        <h5>التوصيل</h5>
+                                        <h5>{{ __('store.delivery') }}</h5>
 
                                         @if ($free_shipping)
                                             <p id="show_shipping_price">{{ __("store.free_shipping") }}</p>
                                         @else
-                                            <p id="show_shipping_price">إختر الولاية</p>
+                                            <p id="show_shipping_price">{{ __("store.select_wilaya") }}</p>
                                         @endif
                                     </div>
                                     <div id="shipping_method"
@@ -273,7 +273,7 @@
                             {{-- <div class="row mt-3 mb-3">
                     <div class="col-md-12">
                       <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5>التوصيل</h5>
+                        <h5>{{ __('store.delivery') }}</h5>
                       </div>
                       <div id="shipping_method" class="row d-flex justify-content-between align-items-center" style="display: none !important;">
  
@@ -345,7 +345,7 @@
                                     <i class="fas fa-money-bill-wave me-2 fs-5"></i>
                                     <div>
                                         <div>{{ __("store.cash_on_delivery") }}</div>
-                                        <small class="text-muted">الدفع نقداً عند التسليم</small>
+                                        <small class="text-muted">{{ __("store.cash_on_delivery_desc") }}</small>
                                     </div>
                                 </label>
                             </div>
@@ -402,10 +402,10 @@
 
                         <hr class="my-3">
                         <div class="col-12">
-                            <label for="coupon" class="form-label">كود الكوبون</label>
+                            <label for="coupon" class="form-label">{{ __("store.coupon_code") }}</label>
                             <input type="text" name="coupon"
                                 class="form-control @error('coupon') is-invalid @enderror" id="coupon"
-                                value="{{ old('coupon') }}" placeholder="أدخل كود الكوبون هنا للحصول على خصم">
+                                value="{{ old('coupon') }}" placeholder="{{ __("store.coupon_placeholder") }}">
                             @error('coupon')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -469,7 +469,7 @@
 
                         <div class="text-center mt-3">
                             <small class="text-muted">
-                                <i class="fas fa-lock me-1"></i>معلومات الدفع مشفرة وآمنة
+                                <i class="fas fa-lock me-1"></i>{{ __("store.encrypted_payment_info") }}
                             </small>
                         </div>
                     </div>

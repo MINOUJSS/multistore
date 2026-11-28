@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | إتصل بنا
+    {{ tenant('domain') }} | {{ __('store.contact_us') }}
 @endsection
 
 @section('style')

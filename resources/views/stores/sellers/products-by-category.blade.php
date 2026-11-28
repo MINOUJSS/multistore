@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | منتجاتنا حسب التصنيف
+    {{ tenant('domain') }} | {{ __('store.products_by_category') }}
 @endsection
 
 @section('style')

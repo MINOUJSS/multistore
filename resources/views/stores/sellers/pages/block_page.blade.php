@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | صفحة الحظر 
+    {{ tenant('domain') }} | {{ __('store.block_page') }}
 @endsection
 
 @section('style')

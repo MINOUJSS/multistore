@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | فشل في عملية الدفع
+    {{ tenant('domain') }} | {{ __('store.payment_failed') }}
 @endsection
 
 @section('style')

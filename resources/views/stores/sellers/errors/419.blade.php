@@ -1,7 +1,7 @@
 @extends('layouts.users.store.app')
 
 @section('title')
-    {{ tenant('domain') }} | 419 - انتهت صلاحية الجلسة
+    {{ tenant('domain') }} | {{ __('store.error_419_title') }}
 @endsection
 
 @section('style')
@@ -49,21 +49,21 @@
 
                     <div class="d-inline-block mx-auto mb-3">
                         <span class="badge bg-primary text-white px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.85rem;">
-                            خطأ 419
+                            {{ __('store.error_419_badge') }}
                         </span>
                     </div>
 
-                    <h2 class="fw-bold mb-3 title fs-3">انتهت صلاحية جلسة الطلب!</h2>
+                    <h2 class="fw-bold mb-3 title fs-3">{{ __('store.error_419_header') }}</h2>
                     <p class="text-muted mb-4 fs-6 leading-relaxed">
-                        انتهت صلاحية الجلسة أو نموذج إرسال الطلب بسبب عدم النشاط لفترة. يرجى تحديث الصفحة لمتابعة التسوق.
+                        {{ __('store.error_419_desc') }}
                     </p>
 
                     <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                         <button onclick="window.location.reload()" class="btn btn-primary fw-bold px-4 py-2.5 rounded-pill shadow-sm">
-                            <i class="fa-solid fa-rotate-right me-1"></i> تحديث الصفحة
+                            <i class="fa-solid fa-rotate-right me-1"></i> {{ __('store.refresh_page') }}
                         </button>
                         <a href="{{ route('tenant.store') }}" class="btn btn-outline-primary px-4 py-2.5 rounded-pill">
-                            <i class="fa-solid fa-house me-1"></i> العودة للمتجر
+                            <i class="fa-solid fa-house me-1"></i> {{ __('store.back_to_store') }}
                         </a>
                     </div>
                 </div>

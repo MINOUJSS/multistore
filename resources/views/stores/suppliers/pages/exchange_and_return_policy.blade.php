@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | سياسة الإستبدال و الإسترجاع
+    {{ tenant('domain') }} | {{ __('store.exchange_and_return_policy') }}
 @endsection
 
 @section('style')

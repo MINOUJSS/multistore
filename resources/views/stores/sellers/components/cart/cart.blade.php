@@ -16,7 +16,7 @@
                                       class="item-thumbnail" width="50px" height="50px">
                                   <div class="item-body" bis_skin_checked="1">
                                       <div class="item-details" bis_skin_checked="1">
-                                          <h6><a href="#">مجفف الشعر</a></h6>
+                                          <h6><a href="#">{{ __("store.product") }} 1</a></h6>
                                           <div class="quantity-wrapper" bis_skin_checked="1">
                                               <span class="quantity">الكمية <small>1</small></span>
                                               <span class="currency-value"><span class="value">199</span>
@@ -34,7 +34,7 @@
                                       class="item-thumbnail" width="50px" height="50px">
                                   <div class="item-body" bis_skin_checked="1">
                                       <div class="item-details" bis_skin_checked="1">
-                                          <h6><a href="#">ماكنة حلاقة من النوع الرفيع</a></h6>
+                                          <h6><a href="#">{{ __("store.product") }} 2</a></h6>
                                           <div class="quantity-wrapper" bis_skin_checked="1">
                                               <span class="quantity">الكمية <small>1</small></span>
                                               <span class="currency-value"><span class="value">199</span>

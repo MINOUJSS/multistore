@@ -43,7 +43,7 @@
                                 {{-- <small class="text-muted d-block">اللون: أبيض</small> --}}
                                 <small class="text-muted">
                                     {{-- color only --}}
-                                    اللون: <span class="color-swatch"
+                                    {{ __("store.color") }}: <span class="color-swatch"
                                                             style="background-color:{{ $variation['variation']['color'] }}"></span>
                                 </small>
                             </div>
@@ -125,7 +125,7 @@
                                 {{-- <small class="text-muted d-block">اللون: أبيض</small> --}}
                                 <small class="text-muted">
                                     {{-- has attribute and color --}}
-                                    اللون: <span class="color-swatch"
+                                    {{ __("store.color") }}: <span class="color-swatch"
                                                             style="background-color:{{ $variation['variation']['color'] }}"></span>
                                     |
                                     {{get_seller_attribute_data($attribute['attribute']['attribute_id'])->name}} :
@@ -172,13 +172,13 @@
                         <small class="text-muted d-block">{{ __("store.quantity") }}: {{ $item['qty'] }}</small>
                         {{-- <small class="text-muted d-block">اللون: أبيض</small> --}}
                         <small class="text-muted">
-                            لم يتم التعرف على المواصفات
+                            {{ __("store.unrecognized_specifications") }}
                         </small>
                     </div>
                 </div>
             @endif
         @endforeach
     @else
-        <p colspan="5" class="text-center">لم يتم العثور على منتجات</p>
+        <p colspan="5" class="text-center">{{ __("store.no_products_found") }}</p>
 
     @endif

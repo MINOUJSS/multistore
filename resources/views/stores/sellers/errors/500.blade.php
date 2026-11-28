@@ -1,7 +1,7 @@
 @extends('layouts.users.store.app')
 
 @section('title')
-    {{ tenant('domain') }} | 500 - خطأ في المتجر
+    {{ tenant('domain') }} | {{ __('store.error_500_title') }}
 @endsection
 
 @section('style')
@@ -49,21 +49,21 @@
 
                     <div class="d-inline-block mx-auto mb-3">
                         <span class="badge bg-danger text-white px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.85rem;">
-                            خطأ 500
+                            {{ __('store.error_500_badge') }}
                         </span>
                     </div>
 
-                    <h2 class="fw-bold mb-3 title fs-3">عذراً، حدث خطأ غير متوقع!</h2>
+                    <h2 class="fw-bold mb-3 title fs-3">{{ __('store.error_500_header') }}</h2>
                     <p class="text-muted mb-4 fs-6 leading-relaxed">
-                        نواجه صعوبة مؤقتة في معالجة طلبك داخل المتجر. يرجى إعادة المحاولة بعد قليل أو العودة للصفحة الرئيسية.
+                        {{ __('store.error_500_desc') }}
                     </p>
 
                     <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                         <button onclick="window.location.reload()" class="btn btn-primary fw-bold px-4 py-2.5 rounded-pill shadow-sm">
-                            <i class="fa-solid fa-rotate-right me-1"></i> إعادة المحاولة
+                            <i class="fa-solid fa-rotate-right me-1"></i> {{ __('store.retry') }}
                         </button>
                         <a href="{{ route('tenant.store') }}" class="btn btn-outline-primary px-4 py-2.5 rounded-pill">
-                            <i class="fa-solid fa-house me-1"></i> الرئيسية
+                            <i class="fa-solid fa-house me-1"></i> {{ __('store.home') }}
                         </a>
                     </div>
                 </div>

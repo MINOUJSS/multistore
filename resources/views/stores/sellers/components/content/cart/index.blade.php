@@ -125,10 +125,10 @@
         @if (session('success'))
             <script>
                 Swal.fire({
-                    title: 'نجاح!',
+                    title: "{{ __('store.success') }}",
                     text: "{{ session('success') }}",
                     icon: 'success',
-                    confirmButtonText: 'حسنًا'
+                    confirmButtonText: "{{ __('store.ok') }}"
                 });
             </script>
         @endif

@@ -1,6 +1,6 @@
 @extends('layouts.users.store.app')
 @section('title')
-    {{ tenant('domain') }} | نتائج البحث
+    {{ tenant('domain') }} | {{ __('store.search_results') }}
 @endsection
 
 @section('style')

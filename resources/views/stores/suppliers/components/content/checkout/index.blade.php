@@ -185,7 +185,7 @@
                                 <select id="inputWilaya" name="wilaya"
                                     class="form-select @error('wilaya') is-invalid @enderror"
                                     onchange="show_shipping_prices(this.value);">
-                                    <option value="0" selected>إختر الولاية...</option>
+                                    <option value="0" selected>{{ __("store.select_wilaya") }}</option>
                                     @foreach ($wilayas as $wilaya)
                                         <option value="{{ $wilaya->id }}"
                                             {{ old('wilaya') == $wilaya->id ? 'selected' : '' }}>
@@ -202,10 +202,10 @@
                                 @enderror
                             </div>
                             <div class="col-md-4">
-                                <label for="inputDayra" class="form-label">الدئرة</label>
+                                <label for="inputDayra" class="form-label">{{ __("store.dayra") }}</label>
                                 <select id="inputDayra" name="dayra"
                                     class="form-select @error('dayra') is-invalid @enderror">
-                                    <option value="0" selected>إختر الدائرة ...</option>
+                                    <option value="0" selected>{{ __("store.select_dayra") }}</option>
                                     <option value="0">...</option>
                                 </select>
                                 @error('dayrea')
@@ -216,7 +216,7 @@
                                 <label for="inputBaladia" class="form-label">{{ __("store.baladia") }}</label>
                                 <select id="inputBaladia" name="baladia"
                                     class="form-select @error('baladia') is-invalid @enderror">
-                                    <option value="0" selected>إختر البلدية ...</option>
+                                    <option value="0" selected>{{ __("store.select_baladia") }}</option>
                                     <option value="0">...</option>
                                 </select>
                                 @error('baladia')
@@ -228,12 +228,12 @@
                             <div class="row mt-3 mb-3">
                                 <div class="col-md-12">
                                     <div class="d-flex justify-content-between align-items-center mb-4">
-                                        <h5>التوصيل</h5>
+                                        <h5>{{ __('store.delivery') }}</h5>
 
                                         @if ($free_shipping)
-                                            <p id="show_shipping_price">التوصيل مجاني</p>
+                                            <p id="show_shipping_price">{{ __("store.free_shipping") }}</p>
                                         @else
-                                            <p id="show_shipping_price">إختر الولاية</p>
+                                            <p id="show_shipping_price">{{ __("store.select_wilaya") }}</p>
                                         @endif
                                     </div>
                                     <div id="shipping_method"
@@ -246,8 +246,7 @@
                                                 <input class="form-check-input d-none" type="radio" id="to_home"
                                                     name="shipping_and_point" value="home"
                                                     {{ old('shipping_and_point', 'home') == 'home' ? 'checked' : '' }}>
-                                                <label class="form-check-label fw-bold" for="to_home">التوصيل
-                                                    للمنزل</label>
+                                                <label class="form-check-label fw-bold" for="to_home">{{ __("store.home_delivery") }}</label>
                                                 <p id="to_home_price">00</p><sup> {{ __("store.currency") }}</sup>
                                             </div>
                                         </div>
@@ -258,8 +257,7 @@
                                                 <input class="form-check-input d-none" type="radio"
                                                     id="to_descktop" name="shipping_and_point" value="descktop"
                                                     {{ old('shipping_and_point') == 'descktop' ? 'checked' : '' }}>
-                                                <label class="form-check-label fw-bold" for="to_descktop">التوصيل
-                                                    للمكتب</label>
+                                                <label class="form-check-label fw-bold" for="to_descktop">{{ __("store.desk_pickup") }}</label>
                                                 <p id="to_desck_price">00</p><sup> {{ __("store.currency") }}</sup>
                                             </div>
                                         </div>
@@ -275,7 +273,7 @@
                             {{-- <div class="row mt-3 mb-3">
                     <div class="col-md-12">
                       <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5>التوصيل</h5>
+                        <h5>{{ __('store.delivery') }}</h5>
                       </div>
                       <div id="shipping_method" class="row d-flex justify-content-between align-items-center" style="display: none !important;">
  
@@ -283,7 +281,7 @@
                             <div class="card p-3 text-center border option-card" id="card_home" onclick="selectOption('home');show_to_home_price();countTotalPrice();">
                                 <input class="form-check-input d-none" type="radio" id="to_home" name="shipping_and_point" value="home" 
                                     {{ old('shipping_and_point','home') == 'home' ? 'checked' : '' }}>
-                                <label class="form-check-label fw-bold" for="to_home">التوصيل للمنزل</label>
+                                <label class="form-check-label fw-bold" for="to_home">{{ __("store.home_delivery") }}</label>
                                 <p id="to_home_price">00</p><sup> {{ __("store.currency") }}</sup>
                             </div>
                         </div> 
@@ -292,7 +290,7 @@
                           <div class="card p-3 text-center border option-card" id="card_descktop" onclick="selectOption('descktop');show_to_desck_price();countTotalPrice();">
                               <input class="form-check-input d-none" type="radio" id="to_descktop" name="shipping_and_point" value="descktop" 
                                   {{ old('shipping_and_point') == 'descktop' ? 'checked' : '' }}>
-                              <label class="form-check-label fw-bold" for="to_descktop">التوصيل للمكتب</label>
+                              <label class="form-check-label fw-bold" for="to_descktop">{{ __("store.desk_pickup") }}</label>
                               <p id="to_desck_price">00</p><sup> {{ __("store.currency") }}</sup>
                           </div>
                       </div>
@@ -338,7 +336,7 @@
                         </div>
                         {{-- </form> --}}
 
-                        <h5 class="mt-4 mb-3"><i class="fas fa-credit-card me-2"></i>طريقة الدفع</h5>
+                        <h5 class="mt-4 mb-3"><i class="fas fa-credit-card me-2"></i>{{ __("store.payment_method") }}</h5>
                         <div class="payment-methods">
                             <div class="form-check p-3 border rounded">
                                 <input class="form-check-input" type="radio" name="payment_method"
@@ -347,7 +345,7 @@
                                     <i class="fas fa-money-bill-wave me-2 fs-5"></i>
                                     <div>
                                         <div>{{ __("store.cash_on_delivery") }}</div>
-                                        <small class="text-muted">الدفع نقداً عند التسليم</small>
+                                        <small class="text-muted">{{ __("store.cash_on_delivery_desc") }}</small>
                                     </div>
                                 </label>
                             </div>
@@ -373,7 +371,7 @@
                                     <label class="form-check-label d-flex align-items-center" for="mada">
                                         <i class="fas fa-credit-card me-2 fs-5"></i>
                                         <div>
-                                            <div>حوالة بنكية</div>
+                                            <div>{{ __("store.bank_transfer") }}</div>
                                             <small class="text-muted">Ccp, Baridimob, ...</small>
                                         </div>
                                     </label>
@@ -404,10 +402,10 @@
 
                         <hr class="my-3">
                         <div class="col-12">
-                            <label for="coupon" class="form-label">كود الكوبون</label>
+                            <label for="coupon" class="form-label">{{ __("store.coupon_code") }}</label>
                             <input type="text" name="coupon"
                                 class="form-control @error('coupon') is-invalid @enderror" id="coupon"
-                                value="{{ old('coupon') }}" placeholder="أدخل كود الكوبون هنا للحصول على خصم">
+                                value="{{ old('coupon') }}" placeholder="{{ __("store.coupon_placeholder") }}">
                             @error('coupon')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -415,7 +413,7 @@
                         <hr class="my-3">
 
                         <div class="d-flex justify-content-between mb-2">
-                            <span>المجموع الفرعي</span>
+                            <span>{{ __("store.subtotal") }}</span>
                             @if (session()->has('cart') && session()->get('cart')->totalPrice != null)
                                 <div class="d-flex justify-content-between">
                                     <span
@@ -431,7 +429,7 @@
                         </div>
 
                         <div class="d-flex justify-content-between mb-2">
-                            <span>الشحن</span>
+                            <span>{{ __("store.shipping_cost") }}</span>
                             {{-- <span>0 ر.س</span> --}}
                             <div class="d-flex justify-content-between">
                                 <span id="shipping_price" class="price">00</span><sup>{{ __("store.currency") }}</sup>
@@ -471,7 +469,7 @@
 
                         <div class="text-center mt-3">
                             <small class="text-muted">
-                                <i class="fas fa-lock me-1"></i>معلومات الدفع مشفرة وآمنة
+                                <i class="fas fa-lock me-1"></i>{{ __("store.encrypted_payment_info") }}
                             </small>
                         </div>
                     </div>

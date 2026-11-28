@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $landingPage->title ?? $product->name }} | {{ tenant('id') }}</title>
     <meta name="description" content="{{ $landingPage->hero_subheadline ?? $product->short_description }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    @if (app()->getLocale() == 'ar')
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    @else
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @endif
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-color: {{ $landingPage->theme_settings['primary_color'] ?? '#B03882' }};
@@ -19,7 +24,7 @@
         }
 
         body {
-            font-family: 'Cairo', sans-serif;
+            font-family: {{ app()->getLocale() == 'ar' ? \"'Cairo', sans-serif\" : \"'Plus Jakarta Sans', sans-serif\" }};
             background-color: #fbfbfd;
             color: #2d3748;
             overflow-x: hidden;
@@ -581,9 +586,9 @@
     {{-- Top Announcement Bar --}}
     <div class="announcement-bar">
         @if ($is_digital)
-            <i class="fa-solid fa-bolt me-1"></i> تحميل رقمي فوري ⚡ بعد الدفع الإلكتروني الآمن عبر البطاقة الذهبية أو CIB!
+            <i class="fa-solid fa-bolt me-1"></i> {{ __('store.instant_digital_download') }}
         @else
-            <i class="fa-solid fa-truck-fast me-1"></i> تخفيض استثنائي لفترة محدودة + الدفع عند الاستلام بعد المعاينة!
+            <i class="fa-solid fa-truck-fast me-1"></i> {{ __('store.limited_time_discount_cod') }}
         @endif
     </div>
 
@@ -594,7 +599,7 @@
                 <div class="col-lg-6">
                     <span class="badge-offer">
                         @if ($is_digital)
-                            <i class="fa-solid fa-file-arrow-down me-1"></i> منتج رقمي أصلي معتمد
+                            <i class="fa-solid fa-file-arrow-down me-1"></i> {{ __('store.certified_digital_product') }}
                         @else
                             <i class="fa-solid fa-fire me-1"></i> {{ $landingPage->marketing_angle_name }}
                         @endif
@@ -614,18 +619,18 @@
                             <i class="fa-solid fa-star"></i>
                             <i class="fa-solid fa-star"></i>
                         </div>
-                        <span class="fw-bold text-dark fs-6">(4.9/5) تقييم ممتاز من المشترين</span>
+                        <span class="fw-bold text-dark fs-6">(4.9/5) {{ __('store.rating_from_buyers') }}</span>
                     </div>
 
                     <div class="mb-4">
                         <div class="price-tag">
                             <div>
-                                <span class="d-block small text-muted fw-bold">السعر الترويجي الخاص:</span>
-                                <span class="current-price">{{ number_format($product->price, 0) }} د.ج</span>
+                                <span class="d-block small text-muted fw-bold">{{ __('store.special_promo_price') }}:</span>
+                                <span class="current-price">{{ number_format($product->price, 0) }} {{ __('store.currency') }}</span>
                             </div>
                             <div>
-                                <span class="d-block small text-muted fw-bold">السعر السابق:</span>
-                                <span class="old-price">{{ number_format($product->price * 1.35, 0) }} د.ج</span>
+                                <span class="d-block small text-muted fw-bold">{{ __('store.original_price') }}:</span>
+                                <span class="old-price">{{ number_format($product->price * 1.35, 0) }} {{ __('store.currency') }}</span>
                             </div>
                         </div>
                     </div>
@@ -634,19 +639,19 @@
                     <div class="urgency-banner mb-4">
                         <div class="d-flex align-items-center justify-content-between mb-1.5 flex-wrap gap-2">
                             <span class="small fw-bold text-danger">
-                                <i class="fa-solid fa-stopwatch me-1"></i> ينتهي العرض الترويجي الخاص خلال:
+                                <i class="fa-solid fa-stopwatch me-1"></i> {{ __('store.promo_ends_in') }}:
                             </span>
                             <span class="countdown-digits" id="heroCountdown">02:44:18</span>
                         </div>
                         <div class="d-flex align-items-center justify-content-between small text-muted mt-2">
                             <span><i class="fa-solid fa-fire text-danger me-1"></i> 
                                 @if ($is_digital)
-                                    تبقت <strong>6 تراخيص</strong> فقط بهذا السعر المخفض!
+                                    {!! __('store.only_x_licenses_left', ['count' => '<strong>6</strong>']) !!}
                                 @else
-                                    تبقت <strong>6 قطع</strong> فقط في المخزن!
+                                    {!! __('store.only_x_pieces_left', ['count' => '<strong>6</strong>']) !!}
                                 @endif
                             </span>
-                            <span class="fw-bold text-dark">86% تم حجزها اليوم</span>
+                            <span class="fw-bold text-dark">{{ __('store.percent_booked_today', ['percent' => 86]) }}</span>
                         </div>
                         <div class="stock-progress-bar">
                             <div class="stock-progress-fill"></div>
@@ -656,9 +661,9 @@
                     <div class="d-flex flex-wrap gap-3">
                         <a href="#order-section" class="btn-order-now pulse-animation">
                             @if ($is_digital)
-                                <i class="fa-solid fa-bolt me-1"></i> احصل على نسختك الرقمية الآن ⚡
+                                <i class="fa-solid fa-bolt me-1"></i> {{ __('store.get_instant_copy_now') }} ⚡
                             @else
-                                <i class="fa-solid fa-cart-shopping me-1"></i> اطلب الآن والدفع عند الاستلام 🚚
+                                <i class="fa-solid fa-cart-shopping me-1"></i> {{ __('store.order_now_cod') }} 🚚
                             @endif
                         </a>
                     </div>
@@ -688,13 +693,11 @@
                                 </div>
                                 <div class="digital-badge-row mt-2">
                                     <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fw-bold">
-                                        <i class="fa-solid fa-file-pdf text-danger me-1"></i> نسخة إلكترونية فائقة الدقة (PDF) جاهزة للتحميل الفوري
+                                        <i class="fa-solid fa-file-pdf text-danger me-1"></i> {{ __('store.high_quality_digital_copy') }}
                                     </span>
                                 </div>
                                 <div class="text-muted small mt-2">
-                                    <i class="fa-solid fa-mobile-screen me-1"></i> قراءة مريحة على الهاتف • 
-                                    <i class="fa-solid fa-tablet-screen-button me-1"></i> التابلت • 
-                                    <i class="fa-solid fa-laptop me-1"></i> الكمبيوتر
+                                    <i class="fa-solid fa-mobile-screen me-1"></i> {{ __('store.comfortable_reading') }} {{ __('store.smartphones') }} • <i class="fa-solid fa-tablet-screen-button me-1"></i> {{ __('store.tablets') }} • <i class="fa-solid fa-laptop me-1"></i> {{ __('store.computers') }}
                                 </div>
                             @else
                                 <img src="{{ $mainImg }}" alt="{{ $product->name }}" id="mainProductImg"
@@ -735,12 +738,12 @@
             {{-- Header Poster Banner --}}
             <div class="infographic-banner-header">
                 <span class="badge bg-white text-plum px-3 py-1 rounded-pill small fw-bold mb-2">
-                    <i class="fa-solid fa-mobile-screen-button me-1"></i> {{ $infoData['badge'] ?? 'دليل ومواصفات المنتج المفصلة' }}
+                    <i class="fa-solid fa-mobile-screen-button me-1"></i> {{ $infoData['badge'] ?? __('store.digital_product_badge') }}
                 </span>
                 <h4 class="fw-bold mb-1 text-white">
-                    {{ $infoData['headline'] ?? 'نظرة مقربة وشاملة على تفاصيل المنتج' }}
+                    {{ $infoData['headline'] ?? __('store.digital_product_headline') }}
                 </h4>
-                <p class="small text-white-50 mb-0">تم إعداد هذا الدليل التفصيلي ليساعدك في اتخاذ قرار الشراء بثقة تامة</p>
+                <p class="small text-white-50 mb-0">{{ __('store.digital_product_sub') }}</p>
             </div>
 
             {{-- Big Product Showcase in Mobile Infographic --}}
@@ -762,7 +765,7 @@
                     <div class="mt-2 text-center">
                         <span class="badge bg-success text-white shadow-sm px-3 py-1.5 rounded-pill">
                             <i class="fa-solid fa-circle-check me-1"></i> 
-                            {{ $is_digital ? 'نسخة رقمية أصلية جاهزة للتحميل المباشر' : 'منتج أصلي ومطابق للمواصفات 100%' }}
+                            {{ $is_digital ? __('store.digital_product_tag') : __('store.physical_product_tag') }}
                         </span>
                     </div>
                 </div>
@@ -771,7 +774,7 @@
             {{-- Hotspot Visual Points --}}
             <div class="my-4">
                 <h6 class="fw-bold text-dark mb-3">
-                    <i class="fa-solid fa-magnifying-glass-arrow-right me-1 text-plum"></i> أدق تفاصيل وجودة المنتج:
+                    <i class=\"fa-solid fa-magnifying-glass-arrow-right me-1 text-plum\"></i> {{ __('store.key_features') }}:
                 </h6>
                 @if (!empty($infoData['hotspots']))
                     @foreach ($infoData['hotspots'] as $spot)
@@ -784,12 +787,12 @@
                     @endforeach
                 @else
                     <div class="infographic-hotspot">
-                        <h6 class="fw-bold text-plum mb-1"><i class="fa-solid fa-shield-halved text-plum me-1"></i> محتوى حصري واحترافي</h6>
-                        <p class="small text-muted mb-0">تم إعداده وتدقيقه بأعلى معايير الجودة لضمان أقصى فائدة.</p>
+                        <h6 class=\"fw-bold text-plum mb-1\"><i class=\"fa-solid fa-shield-halved text-plum me-1\"></i> {{ __('store.certified_authentic') }}</h6>
+                        <p class=\"small text-muted mb-0\">{{ __('store.prepared_by_experts') }}</p>
                     </div>
                     <div class="infographic-hotspot">
-                        <h6 class="fw-bold text-plum mb-1"><i class="fa-solid fa-bolt text-plum me-1"></i> وصول وتنزيل مباشر</h6>
-                        <p class="small text-muted mb-0">وصول فوري بعد الدفع دون أي انتظار أو تعقيد.</p>
+                        <h6 class=\"fw-bold text-plum mb-1\"><i class=\"fa-solid fa-bolt text-plum me-1\"></i> {{ __('store.instant_access') }}</h6>
+                        <p class=\"small text-muted mb-0\">{{ __('store.instant_access_desc') }}</p>
                     </div>
                 @endif
             </div>
@@ -797,13 +800,13 @@
             {{-- Comparison Section on Mobile --}}
             <div class="my-4">
                 <h6 class="fw-bold text-dark mb-3">
-                    <i class="fa-solid fa-scale-balanced me-1 text-plum"></i> مقارنة: ما نقدمه لك vs الخيارات الأخرى:
+                    <i class=\"fa-solid fa-scale-balanced me-1 text-plum\"></i> {{ __('store.comparison_title') }}:
                 </h6>
                 <div class="row g-2">
                     <div class="col-6">
                         <div class="compare-box-positive h-100">
                             <div class="text-success fw-bold small mb-2">
-                                <i class="fa-solid fa-check-double me-1"></i> ما ستحصل عليه:
+                                <i class=\"fa-solid fa-check-double me-1\"></i> {{ __('store.what_you_get_with_us') }}
                             </div>
                             <ul class="list-unstyled small mb-0 lh-base text-dark" style="font-size: 0.78rem;">
                                 @if (!empty($infoData['comparison']['our_product']))
@@ -811,9 +814,9 @@
                                         <li class="mb-1.5"><i class="fa-solid fa-check text-success me-1"></i> {{ $ourItem }}</li>
                                     @endforeach
                                 @else
-                                    <li class="mb-1.5"><i class="fa-solid fa-check text-success me-1"></i> نسخة أصلية كاملة</li>
-                                    <li class="mb-1.5"><i class="fa-solid fa-check text-success me-1"></i> دعم فني ومساعدة</li>
-                                    <li><i class="fa-solid fa-check text-success me-1"></i> تحديثات مستمرة</li>
+                                    <li class="mb-1.5"><i class="fa-solid fa-check text-success me-1"></i> {{ __('store.original_and_updated') }}</li>
+                                    <li class="mb-1.5"><i class="fa-solid fa-check text-success me-1"></i> {{ __('store.continuous_support') }}</li>
+                                    <li><i class="fa-solid fa-check text-success me-1"></i> {{ __('store.free_updates') }}</li>
                                 @endif
                             </ul>
                         </div>
@@ -821,7 +824,7 @@
                     <div class="col-6">
                         <div class="compare-box-negative h-100">
                             <div class="text-danger fw-bold small mb-2">
-                                <i class="fa-solid fa-xmark me-1"></i> مصادر أخرى:
+                                <i class=\"fa-solid fa-xmark me-1\"></i> {{ __('store.other_sources') }}
                             </div>
                             <ul class="list-unstyled small mb-0 lh-base text-muted" style="font-size: 0.78rem;">
                                 @if (!empty($infoData['comparison']['other_products']))
@@ -829,9 +832,9 @@
                                         <li class="mb-1.5"><i class="fa-solid fa-xmark text-danger me-1"></i> {{ $otherItem }}</li>
                                     @endforeach
                                 @else
-                                    <li class="mb-1.5"><i class="fa-solid fa-xmark text-danger me-1"></i> ملفات ناقصة أو تالفة</li>
-                                    <li class="mb-1.5"><i class="fa-solid fa-xmark text-danger me-1"></i> بدون أي دعم</li>
-                                    <li><i class="fa-solid fa-xmark text-danger me-1"></i> روابط غير موثوقة</li>
+                                    <li class="mb-1.5"><i class="fa-solid fa-xmark text-danger me-1"></i> {{ __('store.incomplete_files') }}</li>
+                                    <li class="mb-1.5"><i class="fa-solid fa-xmark text-danger me-1"></i> {{ __('store.no_support') }}</li>
+                                    <li><i class="fa-solid fa-xmark text-danger me-1"></i> {{ __('store.unsafe_links') }}</li>
                                 @endif
                             </ul>
                         </div>
@@ -843,13 +846,13 @@
             <div class="text-center mt-3">
                 <a href="#order-section" class="btn btn-order-now w-100 py-3 rounded-4 shadow-sm">
                     @if ($is_digital)
-                        <i class="fa-solid fa-bolt me-1"></i> احجز نسختك الرقمية الآن
+                        <i class="fa-solid fa-bolt me-1"></i> {{ __('store.book_copy_now') }}
                     @else
-                        <i class="fa-solid fa-arrow-down me-1"></i> احجز طلبك الآن والدفع عند الاستلام
+                        <i class="fa-solid fa-arrow-down me-1"></i> {{ __('store.book_order_now') }}
                     @endif
                 </a>
                 <span class="d-block small text-muted mt-2">
-                    <i class="fa-solid fa-lock text-success me-1"></i> دفع ومعلومات مشفرة ومحمية 100%
+                    <i class="fa-solid fa-lock text-success me-1"></i> {{ __('store.encrypted_secure_checkout') }}
                 </span>
             </div>
         </div>
@@ -861,9 +864,9 @@
             <div class="container">
                 <div class="text-center max-w-700 mx-auto mb-5">
                     <span class="badge bg-danger-subtle text-danger px-3 py-1.5 rounded-pill fw-bold fs-6">
-                        <i class="fa-solid fa-triangle-exclamation me-1"></i> هل تواجه هذه الصعوبات؟
+                        <i class="fa-solid fa-triangle-exclamation me-1"></i> {{ __('store.facing_problems') }}
                     </span>
-                    <h2 class="fw-bold text-dark mt-3">لماذا تحتاج إلى هذا الحل الآن؟</h2>
+                    <h2 class="fw-bold text-dark mt-3">{{ __('store.why_you_need_product') }}</h2>
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-lg-8">
@@ -883,8 +886,8 @@
         <section class="py-5 bg-light">
             <div class="container">
                 <div class="text-center mb-5">
-                    <span class="badge-offer mb-2">مميزات حصرية</span>
-                    <h2 class="fw-bold text-dark">ماذا ستحصل عند اقتنائك هذا المنتج؟</h2>
+                    <span class="badge-offer mb-2">{{ __('store.exclusive_features') }}</span>
+                    <h2 class="fw-bold text-dark">{{ __('store.what_you_will_receive') }}</h2>
                 </div>
                 <div class="row g-4">
                     @foreach ($content['benefits'] as $benefit)
@@ -911,12 +914,12 @@
                     <div class="guarantee-badge">
                         @if ($is_digital)
                             <i class="fa-solid fa-bolt fa-2x text-warning mb-3"></i>
-                            <h6 class="fw-bold">تسليم وتنزيل فوري</h6>
-                            <p class="text-muted small mb-0">يصلك رابط التحميل مباشرة بعد الدفع الإلكتروني الآمن.</p>
+                            <h6 class="fw-bold">{{ __('store.instant_download_perk') }}</h6>
+                            <p class="text-muted small mb-0">{{ __('store.instant_download_perk_desc') }}</p>
                         @else
                             <i class="fa-solid fa-shield-check fa-2x text-success mb-3"></i>
-                            <h6 class="fw-bold">الدفع عند الاستلام</h6>
-                            <p class="text-muted small mb-0">افحص طردك وعاينه أمام الموزع قبل دفع أي دينار.</p>
+                            <h6 class="fw-bold">{{ __('store.cod_inspection_perk') }}</h6>
+                            <p class="text-muted small mb-0">{{ __('store.cod_inspection_perk_desc') }}</p>
                         @endif
                     </div>
                 </div>
@@ -924,20 +927,20 @@
                     <div class="guarantee-badge">
                         @if ($is_digital)
                             <i class="fa-solid fa-credit-card fa-2x text-primary mb-3"></i>
-                            <h6 class="fw-bold">دفع آمن 100%</h6>
-                            <p class="text-muted small mb-0">معتمد ومحمي عبر البطاقة الذهبية، CIB، أو بريدي موب.</p>
+                            <h6 class="fw-bold">{{ __('store.safe_direct_edahabia') }}</h6>
+                            <p class="text-muted small mb-0">{{ __('store.instant_digital_payment_methods') }}</p>
                         @else
                             <i class="fa-solid fa-truck-fast fa-2x text-primary mb-3"></i>
-                            <h6 class="fw-bold">توصيل سريع وموثوق</h6>
-                            <p class="text-muted small mb-0">شحن آمن ومباشر حتى باب منزلك في كافة الولايات.</p>
+                            <h6 class="fw-bold">{{ __('store.fast_express_delivery') }}</h6>
+                            <p class="text-muted small mb-0">{{ __('store.delivery_58_wilayas') }}</p>
                         @endif
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="guarantee-badge">
                         <i class="fa-solid fa-medal fa-2x text-warning mb-3"></i>
-                        <h6 class="fw-bold">ضمان الجودة والأصالة</h6>
-                        <p class="text-muted small mb-0">محتوى أصلي كامل مطابق تماماً للمواصفات المعلنة.</p>
+                        <h6 class="fw-bold">{{ __('store.satisfaction_guarantee_100') }}</h6>
+                        <p class="text-muted small mb-0">{{ __('store.satisfaction_guarantee_desc') }}</p>
                     </div>
                 </div>
             </div>
@@ -949,8 +952,8 @@
         <section class="py-5 bg-light">
             <div class="container">
                 <div class="text-center mb-5">
-                    <h2 class="fw-bold text-dark">تجارب وآراء عملائنا</h2>
-                    <p class="text-muted">انظر ماذا يقول المشترون بعد تجربة المنتج</p>
+                    <h2 class="fw-bold text-dark">{{ __('store.customer_reviews_heading') }}</h2>
+                    <p class="text-muted">{{ __('store.verified_buyers_count') }}</p>
                 </div>
                 <div class="row g-4">
                     @foreach ($content['testimonials'] as $testimonial)
@@ -991,23 +994,23 @@
                         <div class="text-center mb-4">
                             <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill fw-bold fs-6 mb-2">
                                 @if ($is_digital)
-                                    <i class="fa-solid fa-download me-1"></i> استمارة الشراء والتحميل الفوري
+                                    <i class="fa-solid fa-download me-1"></i> {{ __('store.fast_checkout_form') }}
                                 @else
-                                    <i class="fa-solid fa-bag-shopping me-1"></i> استمارة الطلب المباشر
+                                    <i class="fa-solid fa-bag-shopping me-1"></i> {{ __('store.fast_checkout_form') }}
                                 @endif
                             </span>
                             <h2 class="fw-bold text-dark">
                                 @if ($is_digital)
-                                    أدخل معلوماتك للحصول على ملفك فوراً
+                                    {{ __('store.get_instant_copy_now') }}
                                 @else
-                                    املأ معلوماتك وسنتكفل بالباقي
+                                    {{ __('store.order_now_cod') }}
                                 @endif
                             </h2>
                             <p class="text-muted small">
                                 @if ($is_digital)
-                                    يصلك رابط التحميل مباشرة على بريدك الإلكتروني بعد إتمام الدفع الآمن
+                                    {{ __('store.instant_download_perk_desc') }}
                                 @else
-                                    الدفع يكون نقداً عند الاستلام بعد معاينة وفحص المنتج
+                                    {{ __('store.cod_landing_notice') }}
                                 @endif
                             </p>
                         </div>
@@ -1027,43 +1030,43 @@
 
                                 <div class="row g-3">
                                     <div class="col-md-6">
-                                        <label class="form-label fw-bold">الاسم واللقب بالكامل <span class="text-danger">*</span></label>
+                                        <label class="form-label fw-bold">{{ __('store.fullname') }} <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text bg-light border-0"><i class="fa-solid fa-user text-muted"></i></span>
                                             <input type="text" name="name" class="form-control form-control-lg border-0 bg-light"
-                                                placeholder="أدخل اسمك الكامل" value="{{ old('name') }}" required>
+                                                placeholder="{{ __('store.fullname_placeholder') }}" value="{{ old('name') }}" required>
                                         </div>
                                     </div>
 
                                     <div class="col-md-6">
-                                        <label class="form-label fw-bold">رقم الهاتف <span class="text-danger">*</span></label>
+                                        <label class="form-label fw-bold">{{ __('store.phone') }} <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text bg-light border-0"><i class="fa-solid fa-phone text-muted"></i></span>
                                             <input type="tel" name="phone" class="form-control form-control-lg border-0 bg-light"
-                                                placeholder="مثال: 0555123456" pattern="^0[5-7][0-9]{8}$" value="{{ old('phone') }}" required>
+                                                placeholder="0555123456" pattern="^0[5-7][0-9]{8}$" value="{{ old('phone') }}" required>
                                         </div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <label class="form-label fw-bold">البريد الإلكتروني (لاستلام الملف ورابط التحميل) <span class="text-danger">*</span></label>
+                                        <label class="form-label fw-bold">{{ __('store.email') }} <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text bg-light border-0"><i class="fa-solid fa-envelope text-plum"></i></span>
                                             <input type="email" name="email" class="form-control form-control-lg border-0 bg-light"
-                                                placeholder="مثال: yourname@email.com" value="{{ old('email') }}" required>
+                                                placeholder="yourname@email.com" value="{{ old('email') }}" required>
                                         </div>
-                                        <small class="text-muted"><i class="fa-solid fa-circle-info text-plum me-1"></i> سيتم إرسال الملف أو كود الوصول فوراً إلى هذا البريد بعد نجاح الدفع.</small>
+                                        <small class="text-muted"><i class="fa-solid fa-circle-info text-plum me-1"></i> {{ __('store.file_access_email') }}</small>
                                     </div>
 
                                     {{-- Digital Product Pricing Summary Box --}}
                                     <div class="col-12 mt-3">
                                         <div class="p-3 bg-light rounded-4 border d-flex align-items-center justify-content-between">
                                             <div>
-                                                <span class="text-muted small d-block">قيمة النسخة الرقمية:</span>
+                                                <span class="text-muted small d-block">{{ __('store.order_summary') }}:</span>
                                                 <strong class="text-dark">{{ $product->name }}</strong>
                                             </div>
                                             <div class="text-end">
-                                                <span class="fs-4 fw-bold text-plum" id="totalPriceDisplay">{{ number_format($product->price, 0) }} د.ج</span>
-                                                <span class="badge bg-success-subtle text-success d-block" style="font-size: 0.72rem;">تسليم رقمي فوري ⚡</span>
+                                                <span class="fs-4 fw-bold text-plum" id="totalPriceDisplay">{{ number_format($product->price, 0) }} {{ __('store.currency') }}</span>
+                                                <span class="badge bg-success-subtle text-success d-block" style="font-size: 0.72rem;">{{ __('store.digital_delivery_immediate') }} ⚡</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1071,27 +1074,27 @@
                                     {{-- Digital Payment Options --}}
                                     <div class="col-12 mt-4">
                                         <h6 class="fw-bold text-dark mb-3">
-                                            <i class="fa-solid fa-credit-card text-plum me-1"></i> طريقة الدفع الإلكتروني المعتمدة:
+                                            <i class="fa-solid fa-credit-card text-plum me-1"></i> {{ __('store.payment_methods') }}:
                                         </h6>
 
                                         @if (!$is_digital_file_available)
                                             <div class="alert alert-warning border border-warning-subtle shadow-sm rounded-4 p-3 text-center mb-0">
                                                 <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
                                                     <i class="fa-solid fa-triangle-exclamation text-warning fs-4"></i>
-                                                    <strong class="text-dark">هذا المنتج غير متاح للشراء حالياً</strong>
+                                                    <strong class="text-dark">{{ __('store.digital_product_not_available') }}</strong>
                                                 </div>
                                                 <p class="small text-muted mb-0">
-                                                    الملف الرقمي الخاص بهذا المنتج قيد التجهيز من قبل إدارة المتجر. ستظهر خيارات الدفع تلقائياً فور توفر الملف.
+                                                    {{ __('store.digital_file_preparing') }}
                                                 </p>
                                             </div>
                                         @elseif (!$has_digital_payment_methods)
                                             <div class="alert alert-warning border border-warning-subtle shadow-sm rounded-4 p-3 text-center mb-0">
                                                 <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
                                                     <i class="fa-solid fa-credit-card text-warning fs-4"></i>
-                                                    <strong class="text-dark">وسائل الدفع غير متوفرة حالياً</strong>
+                                                    <strong class="text-dark">{{ __('store.payment_methods_not_available') }}</strong>
                                                 </div>
                                                 <p class="small text-muted mb-0">
-                                                    نعتذر منكم، وسائل الدفع الإلكترونية قيد التهيئة من قِبل إدارة المتجر. يرجى المحاولة لاحقاً.
+                                                    {{ __('store.payment_methods_not_available_desc') }}
                                                 </p>
                                             </div>
                                         @else
@@ -1106,7 +1109,7 @@
                                                                     <div class="fw-bold text-dark">
                                                                         <i class="fa-solid fa-credit-card text-success me-1"></i> Chargily Pay
                                                                     </div>
-                                                                    <small class="text-muted d-block" style="font-size: 0.78rem;">البطاقة الذهبية / CIB (تحميل فوري ⚡)</small>
+                                                                    <small class="text-muted d-block" style="font-size: 0.78rem;">{{ __('store.instant_digital_payment_methods') }}</small>
                                                                 </div>
                                                             </div>
                                                         </label>
@@ -1121,9 +1124,9 @@
                                                                     class="form-check-input mt-0" {{ !$is_chargily_ready ? 'checked' : '' }} onchange="togglePaymentSelection('verments')">
                                                                 <div>
                                                                     <div class="fw-bold text-dark">
-                                                                        <i class="fa-solid fa-building-columns text-primary me-1"></i> تحويل بنكي / CCP
+                                                                        <i class="fa-solid fa-building-columns text-primary me-1"></i> {{ __('store.bank_transfer_baridimob') }}
                                                                     </div>
-                                                                    <small class="text-muted d-block" style="font-size: 0.78rem;">بريدي موب / CCP (تأكيد يدوي)</small>
+                                                                    <small class="text-muted d-block" style="font-size: 0.78rem;">{{ __('store.baridimob_notice') }}</small>
                                                                 </div>
                                                             </div>
                                                         </label>
@@ -1138,11 +1141,11 @@
                                         @if ($is_order_possible)
                                             <button type="submit" class="btn w-100 py-3.5 text-white fw-bold fs-5 rounded-4 shadow-sm"
                                                 style="background: linear-gradient(135deg, var(--primary-color) 0%, #d6479f 100%);">
-                                                <i class="fa-solid fa-bolt me-1"></i> إتمام الدفع وتحميل الملف فوراً
+                                                <i class="fa-solid fa-bolt me-1"></i> {{ __('store.complete_payment_and_download') }}
                                             </button>
                                         @else
                                             <button type="button" disabled class="btn w-100 py-3.5 btn-secondary opacity-50 fw-bold fs-5 rounded-4" style="cursor: not-allowed;">
-                                                <i class="fa-solid fa-lock me-1"></i> الشراء غير متاح حالياً
+                                                <i class="fa-solid fa-lock me-1"></i> {{ __('store.purchase_not_available') }}
                                             </button>
                                         @endif
                                     </div>
@@ -1150,9 +1153,9 @@
                                     {{-- Digital Trust Badges --}}
                                     <div class="col-12 text-center mt-3 pt-2">
                                         <div class="d-flex align-items-center justify-content-center gap-4 flex-wrap text-muted small">
-                                            <span><i class="fa-solid fa-bolt text-warning me-1"></i> تسليم رقمي فوري</span>
-                                            <span><i class="fa-solid fa-shield-check text-success me-1"></i> دفع إلكتروني آمن 100%</span>
-                                            <span><i class="fa-solid fa-envelope-circle-check text-primary me-1"></i> وصول مباشر لبريدك</span>
+                                            <span><i class="fa-solid fa-bolt text-warning me-1"></i> {{ __('store.digital_delivery_immediate') }}</span>
+                                            <span><i class="fa-solid fa-shield-check text-success me-1"></i> {{ __('store.secure_edahabia_payment') }}</span>
+                                            <span><i class="fa-solid fa-envelope-circle-check text-primary me-1"></i> {{ __('store.file_access_email') }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1167,10 +1170,10 @@
                                 <div class="mb-4">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <label class="form-label fw-bold text-dark mb-0">
-                                            <i class="fa-solid fa-gift text-plum me-1"></i> اختر العرض الأنسب لك:
+                                            <i class="fa-solid fa-gift text-plum me-1"></i> {{ __('store.choose_suitable_offer') }}
                                         </label>
                                         <span class="badge bg-danger-subtle text-danger px-2.5 py-1 rounded-pill small fw-bold">
-                                            <i class="fa-solid fa-fire me-1"></i> وفّر أكثر عند طلب قطعتين فما فوق
+                                            <i class="fa-solid fa-fire me-1"></i> {{ __('store.save_more_with_bundles') }}
                                         </span>
                                     </div>
                                     <div class="row g-2">
@@ -1193,10 +1196,10 @@
                                                             </div>
                                                         </div>
                                                         <div class="text-end">
-                                                            <span class="fw-bold fs-5 text-plum d-block">{{ number_format($bundle['total_price'], 0) }} د.ج</span>
+                                                            <span class="fw-bold fs-5 text-plum d-block">{{ number_format($bundle['total_price'], 0) }} {{ __('store.currency') }}</span>
                                                             @if (!empty($bundle['save_amount']) && $bundle['save_amount'] > 0)
                                                                 <span class="badge bg-success-subtle text-success px-2 py-0.5 rounded-pill" style="font-size: 0.72rem;">
-                                                                    وفّرت {{ number_format($bundle['save_amount'], 0) }} د.ج
+                                                                    {{ __('store.you_saved') }} {{ number_format($bundle['save_amount'], 0) }} {{ __('store.currency') }}
                                                                 </span>
                                                             @endif
                                                         </div>
@@ -1209,43 +1212,43 @@
 
                                 <div class="row g-3">
                                     <div class="col-md-12">
-                                        <label class="form-label fw-bold">الاسم واللقب بالكامل <span class="text-danger">*</span></label>
+                                        <label class="form-label fw-bold">{{ __('store.fullname') }} <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text bg-light border-0"><i class="fa-solid fa-user text-muted"></i></span>
                                             <input type="text" name="name" class="form-control form-control-lg border-0 bg-light"
-                                                placeholder="أدخل اسمك الكامل" value="{{ old('name') }}" required>
+                                                placeholder="{{ __('store.fullname_placeholder') }}" value="{{ old('name') }}" required>
                                         </div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <label class="form-label fw-bold">رقم الهاتف <span class="text-danger">*</span></label>
+                                        <label class="form-label fw-bold">{{ __('store.phone') }} <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text bg-light border-0"><i class="fa-solid fa-phone text-muted"></i></span>
                                             <input type="tel" name="phone" class="form-control form-control-lg border-0 bg-light"
-                                                placeholder="مثال: 0555123456" pattern="^0[5-7][0-9]{8}$" value="{{ old('phone') }}" required>
+                                                placeholder="0555123456" pattern="^0[5-7][0-9]{8}$" value="{{ old('phone') }}" required>
                                         </div>
-                                        <small class="text-muted">سيتصل بك فريقنا لتأكيد الطلب وعنوان التوصيل.</small>
+                                        <small class="text-muted">{{ __('store.phone_confirmation_notice') }}</small>
                                     </div>
 
                                     <div class="col-md-6">
-                                        <label class="form-label fw-bold">الولاية <span class="text-danger">*</span></label>
+                                        <label class="form-label fw-bold">{{ __('store.state') }} <span class="text-danger">*</span></label>
                                         <select name="wilaya" class="form-select form-select-lg border-0 bg-light" required>
-                                            <option value="">اختر ولايتك...</option>
+                                            <option value="">{{ __('store.select_your_state') }}</option>
                                             @foreach ($wilayas as $wilaya)
                                                 <option value="{{ $wilaya->id }}">{{ $wilaya->zip_code }} -
-                                                    {{ $wilaya->ar_name ?? $wilaya->en_name }}</option>
+                                                    {{ app()->getLocale() == 'ar' ? ($wilaya->ar_name ?? $wilaya->en_name) : ($wilaya->en_name ?? $wilaya->ar_name) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
 
                                     <div class="col-md-6">
-                                        <label class="form-label fw-bold">البلدية أو العنوان <span class="text-danger">*</span></label>
+                                        <label class="form-label fw-bold">{{ __('store.municipality_or_address') }} <span class="text-danger">*</span></label>
                                         <input type="text" name="address" class="form-control form-control-lg border-0 bg-light"
-                                            placeholder="اسم البلدية والحي" value="{{ old('address') }}" required>
+                                            placeholder="{{ __('store.municipality_address_placeholder') }}" value="{{ old('address') }}" required>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <label class="form-label fw-bold">الكمية الإجمالية المحددة:</label>
+                                        <label class="form-label fw-bold">{{ __('store.total_quantity') }}:</label>
                                         <div class="d-flex align-items-center gap-3">
                                             <div class="input-group" style="width: 140px;">
                                                 <button type="button" class="btn btn-outline-secondary" onclick="changeQty(-1)"><i class="fa-solid fa-minus"></i></button>
@@ -1254,8 +1257,8 @@
                                                 <button type="button" class="btn btn-outline-secondary" onclick="changeQty(1)"><i class="fa-solid fa-plus"></i></button>
                                             </div>
                                             <div class="ms-auto text-end">
-                                                <span class="text-muted small d-block">المجموع الإجمالي:</span>
-                                                <span class="fw-bold fs-4 text-plum" id="totalPriceDisplay">{{ number_format($bundles[1]['total_price'] ?? $product->price, 0) }} د.ج</span>
+                                                <span class="text-muted small d-block">{{ __('store.total') }}:</span>
+                                                <span class="fw-bold fs-4 text-plum" id="totalPriceDisplay">{{ number_format($bundles[1]['total_price'] ?? $product->price, 0) }} {{ __('store.currency') }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1264,16 +1267,16 @@
                                         <button type="submit" class="btn w-100 py-3.5 text-white fw-bold fs-5 rounded-4 shadow-sm"
                                             style="background: linear-gradient(135deg, var(--primary-color) 0%, #d6479f 100%);">
                                             <i class="fa-solid fa-truck-ramp-box me-1"></i>
-                                            {{ $content['cta_button_text'] ?? 'تأكيد الطلب الآن (الدفع عند الاستلام)' }}
+                                            {{ $content['cta_button_text'] ?? __('store.confirm_order_now') }}
                                         </button>
                                     </div>
 
                                     {{-- Trust Badges Under Submit Button --}}
                                     <div class="col-12 text-center mt-3 pt-2">
                                         <div class="d-flex align-items-center justify-content-center gap-4 flex-wrap text-muted small">
-                                            <span><i class="fa-solid fa-shield-halved text-success me-1"></i> الدفع عند الاستلام</span>
-                                            <span><i class="fa-solid fa-truck-fast text-plum me-1"></i> توصيل سريع 58 ولاية</span>
-                                            <span><i class="fa-solid fa-rotate-left text-warning me-1"></i> ضمان المعاينة قبل الدفع</span>
+                                            <span><i class="fa-solid fa-shield-halved text-success me-1"></i> {{ __('store.secure_cod_inspect_first') }}</span>
+                                            <span><i class="fa-solid fa-truck-fast text-plum me-1"></i> {{ __('store.fast_express_delivery') }}</span>
+                                            <span><i class="fa-solid fa-rotate-left text-warning me-1"></i> {{ __('store.warranty_and_exchange') }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -1291,10 +1294,10 @@
             <div class="container">
                 <div class="text-center mb-5">
                     <span class="badge bg-primary-subtle text-plum px-3 py-1.5 rounded-pill fw-bold fs-6 mb-2">
-                        <i class="fa-solid fa-circle-question me-1"></i> إجابات شافية
+                        <i class="fa-solid fa-circle-question me-1"></i> {{ __('store.faq_answers_badge') }}
                     </span>
-                    <h2 class="fw-bold text-dark">الأسئلة الشائعة حول الطلب والاستلام</h2>
-                    <p class="text-muted small">كل ما تحتاج لمعرفته قبل تأكيد طلبك بكل راحة بال</p>
+                    <h2 class="fw-bold text-dark">{{ __('store.faq_heading') }}</h2>
+                    <p class="text-muted small">{{ __('store.faq_subheading') }}</p>
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-lg-8">
@@ -1326,22 +1329,22 @@
 
     {{-- Footer --}}
     <footer class="py-4 text-center bg-white border-top text-muted small">
-        <p class="mb-0">جميع الحقوق محفوظة &copy; {{ date('Y') }} - {{ tenant('id') }}</p>
+        <p class="mb-0">{{ __('store.all_rights_reserved') }} &copy; {{ date('Y') }} - {{ tenant('id') }}</p>
     </footer>
 
     {{-- Sticky Mobile CTA Bar --}}
     <div class="sticky-mobile-cta">
         <div class="d-flex align-items-center justify-content-between gap-3">
             <div>
-                <span class="d-block small text-muted">السعر:</span>
-                <span class="fw-bold text-plum fs-5" id="stickyMobilePrice">{{ number_format($is_digital ? $product->price : ($bundles[1]['total_price'] ?? $product->price), 0) }} د.ج</span>
+                <span class="d-block small text-muted">{{ __('store.price_label') }}</span>
+                <span class="fw-bold text-plum fs-5" id="stickyMobilePrice">{{ number_format($is_digital ? $product->price : ($bundles[1]['total_price'] ?? $product->price), 0) }} {{ __('store.currency') }}</span>
             </div>
             <a href="#order-section" class="btn text-white fw-bold px-4 py-2.5 rounded-pill shadow-sm"
                 style="background: var(--primary-color);">
                 @if ($is_digital)
-                    تحميل الآن <i class="fa-solid fa-bolt me-1"></i>
+                    {{ __('store.download_now_btn') }} <i class="fa-solid fa-bolt me-1"></i>
                 @else
-                    اطلب الآن <i class="fa-solid fa-arrow-left me-1"></i>
+                    {{ __('store.order_now_btn') }} <i class="fa-solid fa-arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }} me-1"></i>
                 @endif
             </a>
         </div>
@@ -1358,15 +1361,15 @@
         </div>
         <div class="flex-grow-1 overflow-hidden" style="line-height: 1.25;">
             <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
-                <strong class="text-dark small text-truncate" id="spCustomerName">أمين .ب (الجزائر العاصمة)</strong>
+                <strong class="text-dark small text-truncate" id="spCustomerName">{{ app()->getLocale() == 'ar' ? "أمين .ب" : "Amine B." }} ({{ __('store.algiers') }})</strong>
                 <span class="badge bg-success-subtle text-success p-1 px-1.5 rounded-pill" style="font-size: 0.65rem;">
-                    <i class="fa-solid fa-check-double"></i> طلب مؤكد
+                    <i class="fa-solid fa-check-double"></i> {{ __('store.confirmed_order_badge') }}
                 </span>
             </div>
             <p class="mb-0 text-muted" style="font-size: 0.76rem;" id="spMessage">
-                {{ $is_digital ? 'قام بشراء وتحميل نسخته الرقمية للتو' : 'قام بطلب قطعتين من هذا المنتج' }}
+                {{ $is_digital ? __('store.purchased_and_downloaded_toast') : __('store.ordered_this_product_toast') }}
             </p>
-            <span class="text-secondary" style="font-size: 0.68rem;" id="spTime"><i class="fa-regular fa-clock me-1"></i> منذ دقيقتين</span>
+            <span class="text-secondary" style="font-size: 0.68rem;" id="spTime"><i class="fa-regular fa-clock me-1"></i> {{ __('store.two_minutes_ago') }}</span>
         </div>
         <button type="button" class="btn-close ms-1 align-self-start" style="font-size: 0.6rem;" onclick="closeSocialProof()" aria-label="Close"></button>
     </div>
@@ -1404,7 +1407,7 @@
             const qtyInput = document.getElementById('orderQty');
             if (qtyInput) qtyInput.value = qty;
 
-            const formattedPrice = Number(totalPrice).toLocaleString() + ' د.ج';
+            const formattedPrice = Number(totalPrice).toLocaleString() + ' ' + @json(__('store.currency'));
             const totalDisplay = document.getElementById('totalPriceDisplay');
             if (totalDisplay) totalDisplay.innerText = formattedPrice;
 
@@ -1436,7 +1439,7 @@
                 document.querySelectorAll('.bundle-radio-check i').forEach(icon => icon.classList.add('d-none'));
 
                 const total = val * unitPrice;
-                const formattedPrice = total.toLocaleString() + ' د.ج';
+                const formattedPrice = total.toLocaleString() + ' ' + @json(__('store.currency'));
                 document.getElementById('totalPriceDisplay').innerText = formattedPrice;
                 const stickyPrice = document.getElementById('stickyMobilePrice');
                 if (stickyPrice) stickyPrice.innerText = formattedPrice;
@@ -1484,12 +1487,12 @@
 
         // Algerian Real Social Proof Popups Rotation
         const algerianBuyers = [
-            { name: "أمين .ب", city: "الجزائر العاصمة", text: isDigital ? "قام بتحميل نسخته الرقمية للتو" : "قام بطلب قطعتين من هذا المنتج", time: "منذ دقيقتين" },
-            { name: "سفيان .م", city: "وهران", text: isDigital ? "قام بشراء نسخته الرقمية بنجاح" : "قام بطلب العرض الأكثر طلباً (قطعتين)", time: "منذ 4 دقائق" },
-            { name: "فاطمة الزهراء .ق", city: "سطيف", text: isDigital ? "قامت بتحميل الملف للتو" : "قامت بطلب هذا المنتج للتو", time: "الآن" },
-            { name: "كريم .ح", city: "قسنطينة", text: isDigital ? "قام باقتناء النسخة الرقمية" : "قام بطلب حزمة التوفير (3 قطع)", time: "منذ 7 دقائق" },
-            { name: "ياسمين .د", city: "البليدة", text: isDigital ? "قامت بالتحميل الفوري للملف" : "قامت بطلب قطعة واحدة", time: "منذ 9 دقائق" },
-            { name: "عبد الرزاق .ع", city: "عنابة", text: isDigital ? "قام بشراء النسخة الرقمية" : "قام بطلب قطعتين مع شحن سريع", time: "منذ 3 دقائق" }
+            { name: @json(app()->getLocale() == 'ar' ? 'أمين .ب' : 'Amine B.'), city: @json(__('store.algiers')), text: isDigital ? @json(__('store.purchased_and_downloaded_toast')) : @json(__('store.ordered_this_product_toast')), time: @json(__('store.two_minutes_ago')) },
+            { name: @json(app()->getLocale() == 'ar' ? 'سفيان .م' : 'Sofiane M.'), city: @json(__('store.oran')), text: isDigital ? @json(__('store.purchased_and_downloaded_toast')) : @json(__('store.ordered_this_product_toast')), time: @json(__('store.minutes_ago', ['count' => 4])) },
+            { name: @json(app()->getLocale() == 'ar' ? 'فاطمة الزهراء .ق' : 'Fatma Zohra K.'), city: @json(__('store.setif')), text: isDigital ? @json(__('store.purchased_and_downloaded_toast')) : @json(__('store.ordered_this_product_toast')), time: @json(__('store.now')) },
+            { name: @json(app()->getLocale() == 'ar' ? 'كريم .ح' : 'Karim H.'), city: @json(__('store.constantine')), text: isDigital ? @json(__('store.purchased_and_downloaded_toast')) : @json(__('store.ordered_this_product_toast')), time: @json(__('store.minutes_ago', ['count' => 7])) },
+            { name: @json(app()->getLocale() == 'ar' ? 'ياسمين .د' : 'Yasmine D.'), city: @json(__('store.blida')), text: isDigital ? @json(__('store.purchased_and_downloaded_toast')) : @json(__('store.ordered_this_product_toast')), time: @json(__('store.minutes_ago', ['count' => 9])) },
+            { name: @json(app()->getLocale() == 'ar' ? 'عبد الرزاق .ع' : 'Abderrazak A.'), city: @json(__('store.annaba')), text: isDigital ? @json(__('store.purchased_and_downloaded_toast')) : @json(__('store.ordered_this_product_toast')), time: @json(__('store.minutes_ago', ['count' => 3])) }
         ];
 
         let spIndex = 0;

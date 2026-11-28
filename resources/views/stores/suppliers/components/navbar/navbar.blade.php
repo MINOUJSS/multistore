@@ -70,7 +70,7 @@
         <!---->
         @if(count(get_supplier_categories(tenant('id'))) > 0)
         <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
-            aria-expanded="false" style="flex-shrink: 0;" id="categoryDropdownBtn">كل الأصناف</button>
+            aria-expanded="false" style="flex-shrink: 0;" id="categoryDropdownBtn">{{ __("store.all_categories") }}</button>
         <ul class="dropdown-menu" id="categoryDropdown">
             @foreach (get_supplier_categories(tenant('id')) as $category)
                 @if ($category->name == 'بدون تصنيف')
@@ -102,7 +102,7 @@
 <div class="container">
     <div class="input-group mb-3 search-box" style="display: none !important; align-items: center;">
         <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
-            aria-expanded="false" style="flex-shrink: 0;">كل الأصناف</button>
+            aria-expanded="false" style="flex-shrink: 0;">{{ __("store.all_categories") }}</button>
         <ul class="dropdown-menu">
             <!-- محتوى القائمة المنسدلة -->
                         @foreach (get_supplier_categories(tenant('id')) as $category)

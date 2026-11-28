@@ -20,26 +20,26 @@
                                                     <span class="fw-semibold">{{ $item['title'] }}</span>
                                                     @if (!empty($attribute['attribute']['additional_price']))
                                                         <span>{{ number_format(($item['price'] + $attribute['attribute']['additional_price']) * $attribute['qty'], 2) }}
-                                                            د.ج</span>
+                                                            {{ __("store.currency") }}</span>
                                                     @else
-                                                        <span>{{ $item['price'] * $attribute['qty'] }} د.ج</span>
+                                                        <span>{{ $item['price'] * $attribute['qty'] }} {{ __("store.currency") }}</span>
                                                     @endif
                                                 </div>
-                                                <small class="text-muted d-block">الكمية:
+                                                <small class="text-muted d-block">{{ __("store.quantity") }}:
                                                     {{ $attribute['qty'] }}</small>
                                                 {{-- <small class="text-muted d-block">اللون: أبيض</small> --}}
                                                 <small class="text-muted">
                                                     @if (!empty($attribute['attribute']))
-                                                        اللون: <span class="color-swatch"
+                                                        {{ __("store.color") }}: <span class="color-swatch"
                                                             style="background-color:{{ get_seller_product_variation_data($item['variation_ids'][$variation_ids[$i]]['variation']['id'])->color }}">C</span>
                                                     @endif
 
                                                     @if (!empty($attribute['attribute']))
-                                                        | المقاس:
+                                                        | {{ __("store.size") }}:
                                                         {{ get_seller_product_variation_data($item['variation_ids'][$variation_ids[$i]]['variation']['id'])->size }}
                                                     @endif
                                                     @if (!empty($attribute['attribute']))
-                                                        | الوزن:
+                                                        | {{ __("store.weight") }}:
                                                         {{ get_seller_product_variation_data($item['variation_ids'][$variation_ids[$i]]['variation']['id'])->weight }}
                                                     @endif
                                                 </small>
@@ -56,20 +56,20 @@
                                         <div class="flex-grow-1">
                                             <div class="d-flex justify-content-between">
                                                 <span class="fw-semibold">{{ $item['title'] }}</span>
-                                                <span>{{ $item['price'] }} د.ج</span>
+                                                <span>{{ $item['price'] }} {{ __("store.currency") }}</span>
                                             </div>
-                                            <small class="text-muted d-block">الكمية: {{ $item['qty'] }}</small>
+                                            <small class="text-muted d-block">{{ __("store.quantity") }}: {{ $item['qty'] }}</small>
                                             {{-- <small class="text-muted d-block">اللون: أبيض</small> --}}
                                             <small class="text-muted">
                                                 {{-- @if ($item['color'] != null)
-                                                        اللون: <span class="color-swatch" style="background-color:{{$item['color']}}"></span>
+                                                        {{ __("store.color") }}: <span class="color-swatch" style="background-color:{{$item['color']}}"></span>
                                                         @endif
                                                         
                                                         @if ($item['size'] != null)
-                                                        | المقاس: {{$item['size']}} 
+                                                        | {{ __("store.size") }}: {{$item['size']}} 
                                                         @endif
                                                         @if ($item['weight'] != null)
-                                                        | الوزن: {{$item['weight']}}
+                                                        | {{ __("store.weight") }}: {{$item['weight']}}
                                                         @endif --}}
                                             </small>
                                         </div>

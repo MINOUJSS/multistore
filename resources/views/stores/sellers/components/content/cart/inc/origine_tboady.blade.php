@@ -19,7 +19,7 @@
                         <tr>
                             <td>
                                 <div class="d-flex">
-                                    <img src="{{ $item['image'] }}" alt="المنتج" class="product-img rounded ms-3">
+                                    <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}" class="product-img rounded ms-3">
                                     <div>
                                         <h6 class="mb-1"><a
                                                 href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
@@ -31,7 +31,7 @@
                                 </div>
                             </td>
 
-                            <td>{{ $item['price'] }} د.ج</td>
+                            <td>{{ $item['price'] }} {{ __('store.currency') }}</td>
 
 
                             <td>
@@ -80,7 +80,7 @@
                         <tr>
                             <td>
                                 <div class="d-flex">
-                                    <img src="{{ $item['image'] }}" alt="المنتج" class="product-img rounded ms-3">
+                                    <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}" class="product-img rounded ms-3">
                                     <div>
                                         <h6 class="mb-1"><a
                                                 href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
@@ -90,7 +90,7 @@
                                             @if (count($item['variation_ids']) > 1 &&
                                                     (!empty($attribute['attribute']) || count($attribute['attribute']) <= 1) &&
                                                     count($item['variation_ids']) > count($attribute['attribute']))
-                                                اللون:
+                                                {{ __('store.color') }}:
                                                 @foreach ($item['variation_ids'] as $var)
                                                     @if (!empty($var['variation']))
                                                         {{ $var['qty'] }}
@@ -102,16 +102,16 @@
                                             {{-- {{dd(session('cart'))}} --}}
                                             @if (!empty($attribute['attribute']))
                                                 {{-- {{dd($variation_ids,$i)}} --}}
-                                                اللون: <span class="color-swatch"
+                                                {{ __('store.color') }}: <span class="color-swatch"
                                                     style="background-color:{{ get_seller_product_variation_data($item['variation_ids'][$variation_ids[$i]]['variation']['id'])->color }}"></span>
                                             @endif
 
                                             @if (!empty($attribute['attribute']))
-                                                | المقاس:
+                                                | {{ __('store.size') }}:
                                                 {{ get_seller_product_variation_data($item['variation_ids'][$variation_ids[$i]]['variation']['id'])->size }}
                                             @endif
                                             @if (!empty($attribute['attribute']))
-                                                | الوزن:
+                                                | {{ __('store.weight') }}:
                                                 {{ get_seller_product_variation_data($item['variation_ids'][$variation_ids[$i]]['variation']['id'])->weight }}
                                             @endif
                                         </small>
@@ -120,9 +120,9 @@
                             </td>
                             @if (!empty($attribute['attribute']['additional_price']))
                                 <td>{{ $item['price'] + $attribute['attribute']['additional_price'] }}
-                                    د.ج</td>
+                                    {{ __('store.currency') }}</td>
                             @else
-                                <td>{{ $item['price'] }} د.ج</td>
+                                <td>{{ $item['price'] }} {{ __('store.currency') }}</td>
                             @endif
 
                             <td>
@@ -152,13 +152,13 @@
                                 @if (!empty($attribute['attribute']['additional_price']))
                                     {{ ($item['price'] + $attribute['attribute']['additional_price']) * $attribute['qty'] }}
 
-                                    د.ج
+                                    {{ __('store.currency') }}
                                 @else
                                     @if (count($item['variation_ids']) > count($item['attribute_ids']))
                                         {{ $item['price'] * $item['qty'] }}
                                     @else
                                         {{ $item['price'] * $attribute['qty'] }}
-                                        د.ج
+                                        {{ __('store.currency') }}
                                     @endif
                                 @endif
                             </td>
@@ -192,7 +192,7 @@
                 <tr>
                     <td>
                         <div class="d-flex">
-                            <img src="{{ $item['image'] }}" alt="المنتج" class="product-img rounded ms-3">
+                            <img src="{{ $item['image'] }}" alt="{{ __('store.product') }}" class="product-img rounded ms-3">
                             <div>
                                 <h6 class="mb-1"><a
                                         href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
@@ -201,7 +201,7 @@
 
                                     {{-- @if (count($item['variation_ids']) > 1)
                                                                             @foreach ($item['variation_ids'] as $var)
-                                                                                اللون: <span class="color-swatch"
+                                                                                {{ __('store.color') }}: <span class="color-swatch"
                                                                                     style="background-color:{{ $var['color'] }}"></span>
                                                                             @endforeach
                                                                         @endif --}}
@@ -209,7 +209,7 @@
                             </div>
                         </div>
                     </td>
-                    <td>{{ $item['price'] }} د.ج</td>
+                    <td>{{ $item['price'] }} {{ __('store.currency') }}</td>
 
                     <td>
                         <div class="input-group input-group-sm quantity-control" style="width: 120px;"
@@ -228,7 +228,7 @@
 
                     <td class="item-total" data-product-id="{{ $item['id'] }}" data-variation-id="0"
                         data-attribute-id="0" data-item-price="{{ $item['price'] }}">
-                        {{ $item['price'] * $item['qty'] }} د.ج
+                        {{ $item['price'] * $item['qty'] }} {{ __('store.currency') }}
                     </td>
 
                     <td>
@@ -240,7 +240,7 @@
         @endforeach
     @else
         <tr>
-            <td colspan="5" class="text-center">لم يتم العثور على منتجات</td>
+            <td colspan="5" class="text-center">{{ __('store.no_products_found') }}</td>
         </tr>
     @endif
 
