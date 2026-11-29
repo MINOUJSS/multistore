@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-الصفحة الطلبات المتروكة
+{{ __('dashboard.abandoned_orders') }}
 @endsection
 
 @section('navbar')

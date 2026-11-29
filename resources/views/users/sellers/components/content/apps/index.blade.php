@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-cubes text-warning"></i>
-                    <span class="fw-semibold">{{ __('متجر التطبيقات والتكاملات') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.apps_and_integrations') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    متجر التطبيقات والتكاملات الذكية 🧩
+                    {{ __('dashboard.smart_apps_and_integrations') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    ربط متجرك بأدوات التحليل، البيكسل للإعلانات (Facebook, TikTok, Google)، المزامنة مع Google Sheets، وإشعارات Telegram.
+                    {{ __('dashboard.connect_store_with_apps_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                     <span class="badge bg-white bg-opacity-15 text-white px-3.5 py-2.5 rounded-3 border border-white border-opacity-20 d-inline-flex align-items-center gap-2 fs-6 fw-semibold">
                         <i class="fa-solid fa-puzzle-piece text-warning"></i>
-                        <span>6 تطبيقات مدمجة</span>
+                        <span>{{ __('dashboard.integrated_apps_count') }}</span>
                     </span>
                 </div>
             </div>
@@ -46,10 +46,10 @@
                         <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold">
                             <i class="fa-solid fa-cubes-stacked fs-5"></i>
                         </span>
-                        <span class="badge bg-light text-secondary rounded-pill small">الكل</span>
+                        <span class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.all') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">6</h3>
-                    <p class="text-muted small mb-0 fw-semibold">إجمالي التطبيقات المتاحة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_available_apps') }}</p>
                 </div>
             </div>
         </div>
@@ -62,10 +62,10 @@
                         <span class="avatar avatar-md rounded-3 bg-info-subtle text-info fw-bold">
                             <i class="fa-solid fa-chart-line fs-5"></i>
                         </span>
-                        <span class="badge bg-info-subtle text-info rounded-pill small">تحليل وبيكسل</span>
+                        <span class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.analysis_and_pixel') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">4</h3>
-                    <p class="text-muted small mb-0 fw-semibold">أدوات التتبع والتحليل الرقمي</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.digital_tracking_analytics_tools') }}</p>
                 </div>
             </div>
         </div>
@@ -78,10 +78,10 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-bolt fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill small">أتمتة وتنبيهات</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.automation_and_alerts') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">2</h3>
-                    <p class="text-muted small mb-0 fw-semibold">أدوات المزامنة والتنبيهات المباشرة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.sync_and_direct_alerts_tools') }}</p>
                 </div>
             </div>
         </div>
@@ -93,7 +93,7 @@
             <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold me-1" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                 <i class="fa-solid fa-grip fs-6"></i>
             </span>
-            <h5 class="fw-bold mb-0 text-dark fs-6">قائمة التطبيقات والتكاملات المتاحة</h5>
+            <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.available_apps_list') }}</h5>
         </div>
         <div class="card-body p-3.5 p-md-4">
             @php
@@ -107,11 +107,11 @@
                         <div class="app-card-img-wrapper p-4 bg-light text-center border-bottom d-flex align-items-center justify-content-center position-relative" style="height: 170px;">
                             @if($plan_id != 1)
                                 <span class="badge bg-success-subtle text-success border border-success position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                    <i class="fa-solid fa-unlock me-1"></i>متاح
+                                    <i class="fa-solid fa-unlock me-1"></i>{{ __('dashboard.available') }}
                                 </span>
                             @else
                                 <span class="badge bg-warning-subtle text-warning border border-warning position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                    <i class="fa-solid fa-lock me-1"></i>ترقية الخطة
+                                    <i class="fa-solid fa-lock me-1"></i>{{ __('dashboard.upgrade_plan') }}
                                 </span>
                             @endif
                             <img src="{{ asset('asset/v1/users/dashboard/img/apps/google_analytics.png') }}" class="img-fluid object-fit-contain" alt="Google Analytics" style="max-height: 100px;">
@@ -122,19 +122,19 @@
                                     <h5 class="card-title fw-bold text-dark mb-0 fs-5">Google Analytics</h5>
                                 </div>
                                 <p class="card-text text-muted small leading-relaxed mb-4">
-                                    تتبع حركة الزوار وتحليل سلوك المستخدمين على موقعك لفهم أداء المحتوى وتحسين التجربة الرقمية.
+                                    {{ __('dashboard.google_analytics_desc') }}
                                 </p>
                             </div>
                             <div>
                                 @if($plan_id != 1)
                                     <a href="{{ route('seller.app.google-analytics') }}" class="btn btn-seller-primary w-100 rounded-3 shadow-sm py-2.5 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
                                         <i class="fa-solid fa-sliders"></i>
-                                        <span>إدارة الإعدادات</span>
+                                        <span>{{ __('dashboard.manage_settings') }}</span>
                                     </a>
                                 @else
                                     <span class="btn btn-secondary w-100 rounded-3 py-2.5 disabled opacity-75 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
                                         <i class="fa-solid fa-lock"></i>
-                                        <span>يتطلب ترقية الخطة</span>
+                                        <span>{{ __('dashboard.requires_plan_upgrade') }}</span>
                                     </span>
                                 @endif
                             </div>
@@ -147,7 +147,7 @@
                     <div class="card border border-light-subtle shadow-sm rounded-4 h-100 w-100 overflow-hidden bg-white hover-lift transition-all d-flex flex-column">
                         <div class="app-card-img-wrapper p-4 bg-light text-center border-bottom d-flex align-items-center justify-content-center position-relative" style="height: 170px;">
                             <span class="badge bg-success-subtle text-success border border-success position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                <i class="fa-solid fa-unlock me-1"></i>متاح
+                                <i class="fa-solid fa-unlock me-1"></i>{{ __('dashboard.available') }}
                             </span>
                             <img src="{{ asset('asset/v1/users/dashboard/img/apps/facebook_pixel.jpg') }}" class="img-fluid rounded-3 object-fit-cover" alt="Facebook Pixel" style="max-height: 110px; max-width: 100%;">
                         </div>
@@ -157,13 +157,13 @@
                                     <h5 class="card-title fw-bold text-dark mb-0 fs-5">Facebook Pixel</h5>
                                 </div>
                                 <p class="card-text text-muted small leading-relaxed mb-4">
-                                    تتبع تفاعل الزوار مع موقعك وتحسين استهداف الإعلانات لتحقيق أقصى استفادة من حملاتك الإعلانية على فيسبوك.
+                                    {{ __('dashboard.facebook_pixel_desc') }}
                                 </p>
                             </div>
                             <div>
                                 <a href="{{ route('seller.app.facebook-pixel') }}" class="btn btn-seller-primary w-100 rounded-3 shadow-sm py-2.5 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
                                     <i class="fa-solid fa-sliders"></i>
-                                    <span>إدارة الإعدادات</span>
+                                    <span>{{ __('dashboard.manage_settings') }}</span>
                                 </a>
                             </div>
                         </div>
@@ -176,11 +176,11 @@
                         <div class="app-card-img-wrapper p-4 bg-light text-center border-bottom d-flex align-items-center justify-content-center position-relative" style="height: 170px;">
                             @if($plan_id != 1)
                                 <span class="badge bg-success-subtle text-success border border-success position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                    <i class="fa-solid fa-unlock me-1"></i>متاح
+                                    <i class="fa-solid fa-unlock me-1"></i>{{ __('dashboard.available') }}
                                 </span>
                             @else
                                 <span class="badge bg-warning-subtle text-warning border border-warning position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                    <i class="fa-solid fa-lock me-1"></i>ترقية الخطة
+                                    <i class="fa-solid fa-lock me-1"></i>{{ __('dashboard.upgrade_plan') }}
                                 </span>
                             @endif
                             <img src="{{ asset('asset/v1/users/dashboard/img/apps/tiktok_pixel.png') }}" class="img-fluid object-fit-contain" alt="TikTok Pixel" style="max-height: 100px;">
@@ -191,19 +191,19 @@
                                     <h5 class="card-title fw-bold text-dark mb-0 fs-5">TikTok Pixel</h5>
                                 </div>
                                 <p class="card-text text-muted small leading-relaxed mb-4">
-                                    تتبع نشاط الزوار على موقعك وتحسين استهداف الإعلانات لتحقيق نتائج أفضل على منصة تيك توك.
+                                    {{ __('dashboard.tiktok_pixel_desc') }}
                                 </p>
                             </div>
                             <div>
                                 @if($plan_id != 1)
                                     <a href="{{ route('seller.app.tiktok-pixel') }}" class="btn btn-seller-primary w-100 rounded-3 shadow-sm py-2.5 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
                                         <i class="fa-solid fa-sliders"></i>
-                                        <span>إدارة الإعدادات</span>
+                                        <span>{{ __('dashboard.manage_settings') }}</span>
                                     </a>
                                 @else
                                     <span class="btn btn-secondary w-100 rounded-3 py-2.5 disabled opacity-75 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
                                         <i class="fa-solid fa-lock"></i>
-                                        <span>يتطلب ترقية الخطة</span>
+                                        <span>{{ __('dashboard.requires_plan_upgrade') }}</span>
                                     </span>
                                 @endif
                             </div>
@@ -217,11 +217,11 @@
                         <div class="app-card-img-wrapper p-4 bg-light text-center border-bottom d-flex align-items-center justify-content-center position-relative" style="height: 170px;">
                             @if($plan_id != 1)
                                 <span class="badge bg-success-subtle text-success border border-success position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                    <i class="fa-solid fa-unlock me-1"></i>متاح
+                                    <i class="fa-solid fa-unlock me-1"></i>{{ __('dashboard.available') }}
                                 </span>
                             @else
                                 <span class="badge bg-warning-subtle text-warning border border-warning position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                    <i class="fa-solid fa-lock me-1"></i>ترقية الخطة
+                                    <i class="fa-solid fa-lock me-1"></i>{{ __('dashboard.upgrade_plan') }}
                                 </span>
                             @endif
                             <img src="{{ asset('asset/v1/users/dashboard/img/apps/google_sheet.jpg') }}" class="img-fluid rounded-3 object-fit-cover" alt="Google Sheets" style="max-height: 110px; max-width: 100%;">
@@ -232,19 +232,19 @@
                                     <h5 class="card-title fw-bold text-dark mb-0 fs-5">Google Sheets</h5>
                                 </div>
                                 <p class="card-text text-muted small leading-relaxed mb-4">
-                                    مزامنة البيانات تلقائيًا مع Google Sheets لتنظيم المعلومات وتحليلها بسهولة في الوقت الفعلي.
+                                    {{ __('dashboard.google_sheets_desc') }}
                                 </p>
                             </div>
                             <div>
                                 @if($plan_id != 1)
                                     <a href="{{ route('seller.app.google-sheet') }}" class="btn btn-seller-primary w-100 rounded-3 shadow-sm py-2.5 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
                                         <i class="fa-solid fa-sliders"></i>
-                                        <span>إدارة الإعدادات</span>
+                                        <span>{{ __('dashboard.manage_settings') }}</span>
                                     </a>
                                 @else
                                     <span class="btn btn-secondary w-100 rounded-3 py-2.5 disabled opacity-75 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
                                         <i class="fa-solid fa-lock"></i>
-                                        <span>يتطلب ترقية الخطة</span>
+                                        <span>{{ __('dashboard.requires_plan_upgrade') }}</span>
                                     </span>
                                 @endif
                             </div>
@@ -257,7 +257,7 @@
                     <div class="card border border-light-subtle shadow-sm rounded-4 h-100 w-100 overflow-hidden bg-white hover-lift transition-all d-flex flex-column">
                         <div class="app-card-img-wrapper p-4 bg-light text-center border-bottom d-flex align-items-center justify-content-center position-relative" style="height: 170px;">
                             <span class="badge bg-success-subtle text-success border border-success position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                <i class="fa-solid fa-unlock me-1"></i>متاح
+                                <i class="fa-solid fa-unlock me-1"></i>{{ __('dashboard.available') }}
                             </span>
                             <img src="{{ asset('asset/v1/users/dashboard/img/apps/telegram.png') }}" class="img-fluid object-fit-contain" alt="Telegram Notifications" style="max-height: 100px;">
                         </div>
@@ -267,13 +267,13 @@
                                     <h5 class="card-title fw-bold text-dark mb-0 fs-5">Telegram Notifications</h5>
                                 </div>
                                 <p class="card-text text-muted small leading-relaxed mb-4">
-                                    استلم إشعارات فورية عبر Telegram حول حالة الطلبات، مما يساعدك على متابعة عمليات الشراء والتحديثات بسهولة وفي أي وقت.
+                                    {{ __('dashboard.telegram_notifications_desc') }}
                                 </p>
                             </div>
                             <div>
                                 <a href="{{ route('seller.app.telegram-notifications') }}" class="btn btn-seller-primary w-100 rounded-3 shadow-sm py-2.5 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
                                     <i class="fa-solid fa-sliders"></i>
-                                    <span>إدارة الإعدادات</span>
+                                    <span>{{ __('dashboard.manage_settings') }}</span>
                                 </a>
                             </div>
                         </div>
@@ -286,11 +286,11 @@
                         <div class="app-card-img-wrapper p-4 bg-light text-center border-bottom d-flex align-items-center justify-content-center position-relative" style="height: 170px;">
                             @if($plan_id != 1)
                                 <span class="badge bg-success-subtle text-success border border-success position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                    <i class="fa-solid fa-unlock me-1"></i>متاح
+                                    <i class="fa-solid fa-unlock me-1"></i>{{ __('dashboard.available') }}
                                 </span>
                             @else
                                 <span class="badge bg-warning-subtle text-warning border border-warning position-absolute top-0 end-0 m-3 px-2.5 py-1 rounded-pill small fw-bold">
-                                    <i class="fa-solid fa-lock me-1"></i>ترقية الخطة
+                                    <i class="fa-solid fa-lock me-1"></i>{{ __('dashboard.upgrade_plan') }}
                                 </span>
                             @endif
                             <img src="{{ asset('asset/v1/users/dashboard/img/apps/clarity.png') }}" class="img-fluid object-fit-contain" alt="Microsoft Clarity" style="max-height: 100px;">
@@ -301,19 +301,19 @@
                                     <h5 class="card-title fw-bold text-dark mb-0 fs-5">Microsoft Clarity</h5>
                                 </div>
                                 <p class="card-text text-muted small leading-relaxed mb-4">
-                                    فعّل Microsoft Clarity لتحليل سلوك الزوار عبر تسجيلات الجلسات وخرائط التفاعل، مما يساعدك على تحسين تجربة المستخدم وزيادة التحويلات.
+                                    {{ __('dashboard.clarity_desc') }}
                                 </p>
                             </div>
                             <div>
                                 @if($plan_id != 1)
                                     <a href="{{ route('seller.app.clarity') }}" class="btn btn-seller-primary w-100 rounded-3 shadow-sm py-2.5 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
                                         <i class="fa-solid fa-sliders"></i>
-                                        <span>إدارة الإعدادات</span>
+                                        <span>{{ __('dashboard.manage_settings') }}</span>
                                     </a>
                                 @else
                                     <span class="btn btn-secondary w-100 rounded-3 py-2.5 disabled opacity-75 fw-semibold d-inline-flex align-items-center justify-content-center gap-2">
                                         <i class="fa-solid fa-lock"></i>
-                                        <span>يتطلب ترقية الخطة</span>
+                                        <span>{{ __('dashboard.requires_plan_upgrade') }}</span>
                                     </span>
                                 @endif
                             </div>

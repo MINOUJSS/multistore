@@ -17,14 +17,14 @@
         //                     document.getElementById("customer-phone").innerHTML = '<img src="/asset/v1/users/dashboard/img/other/lock.png" alt="phone" style="cursor: pointer;" />';
         //                 }
         //                 // document.getElementById("customer-phone").textContent = order.phone;
-        //                 document.getElementById("customer-email").textContent = order.email ?? "غير متوفر";
+        //                 document.getElementById("customer-email").textContent = order.email ?? @json(__('dashboard.not_available'));
         //                 document.getElementById("shipping-address").textContent = order.shipping_address;
         //                 document.getElementById("shipping-city").textContent = order.city;
-        //                 document.getElementById("shipping-zipcode").textContent = order.zipcode ?? "غير متوفر";
-        //                 // document.getElementById("subtotal-price").textContent = `${order.total_price} د.ج`;
-        //                 document.getElementById("shipping-cost").textContent = `${order.shipping_cost} د.ج`;
-        //                 document.getElementById("discount").textContent = `${order.discount} د.ج`;
-        //                 document.getElementById("total-price").textContent = `${order.total_price} د.ج`;
+        //                 document.getElementById("shipping-zipcode").textContent = order.zipcode ?? @json(__('dashboard.not_available'));
+        //                 // document.getElementById("subtotal-price").textContent = `${order.total_price} {{ __('dashboard.currency_dzd') }}`;
+        //                 document.getElementById("shipping-cost").textContent = `${order.shipping_cost} {{ __('dashboard.currency_dzd') }}`;
+        //                 document.getElementById("discount").textContent = `${order.discount} {{ __('dashboard.currency_dzd') }}`;
+        //                 document.getElementById("total-price").textContent = `${order.total_price} {{ __('dashboard.currency_dzd') }}`;
 
         //                 // تحديث قائمة المنتجات داخل الطلب
         //                 let orderItemsTable = document.getElementById("order-items");
@@ -40,25 +40,25 @@
         //                         sub_totle+=item.quantity * item.product.activediscount.discount_amount;
         //                     }
         //                 // let activeDiscount=item.product.activediscount ? item.product.activediscount.discount_amount : '0';
-        //                 let productName = item.product ? item.product.name : "غير متوفر";
-        //                 let variationColor = item.variation ? item.variation.color : "غير محدد";
-        //                 let variationSize = item.variation ? item.variation.size : "بدون مقاس";
-        //                 let variationWeight = item.variation ? item.variation.weight : "بدون وزن";
+        //                 let productName = item.product ? item.product.name : @json(__('dashboard.not_available'));
+        //                 let variationColor = item.variation ? item.variation.color : @json(__('dashboard.unspecified'));
+        //                 let variationSize = item.variation ? item.variation.size : @json(__('dashboard.no_size'));
+        //                 let variationWeight = item.variation ? item.variation.weight : @json(__('dashboard.no_weight'));
         //                 let attributeDetails = item.attribute 
-        //                     ? `${item.attribute.attribute ? item.attribute.attribute.name : "بدون اسم خاصية"}: ${item.attribute.value}` 
-        //                     : "بدون خصائص";
+        //                     ? `${item.attribute.attribute ? item.attribute.attribute.name : @json(__('dashboard.no_attribute_name'))}: ${item.attribute.value}` 
+        //                     : @json(__('dashboard.no_attributes'));
 
-        //                 document.getElementById("subtotal-price").textContent = `${sub_totle} د.ج`;
+        //                 document.getElementById("subtotal-price").textContent = `${sub_totle} {{ __('dashboard.currency_dzd') }}`;
         //                 orderItemsTable.innerHTML += `
         //                     <tr>
         //                         <td>
         //                             ${productName} 
         //                             <br>  
-        //                             <small>اللون : ${item.variation ? `<div style="border:1px solid #000;width:20px;height:20px;background-color:${variationColor};display:inline-block;"></div>` : variationColor} - المقاس : ${variationSize} - الوزن : ${variationWeight}  - ${attributeDetails}</small>
+        //                             <small>{{ __('dashboard.color') }} : ${item.variation ? `<div style="border:1px solid #000;width:20px;height:20px;background-color:${variationColor};display:inline-block;"></div>` : variationColor} - المقاس : ${variationSize} - الوزن : ${variationWeight}  - ${attributeDetails}</small>
         //                         </td> 
         //                         <td>${item.quantity}</td>
-        //                         <td>${item.product.activediscount ? item.product.activediscount.discount_amount + ' د.ج' : item.unit_price + ' د.ج'}</td>
-        //                         <td>${item.product.activediscount ? item.quantity * item.product.activediscount.discount_amount : item.quantity * item.unit_price} د.ج</td>
+        //                         <td>${item.product.activediscount ? item.product.activediscount.discount_amount + ' {{ __('dashboard.currency_dzd') }}' : item.unit_price + ' {{ __('dashboard.currency_dzd') }}'}</td>
+        //                         <td>${item.product.activediscount ? item.quantity * item.product.activediscount.discount_amount : item.quantity * item.unit_price} {{ __('dashboard.currency_dzd') }}</td>
         //                     </tr>
         //                 `;
         //             });
@@ -89,9 +89,9 @@
             fetch(`/supplier-panel/order/${orderId}`)
                 .then(response => response.json())
                 .then(order => {
-                    document.getElementById("shipping-cost").textContent = `${order.shipping_cost} د.ج`;
-                    document.getElementById("discount").textContent = `${order.discount} د.ج`;
-                    document.getElementById("total-price").textContent = `${order.total_price} د.ج`;
+                    document.getElementById("shipping-cost").textContent = `${order.shipping_cost} {{ __('dashboard.currency_dzd') }}`;
+                    document.getElementById("discount").textContent = `${order.discount} {{ __('dashboard.currency_dzd') }}`;
+                    document.getElementById("total-price").textContent = `${order.total_price} {{ __('dashboard.currency_dzd') }}`;
 
                     // تحديث قائمة المنتجات داخل الطلب
                     let orderItemsTable = document.getElementById("order-items");
@@ -105,28 +105,28 @@
                                 .discount_amount;
                         }
                         // let activeDiscount=item.product.activediscount ? item.product.activediscount.discount_amount : '0';
-                        let productName = item.product ? item.product.name : "غير متوفر";
-                        let variationColor = item.variation ? item.variation.color : "غير محدد";
-                        let variationSize = item.variation ? item.variation.size : "بدون مقاس";
-                        let variationWeight = item.variation ? item.variation.weight : "بدون وزن";
+                        let productName = item.product ? item.product.name : @json(__('dashboard.not_available'));
+                        let variationColor = item.variation ? item.variation.color : @json(__('dashboard.unspecified'));
+                        let variationSize = item.variation ? item.variation.size : @json(__('dashboard.no_size'));
+                        let variationWeight = item.variation ? item.variation.weight : @json(__('dashboard.no_weight'));
                         let attributeDetails = item.attribute ?
-                            `${item.attribute.attribute ? item.attribute.attribute.name : "بدون اسم خاصية"}: ${item.attribute.value}` :
-                            "بدون خصائص";
+                            `${item.attribute.attribute ? item.attribute.attribute.name : @json(__('dashboard.no_attribute_name'))}: ${item.attribute.value}` :
+                            @json(__('dashboard.no_attributes'));
 
-                        document.getElementById("subtotal-price").textContent = `${sub_totle} د.ج`;
+                        document.getElementById("subtotal-price").textContent = `${sub_totle} {{ __('dashboard.currency_dzd') }}`;
                         orderItemsTable.innerHTML += `
                         <tr id="order-item-${item.id}">
                             <td>
                                 ${productName} 
                                 <br>  
-                                <small>اللون : ${item.variation ? `<div style="border:1px solid #000;width:20px;height:20px;background-color:${variationColor};display:inline-block;"></div>` : variationColor} - ${attributeDetails}</small>
+                                <small>{{ __('dashboard.color') }} : ${item.variation ? `<div style="border:1px solid #000;width:20px;height:20px;background-color:${variationColor};display:inline-block;"></div>` : variationColor} - ${attributeDetails}</small>
                             </td> 
                             <td>${item.quantity}</td>
-                            <td>${item.product.activediscount ? item.product.activediscount.discount_amount + ' د.ج' : item.unit_price + ' د.ج'}</td>
+                            <td>${item.product.activediscount ? item.product.activediscount.discount_amount + ' {{ __('dashboard.currency_dzd') }}' : item.unit_price + ' {{ __('dashboard.currency_dzd') }}'}</td>
                             <td class="text-center">
-  ${order.items.length <= 1 ? '' : `<span class="badge rounded-pill bg-danger cursor-pointer" onclick="deleteOrderItem(${orderId}, ${item.id})">حذف</span>`}
+  ${order.items.length <= 1 ? '' : `<span class="badge rounded-pill bg-danger cursor-pointer" onclick="deleteOrderItem(${orderId}, ${item.id})">{{ __('dashboard.delete') }}</span>`}
 </td>
-                            <td>${item.product.activediscount ? item.quantity * item.product.activediscount.discount_amount : item.quantity * item.unit_price} د.ج</td>                            
+                            <td>${item.product.activediscount ? item.quantity * item.product.activediscount.discount_amount : item.quantity * item.unit_price} {{ __('dashboard.currency_dzd') }}</td>                            
                         </tr>
                     `;
                     });
@@ -168,16 +168,16 @@
                         '<img src="/asset/v1/users/dashboard/img/other/lock.png" alt="phone" style="cursor: pointer;" />';
                 }
                 // document.getElementById("customer-phone").textContent = order.phone;
-                document.getElementById("customer-email").textContent = order.email ?? "غير متوفر";
+                document.getElementById("customer-email").textContent = order.email ?? @json(__('dashboard.not_available'));
                 document.getElementById("shipping-address").textContent = order.shipping_address;
                 // document.getElementById("shipping-city").textContent = order.wilaya_id;
                 print_wilaya_name(order.wilaya_id);
-                document.getElementById("shipping-zipcode").textContent = order.wilaya_id ?? "غير متوفر";
-                document.getElementById("customer-note").textContent = order.note ?? "غير متوفر";
-                // document.getElementById("subtotal-price").textContent = `${order.total_price} د.ج`;
-                document.getElementById("shipping-cost").textContent = `${order.shipping_cost} د.ج`;
-                document.getElementById("discount").textContent = `${order.discount} د.ج`;
-                document.getElementById("total-price").textContent = `${order.total_price} د.ج`;
+                document.getElementById("shipping-zipcode").textContent = order.wilaya_id ?? @json(__('dashboard.not_available'));
+                document.getElementById("customer-note").textContent = order.note ?? @json(__('dashboard.not_available'));
+                // document.getElementById("subtotal-price").textContent = `${order.total_price} {{ __('dashboard.currency_dzd') }}`;
+                document.getElementById("shipping-cost").textContent = `${order.shipping_cost} {{ __('dashboard.currency_dzd') }}`;
+                document.getElementById("discount").textContent = `${order.discount} {{ __('dashboard.currency_dzd') }}`;
+                document.getElementById("total-price").textContent = `${order.total_price} {{ __('dashboard.currency_dzd') }}`;
 
                 // تحديث قائمة المنتجات داخل الطلب
                 let orderItemsTable = document.getElementById("order-items");
@@ -190,28 +190,28 @@
                         sub_totle += item.quantity * item.product.activediscount.discount_amount;
                     }
                     // let activeDiscount=item.product.activediscount ? item.product.activediscount.discount_amount : '0';
-                    let productName = item.product ? item.product.name : "غير متوفر";
-                    let variationColor = item.variation ? item.variation.color : "غير محدد";
-                    let variationSize = item.variation ? item.variation.size : "بدون مقاس";
-                    let variationWeight = item.variation ? item.variation.weight : "بدون وزن";
+                    let productName = item.product ? item.product.name : @json(__('dashboard.not_available'));
+                    let variationColor = item.variation ? item.variation.color : @json(__('dashboard.unspecified'));
+                    let variationSize = item.variation ? item.variation.size : @json(__('dashboard.no_size'));
+                    let variationWeight = item.variation ? item.variation.weight : @json(__('dashboard.no_weight'));
                     let attributeDetails = item.attribute ?
-                        `${item.attribute.attribute ? item.attribute.attribute.name : "بدون اسم خاصية"}: ${item.attribute.value}` :
-                        "بدون خصائص";
+                        `${item.attribute.attribute ? item.attribute.attribute.name : @json(__('dashboard.no_attribute_name'))}: ${item.attribute.value}` :
+                        @json(__('dashboard.no_attributes'));
 
-                    document.getElementById("subtotal-price").textContent = `${sub_totle} د.ج`;
+                    document.getElementById("subtotal-price").textContent = `${sub_totle} {{ __('dashboard.currency_dzd') }}`;
                     orderItemsTable.innerHTML += `
                         <tr id="order-item-${item.id}">
                             <td>
                                 ${productName} 
                                 <br>  
-                                <small>اللون : ${item.variation ? `<div style="border:1px solid #000;width:20px;height:20px;background-color:${variationColor};display:inline-block;"></div>` : variationColor} - ${attributeDetails}</small>
+                                <small>{{ __('dashboard.color') }} : ${item.variation ? `<div style="border:1px solid #000;width:20px;height:20px;background-color:${variationColor};display:inline-block;"></div>` : variationColor} - ${attributeDetails}</small>
                             </td> 
                             <td>${item.quantity}</td>
-                            <td>${item.product.activediscount ? item.product.activediscount.discount_amount + ' د.ج' : item.unit_price + ' د.ج'}</td>
+                            <td>${item.product.activediscount ? item.product.activediscount.discount_amount + ' {{ __('dashboard.currency_dzd') }}' : item.unit_price + ' {{ __('dashboard.currency_dzd') }}'}</td>
                             <td class="text-center">
-  ${order.items.length <= 1 ? '' : `<span class="badge rounded-pill bg-danger cursor-pointer" onclick="deleteOrderItem(${orderId}, ${item.id})">حذف</span>`}
+  ${order.items.length <= 1 ? '' : `<span class="badge rounded-pill bg-danger cursor-pointer" onclick="deleteOrderItem(${orderId}, ${item.id})">{{ __('dashboard.delete') }}</span>`}
 </td>
-                            <td>${item.product.activediscount ? item.quantity * item.product.activediscount.discount_amount : item.quantity * item.unit_price} د.ج</td>                            
+                            <td>${item.product.activediscount ? item.quantity * item.product.activediscount.discount_amount : item.quantity * item.unit_price} {{ __('dashboard.currency_dzd') }}</td>                            
                         </tr>
                     `;
                 });

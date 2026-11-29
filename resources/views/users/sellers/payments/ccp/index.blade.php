@@ -36,7 +36,7 @@
 @endsection
 
 @section('title')
-    الدفع عن طريق البطاقة الذهبية أالدفع عن طريق ccp
+    {{ __('dashboard.pay_via_ccp_title') }}
 @endsection
 
 @section('sidbar')

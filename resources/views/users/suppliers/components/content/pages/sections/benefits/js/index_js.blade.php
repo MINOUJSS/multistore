@@ -31,15 +31,15 @@ $(document).ready(function() {
                 editElementModal.show();
             },
             error: function(xhr) {
-                let errorMsg = 'فشل في تحميل بيانات العنصر';
+                let errorMsg = "{{ __('dashboard.failed_loading_item_data') }}";
                 if(xhr.responseJSON && xhr.responseJSON.message) {
                     errorMsg = xhr.responseJSON.message;
                 }
                 Swal.fire({
                     icon: 'error',
-                    title: 'خطأ!',
+                    title: "{{ __('dashboard.error_title') }}",
                     text: errorMsg,
-                    confirmButtonText: 'حسناً'
+                    confirmButtonText: "{{ __('dashboard.ok_btn') }}"
                 });
             }
         });
@@ -62,14 +62,14 @@ $(document).ready(function() {
         const elementId = $(this).data('id');
         
         Swal.fire({
-            title: 'هل أنت متأكد؟',
-            text: "لن تتمكن من استعادة هذا العنصر!",
+            title: "{{ __('dashboard.are_you_sure') }}",
+            text: "{{ __('dashboard.cant_restore_item') }}",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: 'نعم، احذفه!',
-            cancelButtonText: 'إلغاء'
+            confirmButtonText: "{{ __('dashboard.yes_delete_it') }}",
+            cancelButtonText: "{{ __('dashboard.cancel') }}"
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -82,23 +82,23 @@ $(document).ready(function() {
                     success: function(response) {
                         Swal.fire({
                             icon: 'success',
-                            title: 'تم الحذف!',
+                            title: "{{ __('dashboard.deleted_title') }}",
                             text: response.message,
-                            confirmButtonText: 'حسناً'
+                            confirmButtonText: "{{ __('dashboard.ok_btn') }}"
                         }).then(() => {
                             window.location.reload();
                         });
                     },
                     error: function(xhr) {
-                        let errorMsg = 'حدث خطأ أثناء حذف العنصر';
+                        let errorMsg = "{{ __('dashboard.error_deleting_item') }}";
                         if(xhr.responseJSON && xhr.responseJSON.message) {
                             errorMsg = xhr.responseJSON.message;
                         }
                         Swal.fire({
                             icon: 'error',
-                            title: 'خطأ!',
+                            title: "{{ __('dashboard.error_title') }}",
                             text: errorMsg,
-                            confirmButtonText: 'حسناً'
+                            confirmButtonText: "{{ __('dashboard.ok_btn') }}"
                         });
                     }
                 });
@@ -120,9 +120,9 @@ $(document).ready(function() {
     //             success: function(response) {
     //                 Swal.fire({
     //                     icon: 'success',
-    //                     title: 'نجاح!',
+    //                     title: "{{ __('dashboard.success_title') }}",
     //                     text: response.message,
-    //                     confirmButtonText: 'حسناً'
+    //                     confirmButtonText: "{{ __('dashboard.ok_btn') }}"
     //                 });
     //             },
     //             error: function(xhr) {
@@ -132,9 +132,9 @@ $(document).ready(function() {
     //                 }
     //                 Swal.fire({
     //                     icon: 'error',
-    //                     title: 'خطأ!',
+    //                     title: "{{ __('dashboard.error_title') }}",
     //                     text: errorMsg,
-    //                     confirmButtonText: 'حسناً'
+    //                     confirmButtonText: "{{ __('dashboard.ok_btn') }}"
     //                 });
     //             }
     //         });
@@ -167,9 +167,9 @@ $(document).ready(function() {
                 
                 Swal.fire({
                     icon: 'success',
-                    title: 'نجاح!',
+                    title: "{{ __('dashboard.success_title') }}",
                     text: response.message,
-                    confirmButtonText: 'حسناً'
+                    confirmButtonText: "{{ __('dashboard.ok_btn') }}"
                 }).then(() => {
                     window.location.reload();
                 });
@@ -183,15 +183,15 @@ $(document).ready(function() {
                         input.next('.invalid-feedback').text(value[0]);
                     });
                 } else {
-                    let errorMsg = 'حدث خطأ غير متوقع';
+                    let errorMsg = "{{ __('dashboard.unexpected_error_try_again') }}";
                     if(xhr.responseJSON && xhr.responseJSON.message) {
                         errorMsg = xhr.responseJSON.message;
                     }
                     Swal.fire({
                         icon: 'error',
-                        title: 'خطأ!',
+                        title: "{{ __('dashboard.error_title') }}",
                         text: errorMsg,
-                        confirmButtonText: 'حسناً'
+                        confirmButtonText: "{{ __('dashboard.ok_btn') }}"
                     });
                 }
             }

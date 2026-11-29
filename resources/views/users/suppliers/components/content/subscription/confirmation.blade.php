@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-address-card text-warning"></i>
-                    <span class="fw-semibold">{{ __('تأكيد وتفعيل خطة التوريد') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.confirm_subscription') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    تأكيد الإشتراك للتوريد 💳
+                    {{ __('dashboard.confirm_subscription') }} 💳
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    اختر الخطة ومدة الاشتراك المناسبة ووسيلة الدفع المفضلة لتأكيد وتجديد حساب التوريد الخاص بك.
+                    {{ __('dashboard.wholesale_plans_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('supplier.subscription') }}"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>الرجوع للخطط</span>
+                    <span>{{ __('dashboard.back_to_plans') }}</span>
                 </a>
             </div>
         </div>
@@ -60,7 +60,7 @@
                                 style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                                 <i class="fa-solid fa-layer-group fs-6"></i>
                             </span>
-                            <h5 class="fw-bold mb-0 text-dark">اختر الخطة المناسبة لك:</h5>
+                            <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.subscription_plans_desc') }}:</h5>
                         </div>
 
                         <div class="row g-3">
@@ -73,11 +73,11 @@
                                                 @if($plan->name == get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->name) checked @endif
                                                 onclick="get_selected_plan();remiz_a_zero_sub_plan_id();get_plan_authorizations({{ $plan->id }})">
                                             <label class="form-check-label w-100 cursor-pointer text-start" for="plan_radio_{{ $plan->id }}">
-                                                <span class="fw-bold text-dark d-block fs-6 mb-1">الخطة {{ $plan->name }}</span>
+                                                <span class="fw-bold text-dark d-block fs-6 mb-1">{{ __('dashboard.plan') }} {{ $plan->name }}</span>
                                                 <span class="text-navy fw-bold fs-5">
-                                                    {{ number_format($plan->price, 2) }} <sup>د.ج</sup>
+                                                    {{ number_format($plan->price, 2) }} <sup>{{ __('dashboard.currency_dzd') }}</sup>
                                                 </span>
-                                                <span class="text-muted small"> / {{ $plan->price == 0 ? 'مدى الحياة' : '30 يوم' }}</span>
+                                                <span class="text-muted small"> / {{ $plan->price == 0 ? '{{ __('dashboard.lifetime') }}' : '30 {{ __('dashboard.days') }}' }}</span>
                                             </label>
                                         </div>
                                     </div>
@@ -94,7 +94,7 @@
                                     style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                                     <i class="fa-solid fa-clock-rotate-left fs-6"></i>
                                 </span>
-                                <h5 class="fw-bold mb-0 text-dark">حدد مدة ونوع الاشتراك:</h5>
+                                <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.choose_plan_duration') }}:</h5>
                             </div>
 
                             <div class="row g-3" id="pricing-details">
@@ -103,15 +103,15 @@
                                         <div class="form-check d-flex align-items-center gap-3">
                                             <input class="form-check-input flex-shrink-0 fs-5 mt-0" type="radio" name="plan_price" id="pricing_default"
                                                 data-sub-plan-id="0"
-                                                value="{{ get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->price }}<sup>د.ج</sup>/شهر"
+                                                value="{{ get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->price }}<sup>{{ __('dashboard.currency_dzd') }}</sup>/شهر"
                                                 checked onclick="print_plan_price();">
                                             <input type="hidden" name="pre_sub_plan_id" value="0">
                                             <label class="form-check-label w-100 cursor-pointer text-start" for="pricing_default">
-                                                <span class="fw-bold text-dark d-block mb-1">الخيار الأساسي (30 يوم)</span>
+                                                <span class="fw-bold text-dark d-block mb-1">{{ __('dashboard.basic_option_30_days') }}</span>
                                                 <span class="text-navy fw-bold fs-5">
-                                                    {{ number_format(get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->price, 2) }} <sup>د.ج</sup>
+                                                    {{ number_format(get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->price, 2) }} <sup>{{ __('dashboard.currency_dzd') }}</sup>
                                                 </span>
-                                                <span class="text-muted small"> / 30 يوم</span>
+                                                <span class="text-muted small"> / 30 {{ __('dashboard.days') }}</span>
                                             </label>
                                         </div>
                                     </div>
@@ -123,16 +123,16 @@
                                             <div class="form-check d-flex align-items-center gap-3">
                                                 <input class="form-check-input flex-shrink-0 fs-5 mt-0" type="radio" name="plan_price" id="pricing_opt_{{ $price->id }}"
                                                     data-sub-plan-id="{{ $price->id }}"
-                                                    value="{{ $price->price }}<sup>د.ج</sup>/{{ $price->duration }} يوم"
+                                                    value="{{ $price->price }}<sup>{{ __('dashboard.currency_dzd') }}</sup>/{{ $price->duration }} يوم"
                                                     @if($price->duration == get_supplier_data(Auth::user()->tenant->id)->plan_subscription->duration) checked @endif
                                                     onclick="print_plan_price();">
                                                 <input type="hidden" name="pre_sub_plan_id" value="{{ $price->id }}">
                                                 <label class="form-check-label w-100 cursor-pointer text-start" for="pricing_opt_{{ $price->id }}">
-                                                    <span class="fw-bold text-dark d-block mb-1">خطة المدى Extended ({{ $price->duration }} يوم)</span>
+                                                    <span class="fw-bold text-dark d-block mb-1">{{ __('dashboard.extended_plan') }} ({{ $price->duration }} {{ __('dashboard.days') }})</span>
                                                     <span class="text-navy fw-bold fs-5">
-                                                        {{ number_format($price->price, 2) }} <sup>د.ج</sup>
+                                                        {{ number_format($price->price, 2) }} <sup>{{ __('dashboard.currency_dzd') }}</sup>
                                                     </span>
-                                                    <span class="text-muted small"> / {{ $price->duration }} يوم</span>
+                                                    <span class="text-muted small"> / {{ $price->duration }} {{ __('dashboard.days') }}</span>
                                                 </label>
                                             </div>
                                         </div>
@@ -149,11 +149,11 @@
                                 style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                                 <i class="fa-solid fa-credit-card fs-6"></i>
                             </span>
-                            <h5 class="fw-bold mb-0 text-dark">وسيلة الدفع المفضلة:</h5>
+                            <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.preferred_payment_method') }}:</h5>
                         </div>
 
                         <div id="non_methode" style="display:none" class="alert alert-info border-0 bg-info-subtle text-info-emphasis rounded-3 p-3 mb-0">
-                            <i class="fa-solid fa-circle-info me-1"></i> لقد اخترت الخطة المجانية، لذلك لا تتطلب هذه العملية اختيار وسيلة دفع.
+                            <i class="fa-solid fa-circle-info me-1"></i> {{ __('dashboard.free_plan_no_payment_needed') }}
                         </div>
 
                         <div id="the_methods" style="display:block" class="row g-3">
@@ -163,8 +163,8 @@
                                         <input class="form-check-input flex-shrink-0 fs-5 mt-0" type="radio" name="pay_method" id="pay_method_cib"
                                             value="algerian_credit_card" checked onclick="print_payment_method();">
                                         <label class="form-check-label w-100 cursor-pointer text-start" for="pay_method_cib">
-                                            <span class="fw-bold text-dark d-block">الدفع الإلكتروني السريع عبر البطاقة الذهبية أو CIB</span>
-                                            <span class="text-muted small">تسديد فوري وتفعيل تلقائي لحساب التوريد عبر بوابة ChargilyPay</span>
+                                            <span class="fw-bold text-dark d-block">{{ __('dashboard.pay_via_cib_title') }}</span>
+                                            <span class="text-muted small">{{ __('dashboard.instant_payment_chargily_desc') }}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -176,8 +176,8 @@
                                         <input class="form-check-input flex-shrink-0 fs-5 mt-0" type="radio" name="pay_method" id="pay_method_baridi"
                                             value="baridimob" onclick="print_payment_method();">
                                         <label class="form-check-label w-100 cursor-pointer text-start" for="pay_method_baridi">
-                                            <span class="fw-bold text-dark d-block">الدفع عبر تطبيق بريدي موب (BaridiMob)</span>
-                                            <span class="text-muted small">إمكانية تحويل المبلغ وإرفاق إيصال السداد لتأكيد الخطة</span>
+                                            <span class="fw-bold text-dark d-block">{{ __('dashboard.pay_via_baridimob_title') }} (BaridiMob)</span>
+                                            <span class="text-muted small">{{ __('dashboard.transfer_and_upload_receipt_desc') }}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -189,8 +189,8 @@
                                         <input class="form-check-input flex-shrink-0 fs-5 mt-0" type="radio" name="pay_method" id="pay_method_ccp"
                                             value="ccp" onclick="print_payment_method();">
                                         <label class="form-check-label w-100 cursor-pointer text-start" for="pay_method_ccp">
-                                            <span class="fw-bold text-dark d-block">الدفع عبر الحساب البريدي الجاري CCP / بريد الجزائر</span>
-                                            <span class="text-muted small">تحويل بريدي تقليدي عبر مكاتب بريد الجزائر مع إرفاق الإثبات</span>
+                                            <span class="fw-bold text-dark d-block">{{ __('dashboard.pay_via_ccp_title') }}</span>
+                                            <span class="text-muted small">{{ __('dashboard.postal_transfer_ccp_desc') }}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -205,19 +205,19 @@
                                 style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                                 <i class="fa-solid fa-clipboard-check fs-6"></i>
                             </span>
-                            <h5 class="fw-bold mb-0 text-dark">معلومات ومراجعة الاشتراك:</h5>
+                            <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.subscription_review_and_info') }}:</h5>
                         </div>
 
                         <div class="bg-light-subtle rounded-4 p-4 border text-start">
                             <div class="mb-3 border-bottom pb-2" id="plan-name">
-                                <b>الخطة: {{ get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->name }}</b>
+                                <b>{{ __('dashboard.plan') }}: {{ get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->name }}</b>
                             </div>
                             <div class="mb-2 text-navy fs-5 fw-bold border-bottom pb-2" id="plan-price">
-                                {{ get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->price }}<sup>د.ج</sup>/{{ get_supplier_data(Auth::user()->tenant->id)->plan_subscription->duration }} يوم
+                                {{ get_supplier_plan_data(get_supplier_data(Auth::user()->tenant->id)->plan_subscription->plan_id)->price }}<sup>{{ __('dashboard.currency_dzd') }}</sup>/{{ get_supplier_data(Auth::user()->tenant->id)->plan_subscription->duration }} {{ __('dashboard.days') }}
                             </div>
                             <div class="mb-2" id="plan-authorizations"></div>
                             <div class="mb-2" id="plan-duration"></div>
-                            <div class="mb-2 text-muted fw-semibold" id="plan-pay-method">الدفع عن طريق البطاقة الذهبية أو CIB</div>
+                            <div class="mb-2 text-muted fw-semibold" id="plan-pay-method">{{ __('dashboard.pay_via_cib_title') }}</div>
                             <div class="text-success font-monospace fw-bold" id="plan-expiration-date"></div>
                         </div>
                     </div>
@@ -225,10 +225,10 @@
                     <!-- Wizard Navigation Control Buttons -->
                     <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
                         <button class="btn btn-light text-dark fw-bold px-4 py-2.5 rounded-3 border" type="button" id="prevBtn" onclick="nextPrev(-1)" style="display:none">
-                            <i class="fa-solid fa-arrow-right me-1"></i> السابق
+                            <i class="fa-solid fa-arrow-right me-1"></i> {{ __('dashboard.previous') }}
                         </button>
                         <button class="btn btn-supplier-primary fw-bold px-4 py-2.5 rounded-3 ms-auto" type="button" id="nextBtn" onclick="nextPrev(1)">
-                            التالي <i class="fa-solid fa-arrow-left ms-1"></i>
+                            {{ __('dashboard.next') }} <i class="fa-solid fa-arrow-left ms-1"></i>
                         </button>
                     </div>
 

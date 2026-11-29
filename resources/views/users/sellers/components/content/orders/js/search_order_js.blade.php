@@ -14,13 +14,13 @@
                 search: search
             },
             beforeSend: function () {
-                $("tbody").html('<tr><td colspan="8" class="text-center">جارٍ تحميل البيانات...</td></tr>');
+                $("tbody").html('<tr><td colspan="8" class="text-center">' + @json(__('dashboard.loading_data')) + '</td></tr>');
             },
             success: function (response) {
                 $("tbody").html(response);
             },
             error: function (xhr) {
-                console.log("حدث خطأ:", xhr.responseText);
+                console.log("An error occurred:", xhr.responseText);
             }
         });
     }

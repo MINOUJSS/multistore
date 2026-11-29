@@ -1,7 +1,7 @@
 @extends('layouts.users.dashboard.app')
 
 @section('title')
-    419 - انتهت صلاحية الجلسة | لوحة تحكم البائع
+    {{ __('dashboard.error_419_title') }}
 @endsection
 
 @if (auth()->check())
@@ -30,23 +30,23 @@
 
                 <div class="d-inline-block mx-auto mb-3">
                     <span class="badge bg-primary px-3 py-1.5 rounded-pill text-white fw-bold shadow-sm" style="font-size: 0.9rem;">
-                        رمز الخطأ 419
+                        {{ __('dashboard.error_419_badge') }}
                     </span>
                 </div>
 
-                <h2 class="fw-bold text-dark mb-3 fs-3">انتهت صلاحية جلسة العمل!</h2>
+                <h2 class="fw-bold text-dark mb-3 fs-3">{{ __('dashboard.error_419_header') }}</h2>
                 
                 <p class="text-muted mb-4 fs-6 leading-relaxed">
-                    انتهت صلاحية رمز الأمان أو جلستك بسبب بقاء الصفحة مفتوحة لفترة طويلة دون نشاط. يرجى تحديث الصفحة.
+                    {{ __('dashboard.error_419_desc') }}
                 </p>
 
                 <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                     <button onclick="window.location.reload()" class="btn text-white fw-bold px-4 py-2.5 rounded-3 shadow-sm border-0"
                         style="background: linear-gradient(135deg, #5c0649 0%, #a40c72 100%);">
-                        <i class="fa-solid fa-rotate-right me-1"></i> تحديث الصفحة
+                        <i class="fa-solid fa-rotate-right me-1"></i> {{ __('dashboard.refresh') }}
                     </button>
                     <a href="{{ route('seller.dashboard') }}" class="btn btn-light border fw-semibold px-4 py-2.5 rounded-3">
-                        <i class="fa-solid fa-house me-1"></i> لوحة التحكم
+                        <i class="fa-solid fa-house me-1"></i> {{ __('dashboard.dashboard') }}
                     </a>
                 </div>
             </div>

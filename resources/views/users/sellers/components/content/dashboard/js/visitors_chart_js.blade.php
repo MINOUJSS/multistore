@@ -23,7 +23,7 @@
             data: {
                 labels: visitorsChartData.daily.labels,
                 datasets: [{
-                    label: 'عدد الزوار',
+                    label: @json(__('dashboard.visitors_count')),
                     data: visitorsChartData.daily.data,
                     backgroundColor: 'rgba(37, 99, 235, 0.2)',
                     borderColor: 'rgba(37, 99, 235, 1)',

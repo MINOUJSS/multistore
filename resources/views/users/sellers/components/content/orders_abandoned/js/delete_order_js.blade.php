@@ -1,43 +1,42 @@
 <script>
 function delete_seller_order(order_id) {
     Swal.fire({
-        title: "هل أنت متأكد؟",
-        text: "لن تتمكن من استعادة هذا الطلب بعد الحذف!",
+        title: @json(__('dashboard.confirm_dialog_title')),
+        text: @json(__('dashboard.confirm_delete_text')),
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#d33",
         cancelButtonColor: "#3085d6",
-        confirmButtonText: "نعم، احذف الطلب",
-        cancelButtonText: "إلغاء"
+        confirmButtonText: @json(__('dashboard.yes_delete')),
+        cancelButtonText: @json(__('dashboard.cancel'))
     }).then((result) => {
         if (result.isConfirmed) {
             $.ajax({
-                url: `/seller-panel/order-abadoned/delete/${order_id}`, // Adjust the route as needed
+                url: `/seller-panel/order/delete/${order_id}`,
                 method: "DELETE",
                 headers: {
                     "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
                 },
                 success: function (response) {
                     Swal.fire({
-                        title: "تم الحذف!",
-                        text: "تم حذف الطلب بنجاح.",
+                        title: @json(__('dashboard.deleted_success')),
+                        text: @json(__('dashboard.deleted_success')),
                         icon: "success",
-                        confirmButtonText: "حسنًا"
+                        confirmButtonText: @json(__('dashboard.ok'))
                     }).then(() => {
-                        location.reload(); // Reload page after successful deletion
+                        location.reload();
                     });
                 },
                 error: function (xhr) {
                     Swal.fire({
-                        title: "خطأ!",
-                        text: "حدث خطأ أثناء حذف الطلب: " + xhr.responseText,
+                        title: @json(__('dashboard.error')),
+                        text: @json(__('dashboard.error_deleting_order')) + xhr.responseText,
                         icon: "error",
-                        confirmButtonText: "حسنًا"
+                        confirmButtonText: @json(__('dashboard.ok'))
                     });
                 }
             });
         }
     });
 }
-
 </script>

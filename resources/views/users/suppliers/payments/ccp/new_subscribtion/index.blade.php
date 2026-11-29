@@ -36,7 +36,7 @@
 @endsection
 
 @section('title')
-    الدفع عن طريق CCP
+    {{ __('dashboard.pay_via_ccp_title') }}
 @endsection
 
 @section('sidbar')

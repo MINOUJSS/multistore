@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  الصفحة الفواتير
+  {{ __('dashboard.invoices_page_title') }}
 @endsection
 
 @section('navbar')

@@ -28,7 +28,7 @@
 @endsection
 
 @section('title')
-  الصفحة الرئيسية
+  {{ __('dashboard.dashboard') }}
 @endsection
 
 @section('navbar')

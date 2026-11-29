@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (validateForm()) {
             // Show loading state
             saveOrderFormBtn.disabled = true;
-            saveOrderFormBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> جاري الحفظ...';
+            saveOrderFormBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> {{ __('dashboard.saving_in_progress') }}';
             
             // Submit form via AJAX
             submitForm();
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Validate required fields
         requiredFields.forEach(field => {
             if (!field.value.trim()) {
-                showError(field, 'هذا الحقل مطلوب');
+                showError(field, '{{ __('dashboard.this_field_is_required') }}');
                 isValid = false;
             }
         });
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(data => {
             if (data.success) {
                 // Show success message
-                showSuccessMessage('تم حفظ الإعدادات بنجاح');
+                showSuccessMessage('{{ __('dashboard.settings_saved_successfully') }}');
                 // Reload page to see changes
                 window.location.reload();
             } else if (data.errors) {
@@ -99,17 +99,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 showServerErrors(data.errors);
             } else {
                 // Show generic error
-                showErrorMessage('حدث خطأ أثناء الحفظ');
+                showErrorMessage('{{ __('dashboard.error_saving_faq') }}');
             }
         })
         .catch(error => {
             console.error('Error:', error);
-            showErrorMessage('حدث خطأ أثناء الاتصال بالخادم');
+            showErrorMessage('{{ __('dashboard.server_connection_error') }}');
         })
         .finally(() => {
             // Reset button state
             saveOrderFormBtn.disabled = false;
-            saveOrderFormBtn.innerHTML = '<i class="fas fa-save me-2"></i> حفظ';
+            saveOrderFormBtn.innerHTML = '<i class="fas fa-save me-2"></i> {{ __('dashboard.save') }}';
         });
     }
     
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function showSuccessMessage(message) {
         Swal.fire({
             icon: 'success',
-            title: 'نجح',
+            title: '{{ __('dashboard.success_exclamation') }}',
             text: message,
             timer: 3000,
             showConfirmButton: false
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function showErrorMessage(message) {
         Swal.fire({
             icon: 'error',
-            title: 'خطأ',
+            title: '{{ __('dashboard.error_exclamation') }}',
             text: message,
             timer: 3000,
             showConfirmButton: false

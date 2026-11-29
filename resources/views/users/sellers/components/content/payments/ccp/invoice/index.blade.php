@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-building-columns text-warning"></i>
-                    <span class="fw-semibold">{{ __('الدفع البريدي عبر CCP للفاتورة') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.ccp_invoice_header_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    بيانات الدفع عبر بريد الجزائر CCP 🏛️
+                    {{ __('dashboard.pay_invoice_ccp_title') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    يرجى تحويل مبلغ الفاتورة عبر مكاتب بريد الجزائر CCP ورفع صورة إيصال الدفع أدناه لإكمال وتسديد الفاتورة.
+                    {{ __('dashboard.pay_invoice_ccp_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('seller.billing') }}"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>الرجوع للفواتير</span>
+                    <span>{{ __('dashboard.back_to_invoices') }}</span>
                 </a>
             </div>
         </div>
@@ -40,49 +40,49 @@
         <div class="col-12 col-lg-8 col-xl-7">
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white text-center p-4 p-md-5 mb-4">
                 <div class="p-3 bg-light rounded-4 mb-4 d-inline-block">
-                    <img src="{{ asset('asset/v1/users/dashboard/img/payments/algerie post.png') }}" alt="بريد الجزائر CCP"
+                    <img src="{{ asset('asset/v1/users/dashboard/img/payments/algerie post.png') }}" alt="{{ __('dashboard.algerie_poste_ccp') }}"
                         class="img-fluid" style="max-height: 100px; object-fit: contain;">
                 </div>
-                <h4 class="fw-bold text-dark mb-2">الدفع عبر بريد الجزائر CCP</h4>
+                <h4 class="fw-bold text-dark mb-2">{{ __('dashboard.pay_via_ccp_title') }}</h4>
                 <p class="text-muted small mb-4">
-                    يرجى الدفع عبر الحساب البريدي الجاري CCP ورفع إيصال الدفع أدناه للتحقق من السداد.
+                    {{ __('dashboard.please_pay_via_ccp_hint') }}
                 </p>
 
-                <!-- معلومات الفاتورة -->
+                <!-- {{ __('dashboard.invoice_info') }} -->
                 <div class="text-start bg-light-subtle rounded-4 p-4 border mb-4">
                     <h6 class="fw-bold text-plum mb-3 border-bottom pb-2">
-                        <i class="fa-solid fa-file-invoice me-1"></i> ملخص معلومات الفاتورة:
+                        <i class="fa-solid fa-file-invoice me-1"></i> {{ __('dashboard.invoice_info_summary') }}
                     </h6>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">رقم الفاتورة:</span>
-                        <span class="fw-bold text-dark font-monospace fs-6">#{{ $invoice->invoice_number ?? 'غير متوفر' }}</span>
+                        <span class="text-muted small">{{ __('dashboard.invoice_number') }}:</span>
+                        <span class="fw-bold text-dark font-monospace fs-6">#{{ $invoice->invoice_number ?? __('dashboard.na') }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">تاريخ الإصدار:</span>
+                        <span class="text-muted small">{{ __('dashboard.issue_date') }}:</span>
                         <span class="fw-bold text-dark small">{{ $invoice->created_at }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">المبلغ المستحق:</span>
-                        <span class="fw-bold text-success fs-5">{{ number_format($invoice->amount, 2) }} د.ج</span>
+                        <span class="text-muted small">{{ __('dashboard.amount_due_colon') }}</span>
+                        <span class="fw-bold text-success fs-5">{{ number_format($invoice->amount, 2) }} {{ __('dashboard.currency_dzd') }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center">
-                        <span class="text-muted small">حالة الفاتورة:</span>
+                        <span class="text-muted small">{{ __('dashboard.invoice_status') }}:</span>
                         @if($invoice->status === 'paid')
                             <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-1.5 fw-bold">
-                                <i class="fa-solid fa-circle-check me-1"></i> مدفوعة
+                                <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.paid') }}
                             </span>
                         @else
                             <span class="badge bg-warning-subtle text-warning-emphasis border border-warning rounded-pill px-3 py-1.5 fw-bold">
-                                <i class="fa-solid fa-clock me-1"></i> غير مدفوعة
+                                <i class="fa-solid fa-clock me-1"></i> {{ __('dashboard.unpaid') }}
                             </span>
                         @endif
                     </div>
                 </div>
 
-                <!-- بطاقة الحساب البريدي المعتمد للأدمن -->
+                <!-- {{ __('dashboard.official_account_card') }} -->
                 @include('users.sellers.components.content.payments.inc.admin_account_card', ['type' => 'ccp'])
 
-                <!-- نموذج الدفع ورفع الإثبات -->
+                <!-- {{ __('dashboard.payment_form_and_proof') }} -->
                 <form action="{{ route('seller.billing.invoice.pay') }}" method="POST" enctype="multipart/form-data" class="text-start">
                     @csrf
                     <input type="hidden" name="payment_method" value="ccp">
@@ -91,19 +91,19 @@
 
                     <div class="mb-4">
                         <label for="payment_proof" class="form-label fw-bold text-dark small">
-                            <i class="fa-solid fa-cloud-arrow-up text-plum me-1"></i> رفع إيصال الدفع البريدي <span class="text-danger">*</span>
+                            <i class="fa-solid fa-cloud-arrow-up text-plum me-1"></i> {{ __('dashboard.upload_postal_payment_receipt') }} <span class="text-danger">*</span>
                         </label>
                         <input type="file" name="payment_proof" id="payment_proof"
                             class="form-control rounded-3 p-2.5 shadow-none" accept="application/pdf, image/jpeg, image/png" required>
                         <small class="text-muted d-block mt-2 fs-7">
-                            الصيغ المقبولة: صورة (JPG, PNG) أو ملف PDF
+                            {{ __('dashboard.allowed_proof_formats_detailed') }}
                         </small>
                     </div>
 
                     <button type="submit"
                         class="btn btn-seller-primary w-100 rounded-3 py-3 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 fs-6">
                         <i class="fa-solid fa-paper-plane"></i>
-                        <span>إرسال وتأكيد إيصال الدفع عبر CCP</span>
+                        <span>{{ __('dashboard.confirm_and_submit_ccp') }}</span>
                     </button>
                 </form>
             </div>
@@ -111,14 +111,14 @@
     </div>
 </div>
 
-<!-- إشعار النجاح -->
+<!-- {{ __('dashboard.success_alert') }} -->
 @if(session()->has('success'))
 <script>
     Swal.fire({
         icon: 'success',
-        title: 'تم الدفع بنجاح',
+        title: '{{ __('dashboard.payment_submitted_success') }}',
         text: '{{ session('success') }}',
-        confirmButtonText: 'حسناً',
+        confirmButtonText: '{{ __('dashboard.ok') }}',
         timer: 3000
     });
 </script>

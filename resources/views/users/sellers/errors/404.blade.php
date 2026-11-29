@@ -1,7 +1,7 @@
 @extends('layouts.users.dashboard.app')
 
 @section('title')
-    404 - الصفحة غير موجودة | لوحة تحكم البائع
+    {{ __('dashboard.error_404_title') }}
 @endsection
 
 @if (auth()->check())
@@ -33,23 +33,23 @@
                 <div class="d-inline-block mx-auto mb-3">
                     <span class="badge px-3 py-1.5 rounded-pill text-white fw-bold shadow-sm"
                         style="background: linear-gradient(135deg, #5c0649 0%, #be0681 100%); font-size: 0.9rem;">
-                        رمز الخطأ 404
+                        {{ __('dashboard.error_404_badge') }}
                     </span>
                 </div>
 
-                <h2 class="fw-bold text-dark mb-3 fs-3">عذراً، الصفحة المطلوبة غير موجودة!</h2>
+                <h2 class="fw-bold text-dark mb-3 fs-3">{{ __('dashboard.error_404_header') }}</h2>
                 
                 <p class="text-muted mb-4 fs-6 leading-relaxed">
-                    يبدو أن الرابط الذي تحاول الوصول إليه غير متاح حالياً أو تم نقله أو حذفه من متجرك أو لوحة تحكمك.
+                    {{ __('dashboard.error_404_desc') }}
                 </p>
 
                 <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                     <a href="{{ route('seller.dashboard') }}" class="btn text-white fw-bold px-4 py-2.5 rounded-3 shadow-sm border-0"
                         style="background: linear-gradient(135deg, #5c0649 0%, #a40c72 100%);">
-                        <i class="fa-solid fa-house me-1"></i> لوحة التحكم
+                        <i class="fa-solid fa-house me-1"></i> {{ __('dashboard.dashboard') }}
                     </a>
                     <button onclick="window.history.back()" class="btn btn-light border fw-semibold px-4 py-2.5 rounded-3">
-                        <i class="fa-solid fa-arrow-right me-1"></i> العودة للخلف
+                        <i class="fa-solid fa-arrow-right me-1"></i> {{ __('dashboard.go_back') }}
                     </button>
                 </div>
             </div>

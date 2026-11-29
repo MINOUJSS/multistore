@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 
 <head>
     <!-- Required meta tags -->
@@ -9,8 +9,13 @@
     @yield('meta')
     <link rel="icon" type="image/png" href="{{ asset('asset/v1/site/defaulte')}}/img/favicon.png">
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
-        integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous">
+    @if (app()->getLocale() == 'ar')
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+            integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous">
+    @else
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    @endif
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <!-- styles  -->
     <link rel="stylesheet" href="{{ asset('asset/v1/users/dashboard') }}/test/css/style.css">
@@ -30,6 +35,31 @@
     <title>@yield('title')</title>
     <!--page style-->
     @yield('style')
+    <style>
+        /* Multi-Store RTL/LTR Directional Fixes */
+        .app-wraper {
+            overflow-x: hidden;
+        }
+        html[dir="ltr"] .app-sidebar.side {
+            margin-left: -250px !important;
+            margin-right: 0 !important;
+        }
+        html[dir="rtl"] .app-sidebar.side {
+            margin-right: -250px !important;
+            margin-left: 0 !important;
+        }
+        .navbar {
+            justify-content: space-between !important;
+        }
+        html[dir="ltr"] .left-nav-menu {
+            margin-left: auto !important;
+            margin-right: 0 !important;
+        }
+        html[dir="rtl"] .left-nav-menu {
+            margin-right: auto !important;
+            margin-left: 0 !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -44,11 +74,11 @@
         <!-- Footer -->
         <div class="footer">
             <div class="text-center">
-                <small>جميع الحقوق محفوظة لمنصة 
+                <small>{{ __('dashboard.all_rights_reserved') }} 
                     <a href="{{ route('site.index') }}" target="_blank">
                         {!! get_platform_data('platform_name')->value !!}
                     </a> 
-                    @ <script>document.write(new Date().getFullYear())</script>
+                    &copy; <script>document.write(new Date().getFullYear())</script>
                 </small>
             </div>
         </div>

@@ -36,7 +36,7 @@
 @endsection
 
 @section('title')
-    الدفع عن طريق رصيدي في المنصة
+    {{ __('dashboard.pay_via_wallet_title') }}
 @endsection
 
 @section('sidbar')

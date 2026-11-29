@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  صفحة تفاصيل الفاتورة
+  {{ __('dashboard.invoice_details_title') }}
 @endsection
 
 @section('navbar')

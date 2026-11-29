@@ -6,15 +6,15 @@
             <div class="col-lg-7 mb-3 mb-lg-0">
                 <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-file-invoice text-warning"></i>
-                    <span class="fw-semibold">{{ __('تفاصيل إثبات الدفع المرفوض') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.proof_details_header') }}</span>
                     <span class="opacity-50">|</span>
                     <span class="font-monospace">#{{ $proof->id }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إثبات الدفع رقم #{{ $proof->id }} ⚠️
+                    {{ __('dashboard.proof_number_colon') }} #{{ $proof->id }} ⚠️
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    مراجعة سبب الرفض المسجل من قِبل إدارة المنصة، فحص المرفقات، والتواصل المباشر لحل المشكلة وإعادة التأكيد.
+                    {{ __('dashboard.proof_details_sub_desc') }}
                 </p>
             </div>
             <div class="col-lg-5 text-lg-end">
@@ -22,23 +22,23 @@
                     @if (Route::has('seller.payments_proofs_refuseds'))
                         <a href="{{ route('seller.payments_proofs_refuseds') }}" class="btn btn-light text-dark fw-bold px-3 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                             <i class="fa-solid fa-arrow-right"></i>
-                            <span>العودة للقائمة</span>
+                            <span>{{ __('dashboard.back_to_list') }}</span>
                         </a>
                     @else
                         <a href="javascript:history.back()" class="btn btn-light text-dark fw-bold px-3 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                             <i class="fa-solid fa-arrow-right"></i>
-                            <span>رجوع</span>
+                            <span>{{ __('dashboard.back') }}</span>
                         </a>
                     @endif
 
-                    <button type="button" class="btn btn-warning text-dark fw-bold px-3 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2" onclick="document.getElementById('openChatBtn')?.click();" title="فتح نافذة المحادثة اللحظية حول هذا الرفض">
+                    <button type="button" class="btn btn-warning text-dark fw-bold px-3 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2" onclick="document.getElementById('openChatBtn')?.click();" title="{{ __('dashboard.admin_rejection_chat') }}">
                         <i class="fa-solid fa-comments"></i>
-                        <span>محادثة الإدارة</span>
+                        <span>{{ __('dashboard.admin_rejection_chat') }}</span>
                     </button>
 
                     <button type="button" class="btn btn-outline-light text-white fw-bold px-3 py-2.5 rounded-3 border-2 shadow-sm d-inline-flex align-items-center gap-2" onclick="location.reload();">
                         <i class="fa-solid fa-rotate-right"></i>
-                        <span>تحديث</span>
+                        <span>{{ __('dashboard.refresh') }}</span>
                     </button>
                 </div>
             </div>
@@ -56,21 +56,21 @@
             <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden bg-white">
                 <div class="card-header bg-danger bg-opacity-10 border-0 py-3 px-4 d-flex align-items-center gap-2">
                     <i class="fa-solid fa-triangle-exclamation text-danger fs-5"></i>
-                    <h5 class="fw-bold mb-0 text-danger fs-6">سبب رفض إثبات الدفع من الإدارة</h5>
+                    <h5 class="fw-bold mb-0 text-danger fs-6">{{ __('dashboard.rejection_reason_colon') }}</h5>
                 </div>
                 <div class="card-body p-4">
                     <div class="p-3 bg-danger bg-opacity-10 border border-danger border-opacity-15 rounded-3 mb-3">
                         <div class="d-flex align-items-start gap-2">
                             <i class="fa-solid fa-circle-xmark text-danger mt-1 fs-5"></i>
                             <div class="flex-grow-1 text-danger" style="font-size: 0.95rem; line-height: 1.7;">
-                                {{ $proof->refuse_reason ?? 'لم يتم تحديد سبب تفصيلي من قِبل الإدارة.' }}
+                                {{ $proof->refuse_reason ?? __('dashboard.no_detailed_reason_specified') }}
                             </div>
                         </div>
                     </div>
                     @if(!empty($proof->admin_notes))
                         <div class="p-3 bg-light rounded-3 border">
                             <h6 class="fw-bold text-dark mb-1 small">
-                                <i class="fa-solid fa-note-sticky text-plum me-1"></i> ملاحظات إضافية من الإدارة:
+                                <i class="fa-solid fa-note-sticky text-plum me-1"></i> {{ __('dashboard.additional_admin_notes') }}:
                             </h6>
                             <p class="text-secondary mb-0 small" style="line-height: 1.6;">
                                 {{ $proof->admin_notes }}
@@ -78,7 +78,7 @@
                         </div>
                     @endif
                     <div class="mt-3 pt-3 border-top d-flex align-items-center justify-content-between flex-wrap gap-2 text-muted small">
-                        <span><i class="fa-regular fa-clock me-1 text-danger"></i> وقت تسجيل الرفض:</span>
+                        <span><i class="fa-regular fa-clock me-1 text-danger"></i> {{ __('dashboard.rejection_registered_time') }}:</span>
                         <span class="font-monospace fw-semibold text-dark">
                             {{ $proof->created_at ? $proof->created_at->format('Y-m-d H:i:s') : '-' }}
                         </span>
@@ -92,7 +92,7 @@
                     <div class="p-2 rounded-3 bg-plum-subtle text-plum">
                         <i class="fa-solid fa-circle-info fs-6"></i>
                     </div>
-                    <h5 class="fw-bold mb-0 text-dark fs-6">معلومات العملية والأطراف</h5>
+                    <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.transaction_and_parties_data') }}</h5>
                 </div>
                 <div class="card-body p-4 pt-2">
                     <div class="row g-3">
@@ -100,10 +100,10 @@
                         <div class="col-sm-6">
                             <div class="p-3 bg-light rounded-3 h-100 border">
                                 <small class="text-muted d-block mb-1">
-                                    <i class="fa-solid fa-user me-1 text-plum"></i> حساب المستخدم (البائع)
+                                    <i class="fa-solid fa-user me-1 text-plum"></i> {{ __('dashboard.seller_account_user') }}
                                 </small>
                                 <span class="fw-bold text-dark d-block mb-1">
-                                    {{ $proof->user->name ?? 'غير معروف' }}
+                                    {{ $proof->user->name ?? __('dashboard.unknown') }}
                                 </span>
                                 @if(!empty($proof->user?->email))
                                     <span class="text-muted smaller d-block text-truncate">
@@ -122,10 +122,10 @@
                         <div class="col-sm-6">
                             <div class="p-3 bg-light rounded-3 h-100 border">
                                 <small class="text-muted d-block mb-1">
-                                    <i class="fa-solid fa-user-shield me-1 text-plum"></i> المسؤول المراجع
+                                    <i class="fa-solid fa-user-shield me-1 text-plum"></i> {{ __('dashboard.reviewing_admin_colon') }}
                                 </small>
                                 <span class="fw-bold text-dark d-block mb-1">
-                                    {{ $proof->admin->name ?? 'إدارة المنصة' }}
+                                    {{ $proof->admin->name ?? __('dashboard.administration') }}
                                 </span>
                                 @if(!empty($proof->admin?->email))
                                     <span class="text-muted smaller d-block text-truncate">
@@ -133,7 +133,7 @@
                                     </span>
                                 @endif
                                 <span class="badge bg-plum-subtle text-plum rounded-pill px-2.5 py-1 mt-1 small">
-                                    فريق الإدارة والتدقيق
+                                    {{ __('dashboard.admin_and_audit_team') }}
                                 </span>
                             </div>
                         </div>
@@ -142,7 +142,7 @@
                         <div class="col-sm-6">
                             <div class="p-3 bg-light rounded-3 h-100 border">
                                 <small class="text-muted d-block mb-1">
-                                    <i class="fa-solid fa-hashtag me-1 text-plum"></i> رقم الطلبية / المرجع
+                                    <i class="fa-solid fa-hashtag me-1 text-plum"></i> {{ __('dashboard.order_reference_number') }}
                                 </small>
                                 <span class="fw-bold font-monospace text-dark fs-6">
                                     {{ $proof->order_number ?? '#'.$proof->id }}
@@ -154,7 +154,7 @@
                         <div class="col-sm-6">
                             <div class="p-3 bg-light rounded-3 h-100 border">
                                 <small class="text-muted d-block mb-1">
-                                    <i class="fa-regular fa-calendar-check me-1 text-plum"></i> تاريخ ووقت الإرسال
+                                    <i class="fa-regular fa-calendar-check me-1 text-plum"></i> {{ __('dashboard.submission_datetime') }}
                                 </small>
                                 <span class="fw-bold text-dark font-monospace">
                                     {{ $proof->created_at ? $proof->created_at->format('Y-m-d | H:i') : '-' }}
@@ -174,12 +174,12 @@
                         <div class="p-2 rounded-3 bg-plum-subtle text-plum">
                             <i class="fa-solid fa-paperclip fs-6"></i>
                         </div>
-                        <h5 class="fw-bold mb-0 text-dark fs-6">إثبات الدفع المرفق</h5>
+                        <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.attached_payment_proof_file') }}</h5>
                     </div>
                     @if(!empty($proof->proof_path))
                         <a href="{{ asset($proof->proof_path) }}" target="_blank" class="btn btn-sm btn-plum rounded-pill px-3 shadow-sm d-inline-flex align-items-center gap-1">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span>فتح الحجم الكامل</span>
+                            <span>{{ __('dashboard.open_full_size') }}</span>
                         </a>
                     @endif
                 </div>
@@ -193,11 +193,11 @@
 
                         @if ($isImage)
                             <div class="text-center w-100 mb-3">
-                                <a href="{{ asset($proof->proof_path) }}" target="_blank" class="d-inline-block position-relative attachment-preview-wrapper" title="اضغط للتكبير">
-                                    <img src="{{ asset($proof->proof_path) }}" alt="إثبات الدفع المرفق" class="img-fluid rounded-3 shadow-sm border" style="max-height: 380px; object-fit: contain; width: auto; max-width: 100%;">
+                                <a href="{{ asset($proof->proof_path) }}" target="_blank" class="d-inline-block position-relative attachment-preview-wrapper" title="{{ __('dashboard.zoom_image') }}">
+                                    <img src="{{ asset($proof->proof_path) }}" alt="{{ __('dashboard.attached_payment_proof_file') }}" class="img-fluid rounded-3 shadow-sm border" style="max-height: 380px; object-fit: contain; width: auto; max-width: 100%;">
                                     <div class="attachment-overlay d-flex align-items-center justify-content-center">
                                         <span class="btn btn-sm btn-light rounded-pill px-3 shadow fw-bold">
-                                            <i class="fa-solid fa-magnifying-glass-plus me-1 text-plum"></i> تكبير الصورة
+                                            <i class="fa-solid fa-magnifying-glass-plus me-1 text-plum"></i> {{ __('dashboard.zoom_image') }}
                                         </span>
                                     </div>
                                 </a>
@@ -217,7 +217,7 @@
                                 <span class="badge bg-light text-uppercase text-secondary border mb-3">{{ $fileExtension }}</span>
                                 <div>
                                     <a href="{{ asset($proof->proof_path) }}" target="_blank" class="btn btn-plum rounded-3 px-4 fw-semibold shadow-sm">
-                                        <i class="fa-solid fa-download me-1"></i> تحميل / فتح المستند
+                                        <i class="fa-solid fa-download me-1"></i> {{ __('dashboard.download_or_open_document') }}
                                     </a>
                                 </div>
                             </div>
@@ -228,8 +228,8 @@
                             <div class="p-3 d-inline-flex rounded-circle bg-light mb-3">
                                 <i class="fa-solid fa-file-slash fa-3x text-secondary"></i>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">لا يوجد ملف مرفق</h6>
-                            <p class="small text-muted mb-0">لم يتم إرفاق أي وصل أو ملف مع هذا الإثبات.</p>
+                            <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.no_attached_file_heading') }}</h6>
+                            <p class="small text-muted mb-0">{{ __('dashboard.no_receipt_attached_desc') }}</p>
                         </div>
                     @endif
                 </div>
@@ -244,12 +244,12 @@
                 @if (Route::has('seller.payments_proofs_refuseds'))
                     <a href="{{ route('seller.payments_proofs_refuseds') }}" class="btn btn-light border text-dark rounded-3 px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
                         <i class="fa-solid fa-arrow-right"></i>
-                        <span>العودة إلى قائمة الإثباتات</span>
+                        <span>{{ __('dashboard.back_to_proofs_list') }}</span>
                     </a>
                 @else
                     <a href="javascript:history.back()" class="btn btn-light border text-dark rounded-3 px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
                         <i class="fa-solid fa-arrow-right"></i>
-                        <span>رجوع</span>
+                        <span>{{ __('dashboard.back') }}</span>
                     </a>
                 @endif
             </div>
@@ -257,7 +257,7 @@
             <div class="d-flex align-items-center gap-2">
                 <button type="button" class="btn btn-plum text-white rounded-3 px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2" onclick="document.getElementById('openChatBtn')?.click();">
                     <i class="fa-solid fa-comments"></i>
-                    <span>محادثة الإدارة حول الرفض</span>
+                    <span>{{ __('dashboard.admin_rejection_chat') }}</span>
                 </button>
             </div>
         </div>

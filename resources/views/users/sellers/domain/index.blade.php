@@ -1,7 +1,7 @@
 @extends('layouts.users.dashboard.app')
 
 @section('title')
-  إدارة الدومين المخصص
+  {{ __('dashboard.custom_domain_page_title') }}
 @endsection
 
 @section('navbar')

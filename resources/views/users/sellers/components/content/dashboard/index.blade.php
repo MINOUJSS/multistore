@@ -127,26 +127,26 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-10">
                     <i class="fa-solid fa-store text-warning"></i>
-                    <span>لوحة تحكم المتجر</span>
+                    <span>{{ __('dashboard.store_dashboard') }}</span>
                     <span class="opacity-50">|</span>
-                    <span>{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span>{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    مرحباً بك مجدداً، {{ auth()->user()->name }}! 👋
+                    {{ __('dashboard.welcome_back', ['name' => auth()->user()->name]) }} 👋
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed">
-                    إليك نظرة شاملة ومحدثة على أداء متجرك الإلكتروني، مبيعاتك اليومية، وتحليلات الزوار.
+                    {{ __('dashboard.dashboard_intro') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                     <a href="{{ route('seller.products') }}"
                         class="btn btn-warning text-dark fw-bold px-3 py-2 rounded-3 border-0 shadow-sm">
-                        <i class="fa-solid fa-plus me-1"></i> إضافة منتج
+                        <i class="fa-solid fa-plus me-1"></i> {{ __("dashboard.add_product") }}
                     </a>
                     <a href="{{ route('seller.settings') }}"
                         class="btn btn-outline-light text-white fw-bold px-3 py-2 rounded-3 border-2 shadow-sm">
-                        <i class="fa-solid fa-gear me-1"></i> الإعدادات
+                        <i class="fa-solid fa-gear me-1"></i> {{ __("dashboard.settings") }}
                     </a>
                 </div>
             </div>
@@ -166,9 +166,9 @@
                     <i class="fa-solid fa-headset fs-5"></i>
                 </div>
                 <div>
-                    <h5 class="fw-bold mb-1 text-dark">مركز الكول سنتر والدعم الفني المباشر</h5>
-                    <p class="text-muted small mb-0">نحن هنا لمساعدتك في حل أي مشكلة، زيادة مبيعاتك، وضمان نجاح تجارتك
-                        بكل أمان وموثوقية.</p>
+                    <h5 class="fw-bold mb-1 text-dark">{{ __("dashboard.call_center_title") }}</h5>
+                    <p class="text-muted small mb-0">{{ __("dashboard.call_center_desc") }}
+                    </p>
                 </div>
             </div>
             <div class="d-flex align-items-center gap-2">
@@ -176,7 +176,7 @@
                     class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 rounded-pill fw-semibold small d-none d-sm-inline-flex align-items-center gap-1">
                     <span class="spinner-grow spinner-grow-sm me-1" role="status"
                         style="width: 8px; height: 8px;"></span>
-                    الكول سنتر متاح الآن (24/7)
+                    {{ __('dashboard.call_center_available_247') }}
                 </span>
                 <button class="btn btn-sm btn-light border-0 shadow-sm rounded-circle p-2 collapsed" type="button"
                     data-bs-toggle="collapse" data-bs-target="#sellerSupportPanel" aria-expanded="false">
@@ -196,13 +196,13 @@
                                 style="width: 46px; height: 46px; border-radius: 12px;">
                                 <i class="fa-solid fa-phone-volume fs-5"></i>
                             </div>
-                            <h6 class="fw-bold mb-1 text-dark">خط الكول سنتر المباشر</h6>
-                            <small class="text-muted d-block mb-2">تحدث فوراً مع ممثل الدعم</small>
+                            <h6 class="fw-bold mb-1 text-dark">{{ __('dashboard.call_center_direct_line') }}</h6>
+                            <small class="text-muted d-block mb-2">{{ __('dashboard.speak_with_agent') }}</small>
                             <div class="fw-bold text-dark fs-6 mb-3 dir-ltr" style="direction: ltr !important;">0672 81
                                 67 09</div>
                             <a href="tel:0672816709"
                                 class="btn btn-primary btn-sm w-100 rounded-2 fw-semibold shadow-sm">
-                                <i class="fa-solid fa-phone me-1"></i> اتصال مباشر
+                                <i class="fa-solid fa-phone me-1"></i> {{ __('dashboard.direct_call_btn') }}
                             </a>
                         </div>
                     </div>
@@ -215,13 +215,13 @@
                                 style="width: 46px; height: 46px; border-radius: 12px;">
                                 <i class="fa-brands fa-whatsapp fs-4"></i>
                             </div>
-                            <h6 class="fw-bold mb-1 text-dark">محادثة الواتساب السريعة</h6>
-                            <small class="text-muted d-block mb-2">استجابة خلال دقائق معدودة</small>
+                            <h6 class="fw-bold mb-1 text-dark">{{ __('dashboard.whatsapp_fast_chat') }}</h6>
+                            <small class="text-muted d-block mb-2">{{ __('dashboard.response_in_minutes') }}</small>
                             <div class="fw-bold text-dark fs-6 mb-3 dir-ltr" style="direction: ltr !important;">+213 672
                                 81 67 09</div>
                             <a href="https://wa.me/213672816709?text=مرحباً%20فريق%20الدعم،%20أنا%20تاجر%20في%20منصة%20Dzora%20وأحتاج%20إلى%20مساعدة"
                                 target="_blank" class="btn btn-success btn-sm w-100 rounded-2 fw-semibold shadow-sm">
-                                <i class="fa-brands fa-whatsapp me-1"></i> مراسلة واتساب
+                                <i class="fa-brands fa-whatsapp me-1"></i> {{ __('dashboard.message_whatsapp_btn') }}
                             </a>
                         </div>
                     </div>
@@ -234,15 +234,15 @@
                                 style="background-color: #0088cc; width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
                                 <i class="fa-brands fa-telegram fs-4"></i>
                             </div>
-                            <h6 class="fw-bold mb-1 text-dark">مجتمع التجار على التيليغرام</h6>
-                            <small class="text-muted d-block mb-2">انضم لمجموعتنا الخاصة بالتجار</small>
+                            <h6 class="fw-bold mb-1 text-dark">{{ __('dashboard.merchants_telegram_community') }}</h6>
+                            <small class="text-muted d-block mb-2">{{ __('dashboard.join_merchants_group') }}</small>
                             <div class="small text-info fw-semibold mb-3">
-                                <i class="fa-solid fa-users me-1"></i> نصائح وتحديثات فورية
+                                <i class="fa-solid fa-users me-1"></i> {{ __('dashboard.instant_tips_updates') }}
                             </div>
                             <a href="https://t.me/+v0gwM7QgyC0xNWU0" target="_blank"
                                 class="btn text-white btn-sm w-100 rounded-2 fw-semibold shadow-sm"
                                 style="background-color: #0088cc;">
-                                <i class="fa-brands fa-telegram me-1"></i> الانضمام للمجموعة
+                                <i class="fa-brands fa-telegram me-1"></i> {{ __('dashboard.join_group_btn') }}
                             </a>
                         </div>
                     </div>
@@ -255,12 +255,12 @@
                                 style="width: 46px; height: 46px; border-radius: 12px;">
                                 <i class="fa-solid fa-circle-question fs-5"></i>
                             </div>
-                            <h6 class="fw-bold mb-1 text-dark">مركز المعرفة والأسئلة</h6>
-                            <small class="text-muted d-block mb-2">شروحات وحلول سريعة للتجار</small>
-                            <div class="small text-muted mb-3">إرشادات تطوير المبيعات</div>
+                            <h6 class="fw-bold mb-1 text-dark">{{ __('dashboard.knowledge_center_faq') }}</h6>
+                            <small class="text-muted d-block mb-2">{{ __('dashboard.tutorials_quick_solutions') }}</small>
+                            <div class="small text-muted mb-3">{{ __('dashboard.sales_growth_guidelines') }}</div>
                             <a href="{{ route('site.index') }}#faq" target="_blank"
                                 class="btn btn-outline-dark btn-sm w-100 rounded-2 fw-semibold">
-                                <i class="fa-solid fa-book-open me-1"></i> دليل الاستخدام
+                                <i class="fa-solid fa-book-open me-1"></i> {{ __('dashboard.user_guide_btn') }}
                             </a>
                         </div>
                     </div>
@@ -295,15 +295,15 @@
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <div>
-                            <h5 class="fw-bold text-dark mb-1">تحليل الطلبات</h5>
-                            <p class="text-muted small mb-0">مراقبة نمو الطلبات حسب الفترة الزمانية</p>
+                            <h5 class="fw-bold text-dark mb-1">{{ __('dashboard.orders_analysis_title') }}</h5>
+                            <p class="text-muted small mb-0">{{ __('dashboard.orders_growth_by_period') }}</p>
                         </div>
                         <select id="timeRange"
                             class="form-select form-select-sm border-0 bg-light rounded-3 px-3 py-2 font-semibold"
                             style="width: auto;">
-                            <option value="daily">يومي</option>
-                            <option value="weekly">أسبوعي</option>
-                            <option value="monthly">شهري</option>
+                            <option value="daily">{{ __('dashboard.filter_daily') }}</option>
+                            <option value="weekly">{{ __('dashboard.filter_weekly') }}</option>
+                            <option value="monthly">{{ __('dashboard.filter_monthly') }}</option>
                         </select>
                     </div>
                     <div style="position: relative; width: 100%; min-height: 260px;">
@@ -317,8 +317,8 @@
             <div class="card border-0 shadow-sm rounded-4 h-100 bg-white">
                 <div class="card-body p-4">
                     <div class="mb-4">
-                        <h5 class="fw-bold text-dark mb-1 text-center">توزيع حالة الطلبات</h5>
-                        <p class="text-muted small mb-0 text-center">نسب الحالات المختلفة للطلبات</p>
+                        <h5 class="fw-bold text-dark mb-1 text-center">{{ __('dashboard.orders_status_distribution') }}</h5>
+                        <p class="text-muted small mb-0 text-center">{{ __('dashboard.orders_status_percentages') }}</p>
                     </div>
                     <div style="position: relative; width: 100%; min-height: 260px;"
                         class="d-flex align-items-center justify-content-center">
@@ -339,7 +339,7 @@
                 <div class="card-body p-4">
                     <!-- Top Ordered Products -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h6 class="fw-bold text-dark mb-0">المنتجات الأكثر طلباً</h6>
+                        <h6 class="fw-bold text-dark mb-0">{{ __('dashboard.top_demanded_products') }}</h6>
                         <span class="stat-icon-wrapper bg-amber-subtle text-amber" style="width: 32px; height: 32px;">
                             <i class="fa-solid fa-crown small"></i>
                         </span>
@@ -360,17 +360,17 @@
                                     </div>
                                     <span
                                         class="badge bg-indigo-subtle text-indigo rounded-pill px-2 py-1 fw-bold small">{{ $product->orders_count }}
-                                        طلب</span>
+                                        {{ __('dashboard.orders_count_unit') }}</span>
                                 </div>
                             @endforeach
                         @else
-                            <div class="text-center text-muted py-3 small">لا توجد منتجات مطلوبة حالياً</div>
+                            <div class="text-center text-muted py-3 small">{{ __('dashboard.no_products_ordered_currently') }}</div>
                         @endif
                     </div>
 
                     <!-- Top Viewed Products -->
                     <div class="d-flex justify-content-between align-items-center mb-3 pt-2">
-                        <h6 class="fw-bold text-dark mb-0">المنتجات الأكثر مشاهدة</h6>
+                        <h6 class="fw-bold text-dark mb-0">{{ __('dashboard.top_viewed_products') }}</h6>
                         <span class="stat-icon-wrapper bg-indigo-subtle text-indigo"
                             style="width: 32px; height: 32px;">
                             <i class="fa-solid fa-eye small"></i>
@@ -392,11 +392,11 @@
                                     </div>
                                     <span
                                         class="badge bg-emerald-subtle text-emerald rounded-pill px-2 py-1 fw-bold small">{{ $product->views_count }}
-                                        مشاهدة</span>
+                                        {{ __('dashboard.views_count_unit') }}</span>
                                 </div>
                             @endforeach
                         @else
-                            <div class="text-center text-muted py-3 small">لا توجد مشاهدات حالياً</div>
+                            <div class="text-center text-muted py-3 small">{{ __('dashboard.no_views_currently') }}</div>
                         @endif
                     </div>
                 </div>
@@ -408,15 +408,15 @@
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <div>
-                            <h5 class="fw-bold text-dark mb-1">تحليل الزوار</h5>
-                            <p class="text-muted small mb-0">متابعة إحصائيات وعدد زوار متجرك الإلكتروني</p>
+                            <h5 class="fw-bold text-dark mb-1">{{ __('dashboard.visitors_analysis_title') }}</h5>
+                            <p class="text-muted small mb-0">{{ __('dashboard.track_store_visitors_stats') }}</p>
                         </div>
                         <select id="visitorsTimeRange"
                             class="form-select form-select-sm border-0 bg-light rounded-3 px-3 py-2 font-semibold"
                             style="width: auto;">
-                            <option value="daily">يومي</option>
-                            <option value="weekly">أسبوعي</option>
-                            <option value="monthly">شهري</option>
+                            <option value="daily">{{ __('dashboard.filter_daily') }}</option>
+                            <option value="weekly">{{ __('dashboard.filter_weekly') }}</option>
+                            <option value="monthly">{{ __('dashboard.filter_monthly') }}</option>
                         </select>
                     </div>
                     <div style="position: relative; width: 100%; min-height: 260px;">
@@ -439,10 +439,10 @@
 @if (session('redicect_subscriber'))
     <script>
         Swal.fire({
-            title: 'نجاح!',
+            title: '{{ __('dashboard.success_swal_title') }}',
             text: "{{ session('redicect_subscriber') }}",
             icon: 'success',
-            confirmButtonText: 'حسنًا'
+            confirmButtonText: '{{ __('dashboard.ok_btn') }}'
         });
     </script>
 @endif

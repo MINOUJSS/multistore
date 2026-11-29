@@ -4,12 +4,12 @@
         var product_variation = document.getElementById("product_variation");
         var filesHtml = '<div class="variation_container border position-relative p-3 mt-3 mb-3 row">' +
             '<div class="col-6">' +
-            '<label for="inputSku" class="form-label">اسم المنتج مع اللون</label>' +
-            '<input type="text" class="form-control variation-required" name="product_sku[]" placeholder="مثال:T-Shirt-Red">' +
+            '<label for="inputSku" class="form-label">{{ __('dashboard.product_color_variant_name') }}</label>' +
+            '<input type="text" class="form-control variation-required" name="product_sku[]" placeholder="{{ __('dashboard.example_sku') }}">' +
             '<span class="text-danger error-product_sku error-validation"></span>' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="inputColor" class="form-label">لون المنتج</label>' +
+            '<label for="inputColor" class="form-label">{{ __('dashboard.product_color') }}</label>' +
             '<input type="color" class="form-control form-control-color variation-required" name="product_color[]">' +
             '<span class="text-danger error-product_color error-validation"></span>' +
             '</div>' +
@@ -29,7 +29,7 @@
             // '<span class="text-danger error-product_variation_add_price error-validation"></span>' +
             // '</div>' +
             '<div class="col-3">' +
-            '<label for="inputStock" class="form-label">الكمية في المخزن</label>' +
+            '<label for="inputStock" class="form-label">{{ __('dashboard.quantity_in_stock') }}</label>' +
             '<input type="number" name="product_variation_stock[]" class="form-control variation-required">' +
             '<span class="text-danger error-product_variation_stock error-validation"></span>' +
             '</div>' +
@@ -55,12 +55,12 @@
          response.product_variations.forEach(e => {
             var filesHtml = '<div id="variation_container_'+e.id+'" class="variation_container border position-relative p-3 mt-3 mb-3 row">' +
             '<div class="col-6">' +
-            '<label for="inputSku" class="form-label">اسم المنتج مع اللون</label>' +
-            '<input type="text" class="form-control variation-required" name="product_sku_'+e.id+'" placeholder="مثال:T-Shirt-Red" value="'+e.sku+'">' +
+            '<label for="inputSku" class="form-label">{{ __('dashboard.product_color_variant_name') }}</label>' +
+            '<input type="text" class="form-control variation-required" name="product_sku_'+e.id+'" placeholder="{{ __('dashboard.example_sku') }}" value="'+e.sku+'">' +
             '<span class="text-danger error-product_sku_'+e.id+' error-validation"></span>' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="inputColor" class="form-label">لون المنتج</label>' +
+            '<label for="inputColor" class="form-label">{{ __('dashboard.product_color') }}</label>' +
             '<input type="color" class="form-control form-control-color variation-required" name="product_color'+e.id+'" value="'+e.color+'">' +
             '<span class="text-danger error-product_color_'+e.id+' error-validation"></span>' +
             '</div>' +
@@ -80,7 +80,7 @@
             // '<span class="text-danger error-product_variation_add_price_'+e.id+' error-validation"></span>' +
             // '</div>' +
             '<div class="col-3">' +
-            '<label for="inputStock" class="form-label">الكمية في المخزن</label>' +
+            '<label for="inputStock" class="form-label">{{ __('dashboard.quantity_in_stock') }}</label>' +
             '<input type="number" name="product_variation_stock_'+e.id+'" class="form-control variation-required" value="'+e.stock_quantity+'">' +
             '<span class="text-danger error-product_variation_stock_'+e.id+' error-validation"></span>' +
             '</div>' +

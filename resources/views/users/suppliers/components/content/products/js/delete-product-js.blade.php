@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const bulkDeleteBtn = document.getElementById("bulkDeleteBtn");
     const selectedCountSpan = document.getElementById("selectedCount");
 
-    // تحديث حالة زر الحذف الجماعي
+    
     function updateBulkDeleteState() {
         const checkedBoxes = document.querySelectorAll(".product-checkbox:checked");
         const totalBoxes = document.querySelectorAll(".product-checkbox");
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // تحديد الكل / إلغاء تحديد الكل
+    
     if (selectAllCheckbox) {
         selectAllCheckbox.addEventListener("change", function () {
             const isChecked = this.checked;
@@ -36,28 +36,28 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // التغيير على مستوى الكود المضاف ديناميكياً
+    
     document.addEventListener("change", function (e) {
         if (e.target && e.target.classList.contains("product-checkbox")) {
             updateBulkDeleteState();
         }
     });
 
-    // تنفيذ الحذف الفردي (Event Delegation)
+    
     document.addEventListener("click", function (e) {
         const btn = e.target.closest(".delete-product");
         if (btn) {
             let productId = btn.getAttribute("data-id") || btn.value;
 
             Swal.fire({
-                title: "هل أنت متأكد؟",
-                text: "لن تتمكن من التراجع عن هذا!",
+                title: @json(__("dashboard.confirm_dialog_title")),
+                text: @json(__("dashboard.confirm_delete_product")),
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#d33",
                 cancelButtonColor: "#3085d6",
-                confirmButtonText: "نعم، احذف!",
-                cancelButtonText: "إلغاء"
+                confirmButtonText: @json(__("dashboard.yes_delete")),
+                cancelButtonText: @json(__("dashboard.cancel"))
             }).then((result) => {
                 if (result.isConfirmed) {
                     fetch(`/supplier-panel/product/delete/${productId}`, {
@@ -69,27 +69,27 @@ document.addEventListener("DOMContentLoaded", function () {
                         }
                     })
                     .then(response => {
-                        return response.json().then(data => ({ ok: response.ok, data })).catch(() => ({ ok: false, data: { message: "استجابة غير صالحة من السيرفر" } }));
+                        return response.json().then(data => ({ ok: response.ok, data })).catch(() => ({ ok: false, data: { message: @json(__('dashboard.invalid_server_response')) } }));
                     })
                     .then(({ ok, data }) => {
                         if (ok && data.success) {
-                            Swal.fire("تم الحذف!", data.message || "تم حذف المنتج بنجاح.", "success");
+                            Swal.fire(@json(__("dashboard.deleted_success")), data.message || @json(__("dashboard.product_deleted_success")), "success");
                             location.reload();
                         } else {
-                            Swal.fire("تنبيه", data.message || "حدثت مشكلة أثناء الحذف.", "warning").then(() => {
+                            Swal.fire(@json(__('dashboard.warning')), data.message || @json(__('dashboard.delete_problem')), "warning").then(() => {
                                 location.reload();
                             });
                         }
                     })
                     .catch(error => {
-                        Swal.fire("خطأ!", "حدث خطأ في الاتصال بالسيرفر.", "error");
+                        Swal.fire(@json(__("dashboard.error")), @json(__('dashboard.server_connection_error')), "error");
                     });
                 }
             });
         }
     });
 
-    // تنفيذ الحذف الجماعي
+    
     if (bulkDeleteBtn) {
         bulkDeleteBtn.addEventListener("click", function () {
             const checkedBoxes = document.querySelectorAll(".product-checkbox:checked");
@@ -98,14 +98,14 @@ document.addEventListener("DOMContentLoaded", function () {
             if (selectedIds.length === 0) return;
 
             Swal.fire({
-                title: "تأكيد الحذف الجماعي",
-                text: `هل أنت متأكد من حذف ${selectedIds.length} منتج(ات)؟ لن تتمكن من التراجع عن هذا!`,
+                title: @json(__("dashboard.confirm_dialog_title")),
+                text: @json(__('dashboard.confirm_delete_selected_products')),
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#d33",
                 cancelButtonColor: "#3085d6",
-                confirmButtonText: "نعم، احذف المحدد!",
-                cancelButtonText: "إلغاء"
+                confirmButtonText: @json(__("dashboard.yes_delete")),
+                cancelButtonText: @json(__("dashboard.cancel"))
             }).then((result) => {
                 if (result.isConfirmed) {
                     fetch("/supplier-panel/product/bulk-delete", {
@@ -120,14 +120,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     .then(response => response.json())
                     .then(data => {
                         if (data.success) {
-                            Swal.fire("تم الحذف الجماعي!", data.message || "تم حذف المنتجات المحددة بنجاح.", "success");
+                            Swal.fire(@json(__("dashboard.deleted_success")), data.message || @json(__("dashboard.products_deleted_success")), "success");
                             location.reload();
                         } else {
-                            Swal.fire("خطأ!", data.message || "حدثت مشكلة أثناء الحذف الجماعي.", "error");
+                            Swal.fire(@json(__("dashboard.error")), data.message || @json(__('dashboard.bulk_delete_problem')), "error");
                         }
                     })
                     .catch(err => {
-                        Swal.fire("خطأ!", "حدث خطأ أثناء الاتصال بالسيرفر.", "error");
+                        Swal.fire(@json(__("dashboard.error")), @json(__('dashboard.server_connection_error')), "error");
                     });
                 }
             });

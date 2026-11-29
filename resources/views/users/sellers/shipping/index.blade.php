@@ -36,7 +36,7 @@
 @endsection
 
 @section('title')
-  الصفحة الشحن
+  {{ __('dashboard.shipping_page_title') }}
 @endsection
 
 @section('navbar')

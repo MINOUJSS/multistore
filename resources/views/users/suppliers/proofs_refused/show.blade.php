@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  صفحة تفاصيل إثبات الدفع
+  {{ __('dashboard.proof_details_page_title') }}
 @endsection
 
 @section('navbar')

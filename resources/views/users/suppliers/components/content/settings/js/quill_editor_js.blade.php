@@ -6,14 +6,14 @@
 
 {{-- @php
 $pages = [
-    ['id' => 1, 'title' => 'من نحن', 'description' => 'صفحة تعريفية عن الشركة'],
-    ['id' => 2, 'title' => 'سياسة الخصوصية', 'description' => 'شرح كيفية استخدام بيانات المستخدم'],
-    ['id' => 3, 'title' => 'شروط الاستخدام', 'description' => 'قواعد استخدام المنصة والخدمات'],
-    ['id' => 4, 'title' => 'اتصل بنا', 'description' => 'وسائل التواصل مع فريق الدعم'],
-    ['id' => 5, 'title' => 'الأسئلة الشائعة', 'description' => 'إجابات على أهم استفسارات العملاء'],
-    ['id' => 6, 'title' => 'طرق الدفع', 'description' => 'شرح طرق الدفع المتاحة على الموقع'],
-    ['id' => 7, 'title' => 'سياسة الإرجاع', 'description' => 'تفاصيل سياسة استرجاع المنتجات'],
-    ['id' => 8, 'title' => 'التوصيل والشحن', 'description' => 'معلومات حول التوصيل والشحن']
+    ['id' => 1, 'title' => __('dashboard.about_us_fallback_title'), 'description' => __('dashboard.about_us_fallback_desc')],
+    ['id' => 2, 'title' => __('dashboard.privacy_policy_fallback_title'), 'description' => __('dashboard.privacy_policy_fallback_desc')],
+    ['id' => 3, 'title' => __('dashboard.terms_fallback_title'), 'description' => __('dashboard.terms_fallback_desc')],
+    ['id' => 4, 'title' => __('dashboard.contact_us_fallback_title'), 'description' => __('dashboard.contact_us_fallback_desc')],
+    ['id' => 5, 'title' => __('dashboard.faqs_fallback_title'), 'description' => __('dashboard.faqs_fallback_desc')],
+    ['id' => 6, 'title' => __('dashboard.payment_methods_fallback_title'), 'description' => __('dashboard.payment_methods_fallback_desc')],
+    ['id' => 7, 'title' => __('dashboard.return_policy_fallback_title'), 'description' => __('dashboard.return_policy_fallback_desc')],
+    ['id' => 8, 'title' => __('dashboard.shipping_delivery_fallback_title'), 'description' => __('dashboard.shipping_delivery_fallback_desc')]
 ];
 @endphp --}}
 
@@ -24,7 +24,7 @@ $pages = [
             const editor{{ $page['id'] }} = new Quill("#editor{{ $page['id'] }}", {
                 theme: 'snow',
                 textAlign : 'right',
-                placeholder: 'اكتب محتوى الصفحة هنا...',
+                placeholder: '{{ __('dashboard.write_page_content_here') }}',
                 modules: {
                     toolbar: [
                         [{ 'header': [1, 2, 3, 4, 5, 6, false] }],

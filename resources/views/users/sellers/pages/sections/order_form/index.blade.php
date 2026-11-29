@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-    قسم فورم الطلب
+    {{ __('dashboard.order_form_section_title') }}
 @endsection
 
 @section('style')

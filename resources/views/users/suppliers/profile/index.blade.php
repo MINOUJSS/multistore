@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  الصفحة الشخصية 
+  {{ __('dashboard.page_profile') }} 
 @endsection
 
 @section('navbar')

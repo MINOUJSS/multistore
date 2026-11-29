@@ -1,6 +1,6 @@
 @extends('layouts.users.dashboard.app')
 
-@section('title', 'تذاكر الدعم الفني - لوحة المورد')
+@section('title', __('dashboard.tickets_title_supplier'))
 
 @section('sidbar')
     @include('users.suppliers.components.sidbar.sidbar')
@@ -20,15 +20,15 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-headset text-warning"></i>
-                    <span class="fw-semibold">{{ __('مركز الخدمة والكول سنتر للموردين') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.service_center_call_center_supplier') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l، j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    تذاكر الدعم الفني والكول سنتر للموردين 🎧
+                    {{ __('dashboard.wholesale_support_tickets_header') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    متابعة الاستفسارات الخاصة بتوزيع المنتجات للجملة، المالية، ومتابعة ردود الإدارة فوراً.
+                    {{ __('dashboard.wholesale_support_tickets_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -36,7 +36,7 @@
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
                     data-bs-toggle="modal" data-bs-target="#newSupplierTicketModal">
                     <i class="fa-solid fa-plus-circle text-navy"></i>
-                    <span>إنشاء تذكرة جديدة</span>
+                    <span>{{ __('dashboard.create_new_ticket') }}</span>
                 </button>
             </div>
         </div>
@@ -55,7 +55,7 @@
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white transition-all hover-lift">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <span class="text-muted small fw-bold d-block mb-1">إجمالي التذاكر المسجلة</span>
+                        <span class="text-muted small fw-bold d-block mb-1">{{ __('dashboard.total_registered_tickets') }}</span>
                         <h3 class="fw-bold mb-0 text-dark">{{ number_format($totalTicketsCount) }}</h3>
                     </div>
                     <div class="stat-icon-wrapper bg-navy-subtle text-navy p-3 rounded-3">
@@ -69,7 +69,7 @@
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white transition-all hover-lift">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <span class="text-muted small fw-bold d-block mb-1">قيد المعالجة والدراسة</span>
+                        <span class="text-muted small fw-bold d-block mb-1">{{ __('dashboard.tickets_under_processing') }}</span>
                         <h3 class="fw-bold mb-0 text-warning">{{ number_format($openTicketsCount) }}</h3>
                     </div>
                     <div class="stat-icon-wrapper bg-warning bg-opacity-10 text-warning p-3 rounded-3">
@@ -83,7 +83,7 @@
             <div class="card border-0 shadow-sm rounded-4 p-4 bg-white transition-all hover-lift">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
-                        <span class="text-muted small fw-bold d-block mb-1">تم الرد وإجابة الاستفسار</span>
+                        <span class="text-muted small fw-bold d-block mb-1">{{ __('dashboard.tickets_answered_inquiry') }}</span>
                         <h3 class="fw-bold mb-0 text-success">{{ number_format($answeredTicketsCount) }}</h3>
                     </div>
                     <div class="stat-icon-wrapper bg-success bg-opacity-10 text-success p-3 rounded-3">
@@ -99,24 +99,24 @@
         <div class="card-header bg-white py-3 px-4 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
             <h5 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2">
                 <i class="fa-solid fa-list-check text-navy"></i>
-                <span>سجل التذاكر والمحادثات</span>
+                <span>{{ __('dashboard.tickets_and_chats_log') }}</span>
             </h5>
             <div class="d-flex align-items-center gap-1.5 flex-wrap">
                 <a href="{{ route('supplier.support_tickets.index') }}"
                     class="btn btn-sm rounded-pill px-3 py-1.5 fw-bold transition-all {{ !request()->filled('status') ? 'btn-supplier-primary' : 'btn-light text-dark' }}">
-                    الكل
+                    {{ __('dashboard.all') }}
                 </a>
                 <a href="{{ route('supplier.support_tickets.index', ['status' => 'open']) }}"
                     class="btn btn-sm rounded-pill px-3 py-1.5 fw-bold transition-all {{ request('status') === 'open' ? 'btn-warning text-dark' : 'btn-light text-dark' }}">
-                    مفتوحة
+                    {{ __('dashboard.status_open') }}
                 </a>
                 <a href="{{ route('supplier.support_tickets.index', ['status' => 'answered']) }}"
                     class="btn btn-sm rounded-pill px-3 py-1.5 fw-bold transition-all {{ request('status') === 'answered' ? 'btn-success text-white' : 'btn-light text-dark' }}">
-                    تم الرد
+                    {{ __('dashboard.status_answered') }}
                 </a>
                 <a href="{{ route('supplier.support_tickets.index', ['status' => 'closed']) }}"
                     class="btn btn-sm rounded-pill px-3 py-1.5 fw-bold transition-all {{ request('status') === 'closed' ? 'btn-dark text-white' : 'btn-light text-dark' }}">
-                    مغلقة
+                    {{ __('dashboard.status_closed') }}
                 </a>
             </div>
         </div>
@@ -126,58 +126,58 @@
                 <table class="table table-hover align-middle mb-0 supplier-tickets-table">
                     <thead class="bg-light text-muted small">
                         <tr>
-                            <th class="ps-4">رقم التذكرة</th>
-                            <th>العنوان والتفاصيل</th>
-                            <th>القسم</th>
-                            <th>الأولوية</th>
-                            <th>الحالة</th>
-                            <th>آخر تحديث</th>
-                            <th class="text-end pe-4">الإجراءات</th>
+                            <th class="ps-4">{{ __('dashboard.ticket_number') }}</th>
+                            <th>{{ __('dashboard.ticket_subject_details') }}</th>
+                            <th>{{ __('dashboard.department') }}</th>
+                            <th>{{ __('dashboard.priority') }}</th>
+                            <th>{{ __('dashboard.status') }}</th>
+                            <th>{{ __('dashboard.last_update') }}</th>
+                            <th class="text-end pe-4">{{ __('dashboard.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($tickets as $ticket)
                             <tr>
-                                <td class="ps-4" data-label="رقم التذكرة">
+                                <td class="ps-4" data-label="{{ __('dashboard.ticket_number') }}">
                                     <span class="fw-bold text-navy dir-ltr">#{{ $ticket->ticket_number }}</span>
                                 </td>
-                                <td data-label="العنوان والتفاصيل">
+                                <td data-label="{{ __('dashboard.ticket_subject_details') }}">
                                     <div class="fw-bold text-dark mb-0.5">{{ Str::limit($ticket->subject, 35) }}</div>
                                     <small class="text-muted leading-tight d-block">{{ Str::limit($ticket->message, 45) }}</small>
                                 </td>
-                                <td data-label="القسم">
+                                <td data-label="{{ __('dashboard.department') }}">
                                     <span class="badge bg-light text-dark border small rounded-2 px-2 py-1">
                                         @switch($ticket->category)
-                                            @case('technical') <i class="fa-solid fa-code text-primary me-1"></i> تقني @break
-                                            @case('financial') <i class="fa-solid fa-coins text-success me-1"></i> مالي @break
-                                            @case('shipping') <i class="fa-solid fa-truck text-warning me-1"></i> شحن/جملة @break
-                                            @default <i class="fa-solid fa-circle-info text-info me-1"></i> عام
+                                            @case('technical') <i class="fa-solid fa-code text-primary me-1"></i> {{ __('dashboard.dept_wholesale_technical') }} @break
+                                            @case('financial') <i class="fa-solid fa-coins text-success me-1"></i> {{ __('dashboard.dept_wholesale_financial') }} @break
+                                            @case('shipping') <i class="fa-solid fa-truck text-warning me-1"></i> {{ __('dashboard.dept_wholesale_shipping') }} @break
+                                            @default <i class="fa-solid fa-circle-info text-info me-1"></i> {{ __('dashboard.dept_general') }}
                                         @endswitch
                                     </span>
                                 </td>
-                                <td data-label="الأولوية">
+                                <td data-label="{{ __('dashboard.priority') }}">
                                     @switch($ticket->priority)
-                                        @case('urgent') <span class="badge bg-danger-subtle text-danger border border-danger border-opacity-25 px-2.5 py-1 rounded-pill">عاجل جداً</span> @break
-                                        @case('high') <span class="badge bg-warning-subtle text-warning-emphasis border border-warning border-opacity-25 px-2.5 py-1 rounded-pill">عالي</span> @break
-                                        @case('medium') <span class="badge bg-info-subtle text-info border border-info border-opacity-25 px-2.5 py-1 rounded-pill">متوسط</span> @break
-                                        @default <span class="badge bg-light text-muted border px-2.5 py-1 rounded-pill">عادي</span>
+                                        @case('urgent') <span class="badge bg-danger-subtle text-danger border border-danger border-opacity-25 px-2.5 py-1 rounded-pill">{{ __('dashboard.priority_urgent') }}</span> @break
+                                        @case('high') <span class="badge bg-warning-subtle text-warning-emphasis border border-warning border-opacity-25 px-2.5 py-1 rounded-pill">{{ __('dashboard.priority_high') }}</span> @break
+                                        @case('medium') <span class="badge bg-info-subtle text-info border border-info border-opacity-25 px-2.5 py-1 rounded-pill">{{ __('dashboard.priority_medium') }}</span> @break
+                                        @default <span class="badge bg-light text-muted border px-2.5 py-1 rounded-pill">{{ __('dashboard.priority_normal') }}</span>
                                     @endswitch
                                 </td>
-                                <td data-label="الحالة">
+                                <td data-label="{{ __('dashboard.status') }}">
                                     @switch($ticket->status)
-                                        @case('answered') <span class="badge bg-success text-white px-2.5 py-1 rounded-pill"><i class="fa-solid fa-check me-1"></i>تم الرد</span> @break
-                                        @case('in_progress') <span class="badge bg-info text-white px-2.5 py-1 rounded-pill"><i class="fa-solid fa-spinner fa-spin me-1"></i>قيد المراجعة</span> @break
-                                        @case('closed') <span class="badge bg-secondary text-white px-2.5 py-1 rounded-pill">مغلقة</span> @break
-                                        @default <span class="badge bg-warning text-dark px-2.5 py-1 rounded-pill"><i class="fa-solid fa-clock me-1"></i>مفتوحة</span>
+                                        @case('answered') <span class="badge bg-success text-white px-2.5 py-1 rounded-pill"><i class="fa-solid fa-check me-1"></i>{{ __('dashboard.status_answered') }}</span> @break
+                                        @case('in_progress') <span class="badge bg-info text-white px-2.5 py-1 rounded-pill"><i class="fa-solid fa-spinner fa-spin me-1"></i>{{ __('dashboard.status_in_progress') }}</span> @break
+                                        @case('closed') <span class="badge bg-secondary text-white px-2.5 py-1 rounded-pill">{{ __('dashboard.status_closed') }}</span> @break
+                                        @default <span class="badge bg-warning text-dark px-2.5 py-1 rounded-pill"><i class="fa-solid fa-clock me-1"></i>{{ __('dashboard.status_open') }}</span>
                                     @endswitch
                                 </td>
-                                <td class="text-muted small" data-label="آخر تحديث">
+                                <td class="text-muted small" data-label="{{ __('dashboard.last_update') }}">
                                     {{ $ticket->updated_at->diffForHumans() }}
                                 </td>
-                                <td class="text-end pe-4" data-label="الإجراءات">
+                                <td class="text-end pe-4" data-label="{{ __('dashboard.actions') }}">
                                     <a href="{{ route('supplier.support_tickets.show', $ticket->id) }}"
                                         class="btn btn-sm btn-outline-navy rounded-3 px-3 fw-semibold">
-                                        <i class="fa-solid fa-comments me-1"></i> فتح المحادثة
+                                        <i class="fa-solid fa-comments me-1"></i> {{ __('dashboard.open_chat') }}
                                     </a>
                                 </td>
                             </tr>
@@ -185,11 +185,11 @@
                             <tr>
                                 <td colspan="7" class="text-center py-5 text-muted">
                                     <div class="mb-3 display-4 text-navy opacity-50">🎫</div>
-                                    <h6 class="fw-bold text-dark mb-1">لا يوجد تذاكر دعم فني للموردين حالياً</h6>
-                                    <p class="small text-muted mb-3">يمكنك إنشاء تذكرة وسيقوم الفريق التقني المخصص للموردين بالمتابعة معك.</p>
+                                    <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.no_tickets_supplier_title') }}</h6>
+                                    <p class="small text-muted mb-3">{{ __('dashboard.no_tickets_supplier_desc') }}</p>
                                     <button type="button" class="btn btn-supplier-primary rounded-3 px-4 py-2 fw-bold"
                                         data-bs-toggle="modal" data-bs-target="#newSupplierTicketModal">
-                                        <i class="fa-solid fa-plus-circle me-1"></i> أنشئ تذكرتك الأولى
+                                        <i class="fa-solid fa-plus-circle me-1"></i> {{ __('dashboard.create_first_ticket') }}
                                     </button>
                                 </td>
                             </tr>
@@ -213,55 +213,55 @@
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header text-white border-0 py-3" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
                 <h5 class="modal-title fw-bold mb-0 text-white fs-6" id="newSupplierTicketModalLabel">
-                    <i class="fa-solid fa-headset me-2"></i> إنشاء تذكرة دعم فني خاصة بالمورد
+                    <i class="fa-solid fa-headset me-2"></i> {{ __('dashboard.create_supplier_ticket_modal_title') }}
                 </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <form action="{{ route('supplier.support_tickets.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-body p-4 text-start">
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
-                            <label for="category" class="form-label fw-bold small text-dark">قسم الدعم الفني: <span class="text-danger">*</span></label>
+                            <label for="category" class="form-label fw-bold small text-dark">{{ __('dashboard.support_department_label') }} <span class="text-danger">*</span></label>
                             <select name="category" id="category" class="form-select rounded-3" required>
-                                <option value="technical" selected>مشكلة تقنية / توزيع المنتجات والجملة</option>
-                                <option value="financial">استفسار مالي / أرباح وسحوبات المورد</option>
-                                <option value="shipping">الشحن وإدارة الطلبات</option>
-                                <option value="general">استفسار عام / اقتراحات</option>
+                                <option value="technical" selected>{{ __('dashboard.technical_wholesale_issue') }}</option>
+                                <option value="financial">{{ __('dashboard.financial_supplier_withdrawals') }}</option>
+                                <option value="shipping">{{ __('dashboard.dept_wholesale_shipping') }}</option>
+                                <option value="general">{{ __('dashboard.general_inquiry_suggestions') }}</option>
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label for="priority" class="form-label fw-bold small text-dark">مستوى الأولوية: <span class="text-danger">*</span></label>
+                            <label for="priority" class="form-label fw-bold small text-dark">{{ __('dashboard.priority_level_label') }} <span class="text-danger">*</span></label>
                             <select name="priority" id="priority" class="form-select rounded-3" required>
-                                <option value="low">عادي (خلال 24 ساعة)</option>
-                                <option value="medium" selected>متوسط (مستعجل)</option>
-                                <option value="high">عالي (هام جداً)</option>
-                                <option value="urgent">طوارئ (خلال دقائق)</option>
+                                <option value="low">{{ __('dashboard.priority_low_desc') }}</option>
+                                <option value="medium" selected>{{ __('dashboard.priority_med_desc') }}</option>
+                                <option value="high">{{ __('dashboard.priority_high_desc') }}</option>
+                                <option value="urgent">{{ __('dashboard.priority_urgent_desc') }}</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label for="subject" class="form-label fw-bold small text-dark">عنوان التذكرة: <span class="text-danger">*</span></label>
-                        <input type="text" name="subject" id="subject" class="form-control rounded-3" placeholder="أدخل موضوع التذكرة بوضوح..." required>
+                        <label for="subject" class="form-label fw-bold small text-dark">{{ __('dashboard.ticket_title_label') }} <span class="text-danger">*</span></label>
+                        <input type="text" name="subject" id="subject" class="form-control rounded-3" placeholder="{{ __('dashboard.enter_ticket_subject_placeholder') }}" required>
                     </div>
 
                     <div class="mb-3">
-                        <label for="message" class="form-label fw-bold small text-dark">تفاصيل الاستفسار أو المشكلة: <span class="text-danger">*</span></label>
-                        <textarea name="message" id="message" rows="5" class="form-control rounded-3" placeholder="اشرح طلبك بالتفصيل ليتسنى لمشرفي الموردين مساعدتك..." required></textarea>
+                        <label for="message" class="form-label fw-bold small text-dark">{{ __('dashboard.inquiry_details_label') }} <span class="text-danger">*</span></label>
+                        <textarea name="message" id="message" rows="5" class="form-control rounded-3" placeholder="{{ __('dashboard.explain_supplier_issue_placeholder') }}" required></textarea>
                     </div>
 
                     <div class="mb-3">
-                        <label for="attachments" class="form-label fw-bold small text-dark">مرفقات أو صور توضيحية (اختياري):</label>
+                        <label for="attachments" class="form-label fw-bold small text-dark">{{ __('dashboard.optional_attachments_label') }}</label>
                         <input type="file" name="attachments[]" id="attachments" class="form-control rounded-3" multiple accept="image/*,.pdf,.doc,.docx">
-                        <small class="text-muted">يمكنك رفع الفواتير أو الصور لمساعدة الفريق (حد أقصى 5 ميجابايت للملف).</small>
+                        <small class="text-muted">{{ __('dashboard.upload_supplier_invoices_help_desc') }}</small>
                     </div>
                 </div>
 
                 <div class="modal-footer bg-light-subtle border-top px-4 py-3">
-                    <button type="button" class="btn btn-light text-dark rounded-3 px-4 fw-bold" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-light text-dark rounded-3 px-4 fw-bold" data-bs-dismiss="modal">{{ __('dashboard.cancel_btn') }}</button>
                     <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 py-2 fw-bold">
-                        <i class="fa-solid fa-paper-plane me-1"></i> إرسال التذكرة
+                        <i class="fa-solid fa-paper-plane me-1"></i> {{ __('dashboard.send_ticket_btn') }}
                     </button>
                 </div>
             </form>

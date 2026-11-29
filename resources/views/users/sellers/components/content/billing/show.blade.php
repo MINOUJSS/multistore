@@ -7,27 +7,27 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-file-invoice-dollar text-warning"></i>
-                    <span class="fw-semibold">{{ __('تفاصيل وثيقة الفاتورة الصادرة') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.invoice_document_details') }}</span>
                     <span class="opacity-50">|</span>
                     <span class="opacity-90 font-monospace">#{{ $invoice->invoice_number }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    تفاصيل الفاتورة 📑
+                    {{ __('dashboard.invoice_details') }} 📑
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    معاينة شاملة لبنود الفاتورة والمبالغ المستحقة وطريقة السداد المعنية.
+                    {{ __('dashboard.invoice_show_desc') }}
                 </p>
             </div>
             <div class="col-lg-5 text-lg-end d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
                 <button onclick="window.print()"
                     class="btn btn-warning text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fa-solid fa-print"></i>
-                    <span>طباعة الفاتورة</span>
+                    <span>{{ __('dashboard.print_invoice') }}</span>
                 </button>
                 <a href="javascript:history.back()"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>الرجوع</span>
+                    <span>{{ __('dashboard.back') }}</span>
                 </a>
             </div>
         </div>
@@ -52,33 +52,33 @@
                                 style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;">
                                 <i class="fa-solid fa-receipt fs-5"></i>
                             </span>
-                            <h3 class="fw-bold mb-0 text-dark">فاتورة رسمية</h3>
+                            <h3 class="fw-bold mb-0 text-dark">{{ __('dashboard.official_invoice') }}</h3>
                         </div>
                         <div class="text-secondary small mb-1">
-                            <span class="fw-semibold">رقم الفاتورة:</span>
+                            <span class="fw-semibold">{{ __('dashboard.invoice_number_colon') }}</span>
                             <span class="fw-bold text-dark font-monospace">#{{ $invoice->invoice_number }}</span>
                         </div>
                         <div class="text-secondary small">
-                            <span class="fw-semibold">تاريخ الاستحقاق:</span>
+                            <span class="fw-semibold">{{ __('dashboard.due_date_colon') }}</span>
                             <span class="fw-bold text-dark">{{ $invoice->due_date }}</span>
                         </div>
                     </div>
 
                     <div class="text-lg-end bg-light-subtle rounded-3 p-3 border">
                         <div class="mb-2">
-                            <span class="text-muted small me-2">حالة الفاتورة:</span>
+                            <span class="text-muted small me-2">{{ __('dashboard.invoice_status_colon') }}</span>
                             @if($invoice->status == 'paid')
                                 <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-1.5 fw-bold">
-                                    <i class="fa-solid fa-circle-check me-1"></i> مدفوعة
+                                    <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.paid') }}
                                 </span>
                             @else
                                 <span class="badge bg-warning-subtle text-warning-emphasis border border-warning rounded-pill px-3 py-1.5 fw-bold">
-                                    <i class="fa-solid fa-clock me-1"></i> في الانتظار
+                                    <i class="fa-solid fa-clock me-1"></i> {{ __('dashboard.pending') }}
                                 </span>
                             @endif
                         </div>
                         <div class="text-secondary small">
-                            <span class="fw-semibold">طريقة الدفع:</span>
+                            <span class="fw-semibold">{{ __('dashboard.payment_method_colon') }}</span>
                             <span class="fw-bold text-plum">{{ $invoice->payment_method }}</span>
                         </div>
                     </div>
@@ -89,26 +89,26 @@
                     <table class="table table-hover align-middle mb-0 text-center border">
                         <thead class="bg-light text-dark fw-bold border-bottom">
                             <tr>
-                                <th class="text-start ps-4 py-3">الوصف</th>
-                                <th width="100" class="py-3">الكمية</th>
-                                <th width="140" class="py-3">سعر الوحدة</th>
-                                <th width="150" class="pe-4 py-3">الإجمالي</th>
+                                <th class="text-start ps-4 py-3">{{ __('dashboard.description') }}</th>
+                                <th width="100" class="py-3">{{ __('dashboard.quantity') }}</th>
+                                <th width="140" class="py-3">{{ __('dashboard.unit_price') }}</th>
+                                <th width="150" class="pe-4 py-3">{{ __('dashboard.total') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($invoice->details as $item)
                                 <tr>
-                                    <td data-label="الوصف" class="text-start ps-4 fw-semibold text-dark">
+                                    <td data-label="{{ __('dashboard.description') }}" class="text-start ps-4 fw-semibold text-dark">
                                         {{ $item['item_name'] }}
                                     </td>
-                                    <td data-label="الكمية" class="fw-bold text-secondary">
+                                    <td data-label="{{ __('dashboard.quantity') }}" class="fw-bold text-secondary">
                                         {{ $item['quantity'] }}
                                     </td>
-                                    <td data-label="سعر الوحدة" class="fw-semibold text-dark">
-                                        {{ number_format($item['unit_price'], 2) }} د.ج
+                                    <td data-label="{{ __('dashboard.unit_price') }}" class="fw-semibold text-dark">
+                                        {{ number_format($item['unit_price'], 2) }} {{ __('dashboard.currency_dzd') }}
                                     </td>
-                                    <td data-label="الإجمالي" class="pe-4 fw-bold text-success">
-                                        {{ number_format($item['quantity'] * $item['unit_price'], 2) }} د.ج
+                                    <td data-label="{{ __('dashboard.total') }}" class="pe-4 fw-bold text-success">
+                                        {{ number_format($item['quantity'] * $item['unit_price'], 2) }} {{ __('dashboard.currency_dzd') }}
                                     </td>
                                 </tr>
                             @endforeach
@@ -120,9 +120,9 @@
                 <div class="row justify-content-end">
                     <div class="col-12 col-md-6 col-lg-5">
                         <div class="p-3.5 rounded-4 bg-plum-subtle border border-plum-subtle text-center">
-                            <span class="text-muted d-block small mb-1 fw-bold">المبلغ الإجمالي النهائي</span>
+                            <span class="text-muted d-block small mb-1 fw-bold">{{ __('dashboard.final_total_amount') }}</span>
                             <h3 class="fw-bold text-plum mb-0">
-                                {{ number_format($invoice->amount, 2) }} <span class="fs-5">د.ج</span>
+                                {{ number_format($invoice->amount, 2) }} <span class="fs-5">{{ __('dashboard.currency_dzd') }}</span>
                             </h3>
                         </div>
                     </div>

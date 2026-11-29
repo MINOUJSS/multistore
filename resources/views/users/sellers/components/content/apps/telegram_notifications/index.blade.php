@@ -13,15 +13,15 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fab fa-telegram text-warning"></i>
-                    <span class="fw-semibold">{{ __('إشعارات المبيعات والطلبات اللحظية') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.badge_telegram_notifications') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إعدادات إشعارات التليجرام Telegram ✈️
+                    {{ __('dashboard.telegram_settings_header') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    استقبل إشعارات فورية بكل طلب جديد ومبيعة على حسابك في تليجرام لتبقى على اطلاع دائم بنشاط متجرك.
+                    {{ __('dashboard.telegram_connect_desc') }}
                 </p>
             </div>
             <div class="col-lg-5 text-lg-end">
@@ -30,19 +30,19 @@
                         class="btn btn-info text-white fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
                         style="background: #0088cc !important;">
                         <i class="fab fa-telegram fs-5"></i>
-                        <span>ربط حساب التليجرام</span>
+                        <span>{{ __('dashboard.connect_telegram_account') }}</span>
                     </a>
                     <a href="{{ route('seller.apps') }}"
                         class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-arrow-right"></i>
-                        <span>الرجوع للتطبيقات</span>
+                        <span>{{ __('dashboard.back_to_apps') }}</span>
                     </a>
                     <button
                         class="btn btn-warning text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
                         data-bs-toggle="modal" data-bs-target="#addTelegramModal"
                         @if (($plan_id == 1 && $apps_count >= 1) || ($plan_id == 2 && $apps_count >= 1) || ($plan_id == 3 && $apps_count >= 1)) disabled @endif>
                         <i class="fas fa-plus"></i>
-                        <span>إضافة Chat ID</span>
+                        <span>{{ __('dashboard.add_chat_id') }}</span>
                     </button>
                 </div>
             </div>
@@ -69,12 +69,12 @@
                 </div>
                 <div>
                     <div class="d-flex align-items-center gap-2 mb-0.5">
-                        <h5 class="fw-bold text-dark mb-0 fs-6">دليل وخطوات ربط المتجر بإشعارات تليجرام Telegram ✈️</h5>
-                        <span class="badge bg-info-subtle text-info rounded-pill px-2.5 py-0.5 small fw-bold">دليل
-                            سريع</span>
+                        <h5 class="fw-bold text-dark mb-0 fs-6">{{ __('dashboard.telegram_setup_guide_header') }}</h5>
+                        <span class="badge bg-info-subtle text-info rounded-pill px-2.5 py-0.5 small fw-bold">
+                            {{ __('dashboard.quick_guide') }}</span>
                     </div>
-                    <p class="text-muted small mb-0">تعلم في 4 خطوات بسيطة كيف تفعل إشعارات المبيعات والطلبات الفورية
-                        بالصوت وتقارير الزوار</p>
+                    <p class="text-muted small mb-0">{{ __('dashboard.telegram_guide_subtitle') }}
+</p>
                 </div>
             </div>
 
@@ -84,7 +84,7 @@
                     class="btn btn-danger btn-sm text-white fw-bold px-3 py-2 rounded-pill shadow-xs d-inline-flex align-items-center gap-2"
                     data-bs-toggle="modal" data-bs-target="#telegramVideoModal" onclick="event.stopPropagation();">
                     <i class="fa-brands fa-youtube fs-6"></i>
-                    <span>شاهد الفيديو التوضيحي</span>
+                    <span>{{ __('dashboard.watch_video_tutorial') }}</span>
                 </button>
 
                 <!-- Collapse Arrow Icon Indicator -->
@@ -110,15 +110,15 @@
                                     style="width: 32px; height: 32px;">1</span>
                                 <i class="fab fa-telegram fs-4 text-info"></i>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1 fs-6">فتح بوت المنصة في تليجرام</h6>
+                            <h6 class="fw-bold text-dark mb-1 fs-6">{{ __('dashboard.telegram_step_1_title') }}</h6>
                             <p class="text-muted small mb-2.5 leading-relaxed">
-                                ابحث في تطبيق تليجرام عن البوت: <strong class="text-dark">@MinouDZShopbot</strong> أو
-                                انقر على الزر بالأسفل لبدء المحادثة واضغط <strong>Start</strong>.
+                                {{ __('dashboard.telegram_step_1_desc') }}
+
                             </p>
                             <a href="https://t.me/MinouDZShopbot?start=start" target="_blank"
                                 class="btn btn-sm btn-info text-white rounded-pill px-3 py-1 fw-bold small d-inline-flex align-items-center gap-1.5 shadow-2xs">
                                 <i class="fab fa-telegram-plane"></i>
-                                <span>فتح البوت مباشرة</span>
+                                <span>{{ __('dashboard.open_bot_directly') }}</span>
                             </a>
                         </div>
                     </div>
@@ -132,11 +132,11 @@
                                     style="width: 32px; height: 32px;">2</span>
                                 <i class="fa-solid fa-id-card-clip fs-4 text-warning"></i>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1 fs-6">استخراج معرف الـ Chat ID</h6>
+                            <h6 class="fw-bold text-dark mb-1 fs-6">{{ __('dashboard.telegram_step_2_title') }}</h6>
                             <p class="text-muted small mb-0 leading-relaxed">
-                                بمجرد إرسال كلمة <code class="text-danger fw-bold">/start</code> للبوت، سيرد عليك فوراً
-                                برسالة ترحيبية تحتوي على <strong>رقم الـ Chat ID</strong> المكون من عدة أرقام. انسخ هذا
-                                الرقم.
+                                {{ __('dashboard.telegram_step_2_desc') }}
+
+
                             </p>
                         </div>
                     </div>
@@ -150,10 +150,10 @@
                                     style="width: 32px; height: 32px;">3</span>
                                 <i class="fa-solid fa-plus-circle fs-4 text-success"></i>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1 fs-6">إضافة المعرف وتفعيله</h6>
+                            <h6 class="fw-bold text-dark mb-1 fs-6">{{ __('dashboard.telegram_step_3_title') }}</h6>
                             <p class="text-muted small mb-0 leading-relaxed">
-                                اضغط على زر <strong>"إضافة Chat ID"</strong> في هذه الصفحة، ثم الصق المعرف المنسوخ،
-                                واجعل الحالة <strong>نشط</strong>.
+                                {{ __('dashboard.telegram_step_3_desc') }}
+
                             </p>
                         </div>
                     </div>
@@ -167,10 +167,10 @@
                                     style="width: 32px; height: 32px;">4</span>
                                 <i class="fa-solid fa-bell fs-4 text-primary"></i>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1 fs-6">استقبال الإشعارات فورياً</h6>
+                            <h6 class="fw-bold text-dark mb-1 fs-6">{{ __('dashboard.telegram_step_4_title') }}</h6>
                             <p class="text-muted small mb-0 leading-relaxed">
-                                ستصلك رسالة تأكيد، ومن الآن فصاعداً سيبدأ حسابك باستقبال إشعار صوتي فوري في كل مرة يقوم
-                                فيها زبون بطلب جديد مع تقارير الزوار الدورية!
+                                {{ __('dashboard.telegram_step_4_desc') }}
+
                             </p>
                         </div>
                     </div>
@@ -182,16 +182,16 @@
                     <div class="d-flex align-items-center gap-2.5">
                         <i class="fa-brands fa-youtube fs-3 text-danger"></i>
                         <div>
-                            <div class="fw-bold text-dark small">هل تفضل متابعة الشرح العملي بالفيديو خطوة بخطوة؟</div>
-                            <div class="text-muted" style="font-size: 0.8rem;">شاهد فيديو قصير يوضح لك كيفية استخراج
-                                الـ Chat ID وربطه في ثوانٍ معدودة.</div>
+                            <div class="fw-bold text-dark small">{{ __('dashboard.prefer_video_explanation') }}</div>
+                            <div class="text-muted" style="font-size: 0.8rem;">
+                                {{ __('dashboard.watch_short_video_desc') }}</div>
                         </div>
                     </div>
                     <button type="button"
                         class="btn btn-danger text-white fw-bold px-3.5 py-2 rounded-pill shadow-xs d-inline-flex align-items-center gap-2"
                         data-bs-toggle="modal" data-bs-target="#telegramVideoModal">
                         <i class="fa-solid fa-play"></i>
-                        <span>تشغيل الفيديو التوضيحي 🎬</span>
+                        <span>{{ __('dashboard.play_video_tutorial') }}</span>
                     </button>
                 </div>
 
@@ -209,10 +209,10 @@
                         <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold">
                             <i class="fab fa-telegram-plane fs-5"></i>
                         </span>
-                        <span class="badge bg-light text-secondary rounded-pill small">الكل</span>
+                        <span class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.all') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $telegramSettings->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">إجمالي الـ Chat IDs المضافة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_chat_ids_added') }}</p>
                 </div>
             </div>
         </div>
@@ -225,11 +225,11 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-circle-check fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill small">نشط</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.active') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $telegramSettings->where('status', 'active')->count() }}
                     </h3>
-                    <p class="text-muted small mb-0 fw-semibold">إشعارات التليجرام المفعلة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.active_telegram_notifications') }}</p>
                 </div>
             </div>
         </div>
@@ -242,11 +242,11 @@
                         <span class="avatar avatar-md rounded-3 bg-secondary-subtle text-secondary fw-bold">
                             <i class="fa-solid fa-circle-pause fs-5"></i>
                         </span>
-                        <span class="badge bg-secondary-subtle text-secondary rounded-pill small">معطل</span>
+                        <span class="badge bg-secondary-subtle text-secondary rounded-pill small">{{ __('dashboard.disabled') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">
                         {{ $telegramSettings->where('status', '!=', 'active')->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">إشعارات التليجرام المعطلة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.disabled_telegram_notifications') }}</p>
                 </div>
             </div>
         </div>
@@ -259,10 +259,10 @@
                         <span class="avatar avatar-md rounded-3 bg-info-subtle text-info fw-bold">
                             <i class="fa-solid fa-layer-group fs-5"></i>
                         </span>
-                        <span class="badge bg-info-subtle text-info rounded-pill small">حد الخطة</span>
+                        <span class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.plan_limit') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">1</h3>
-                    <p class="text-muted small mb-0 fw-semibold">الحد الأقصى المسموح بالخطة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.max_plan_limit') }}</p>
                 </div>
             </div>
         </div>
@@ -277,20 +277,20 @@
                     style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     <i class="fab fa-telegram fs-6"></i>
                 </span>
-                <h5 class="fw-bold mb-0 text-dark fs-6">قائمة إعدادات إشعارات Telegram</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.telegram_settings_list') }}</h5>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <a href="https://t.me/MinouDZShopbot?start=start" target="_blank"
                     class="btn btn-outline-info rounded-3 px-3 py-2 fs-6 fw-bold d-inline-flex align-items-center gap-2">
                     <i class="fab fa-telegram"></i>
-                    <span>ربط الحساب</span>
+                    <span>{{ __('dashboard.connect_account') }}</span>
                 </a>
                 <button
                     class="btn btn-seller-primary rounded-3 px-3 py-2 fs-6 fw-bold shadow-sm d-inline-flex align-items-center gap-2"
                     data-bs-toggle="modal" data-bs-target="#addTelegramModal"
                     @if (($plan_id == 1 && $apps_count >= 1) || ($plan_id == 2 && $apps_count >= 1) || ($plan_id == 3 && $apps_count >= 1)) disabled @endif>
                     <i class="fas fa-plus"></i>
-                    <span>إضافة Chat ID</span>
+                    <span>{{ __('dashboard.add_chat_id') }}</span>
                 </button>
             </div>
         </div>
@@ -300,9 +300,9 @@
                     <thead class="bg-light-subtle text-secondary small text-uppercase fw-bold border-bottom">
                         <tr>
                             <th width="60" class="ps-4 text-nowrap">#</th>
-                            <th class="text-nowrap">معرف الـ Chat في Telegram</th>
-                            <th width="140" class="text-center text-nowrap">الحالة</th>
-                            <th width="180" class="text-center pe-4 text-nowrap">الإجراء</th>
+                            <th class="text-nowrap">{{ __('dashboard.telegram_chat_id') }}</th>
+                            <th width="140" class="text-center text-nowrap">{{ __('dashboard.status') }}</th>
+                            <th width="180" class="text-center pe-4 text-nowrap">{{ __('dashboard.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -311,7 +311,7 @@
                                 <td scope="row" data-label="#" class="ps-md-4 fw-bold text-secondary">
                                     {{ $index + 1 }}
                                 </td>
-                                <td data-label="معرف الـ Chat في Telegram">
+                                <td data-label="{{ __('dashboard.telegram_chat_id') }}">
                                     <div class="d-flex align-items-center gap-2">
                                         <span class="avatar avatar-xs rounded-circle text-white fw-bold me-1"
                                             style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; background-color: #0088cc;">
@@ -322,13 +322,13 @@
                                         </span>
                                     </div>
                                 </td>
-                                <td data-label="الحالة" class="text-center">
+                                <td data-label="{{ __('dashboard.status') }}" class="text-center">
                                     <span
                                         class="badge {{ $telegram->status === 'active' ? 'bg-success-subtle text-success border border-success' : 'bg-secondary-subtle text-secondary border border-secondary' }} rounded-pill px-3 py-1.5 fw-semibold">
-                                        {{ $telegram->status === 'active' ? 'مفعل' : 'غير مفعل' }}
+                                        {{ $telegram->status === 'active' ? __('dashboard.active') : __('dashboard.disabled') }}
                                     </span>
                                 </td>
-                                <td data-label="الإجراء" class="text-center pe-md-4">
+                                <td data-label="{{ __('dashboard.action') }}" class="text-center pe-md-4">
                                     <div class="d-flex align-items-center justify-content-center gap-2">
                                         <!-- زر التعديل -->
                                         <button
@@ -337,7 +337,7 @@
                                             data-chat_id="{{ json_decode($telegram->data)->chat_id }}"
                                             data-status="{{ $telegram->status }}">
                                             <i class="fas fa-edit"></i>
-                                            <span>تعديل</span>
+                                            <span>{{ __('dashboard.edit') }}</span>
                                         </button>
 
                                         <!-- زر الحذف -->
@@ -345,7 +345,7 @@
                                             class="btn btn-danger btn-sm rounded-3 px-3 py-1.5 delete-btn d-inline-flex align-items-center gap-1"
                                             data-id="{{ $telegram->id }}">
                                             <i class="fas fa-trash"></i>
-                                            <span>حذف</span>
+                                            <span>{{ __('dashboard.delete') }}</span>
                                         </button>
                                     </div>
                                 </td>
@@ -370,33 +370,33 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fab fa-telegram-plane"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="addTelegramModalLabel">إضافة إعدادات
-                        إشعارات Telegram</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="addTelegramModalLabel">
+                        {{ __('dashboard.add_telegram_settings') }}</h5>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                    aria-label="إغلاق"></button>
+                    aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <form id="AddTelegramNotificationForm">
                     <input type="hidden" name="app_name" value="telegram_notifications">
 
                     <div class="mb-3.5">
-                        <label class="form-label fw-bold text-dark small">معرف الـ Chat في Telegram <span
+                        <label class="form-label fw-bold text-dark small">{{ __('dashboard.telegram_chat_id') }} <span
                                 class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i
                                     class="fab fa-telegram"></i></span>
                             <input type="text" name="chat_id" id="chat_id"
                                 class="form-control rounded-end-3 shadow-none border-start-0"
-                                placeholder="أدخل معرف الـ Chat">
+                                placeholder="{{ __('dashboard.enter_chat_id') }}">
                         </div>
                         <div class="invalid-feedback d-block mt-1 small" id="error-chat_id"></div>
                     </div>
 
                     <div class="p-3 bg-light rounded-3 border mb-4">
                         <div class="form-check form-switch d-flex align-items-center justify-content-between p-0 mb-0">
-                            <label class="form-check-label fw-bold text-dark small mb-0" for="status">تفعيل
-                                الإشعارات تلقائيًا</label>
+                            <label class="form-check-label fw-bold text-dark small mb-0" for="status">
+                                {{ __('dashboard.auto_activate_notifications') }}</label>
                             <input class="form-check-input ms-0 shadow-none" type="checkbox" name="status"
                                 id="status" checked style="width: 2.5em; height: 1.25em;">
                         </div>
@@ -405,7 +405,7 @@
                     <button type="submit"
                         class="btn btn-seller-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        <span>حفظ وإضافة الإعدادات</span>
+                        <span>{{ __('dashboard.save_and_add_settings') }}</span>
                     </button>
                 </form>
             </div>
@@ -425,11 +425,11 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fas fa-edit"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="editTelegramModalLabel">تعديل إعدادات
-                        إشعارات Telegram</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="editTelegramModalLabel">
+                        {{ __('dashboard.edit_telegram_settings') }}</h5>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                    aria-label="إغلاق"></button>
+                    aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <form id="EditTelegramNotificationForm">
@@ -437,22 +437,22 @@
                     <input type="hidden" name="app_name" value="telegram_notifications">
 
                     <div class="mb-3.5">
-                        <label class="form-label fw-bold text-dark small">معرف الـ Chat في Telegram <span
+                        <label class="form-label fw-bold text-dark small">{{ __('dashboard.telegram_chat_id') }} <span
                                 class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i
                                     class="fab fa-telegram"></i></span>
                             <input type="text" name="chat_id" id="edit_chat_id"
                                 class="form-control rounded-end-3 shadow-none border-start-0"
-                                placeholder="أدخل معرف الـ Chat">
+                                placeholder="{{ __('dashboard.enter_chat_id') }}">
                         </div>
                         <div class="invalid-feedback d-block mt-1 small" id="error-chat_id"></div>
                     </div>
 
                     <div class="p-3 bg-light rounded-3 border mb-4">
                         <div class="form-check form-switch d-flex align-items-center justify-content-between p-0 mb-0">
-                            <label class="form-check-label fw-bold text-dark small mb-0" for="edit_status">تفعيل
-                                الإشعارات</label>
+                            <label class="form-check-label fw-bold text-dark small mb-0" for="edit_status">
+                                {{ __('dashboard.activate_notifications') }}</label>
                             <input class="form-check-input ms-0 shadow-none" type="checkbox" name="status"
                                 id="edit_status" checked style="width: 2.5em; height: 1.25em;">
                         </div>
@@ -461,7 +461,7 @@
                     <button type="submit"
                         class="btn btn-seller-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        <span>حفظ التعديلات</span>
+                        <span>{{ __('dashboard.save_changes') }}</span>
                     </button>
                 </form>
             </div>
@@ -478,17 +478,17 @@
                 <div class="d-flex align-items-center gap-2.5">
                     <i class="fa-brands fa-youtube text-danger fs-4"></i>
                     <h5 class="modal-title fw-bold fs-6 mb-0 text-white" id="telegramVideoModalLabel">
-                        شرح بالفيديو: كيفية ربط المتجر بتطبيق إشعارات Telegram
+                        {{ __('dashboard.video_tutorial_title') }}
                     </h5>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                    aria-label="إغلاق"></button>
+                    aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-0 bg-black">
                 <div class="ratio ratio-16x9">
                     <iframe id="telegramTutorialIframe"
                         src="https://www.youtube.com/embed/nA_yWLP2ruk?start=0&enablejsapi=1"
-                        title="شرح ربط المتجر بإشعارات تليجرام"
+                        title="{{ __('dashboard.video_modal_title_tooltip') }}"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen>
                     </iframe>
@@ -496,11 +496,11 @@
             </div>
             <div class="modal-footer bg-light py-2 px-4 border-0 d-flex justify-content-between align-items-center">
                 <small class="text-muted">
-                    <i class="fa-solid fa-info-circle me-1 text-primary"></i> يمكنك متابعة وتطبيق الخطوات مباشرة أثناء
-                    مشاهدة الفيديو
+                    <i class="fa-solid fa-info-circle me-1 text-primary"></i>
+                    {{ __('dashboard.can_follow_steps_while_watching') }}
                 </small>
                 <button type="button" class="btn btn-secondary btn-sm px-3 rounded-pill"
-                    data-bs-dismiss="modal">إغلاق</button>
+                    data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
             </div>
         </div>
     </div>
@@ -589,7 +589,7 @@
             padding-bottom: 0.5rem !important;
         }
 
-        .telegram-table-responsive table.telegram-table tbody td[data-label="الإجراء"] {
+        .telegram-table-responsive table.telegram-table tbody td[data-label="الإجراء"], .telegram-table-responsive table.telegram-table tbody td[data-label="{{ __('dashboard.action') }}"] {
             grid-column: 1 / -1;
             border-bottom: none !important;
             padding-top: 0.5rem !important;

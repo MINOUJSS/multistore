@@ -1,7 +1,7 @@
 <script>
     function returnToForm(id) {
         // document.addEventListener("DOMContentLoaded", function () {
-        let form = id; // تأكد من تعريف المتغير قبل استخدامه
+        let form = id; 
         let buttonHtml = "";
 
         if (form === "editForm") {
@@ -41,7 +41,7 @@
         $(".variation-required").each(function() {
             if (!$(this).val()) {
                 isValid = false;
-                $(this).next(".text-danger").text("هذا الحقل مطلوب.");
+                $(this).next(".text-danger").text(@json(__("dashboard.field_required")));
             }
         });
 
@@ -49,27 +49,27 @@
         $(".discount-required").each(function() {
             if (!$(this).val()) {
                 isValid = false;
-                $(this).next(".text-danger").text("هذا الحقل مطلوب.");
+                $(this).next(".text-danger").text(@json(__("dashboard.field_required")));
             }
         });
         // Get form data
         // var product_id=document.getElementById('product_id').value;
         //get form data
-        var formData = new FormData($('#addForm')[0]); // يشمل الحقول والملفات
+        var formData = new FormData($('#addForm')[0]); 
         // Show loader and disable save button
-        $('#save_product').prop('disabled', true).text('جاري الحفظ...');
+        $('#save_product').prop('disabled', true).text(@json(__("dashboard.saving")));
         // Send AJAX request
         // if (isValid) {
         $.ajax({
             url: '/supplier-panel/product/create',
             type: 'POST',
             data: formData,
-            processData: false, // تعطيل معالجة البيانات
-            contentType: false, // تعطيل تعيين Content-Type للسماح برفع الملفات
+            processData: false, 
+            contentType: false, 
             success: function(response) {
                 console.log(response);
                 $('#addModal').modal('hide');
-                //في حالة تجاوز الحد المسموح للمنتجات
+                
                 if (response.status == "max_products_limit") {
                     //alert error message
                     Swal.fire({
@@ -77,7 +77,7 @@
                         title: response.title, // Title of the alert
                         text: response.message, // Text under the title
                         showConfirmButton: true, // Whether to show the confirm button
-                        confirmButtonText: 'حسناً', // Text of the confirm button
+                        confirmButtonText: @json(__('dashboard.ok')), // Text of the confirm button
                         confirmButtonColor: '#a40c72', // Color of the confirm button
                         timer: 100000,
                     });
@@ -88,17 +88,17 @@
                 //alert success message
                 Swal.fire({
                     icon: 'success', // Type of alert (success, error, info, warning)
-                    title: 'تم إضافة المنتج بنجاح !', // Title of the alert
+                    title: @json(__('dashboard.product_added_success')), // Title of the alert
                     // text: 'تم تعديل المنتج بنجاح، يمكنك الآن العودة إلى الصفحة الرئيسية.', // Text under the title
                     showConfirmButton: true, // Whether to show the confirm button
-                    confirmButtonText: 'حسناً', // Text of the confirm button
+                    confirmButtonText: @json(__('dashboard.ok')), // Text of the confirm button
                     confirmButtonColor: '#a40c72', // Color of the confirm button
                 });
 
                 //end alert success
             },
             error: function(xhr) {
-                $('#save_product').prop('disabled', false).text('حفظ');
+                $('#save_product').prop('disabled', false).text(@json(__('dashboard.save')));
                 //console.log(xhr.responseText);
                 // var errorsDiv = document.getElementById('editFormErrors');
                 if (xhr.status === 422) {
@@ -117,11 +117,11 @@
 
                     Swal.fire({
                         icon: 'error',
-                        title: 'يرجى تصحيح الأخطاء التالية',
+                        title: @json(__('dashboard.fix_errors_alert_title')),
                         html: '<div class="text-start" style="max-height: 250px; overflow-y: auto; padding: 12px 16px; background: #fff5f5; border-radius: 8px; border: 1px solid #fed7d7; direction: rtl;">' +
                               '<ul style="margin: 0; padding-right: 20px; color: #c53030; font-size: 0.95rem; line-height: 1.6;">' + errorList + '</ul>' +
                               '</div>',
-                        confirmButtonText: 'حسناً',
+                        confirmButtonText: @json(__('dashboard.ok')),
                         confirmButtonColor: '#a40c72',
                         customClass: {
                             popup: 'rounded-4 shadow-lg'
@@ -133,10 +133,10 @@
                     $('#addModal').modal('hide');
                     Swal.fire({
                         icon: 'error', // Type of alert (error, success, warning, info)
-                        title: 'حدث خطأ !', // Title of the alert
-                        text: 'تعذر إضافة المنتج، يرجى المحاولة مرة أخرى.', // Additional text
+                        title: @json(__('dashboard.error_occurred')), // Title of the alert
+                        text: @json(__('dashboard.cannot_add_product_try_again')), // Additional text
                         showConfirmButton: true, // Whether to show the confirm button
-                        confirmButtonText: 'موافق', // Text of the confirm button
+                        confirmButtonText: @json(__('dashboard.ok')), // Text of the confirm button
                         confirmButtonColor: '#a40c72', // Color of the confirm button
                     });
                     //refresh page
@@ -147,19 +147,19 @@
 
     });
     //--------------------------------------------------------
-    // عند الضغط على زر إضافة فيديو جديد
+    
     $('#add_add_video').on('click', function() {
         var container = document.getElementById("add_product_video");
 
         var videoHtml = `
         <div class="video_container border position-relative p-3 mt-3 mb-3 row bg-light rounded shadow-sm">
             <div class="col-md-4">
-                <label class="form-label">عنوان الفيديو</label>
-                <input type="text" name="videos[title][]" class="form-control" placeholder="مثلاً: إعلان المنتج">
+                <label class="form-label">{{ __('dashboard.video_title') }}</label>
+                <input type="text" name="videos[title][]" class="form-control" placeholder="{{ __('dashboard.video_title_placeholder') }}">
             </div>
 
             <div class="col-md-4">
-                <label class="form-label">نوع الفيديو</label>
+                <label class="form-label">{{ __('dashboard.video_type') }}</label>
                 <select name="videos[type][]" class="form-select video-type-select">
                     <option value="youtube" selected>YouTube</option>
                     <option value="vimeo">Vimeo</option>
@@ -168,24 +168,24 @@
             </div>
 
             <div class="col-md-4 youtube-input">
-                <label class="form-label">رابط فيديو YouTube || Vimeo</label>
+                <label class="form-label">{{ __('dashboard.video_url_youtube_vimeo') }}</label>
                 <input type="url" name="videos[youtube_url][]" class="form-control" placeholder="https://youtube.com/watch?v=xxxx || https://vimeo.com/xxxx">
             </div>
 
             <div class="col-md-4 local-input d-none">
-                <label class="form-label">ملف الفيديو</label>
+                <label class="form-label">{{ __('dashboard.video_file') }}</label>
                 <input type="file" name="videos[file][]" accept="video/*" class="form-control">
             </div>
 
             <div class="col-md-8">
-                <label class="form-label">الوصف</label>
-                <textarea name="videos[description][]" class="form-control" rows="2" placeholder="وصف مختصر..."></textarea>
+                <label class="form-label">{{ __('dashboard.video_description') }}</label>
+                <textarea name="videos[description][]" class="form-control" rows="2" placeholder="{{ __('dashboard.short_desc_placeholder') }}"></textarea>
             </div>
 
             <div class="col-md-4 d-flex align-items-center">
                 <div class="form-check form-switch mt-4">
                     <input class="form-check-input" name="videos[is_active][]" type="checkbox" checked>
-                    <label class="form-check-label">مفعل</label>
+                    <label class="form-check-label">{{ __('dashboard.enabled') }}</label>
                 </div>
             </div>
 
@@ -198,7 +198,7 @@
     });
 
 
-    // عند تغيير نوع الفيديو (يوتيوب / محلي)
+    
     $(document).on('change', '.video-type-select', function() {
         var parent = $(this).closest('.video_container');
         var type = $(this).val();
@@ -215,7 +215,7 @@
     });
 
 
-    // عند الضغط على زر الحذف ❌
+    
     $(document).on('click', '.remove_video', function(e) {
         e.preventDefault();
         $(this).closest('.video_container').remove();
@@ -227,12 +227,12 @@
         var add_product_variation = document.getElementById("add_product_variation");
         var filesHtml = '<div class="add_variation_container border position-relative p-3 mt-3 mb-3 row">' +
             '<div class="col-6">' +
-            '<label for="inputSku" class="form-label">اسم المنتج مع اللون و المقاس..</label>' +
-            '<input type="text" class="form-control variation-required" name="add_product_sku[]" placeholder="مثال:T-Shirt-Red-Siz-XXL">' +
+            '<label for="inputSku" class="form-label">{{ __('dashboard.product_name_color_size') }}</label>' +
+            '<input type="text" class="form-control variation-required" name="add_product_sku[]" placeholder="{{ __('dashboard.example_sku_size') }}">' +
             '<span class="text-danger error-add_product_sku error-validation"></span>' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="inputColor" class="form-label">لون المنتج</label>' +
+            '<label for="inputColor" class="form-label">{{ __('dashboard.product_color') }}</label>' +
             '<input type="color" class="form-control form-control-color variation-required" name="add_product_color[]">' +
             '<span class="text-danger error-add_product_color error-validation"></span>' +
             '</div>' +
@@ -252,7 +252,7 @@
             // '<span class="text-danger error-add_product_variation_add_price error-validation"></span>' +
             // '</div>' +
             '<div class="col-3">' +
-            '<label for="inputStock" class="form-label">الكمية في المخزن</label>' +
+            '<label for="inputStock" class="form-label">{{ __('dashboard.quantity_in_stock') }}</label>' +
             '<input type="number" name="add_product_variation_stock[]" class="form-control variation-required">' +
             '<span class="text-danger error-add_product_variation_stock error-validation"></span>' +
             '</div>' +
@@ -274,19 +274,19 @@
         var add_product_attribute = document.getElementById("add_product_attribute");
         var filesHtml = '<div class="add_attribute_container border position-relative p-3 mt-3 mb-3 row">' +
             '<div class="col-6">' +
-            '<label for="inputSku" class="form-label">إختر الخاصية</label>' +
+            '<label for="inputSku" class="form-label">{{ __('dashboard.select_attribute') }}</label>' +
             '<select class="form-select add_porduct_attribute" name="add_porduct_attribute[]" id="add_porduct_attribute"></select>' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="inputColor" class="form-label">قيمة الخاصية</label>' +
+            '<label for="inputColor" class="form-label">{{ __('dashboard.attribute_value') }}</label>' +
             '<input class="form-control" type="text" name="add_attribute_value[]" id="add_attribute_value" required>' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="inputSize" class="form-label">السعر الإضافي</label>' +
+            '<label for="inputSize" class="form-label">{{ __('dashboard.extra_price') }}</label>' +
             '<input class="form-control" type="number" class="form-control" min="0" name="add_atrribute_add_price[]" id="add_atrribute_add_price" value="0">' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="inputAddPrice" class="form-label">الكمية  في المخزن</label>' +
+            '<label for="inputAddPrice" class="form-label">{{ __('dashboard.quantity_in_stock') }}</label>' +
             '<input type="number" class="form-control" min="0" name="add_attribute_stock_qty[]" id="add_attribute_stock_qty" value="0">' +
             '</div>' +
             '<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger p-2 add_remove_attribute" style="width:30px;cursor:pointer">X</span>' +
@@ -335,30 +335,30 @@
         var filesHtml =
             '<div id="add_discount_container" class="add_discount_container border position-relative p-3 mt-3 mb-3 row">' +
             '<div class="col-3">' +
-            '<label for="add_discount_amount" class="form-label">السعر الجديد</label>' +
+            '<label for="add_discount_amount" class="form-label">{{ __('dashboard.new_price') }}</label>' +
             '<input value="0" id="add_discount_amount" name="add_discount_amount" type="number" class="form-control discount-required" onchange="add_calc_discount_percentage();" min="0">' +
             '<span class="text-danger error-add_discount_amount error-validation"></span>' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="add_discount_percentage" class="form-label">نسبة التخفيض</label>' +
+            '<label for="add_discount_percentage" class="form-label">{{ __('dashboard.discount_percentage') }}</label>' +
             '<input value="100" id="add_discount_percentage" name="add_discount_percentage" type="text" class="form-control discount-required" onchange="add_calc_discount_amount();" max="100">' +
             '<span class="text-danger error-add_discount_percentage error-validation"></span>' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="add_discount_start_date" class="form-label">تاريخ بداية التخفيض</label>' +
+            '<label for="add_discount_start_date" class="form-label">{{ __('dashboard.discount_start_date') }}</label>' +
             '<input name="add_discount_start_date" type="date" class="form-control discount-required" value="' +
             new Date().toISOString().split('T')[0] + '">' +
             '<span class="text-danger error-add_discount_start_date error-validation"></span>' +
             '</div>' +
             '<div class="col-3">' +
-            '<label for="add_discount_end_date" class="form-label">تاريخ نهاية التخفيض</label>' +
+            '<label for="add_discount_end_date" class="form-label">{{ __('dashboard.discount_end_date') }}</label>' +
             '<input name="add_discount_end_date" type="date" class="form-control discount-required" value="' +
             new Date().toISOString().split('T')[0] + '">' +
             '<span class="text-danger error-add_discount_end_date error-validation"></span>' +
             '</div>' +
             '<div class="form-check form-switch">' +
             '<input class="form-check-input" name="add_discount_status" type="checkbox" checked>' +
-            '<label class="form-check-label" for="flexSwitchCheckChecked">مفعل</label>' +
+            '<label class="form-check-label" for="flexSwitchCheckChecked">{{ __('dashboard.enabled') }}</label>' +
             '</div>' +
             '<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger p-2 add_remove_discount" style="width:30px;cursor:pointer">X</span>' +
             '</div>';
@@ -379,9 +379,9 @@
 
         if (!isNaN(oldPrice) && !isNaN(newPrice) && oldPrice > 0 && newPrice >= 0) {
             var discount = ((oldPrice - newPrice) / oldPrice) * 100;
-            $("#add_discount_percentage").val(discount.toFixed(2)); // عرض النسبة بصيغة 0.00%
+            $("#add_discount_percentage").val(discount.toFixed(2)); 
         } else {
-            $("#add_discount_percentage").val(""); // مسح الحقل إذا كانت القيم غير صالحة
+            $("#add_discount_percentage").val(""); 
         }
     }
     //calc_discount_amount
@@ -391,9 +391,9 @@
 
         if (!isNaN(oldPrice) && !isNaN(discount) && oldPrice > 0 && discount >= 0 && discount <= 100) {
             var newPrice = oldPrice * (1 - (discount / 100));
-            $("#add_discount_amount").val(newPrice.toFixed(2)); // عرض السعر الجديد بصيغة 0.00
+            $("#add_discount_amount").val(newPrice.toFixed(2)); 
         } else {
-            $("#add_discount_amount").val(""); // مسح الحقل إذا كانت القيم غير صالحة
+            $("#add_discount_amount").val(""); 
         }
     }
     //-------------------singl upload image---------------------------------------------
@@ -424,7 +424,7 @@
     function add_browsdialog() {
         document.getElementById('add_product_image').click();
     }
-    // معاينة الشعار
+    
     function add_previewLogo(event) {
         const add_logoPreview = document.getElementById('add_logoPreview');
         const add_file = event.target.files[0];

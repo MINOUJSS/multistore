@@ -32,28 +32,28 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 const emailElem = document.getElementById("customer-email");
-                if (emailElem) emailElem.textContent = order.email ?? "غير متوفر";
+                if (emailElem) emailElem.textContent = order.email ?? @json(__('dashboard.not_available'));
 
                 const addressElem = document.getElementById("shipping-address");
                 if (addressElem) addressElem.textContent = order.shipping_address;
 
                 const cityElem = document.getElementById("shipping-city");
-                if (cityElem) cityElem.textContent = order.city ?? "غير متوفر";
+                if (cityElem) cityElem.textContent = order.city ?? @json(__('dashboard.not_available'));
 
                 const zipcodeElem = document.getElementById("shipping-zipcode");
-                if (zipcodeElem) zipcodeElem.textContent = order.zipcode ?? "غير متوفر";
+                if (zipcodeElem) zipcodeElem.textContent = order.zipcode ?? @json(__('dashboard.not_available'));
 
                 const noteElem = document.getElementById("customer-note");
                 if (noteElem) noteElem.textContent = order.note ?? "-";
 
                 const subtotalElem = document.getElementById("subtotal-price");
-                if (subtotalElem) subtotalElem.textContent = `${order.total_price} د.ج`;
+                if (subtotalElem) subtotalElem.textContent = `${order.total_price} {{ __('dashboard.currency_dzd') }}`;
 
                 const shippingCostElem = document.getElementById("shipping-cost");
-                if (shippingCostElem) shippingCostElem.textContent = `${order.shipping_cost} د.ج`;
+                if (shippingCostElem) shippingCostElem.textContent = `${order.shipping_cost} {{ __('dashboard.currency_dzd') }}`;
 
                 const totalPriceElem = document.getElementById("total-price");
-                if (totalPriceElem) totalPriceElem.textContent = `${order.total_price} د.ج`;
+                if (totalPriceElem) totalPriceElem.textContent = `${order.total_price} {{ __('dashboard.currency_dzd') }}`;
 
                 // تحديث قائمة المنتجات داخل الطلب
                 let orderItemsTable = document.getElementById("order-items");
@@ -62,24 +62,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     if (order.items && order.items.length > 0) {
                         order.items.forEach(item => {
-                            let productName = item.product ? item.product.name : "غير متوفر";
-                            let variationColor = item.variation ? item.variation.color : "بدون لون";
-                            let variationSize = item.variation ? item.variation.size : "بدون مقاس";
-                            let variationWeight = item.variation ? item.variation.weight : "بدون وزن";
+                            let productName = item.product ? item.product.name : @json(__('dashboard.not_available'));
+                            let variationColor = item.variation ? item.variation.color : @json(__('dashboard.no_color'));
+                            let variationSize = item.variation ? item.variation.size : @json(__('dashboard.no_size'));
+                            let variationWeight = item.variation ? item.variation.weight : @json(__('dashboard.no_weight'));
                             let attributeDetails = item.attribute 
-                                ? `${item.attribute.attribute ? item.attribute.attribute.name : "بدون اسم خاصية"}: ${item.attribute.value}` 
-                                : "بدون خصائص";
+                                ? `${item.attribute.attribute ? item.attribute.attribute.name : @json(__('dashboard.no_attribute_name'))}: ${item.attribute.value}` 
+                                : @json(__('dashboard.no_attributes'));
 
                             orderItemsTable.innerHTML += `
                                 <tr>
                                     <td>
                                         ${productName} 
                                         <br>   
-                                        <small class="text-muted">اللون : <div style="border:1px solid #ccc;width:14px;height:14px;background-color:${variationColor};display:inline-block;vertical-align:middle;border-radius:3px;"></div> - المقاس : ${variationSize} - الوزن : ${variationWeight} - ${attributeDetails}</small>
+                                        <small class="text-muted">{{ __('dashboard.color') }} : <div style="border:1px solid #ccc;width:14px;height:14px;background-color:${variationColor};display:inline-block;vertical-align:middle;border-radius:3px;"></div> - {{ __('dashboard.size') }} : ${variationSize} - {{ __('dashboard.weight') }} : ${variationWeight} - ${attributeDetails}</small>
                                     </td> 
                                     <td class="text-center">${item.quantity}</td>
-                                    <td class="text-end">${item.unit_price} د.ج</td>
-                                    <td class="text-end fw-bold">${item.total_price} د.ج</td>
+                                    <td class="text-end">${item.unit_price} {{ __('dashboard.currency_dzd') }}</td>
+                                    <td class="text-end fw-bold">${item.total_price} {{ __('dashboard.currency_dzd') }}</td>
                                 </tr>
                             `;
                         });
@@ -102,21 +102,21 @@ function printInvoice() {
     const order = currentActiveOrder;
     const orderNumber = order ? order.order_number : (document.getElementById("order-number")?.textContent.replace('#', '') || '---');
     const customerName = order ? order.customer_name : (document.getElementById("customer-name")?.textContent || '---');
-    const customerPhone = order ? (order.phone_visiblity ? order.phone : 'رقم محجوب') : (document.getElementById("customer-phone")?.textContent || '---');
-    const customerEmail = order ? (order.email ?? 'غير متوفر') : (document.getElementById("customer-email")?.textContent || 'غير متوفر');
+    const customerPhone = order ? (order.phone_visiblity ? order.phone : @json(__('dashboard.hidden_number'))) : (document.getElementById("customer-phone")?.textContent || '---');
+    const customerEmail = order ? (order.email ?? @json(__('dashboard.not_available'))) : (document.getElementById("customer-email")?.textContent || @json(__('dashboard.not_available')));
     const shippingAddress = order ? order.shipping_address : (document.getElementById("shipping-address")?.textContent || '---');
     const shippingCity = (document.getElementById("shipping-city")?.textContent || (order ? order.city : '---'));
     const customerNote = order ? (order.note ?? '-') : (document.getElementById("customer-note")?.textContent || '-');
 
-    const subtotal = document.getElementById("subtotal-price")?.textContent || '0.00 د.ج';
-    const shippingCost = document.getElementById("shipping-cost")?.textContent || '0.00 د.ج';
-    const totalPrice = document.getElementById("total-price")?.textContent || '0.00 د.ج';
+    const subtotal = document.getElementById("subtotal-price")?.textContent || '0.00 ' + @json(__('dashboard.currency_dzd'));
+    const shippingCost = document.getElementById("shipping-cost")?.textContent || '0.00 ' + @json(__('dashboard.currency_dzd'));
+    const totalPrice = document.getElementById("total-price")?.textContent || '0.00 ' + @json(__('dashboard.currency_dzd'));
 
     let orderItemsRows = document.getElementById("order-items") ? document.getElementById("order-items").innerHTML : '';
 
     const printWindow = window.open('', '_blank', 'width=900,height=800');
     if (!printWindow) {
-        alert('يرجى السماح بالنوافذ المنبثقة لطباعة الفاتورة.');
+        alert(@json(__('dashboard.allow_popups_for_invoice')));
         return;
     }
 
@@ -125,7 +125,7 @@ function printInvoice() {
         <html lang="ar" dir="rtl">
         <head>
             <meta charset="UTF-8">
-            <title>فاتورة طلب متروك #${orderNumber}</title>
+            <title>{{ __('dashboard.abandoned_order_invoice_title') }} #${orderNumber}</title>
             <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
             <style>
@@ -199,10 +199,10 @@ function printInvoice() {
         <body>
             <div class="no-print text-center mb-4">
                 <button onclick="window.print()" class="btn btn-primary btn-lg fw-bold px-4 me-2 shadow-sm">
-                    <i class="fa-solid fa-print me-2"></i> طباعة الآن
+                    <i class="fa-solid fa-print me-2"></i> {{ __('dashboard.print_now') }}
                 </button>
                 <button onclick="window.close()" class="btn btn-outline-secondary btn-lg px-4">
-                    إغلاق Window
+                    {{ __('dashboard.close') }} Window
                 </button>
             </div>
 
@@ -210,12 +210,12 @@ function printInvoice() {
                 <!-- Header -->
                 <div class="invoice-header d-flex justify-content-between align-items-center">
                     <div>
-                        <h2 class="invoice-title mb-1">فاتورة طلب متروك <span style="color:#a40c72;">#${orderNumber}</span></h2>
-                        <span class="text-muted small">تاريخ الاصدار: ${new Date().toLocaleDateString('ar-DZ')}</span>
+                        <h2 class="invoice-title mb-1">{{ __('dashboard.abandoned_order_invoice_title') }} <span style="color:#a40c72;">#${orderNumber}</span></h2>
+                        <span class="text-muted small">{{ __('dashboard.issue_date') }}: ${new Date().toLocaleDateString('ar-DZ')}</span>
                     </div>
                     <div class="text-end">
                         <span class="badge-abandoned fw-bold">
-                            حالة الطلب: سلة غير مكتملة
+                            {{ __('dashboard.order_status') }}: {{ __('dashboard.order_status_abandoned') }}
                         </span>
                     </div>
                 </div>
@@ -224,37 +224,37 @@ function printInvoice() {
                 <div class="row g-3 mb-4">
                     <div class="col-6">
                         <div class="info-box h-100">
-                            <h6><i class="fa-solid fa-user me-1 text-primary"></i> معلومات العميل</h6>
-                            <p class="mb-1"><strong>الاسم:</strong> ${customerName}</p>
-                            <p class="mb-1"><strong>الهاتف:</strong> ${customerPhone}</p>
-                            <p class="mb-0"><strong>البريد الإلكتروني:</strong> ${customerEmail}</p>
+                            <h6><i class="fa-solid fa-user me-1 text-primary"></i> {{ __('dashboard.customer_info') }}</h6>
+                            <p class="mb-1"><strong>{{ __('dashboard.name') }}:</strong> ${customerName}</p>
+                            <p class="mb-1"><strong>{{ __('dashboard.phone') }}:</strong> ${customerPhone}</p>
+                            <p class="mb-0"><strong>{{ __('dashboard.email') }}:</strong> ${customerEmail}</p>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="info-box h-100">
-                            <h6><i class="fa-solid fa-location-dot me-1 text-primary"></i> معلومات الشحن</h6>
-                            <p class="mb-1"><strong>العنوان:</strong> ${shippingAddress}</p>
-                            <p class="mb-0"><strong>المدينة/الولاية:</strong> ${shippingCity}</p>
+                            <h6><i class="fa-solid fa-location-dot me-1 text-primary"></i> {{ __('dashboard.shipping_info') }}</h6>
+                            <p class="mb-1"><strong>{{ __('dashboard.address') }}:</strong> ${shippingAddress}</p>
+                            <p class="mb-0"><strong>{{ __('dashboard.city_state') }}:</strong> ${shippingCity}</p>
                         </div>
                     </div>
                     ${customerNote && customerNote !== '-' ? `
                     <div class="col-12">
                         <div class="info-box">
-                            <h6><i class="fa-solid fa-note-sticky me-1 text-primary"></i> ملاحظة الزبون</h6>
+                            <h6><i class="fa-solid fa-note-sticky me-1 text-primary"></i> {{ __('dashboard.customer_note') }}</h6>
                             <p class="mb-0 text-muted">${customerNote}</p>
                         </div>
                     </div>` : ''}
                 </div>
 
                 <!-- Products Table -->
-                <h5 class="fw-bold mb-2"><i class="fa-solid fa-cart-flatbed me-2 text-primary"></i> تفاصيل محتويات السلة</h5>
+                <h5 class="fw-bold mb-2"><i class="fa-solid fa-cart-flatbed me-2 text-primary"></i> {{ __('dashboard.cart_contents_details') }}</h5>
                 <table class="table-invoice">
                     <thead>
                         <tr>
-                            <th>المنتج والتفاصيل</th>
-                            <th class="text-center">الكمية</th>
-                            <th class="text-end">سعر الوحدة</th>
-                            <th class="text-end">الإجمالي</th>
+                            <th>{{ __('dashboard.product_and_details') }}</th>
+                            <th class="text-center">{{ __('dashboard.quantity') }}</th>
+                            <th class="text-end">{{ __('dashboard.unit_price') }}</th>
+                            <th class="text-end">{{ __('dashboard.total') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -262,15 +262,15 @@ function printInvoice() {
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="3" class="text-start">المجموع الفرعي</td>
+                            <td colspan="3" class="text-start">{{ __('dashboard.subtotal') }}</td>
                             <td class="text-end">${subtotal}</td>
                         </tr>
                         <tr>
-                            <td colspan="3" class="text-start">تكلفة الشحن</td>
+                            <td colspan="3" class="text-start">{{ __('dashboard.shipping_cost') }}</td>
                             <td class="text-end">${shippingCost}</td>
                         </tr>
                         <tr style="font-size:1.1rem; color:#0f172a;">
-                            <td colspan="3" class="text-start fw-bold">الإجمالي الكلي</td>
+                            <td colspan="3" class="text-start fw-bold">{{ __('dashboard.grand_total') }}</td>
                             <td class="text-end fw-bold" style="color:#a40c72;">${totalPrice}</td>
                         </tr>
                     </tfoot>
@@ -278,7 +278,7 @@ function printInvoice() {
 
                 <!-- Footer Note -->
                 <div class="text-center mt-5 pt-3 border-top text-muted small">
-                    <p class="mb-0 fw-semibold">شكراً لثقتكم بنا ✨</p>
+                    <p class="mb-0 fw-semibold">{{ __('dashboard.thank_you_for_business') }}</p>
                 </div>
             </div>
 

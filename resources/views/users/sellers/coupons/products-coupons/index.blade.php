@@ -36,7 +36,7 @@
 <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
 @endsection
 @section('title')
-  الصفحة ربط الكوبونات بالمنتجات
+  {{ __('dashboard.link_coupons_products_title') }}
 @endsection
 
 @section('style')

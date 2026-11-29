@@ -34,9 +34,9 @@ $(document).ready(function() {
 
                 Swal.fire({
                     icon: 'error',
-                    title: 'خطأ!',
-                    text: 'فشل في تحميل بيانات السؤال',
-                    confirmButtonText: 'حسناً'
+                    title: '{{ __('dashboard.error_exclamation') }}',
+                    text: '{{ __('dashboard.failed_load_faq_data') }}',
+                    confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                 });
             }
         });
@@ -59,14 +59,14 @@ $(document).ready(function() {
         const faqId = $(this).data('id');
         
         Swal.fire({
-            title: 'هل أنت متأكد؟',
-            text: "لن تتمكن من استعادة هذا السؤال!",
+            title: '{{ __('dashboard.confirm_delete_title') }}',
+            text: "{{ __('dashboard.cannot_revert_faq') }}",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: 'نعم، احذفه!',
-            cancelButtonText: 'إلغاء'
+            confirmButtonText: '{{ __('dashboard.confirm_delete_btn') }}',
+            cancelButtonText: '{{ __('dashboard.cancel') }}'
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -79,9 +79,9 @@ $(document).ready(function() {
                     success: function(response) {
                         Swal.fire({
                             icon: 'success',
-                            title: 'تم الحذف!',
+                            title: '{{ __('dashboard.deleted_success') }}',
                             text: response.message,
-                            confirmButtonText: 'حسناً'
+                            confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                         }).then(() => {
                             window.location.reload();
                         });
@@ -89,9 +89,9 @@ $(document).ready(function() {
                     error: function() {
                         Swal.fire({
                             icon: 'error',
-                            title: 'خطأ!',
-                            text: 'حدث خطأ أثناء الحذف',
-                            confirmButtonText: 'حسناً'
+                            title: '{{ __('dashboard.error_exclamation') }}',
+                            text: '{{ __('dashboard.error_deleting_faq') }}',
+                            confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                         });
                     }
                 });
@@ -118,9 +118,9 @@ $(document).ready(function() {
                 
                 Swal.fire({
                     icon: 'success',
-                    title: 'نجاح!',
+                    title: '{{ __('dashboard.success_exclamation') }}',
                     text: response.message,
-                    confirmButtonText: 'حسناً'
+                    confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                 }).then(() => {
                     window.location.reload();
                 });
@@ -136,9 +136,9 @@ $(document).ready(function() {
                 } else {
                     Swal.fire({
                         icon: 'error',
-                        title: 'خطأ!',
-                        text: 'حدث خطأ غير متوقع',
-                        confirmButtonText: 'حسناً'
+                        title: '{{ __('dashboard.error_exclamation') }}',
+                        text: '{{ __('dashboard.unexpected_error_occurred') }}',
+                        confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                     });
                 }
             }

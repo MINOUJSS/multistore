@@ -40,16 +40,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (isActive) {
                     badge.classList.remove("bg-secondary");
                     badge.classList.add("bg-success");
-                    badge.textContent = "مفعل";
+                    badge.textContent = "{{ __('dashboard.active') }}";
                 } else {
                     badge.classList.remove("bg-success");
                     badge.classList.add("bg-secondary");
-                    badge.textContent = "غير مفعل";
+                    badge.textContent = "{{ __('dashboard.disabled') }}";
                 }
 
                 Swal.fire({
                     icon: "success",
-                    title: "تم الحفظ!",
+                    title: "{{ __('dashboard.saved_successfully') }}",
                     text: data.message,
                     timer: 2000,
                     showConfirmButton: false
@@ -70,12 +70,12 @@ document.addEventListener("DOMContentLoaded", function () {
             } else {
                 Swal.fire({
                     icon: "error",
-                    title: "خطأ!",
-                    text: "حدث خطأ أثناء الحفظ، حاول مرة أخرى.",
+                    title: "{{ __('dashboard.error') }}!",
+                    text: "{{ __('dashboard.save_error_try_again') }}",
                     timer: 2000,
                     showConfirmButton: false
                 });
-                console.error("خطأ أثناء إرسال البيانات:", error);
+                console.error("{{ __('dashboard.error_sending_data') }}", error);
             }
         }
     });

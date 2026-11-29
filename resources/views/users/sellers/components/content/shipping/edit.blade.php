@@ -1,10 +1,10 @@
 @if (session('success'))
     <script>
         Swal.fire({
-            title: 'نجاح!',
+            title: "{{ __('dashboard.success_title') }}",
             text: "{{ session('success') }}",
             icon: 'success',
-            confirmButtonText: 'حسنًا'
+            confirmButtonText: "{{ __('dashboard.ok_btn') }}"
         });
     </script>
 @endif
@@ -18,16 +18,16 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-map-location-dot text-warning"></i>
-                    <span class="fw-semibold">{{ __('إدارة تسعير وولايات الشحن') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.manage_shipping_pricing_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    تسعير الشحن والتوصيل للولايات 🚚
+                    {{ __('dashboard.shipping_wilayas_pricing_title') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    ضبط أسعار الشحن المنزلي والمكتبي، التكاليف الإضافية وتفعيل التوصيل لكل ولاية من الولايات الـ 58
-                    بطريقة سلسة ومنظمة.
+                    {{ __('dashboard.shipping_wilayas_pricing_desc') }}
+                    {{-- shipping wilayas desc --}}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -35,7 +35,7 @@
                     <a href="{{ route('seller.shipping') }}"
                         class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-arrow-right"></i>
-                        <span>الرجوع لشركات الشحن</span>
+                        <span>{{ __('dashboard.back_to_shipping_companies') }}</span>
                     </a>
                 </div>
             </div>
@@ -59,10 +59,10 @@
                         <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold">
                             <i class="fa-solid fa-map-location-dot fs-5"></i>
                         </span>
-                        <span class="badge bg-light text-secondary rounded-pill small">الكل</span>
+                        <span class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.all') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ count($prices) }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">إجمالي ولايات الوطن</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_wilayas_count') }}</p>
                 </div>
             </div>
         </div>
@@ -75,11 +75,11 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-circle-check fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill small">مفعل</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.enabled') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">
                         {{ $prices->where('shipping_available_to_wilaya', 1)->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">ولايات مفعل بها الشحن</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.active_shipping_wilayas') }}</p>
                 </div>
             </div>
         </div>
@@ -92,11 +92,11 @@
                         <span class="avatar avatar-md rounded-3 bg-info-subtle text-info fw-bold">
                             <i class="fa-solid fa-house-chimney-user fs-5"></i>
                         </span>
-                        <span class="badge bg-info-subtle text-info rounded-pill small">للمنزل</span>
+                        <span class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.home_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">
                         {{ $prices->where('shipping_available_to_home', 1)->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">ولايات بها توصيل للمنزل</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.home_delivery_wilayas') }}</p>
                 </div>
             </div>
         </div>
@@ -109,11 +109,11 @@
                         <span class="avatar avatar-md rounded-3 bg-warning-subtle text-warning fw-bold">
                             <i class="fa-solid fa-building-user fs-5"></i>
                         </span>
-                        <span class="badge bg-warning-subtle text-warning rounded-pill small">للمكتب</span>
+                        <span class="badge bg-warning-subtle text-warning rounded-pill small">{{ __('dashboard.desk_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">
                         {{ $prices->where('shipping_available_to_stop_desck', 1)->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">ولايات بها توصيل للمكتب</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.desk_delivery_wilayas') }}</p>
                 </div>
             </div>
         </div>
@@ -128,10 +128,10 @@
                     style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     <i class="fa-solid fa-calculator fs-6"></i>
                 </span>
-                <h5 class="fw-bold mb-0 text-dark fs-6">جدول أسعار الشحن والتوصيل لولايات الوطن</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.wilayas_shipping_pricing_table') }}</h5>
             </div>
             <span class="badge bg-light text-dark border px-3 py-1.5 rounded-pill small fw-semibold">
-                <i class="fa-solid fa-truck-moving me-1 text-plum"></i> 58 ولاية
+                <i class="fa-solid fa-truck-moving me-1 text-plum"></i> 58 {{ __('dashboard.wilaya_unit') }}
             </span>
         </div>
         <div class="card-body p-0 p-md-3">
@@ -144,38 +144,38 @@
                                 <th width="50" class="ps-4 text-nowrap">#</th>
                                 <th width="60" class="text-center text-nowrap">
                                     <div class="d-flex flex-column align-items-center gap-1"
-                                        title="تحديد / إلغاء تحديد تفعيل الولاية للكل">
-                                        <span class="small opacity-75">الولايات</span>
+                                        title="{{ __('dashboard.toggle_select_all_wilayas') }}">
+                                        <span class="small opacity-75">{{ __('dashboard.wilayas') }}</span>
                                         <input class="form-check-input check-all" type="checkbox" data-column="wilaya">
                                     </div>
                                 </th>
-                                <th class="text-nowrap">الولاية</th>
+                                <th class="text-nowrap">{{ __('dashboard.wilaya_state') }}</th>
                                 <th width="60" class="text-center text-nowrap">
                                     <div class="d-flex flex-column align-items-center gap-1"
-                                        title="تحديد / إلغاء تحديد تفعيل المنزل للكل">
-                                        <span class="small opacity-75">المنزل</span>
+                                        title="{{ __('dashboard.toggle_select_all_home') }}">
+                                        <span class="small opacity-75">{{ __('dashboard.home') }}</span>
                                         <input class="form-check-input check-all" type="checkbox" data-column="home">
                                     </div>
                                 </th>
-                                <th class="text-nowrap">سعر التوصيل للمنزل</th>
+                                <th class="text-nowrap">{{ __('dashboard.home_delivery_price') }}</th>
                                 <th width="60" class="text-center text-nowrap">
                                     <div class="d-flex flex-column align-items-center gap-1"
-                                        title="تحديد / إلغاء تحديد تفعيل المكتب للكل">
-                                        <span class="small opacity-75">المكتب</span>
+                                        title="{{ __('dashboard.toggle_select_all_desk') }}">
+                                        <span class="small opacity-75">{{ __('dashboard.desk') }}</span>
                                         <input class="form-check-input check-all" type="checkbox"
                                             data-column="stop_desck">
                                     </div>
                                 </th>
-                                <th class="text-nowrap">سعر التوصيل للمكتب</th>
+                                <th class="text-nowrap">{{ __('dashboard.desk_delivery_price') }}</th>
                                 <th width="60" class="text-center text-nowrap">
                                     <div class="d-flex flex-column align-items-center gap-1"
-                                        title="تحديد / إلغاء تحديد التكلفة الإضافية للكل">
-                                        <span class="small opacity-75">إضافي</span>
+                                        title="{{ __('dashboard.toggle_select_all_extra_cost') }}">
+                                        <span class="small opacity-75">{{ __('dashboard.extra') }}</span>
                                         <input class="form-check-input check-all" type="checkbox"
                                             data-column="additional">
                                     </div>
                                 </th>
-                                <th class="pe-4 text-nowrap">تكلفة إضافية للبلديات</th>
+                                <th class="pe-4 text-nowrap">{{ __('dashboard.extra_communes_cost') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -184,23 +184,23 @@
                                     <td scope="row" data-label="#" class="ps-md-4 fw-bold text-secondary">
                                         {{ $index + 1 }}
                                     </td>
-                                    <td data-label="تفعيل الشحن للولاية" class="text-center">
+                                    <td data-label="{{ __('dashboard.enable_wilaya_shipping') }}" class="text-center">
                                         <input class="form-check-input check-wilaya" type="checkbox"
                                             name="wilaya_{{ $price->wilaya_id }}"
                                             {{ old("wilaya_{$price->wilaya_id}", $price->shipping_available_to_wilaya) ? 'checked' : '' }}>
                                     </td>
-                                    <td data-label="الولاية">
+                                    <td data-label="{{ __('dashboard.wilaya_state') }}">
                                         <span class="fw-bold text-dark fs-6 d-inline-flex align-items-center gap-1.5">
                                             <i class="fa-solid fa-location-dot text-plum"></i>
                                             {{ get_wilaya_data($price->wilaya_id)->ar_name }}
                                         </span>
                                     </td>
-                                    <td data-label="تفعيل التوصيل للمنزل" class="text-center">
+                                    <td data-label="{{ __('dashboard.enable_home_delivery') }}" class="text-center">
                                         <input class="form-check-input check-home" type="checkbox"
                                             name="to_home_wilaya_{{ $price->wilaya_id }}"
                                             {{ old("to_home_wilaya_{$price->wilaya_id}", $price->shipping_available_to_home) ? 'checked' : '' }}>
                                     </td>
-                                    <td data-label="سعر التوصيل للمنزل">
+                                    <td data-label="{{ __('dashboard.home_delivery_price') }}">
                                         <div class="input-group input-group-sm max-w-160">
                                             <input
                                                 class="form-control text-center fw-semibold rounded-start-3 shadow-none"
@@ -209,15 +209,15 @@
                                                 value="{{ old("to_home_w_{$price->wilaya_id}", $price->to_home_price) }}"
                                                 min="0" placeholder="0.00">
                                             <span
-                                                class="input-group-text bg-light text-muted small rounded-end-3">د.ج</span>
+                                                class="input-group-text bg-light text-muted small rounded-end-3">{{ __('dashboard.dzd_currency') }}</span>
                                         </div>
                                     </td>
-                                    <td data-label="تفعيل التوصيل للمكتب" class="text-center">
+                                    <td data-label="{{ __('dashboard.enable_desk_delivery') }}" class="text-center">
                                         <input class="form-check-input check-stop_desck" type="checkbox"
                                             name="to_stop_desck_wilaya_{{ $price->wilaya_id }}"
                                             {{ old("to_stop_desck_wilaya_{$price->wilaya_id}", $price->shipping_available_to_stop_desck) ? 'checked' : '' }}>
                                     </td>
-                                    <td data-label="سعر التوصيل للمكتب">
+                                    <td data-label="{{ __('dashboard.desk_delivery_price') }}">
                                         <div class="input-group input-group-sm max-w-160">
                                             <input
                                                 class="form-control text-center fw-semibold rounded-start-3 shadow-none"
@@ -226,15 +226,15 @@
                                                 value="{{ old("to_desck_w_{$price->wilaya_id}", $price->stop_desck_price) }}"
                                                 min="0" placeholder="0.00">
                                             <span
-                                                class="input-group-text bg-light text-muted small rounded-end-3">د.ج</span>
+                                                class="input-group-text bg-light text-muted small rounded-end-3">{{ __('dashboard.dzd_currency') }}</span>
                                         </div>
                                     </td>
-                                    <td data-label="تفعيل تكلفة إضافية للبلديات" class="text-center">
+                                    <td data-label="{{ __('dashboard.enable_extra_communes_cost') }}" class="text-center">
                                         <input class="form-check-input check-additional" type="checkbox"
                                             name="additional_wilaya_{{ $price->wilaya_id }}"
                                             {{ old("additional_wilaya_{$price->wilaya_id}", $price->additional_price_status) ? 'checked' : '' }}>
                                     </td>
-                                    <td data-label="مبلغ التكلفة الإضافية للبلديات" class="pe-md-4">
+                                    <td data-label="{{ __('dashboard.extra_communes_cost_amount') }}" class="pe-md-4">
                                         <div class="input-group input-group-sm max-w-160">
                                             <input
                                                 class="form-control text-center fw-semibold rounded-start-3 shadow-none"
@@ -243,7 +243,7 @@
                                                 value="{{ old("additional_w_{$price->wilaya_id}", $price->additional_price) }}"
                                                 min="0" placeholder="0.00">
                                             <span
-                                                class="input-group-text bg-light text-muted small rounded-end-3">د.ج</span>
+                                                class="input-group-text bg-light text-muted small rounded-end-3">{{ __('dashboard.dzd_currency') }}</span>
                                         </div>
                                     </td>
                                 </tr>
@@ -257,7 +257,7 @@
                     <button type="submit"
                         class="btn btn-seller-primary rounded-3 px-4 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        <span>حفظ تعديلات التسعير</span>
+                        <span>{{ __('dashboard.save_pricing_changes') }}</span>
                     </button>
                 </div>
             </form>
@@ -352,7 +352,7 @@
             padding-bottom: 0.5rem !important;
         }
 
-        .shipping-edit-table-responsive table.shipping-edit-table tbody td[data-label="الولاية"] {
+        .shipping-edit-table-responsive table.shipping-edit-table tbody td[data-label="الولاية"], .shipping-edit-table-responsive table.shipping-edit-table tbody td[data-label="{{ __('dashboard.wilaya_state') }}"] {
             grid-column: 1 / -1;
             border-bottom: 1px solid #e2e8f0 !important;
             padding-bottom: 0.5rem !important;

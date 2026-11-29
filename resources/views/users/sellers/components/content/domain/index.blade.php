@@ -6,26 +6,26 @@
             <div class="col-lg-8 mb-3 mb-lg-0">
                 <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-globe text-warning"></i>
-                    <span class="fw-semibold">إعدادات النطاق والهوية الرقمية</span>
+                    <span class="fw-semibold">{{ __('dashboard.domain_settings_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إدارة النطاقات والدومين المخصص 🌐
+                    {{ __('dashboard.manage_domain_title') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    اربط متجرك بنطاقك التجاري الخاص (مثل <code>yourbrand.com</code>) لتعزيز ثقة عملائك، مع شهادة أمان SSL مجانية وتلقائية وحماية سحابية عبر Cloudflare.
+                    {!! __('dashboard.manage_domain_desc') !!}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                     <span class="badge bg-white bg-opacity-15 text-white px-3.5 py-2.5 rounded-3 border border-white border-opacity-20 d-inline-flex align-items-center gap-2 fs-6 fw-semibold">
                         <i class="fa-solid fa-shield-halved text-success"></i>
-                        <span>حماية وSSL مجانية</span>
+                        <span>{{ __('dashboard.free_ssl_protection') }}</span>
                     </span>
                     <span class="badge bg-white bg-opacity-15 text-white px-3.5 py-2.5 rounded-3 border border-white border-opacity-20 d-inline-flex align-items-center gap-2 fs-6 fw-semibold">
                         <i class="fa-solid fa-server text-warning"></i>
-                        <span>{{ $customDomains->count() }} نطاقات مضافة</span>
+                        <span>{{ __('dashboard.added_domains_count', ['count' => $customDomains->count()]) }}</span>
                     </span>
                 </div>
             </div>
@@ -69,7 +69,7 @@
         <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm rounded-4 mb-4 p-3.5" role="alert">
             <div class="d-flex align-items-center gap-2 mb-2">
                 <i class="fa-solid fa-circle-exclamation text-danger fs-5"></i>
-                <h6 class="mb-0 fw-bold">يرجى تصحيح الأخطاء التالية:</h6>
+                <h6 class="mb-0 fw-bold">{{ __('dashboard.please_correct_errors') }}</h6>
             </div>
             <ul class="mb-0 ps-3">
                 @foreach($errors->all() as $error)
@@ -90,15 +90,15 @@
                         <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold">
                             <i class="fa-solid fa-store fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25 rounded-pill small">الأساسي</span>
+                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25 rounded-pill small">{{ __('dashboard.primary_badge') }}</span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">دومين المنصة الافتراضي</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.default_platform_domain') }}</h6>
                     <div class="d-flex align-items-center justify-content-between">
                         <span class="fw-bold text-dark font-monospace text-truncate fs-6" dir="ltr" style="max-width: 180px;" title="{{ $primaryDomain->domain ?? '-' }}">
-                            {{ $primaryDomain->domain ?? 'غير محدد' }}
+                            {{ $primaryDomain->domain ?? __('dashboard.unspecified') }}
                         </span>
                         @if($primaryDomain)
-                            <a href="https://{{ $primaryDomain->domain }}" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-1" title="زيارة المتجر">
+                            <a href="https://{{ $primaryDomain->domain }}" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-1" title="{{ __('dashboard.visit_store') }}">
                                 <i class="fa-solid fa-arrow-up-right-from-square small"></i>
                             </a>
                         @endif
@@ -116,10 +116,10 @@
                             <i class="fa-solid fa-globe fs-5"></i>
                         </span>
                         <span class="badge bg-primary-subtle text-primary border border-primary border-opacity-25 rounded-pill small">
-                            {{ $customDomains->where('status', 'active')->count() }} نشط
+                            {{ $customDomains->where('status', 'active')->count() }} {{ __('dashboard.active') }}
                         </span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">الدومينات المخصصة</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.custom_domains') }}</h6>
                     <h3 class="fw-bold mb-0 text-dark">{{ $customDomains->count() }}</h3>
                 </div>
             </div>
@@ -133,12 +133,12 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-shield-halved fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25 rounded-pill small">تلقائي</span>
+                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25 rounded-pill small">{{ __('dashboard.automatic') }}</span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">شهادة الأمان السحابية</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.cloud_security_certificate') }}</h6>
                     <div class="d-flex align-items-center gap-1.5 text-success fw-bold fs-6">
                         <i class="fa-solid fa-lock"></i>
-                        <span>Cloudflare SSL (نشطة)</span>
+                        <span>{{ __('dashboard.cloudflare_ssl_active') }}</span>
                     </div>
                 </div>
             </div>
@@ -154,8 +154,8 @@
                         <i class="fa-solid fa-link fs-6"></i>
                     </span>
                     <div>
-                        <h5 class="fw-bold mb-0 text-dark">ربط النطاق</h5>
-                        <small class="text-muted">اختر طريقة الربط المناسبة ثم أدخل اسم النطاق الخاص بك</small>
+                        <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.connect_domain_heading') }}</h5>
+                        <small class="text-muted">{{ __('dashboard.connect_domain_subheading') }}</small>
                     </div>
                 </div>
 
@@ -169,7 +169,7 @@
                                 type="button"
                                 role="tab"
                                 aria-selected="true">
-                            <i class="fa-solid fa-server me-1"></i> أسماء الخوادم (Nameservers)
+                            <i class="fa-solid fa-server me-1"></i> {{ __('dashboard.nameservers_method') }}
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
@@ -180,7 +180,7 @@
                                 type="button"
                                 role="tab"
                                 aria-selected="false">
-                            <i class="fa-solid fa-code-compare me-1"></i> سجل CNAME
+                            <i class="fa-solid fa-code-compare me-1"></i> {{ __('dashboard.cname_method') }}
                         </button>
                     </li>
                 </ul>
@@ -195,7 +195,7 @@
                 <div class="row g-3 mb-4">
                     <div class="col-12 col-md-7 col-lg-8">
                         <label for="domain_input" class="form-label fw-bold small text-secondary">
-                            إسم النطاق <span class="text-danger">*</span>
+                            {{ __('dashboard.domain_name') }} <span class="text-danger">*</span>
                         </label>
                         <div class="input-group input-group-lg border rounded-3 overflow-hidden domain-input-group">
                             <span class="input-group-text bg-white border-0 text-muted px-3">
@@ -212,13 +212,13 @@
                         </div>
                         <small class="form-text text-muted mt-1.5 d-block">
                             <i class="fa-solid fa-circle-info text-primary me-1"></i>
-                            أدخل النطاق دون بادئة <code>https://</code> أو مسارات إضافية.
+                            {!! __('dashboard.domain_input_hint') !!}
                         </small>
                     </div>
 
                     <div class="col-12 col-md-5 col-lg-4">
                         <label class="form-label fw-bold small text-secondary">
-                            المتجر
+                            {{ __('dashboard.store_label') }}
                         </label>
                         <div class="input-group input-group-lg border rounded-3 bg-light overflow-hidden">
                             <span class="input-group-text bg-light border-0 text-muted px-3">
@@ -240,13 +240,13 @@
                         <div class="border rounded-4 p-3.5 p-md-4 bg-light-subtle">
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                                 <h6 class="fw-bold mb-0 text-dark">
-                                    قم بإضافة سجلات أسماء الخوادم التالية إلى أسماء نطاقك:
+                                    {{ __('dashboard.add_ns_records_hint') }}
                                 </h6>
                                 <button type="button"
                                         class="btn btn-sm btn-outline-primary rounded-3 px-3 py-1.5 fw-semibold"
                                         onclick="copyAllNameservers()">
                                     <i class="fa-regular fa-copy me-1" id="copy_all_icon"></i>
-                                    <span>نسخ جميع الخوادم</span>
+                                    <span>{{ __('dashboard.copy_all_servers') }}</span>
                                 </button>
                             </div>
 
@@ -260,7 +260,7 @@
                                     <button type="button"
                                             class="btn btn-sm btn-link text-decoration-none text-muted p-1 hover-primary"
                                             onclick="copyText('{{ $ns1 ?? 'ns1.dzora.net' }}', this)"
-                                            title="نسخ NS 1">
+                                            title="{{ __('dashboard.copy_ns_1') }}">
                                         <i class="fa-regular fa-copy"></i>
                                     </button>
                                 </div>
@@ -273,7 +273,7 @@
                                     <button type="button"
                                             class="btn btn-sm btn-link text-decoration-none text-muted p-1 hover-primary"
                                             onclick="copyText('{{ $ns2 ?? 'ns2.dzora.net' }}', this)"
-                                            title="نسخ NS 2">
+                                            title="{{ __('dashboard.copy_ns_2') }}">
                                         <i class="fa-regular fa-copy"></i>
                                     </button>
                                 </div>
@@ -281,7 +281,7 @@
 
                             <div class="mt-3 text-muted small">
                                 <i class="fa-solid fa-circle-info text-primary me-1"></i>
-                                ادخل إلى لوحة تحكم مزود النطاق الخاص بك (Namecheap, GoDaddy, Dynadot...)، اختر <strong>Custom DNS</strong> ثم الصق الخوادم أعلاه.
+                                {!! __('dashboard.ns_instruction') !!}
                             </div>
                         </div>
                     </div>
@@ -290,33 +290,33 @@
                     <div class="tab-pane fade" id="method-cname" role="tabpanel" aria-labelledby="method-cname-tab">
                         <div class="border rounded-4 p-3.5 p-md-4 bg-light-subtle">
                             <h6 class="fw-bold mb-3 text-dark">
-                                قم بإضافة سجل CNAME في لوحة إدارة الـ DNS لنطاقك:
+                                {{ __('dashboard.add_cname_hint') }}
                             </h6>
 
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle text-center bg-white mb-2" id="cnameTable">
                                     <thead class="table-light">
                                         <tr>
-                                            <th>النوع (Type)</th>
-                                            <th>المضيف / الاسم (Name)</th>
-                                            <th>الهدف / القيمة (Target / Value)</th>
-                                            <th>حالة البروكسي (Proxy)</th>
+                                            <th>{{ __('dashboard.type_header') }}</th>
+                                            <th>{{ __('dashboard.name_host_header') }}</th>
+                                            <th>{{ __('dashboard.target_value_header') }}</th>
+                                            <th>{{ __('dashboard.proxy_status_header') }}</th>
                                             <th>TTL</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td data-label="النوع"><span class="badge bg-primary px-3 py-1.5 font-monospace">CNAME</span></td>
-                                            <td data-label="المضيف"><code class="fw-bold fs-6">@</code> <span class="text-muted small">(أو <code>www</code>)</span></td>
-                                            <td data-label="الهدف">
+                                            <td data-label="{{ __('dashboard.type') }}"><span class="badge bg-primary px-3 py-1.5 font-monospace">CNAME</span></td>
+                                            <td data-label="{{ __('dashboard.host_label') }}"><code class="fw-bold fs-6">@</code> <span class="text-muted small">{!! __('dashboard.or_www') !!}</span></td>
+                                            <td data-label="{{ __('dashboard.target_label') }}">
                                                 <div class="d-inline-flex align-items-center gap-2 bg-light px-3 py-1.5 rounded-3 border">
                                                     <code id="cname_target" class="fw-bold text-dark font-monospace text-break" dir="ltr">{{ $fallbackOrigin }}</code>
-                                                    <button type="button" class="btn btn-sm btn-link text-primary p-0" onclick="copyText('{{ $fallbackOrigin }}', this)" title="نسخ">
+                                                    <button type="button" class="btn btn-sm btn-link text-primary p-0" onclick="copyText('{{ $fallbackOrigin }}', this)" title="{{ __('dashboard.copy') }}">
                                                         <i class="fa-regular fa-copy"></i>
                                                     </button>
                                                 </div>
                                             </td>
-                                            <td data-label="البروكسي"><span class="badge bg-secondary px-2 py-1 small">DNS Only (رمادي)</span></td>
+                                            <td data-label="{{ __('dashboard.proxy_label') }}"><span class="badge bg-secondary px-2 py-1 small">{{ __('dashboard.dns_only_gray') }}</span></td>
                                             <td data-label="TTL"><span class="text-muted font-monospace">Auto</span></td>
                                         </tr>
                                     </tbody>
@@ -325,7 +325,7 @@
 
                             <div class="mt-2 text-muted small">
                                 <i class="fa-solid fa-lightbulb text-warning me-1"></i>
-                                هذه الطريقة مفيدة إذا كان لديك بريد إلكتروني نشط (MX Records) على نطاقك وتريد الإبقاء عليه دون تغيير أسماء الخوادم بالكامل.
+                                {{ __('dashboard.cname_mx_info') }}
                             </div>
                         </div>
                     </div>
@@ -335,7 +335,7 @@
                 <div class="d-grid">
                     <button type="submit" class="btn btn-primary btn-lg rounded-3 fw-bold py-3 shadow-sm d-flex align-items-center justify-content-center gap-2 hover-lift" style="background-color: #0d6efd; border-color: #0d6efd;">
                         <i class="fa-solid fa-circle-plus"></i>
-                        <span>تأكيد وإضافة النطاق</span>
+                        <span>{{ __('dashboard.confirm_and_add_domain') }}</span>
                     </button>
                 </div>
             </form>
@@ -353,8 +353,8 @@
                             <i class="fa-solid fa-store fs-6"></i>
                         </span>
                         <div>
-                            <h5 class="fw-bold mb-0 text-dark">الدومين الافتراضي لمتجرك</h5>
-                            <small class="text-muted">الرابط الممنوح لمتجرك تلقائياً على منصة dzora</small>
+                            <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.default_domain_card_title') }}</h5>
+                            <small class="text-muted">{{ __('dashboard.default_domain_card_desc') }}</small>
                         </div>
                     </div>
                 </div>
@@ -366,12 +366,12 @@
                                 <div>
                                     <div class="fw-bold font-monospace text-dark text-break" dir="ltr">{{ $primaryDomain->domain }}</div>
                                     <span class="badge bg-success-subtle text-success border border-success border-opacity-25 rounded-pill small mt-1">
-                                        نشط ويعمل دائماً
+                                        {{ __('dashboard.active_and_always_working') }}
                                     </span>
                                 </div>
                             </div>
                             <a href="https://{{ $primaryDomain->domain }}" target="_blank" class="btn btn-outline-secondary btn-sm rounded-3 px-3 py-1.5">
-                                <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> زيارة المتجر
+                                <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> {{ __('dashboard.visit_store') }}
                             </a>
                         </div>
                     @endif
@@ -388,18 +388,18 @@
                             <i class="fa-solid fa-clock-rotate-left fs-6"></i>
                         </span>
                         <div>
-                            <h5 class="fw-bold mb-0 text-dark">مدة انتشار الـ DNS والتفعيل</h5>
-                            <small class="text-muted">معلومات حول تفعيل النطاقات الجديدة</small>
+                            <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.dns_propagation_title') }}</h5>
+                            <small class="text-muted">{{ __('dashboard.dns_propagation_desc') }}</small>
                         </div>
                     </div>
                 </div>
                 <div class="card-body px-4 pb-4">
                     <p class="text-muted small mb-2 lh-base">
-                        قد يستغرق انتشار أسماء الخوادم (DNS Propagation) عالمياً ما بين <strong>15 دقيقة إلى 24 ساعة</strong> كحد أقصى حسب مزود النطاق الخاص بك.
+                        {!! __('dashboard.dns_propagation_info') !!}
                     </p>
                     <div class="d-flex align-items-center gap-2 text-success small fw-semibold">
                         <i class="fa-solid fa-shield-check fs-6"></i>
-                        <span>يتم إصدار شهادة SSL السحابية وتفعيلها تلقائياً بمجرد اكتمال التوجيه.</span>
+                        <span>{{ __('dashboard.ssl_auto_issued_info') }}</span>
                     </div>
                 </div>
             </div>
@@ -415,12 +415,12 @@
                         <i class="fa-solid fa-list-check fs-6"></i>
                     </span>
                     <div>
-                        <h5 class="fw-bold mb-0 text-dark">النطاقات المربوطة بالمتجر</h5>
-                        <small class="text-muted">قائمة النطاقات الخاصة وحالة الربط وشهادة الأمان SSL</small>
+                        <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.linked_domains_card_title') }}</h5>
+                        <small class="text-muted">{{ __('dashboard.linked_domains_card_desc') }}</small>
                     </div>
                 </div>
                 <span class="badge bg-light text-dark border px-3 py-2 rounded-pill font-monospace">
-                    {{ $customDomains->count() }} نطاق مخصص
+                    {{ $customDomains->count() }} {{ __('dashboard.custom_domain_unit') }}
                 </span>
             </div>
         </div>
@@ -430,35 +430,35 @@
                     <table class="table table-hover align-middle mb-0" id="connectedDomainsTable">
                         <thead class="table-light">
                             <tr>
-                                <th>النطاق (Domain)</th>
-                                <th class="text-center">حالة النطاق</th>
-                                <th class="text-center">شهادة SSL</th>
-                                <th class="text-center">تاريخ الإضافة</th>
-                                <th class="text-end">الإجراءات</th>
+                                <th>{{ __('dashboard.domain_col') }}</th>
+                                <th class="text-center">{{ __('dashboard.domain_status_col') }}</th>
+                                <th class="text-center">{{ __('dashboard.ssl_cert_col') }}</th>
+                                <th class="text-center">{{ __('dashboard.added_date_col') }}</th>
+                                <th class="text-end">{{ __('dashboard.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($customDomains as $customDomain)
                                 <tr>
-                                    <td data-label="النطاق">
+                                    <td data-label="{{ __('dashboard.domain_name') }}">
                                         <div class="d-flex align-items-center gap-2">
                                             <i class="fa-solid fa-globe text-primary"></i>
                                             <span class="fw-bold font-monospace fs-6 text-break" dir="ltr">{{ $customDomain->domain }}</span>
                                             @if($customDomain->status === 'active')
-                                                <a href="https://{{ $customDomain->domain }}" target="_blank" class="text-muted small ms-1" title="فتح المتجر">
+                                                <a href="https://{{ $customDomain->domain }}" target="_blank" class="text-muted small ms-1" title="{{ __('dashboard.open_store') }}">
                                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                                 </a>
                                             @endif
                                         </div>
                                     </td>
-                                    <td data-label="حالة النطاق" class="text-center">
+                                    <td data-label="{{ __('dashboard.domain_status_col') }}" class="text-center">
                                         @if($customDomain->status === 'active')
                                             <span class="badge bg-success-subtle text-success border border-success border-opacity-25 px-3 py-1.5 rounded-pill">
-                                                <i class="fa-solid fa-circle-check me-1"></i> نشط ويعمل
+                                                <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.active_and_running') }}
                                             </span>
                                         @elseif($customDomain->status === 'pending')
                                             <span class="badge bg-warning-subtle text-warning border border-warning border-opacity-25 px-3 py-1.5 rounded-pill">
-                                                <i class="fa-solid fa-clock-rotate-left me-1"></i> قيد التحقق (Pending)
+                                                <i class="fa-solid fa-clock-rotate-left me-1"></i> {{ __('dashboard.pending_verification') }}
                                             </span>
                                         @else
                                             <span class="badge bg-danger-subtle text-danger border border-danger border-opacity-25 px-3 py-1.5 rounded-pill">
@@ -466,41 +466,41 @@
                                             </span>
                                         @endif
                                     </td>
-                                    <td data-label="شهادة SSL" class="text-center">
+                                    <td data-label="{{ __('dashboard.ssl_cert_col') }}" class="text-center">
                                         @if($customDomain->ssl_status === 'active')
                                             <span class="badge bg-success text-white px-2.5 py-1 rounded-pill">
-                                                <i class="fa-solid fa-lock me-1"></i> مفعلة وآمنة
+                                                <i class="fa-solid fa-lock me-1"></i> {{ __('dashboard.active_and_secure') }}
                                             </span>
                                         @elseif($customDomain->ssl_status === 'pending_validation')
                                             <span class="badge bg-warning text-dark px-2.5 py-1 rounded-pill">
-                                                <i class="fa-solid fa-lock-open me-1"></i> جاري التحقق
+                                                <i class="fa-solid fa-lock-open me-1"></i> {{ __('dashboard.verifying') }}
                                             </span>
                                         @else
                                             <span class="badge bg-secondary text-white px-2.5 py-1 rounded-pill">
-                                                <i class="fa-solid fa-lock-open me-1"></i> {{ $customDomain->ssl_status ?? 'قيد المعالجة' }}
+                                                <i class="fa-solid fa-lock-open me-1"></i> {{ $customDomain->ssl_status ?? __('dashboard.pending_processing') }}
                                             </span>
                                         @endif
                                     </td>
-                                    <td data-label="تاريخ الإضافة" class="text-center text-muted small">
+                                    <td data-label="{{ __('dashboard.added_date_col') }}" class="text-center text-muted small">
                                         {{ $customDomain->created_at ? $customDomain->created_at->format('Y-m-d H:i') : '-' }}
                                     </td>
-                                    <td data-label="الإجراءات" class="text-end">
+                                    <td data-label="{{ __('dashboard.actions') }}" class="text-end">
                                         <div class="d-inline-flex gap-2">
                                             <!-- Check Status Button -->
                                             <a href="{{ route('seller.domain.check', $customDomain->id) }}"
                                                class="btn btn-sm btn-outline-primary rounded-3 px-2.5 py-1"
-                                               title="تحديث والتحقق من حالة الدومين">
-                                                <i class="fa-solid fa-arrows-rotate me-1"></i> فحص الحالة
+                                               title="{{ __('dashboard.check_domain_status_tooltip') }}">
+                                                <i class="fa-solid fa-arrows-rotate me-1"></i> {{ __('dashboard.check_status') }}
                                             </a>
 
                                             <!-- Delete Button -->
                                             <form action="{{ route('seller.domain.destroy', $customDomain->id) }}"
                                                   method="POST"
-                                                  onsubmit="return confirm('هل أنت متأكد من رغبتك في حذف هذا الدومين المخصص؟');"
+                                                  onsubmit="return confirm('{{ __('dashboard.confirm_delete_custom_domain') }}');"
                                                   class="d-inline">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-3 px-2.5 py-1" title="حذف الدومين">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-3 px-2.5 py-1" title="{{ __('dashboard.delete_domain_tooltip') }}">
                                                     <i class="fa-regular fa-trash-can"></i>
                                                 </button>
                                             </form>
@@ -516,8 +516,8 @@
                     <div class="avatar avatar-xl rounded-circle bg-light text-muted mx-auto mb-3 d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
                         <i class="fa-solid fa-globe fs-2 text-secondary opacity-50"></i>
                     </div>
-                    <h6 class="fw-bold text-dark mb-1">لم تقم بإضافة دومين مخصص بعد</h6>
-                    <p class="text-muted small mb-0">أدخل اسم النطاق الخاص بك في النموذج أعلاه لربطه مباشرة بمتجرك.</p>
+                    <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.no_custom_domains_yet') }}</h6>
+                    <p class="text-muted small mb-0">{{ __('dashboard.add_domain_in_form_hint') }}</p>
                 </div>
             @endif
         </div>

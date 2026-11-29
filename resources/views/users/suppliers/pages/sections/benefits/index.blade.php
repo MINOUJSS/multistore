@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  قسم السلايدر
+  {{ __('dashboard.benefits_section_title') }}
 @endsection
 
 @section('style')

@@ -1,14 +1,14 @@
 <script>
     function unlock_phone_number(order_id) {
         Swal.fire({
-            title: "هل أنت متأكد؟",
-            text: "هل تريد فتح رقم الهاتف لهذا الطلب؟",
+            title: @json(__("dashboard.confirm_dialog_title")),
+            text: @json(__("dashboard.unlock_phone_confirm")),
             icon: "warning",
             showCancelButton: true,
             confirmButtonColor: "#3085d6",
             cancelButtonColor: "#d33",
-            confirmButtonText: "نعم، افتح الرقم",
-            cancelButtonText: "إلغاء"
+            confirmButtonText: @json(__("dashboard.yes_unlock_phone")),
+            cancelButtonText: @json(__("dashboard.cancel"))
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -21,21 +21,21 @@
                         console.log(response);
                         if (response.status == 'error') {
                             Swal.fire({
-                                title: "خطأ!",
+                                title: @json(__("dashboard.error")),
                                 text: response.message,
                                 icon: "error",
                                 footer: response.message ===
-                                    'رصيدك غير كاف لفتح هذا الرقم،عليك بتعبئت رصيدك أولاً.' ?
-                                    '<a href="/supplier-panel/wallet">شحن الرصيد</a>' :
+                                    ('رصيدك غير كاف لفتح هذا الرقم،عليك بتعبئت رصيدك أولاً.' || response.message === @json(__('dashboard.insufficient_balance_unlock_phone'))) ?
+                                    '<a href="/supplier-panel/wallet">{{ __('dashboard.recharge_balance') }}</a>' :
                                     undefined,
-                                confirmButtonText: "حسنًا"
+                                confirmButtonText: @json(__("dashboard.ok"))
                             });
                         } else {
                             Swal.fire({
-                                title: "تم بنجاح!",
-                                text: "تم فتح رقم الهاتف بنجاح.",
+                                title: @json(__("dashboard.updated_success")),
+                                text: @json(__("dashboard.phone_unlocked_success")),
                                 icon: "success",
-                                confirmButtonText: "حسنًا"
+                                confirmButtonText: @json(__("dashboard.ok"))
                             }).then(() => {
                                 location.reload(); // إعادة تحميل الصفحة بعد النجاح
                             });
@@ -43,10 +43,10 @@
                     },
                     error: function(xhr) {
                         Swal.fire({
-                            title: "خطأ!",
-                            text: "حدث خطأ أثناء فتح رقم الهاتف: " + xhr.responseText,
+                            title: @json(__("dashboard.error")),
+                            text: @json(__("dashboard.error")) + ": " + xhr.responseText,
                             icon: "error",
-                            confirmButtonText: "حسنًا"
+                            confirmButtonText: @json(__("dashboard.ok"))
                         });
                     }
                 });

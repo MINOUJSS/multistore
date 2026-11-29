@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-credit-card text-warning"></i>
-                    <span class="fw-semibold">{{ __('تأكيد الاشتراك والدفع النهائي للتوريد') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.confirm_and_pay_subscription') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    تأكيد ودفع قيمة الاشتراك للتوريد 💳
+                    {{ __('dashboard.confirm_and_pay_subscription') }} 💳
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    راجع تفاصيل خطة التوريد المحددة ومعادلة التكلفة الصافية، ثم اختر طريقة الدفع المناسبة لإكمال عملية الترقية بنجاح.
+                    {{ __('dashboard.wholesale_plans_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('supplier.subscription') }}"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>الرجوع للخطط</span>
+                    <span>{{ __('dashboard.back_to_plans') }}</span>
                 </a>
             </div>
         </div>
@@ -45,7 +45,7 @@
                             style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                             <i class="fa-solid fa-file-invoice-dollar fs-6"></i>
                         </span>
-                        <h5 class="fw-bold mb-0 text-dark fs-6">تفاصيل طلب ترقية باقة التوريد</h5>
+                        <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.selected_plan_info') }}</h5>
                     </div>
                 </div>
 
@@ -54,24 +54,24 @@
                         $planData = get_supplier_plan_data($order->plan_id);
                     @endphp
 
-                    <!-- معلومات الخطة المختارة -->
+                    <!-- {{ __('dashboard.selected_plan_info') }} -->
                     <div class="p-4 rounded-4 bg-light-subtle border mb-4">
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
                             <div>
                                 <span class="badge bg-navy-subtle text-navy fw-bold px-3 py-1.5 rounded-pill mb-2">
-                                    الخطة المختارة
+                                    {{ __('dashboard.selected_plan') }}
                                 </span>
-                                <h3 class="fw-bold text-dark mb-1">الخطة: {{ $planData->name }}</h3>
+                                <h3 class="fw-bold text-dark mb-1">{{ __('dashboard.plan') }}: {{ $planData->name }}</h3>
                                 <p class="text-muted small mb-0">{{ $planData->description }}</p>
                             </div>
                             <div class="text-lg-end">
                                 <span class="fs-3 fw-bold text-success">{{ $plan_price }}</span>
-                                <span class="fw-bold text-success fs-6">د.ج</span>
-                                <div class="text-muted small">/ {{ $subscriptionDuration }} يوم</div>
+                                <span class="fw-bold text-success fs-6">{{ __('dashboard.currency_dzd') }}</span>
+                                <div class="text-muted small">/ {{ $subscriptionDuration }} {{ __('dashboard.days') }}</div>
                             </div>
                         </div>
 
-                        <h6 class="fw-bold text-secondary small border-top pt-3 mb-2">المميزات المضمنة:</h6>
+                        <h6 class="fw-bold text-secondary small border-top pt-3 mb-2">{{ __('dashboard.plan_features') }}:</h6>
                         <ul class="list-unstyled mb-0 d-grid gap-2" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
                             @foreach ($planData->authorizations as $item)
                                 <li class="d-flex align-items-center gap-2 small">
@@ -87,7 +87,7 @@
                         </ul>
                     </div>
 
-                    <!-- ملخص الاشتراك والعملية الحسابية -->
+                    <!-- {{ __('dashboard.subscription_summary_and_calculation') }} -->
                     @php
                         $rest_days = $old_subscription->duration - appDiffInDays(now(), $old_subscription->subscription_start_date);
                         $subscription_rest = get_rest_off_current_supplier_plan(
@@ -101,49 +101,49 @@
 
                     @if ($old_subscription->plan_id == 1 && in_array($order->plan_id, [2, 3]))
                         <div class="p-3.5 rounded-3 bg-navy-subtle border border-navy-subtle mb-4">
-                            <h6 class="fw-bold text-navy mb-3"><i class="fa-solid fa-calculator me-1"></i> ملخص الاشتراك الجديد:</h6>
+                            <h6 class="fw-bold text-navy mb-3"><i class="fa-solid fa-calculator me-1"></i> {{ __('dashboard.new_subscription_summary') }}:</h6>
                             <div class="row g-2">
                                 <div class="col-6">
                                     <div class="p-2.5 bg-white rounded-3 border">
-                                        <span class="text-muted small d-block mb-1">المدة المتبقية بالخطة السابقة</span>
-                                        <span class="fw-bold text-dark">مدى الحياة</span>
+                                        <span class="text-muted small d-block mb-1">{{ __('dashboard.previous_plan_remaining_duration') }}</span>
+                                        <span class="fw-bold text-dark">{{ __('dashboard.lifetime') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-6">
                                     <div class="p-2.5 bg-white rounded-3 border">
-                                        <span class="text-muted small d-block mb-1">المبلغ الصافي المطلوب للدفع</span>
-                                        <span class="fw-bold text-navy fs-5">{{ $total }} د.ج</span>
+                                        <span class="text-muted small d-block mb-1">{{ __('dashboard.net_amount_due_to_pay') }}</span>
+                                        <span class="fw-bold text-navy fs-5">{{ $total }} {{ __('dashboard.currency_dzd') }}</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     @elseif ($old_subscription->plan_id == 2 && $order->plan_id == 3)
                         <div class="p-3.5 rounded-3 bg-navy-subtle border border-navy-subtle mb-4">
-                            <h6 class="fw-bold text-navy mb-3"><i class="fa-solid fa-calculator me-1"></i> ملخص تصفية الرصيد والاشتراك:</h6>
+                            <h6 class="fw-bold text-navy mb-3"><i class="fa-solid fa-calculator me-1"></i> {{ __("dashboard.subscription_summary_and_calculation") }}:</h6>
                             <div class="row g-2">
                                 <div class="col-md-4">
                                     <div class="p-2.5 bg-white rounded-3 border">
-                                        <span class="text-muted small d-block mb-1">المدة المتبقية</span>
-                                        <span class="fw-bold text-dark">{{ $rest_days }} يوم</span>
+                                        <span class="text-muted small d-block mb-1">{{ __('dashboard.remaining_duration') }}</span>
+                                        <span class="fw-bold text-dark">{{ $rest_days }} {{ __('dashboard.days') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="p-2.5 bg-white rounded-3 border">
-                                        <span class="text-muted small d-block mb-1">القيمة المتبقية المحتسبة</span>
-                                        <span class="fw-bold text-success">{{ $subscription_rest }} د.ج</span>
+                                        <span class="text-muted small d-block mb-1">{{ __('dashboard.calculated_remaining_value') }}</span>
+                                        <span class="fw-bold text-success">{{ $subscription_rest }} {{ __('dashboard.currency_dzd') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="p-2.5 bg-white rounded-3 border">
-                                        <span class="text-muted small d-block mb-1">المبلغ المطلوب للدفع</span>
-                                        <span class="fw-bold text-navy fs-5">{{ $total < 0 ? 0 : $total }} د.ج</span>
+                                        <span class="text-muted small d-block mb-1">{{ __('dashboard.amount_due_to_pay') }}</span>
+                                        <span class="fw-bold text-navy fs-5">{{ $total < 0 ? 0 : $total }} {{ __('dashboard.currency_dzd') }}</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     @endif
 
-                    <!-- نموذج الدفع -->
+                    <!-- {{ __('dashboard.payment_form_and_proof') }} -->
                     <form action="{{ route('supplier.subscription.paymethod.redirect') }}" method="POST">
                         @csrf
                         <input type="hidden" name="order_id" value="{{ $order->id }}">
@@ -157,21 +157,21 @@
                                     <div class="d-flex align-items-center gap-2">
                                         <i class="fa-solid fa-circle-check fs-5 flex-shrink-0"></i>
                                         <span class="fw-semibold">
-                                            بالضغط على زر تأكيد الطلب يتم الإنتقال إلى الخطة <b>{{ $planData->name }}</b> و شحن الرصيد بـ: <b>{{ abs(get_plan_price_from_id_and_duration($order->plan_id, $order->duration) - $old_subscription->price) }} د.ج</b>
+                                            {{ __('dashboard.click_confirm_to_switch_plan') }} <b>{{ $planData->name }}</b> {{ __('dashboard.and_credit_balance_with') }}: <b>{{ abs(get_plan_price_from_id_and_duration($order->plan_id, $order->duration) - $old_subscription->price) }} {{ __("dashboard.currency_dzd") }}</b>
                                         </span>
                                     </div>
                                 </div>
                                 <input type="hidden" name="paymentMethod" value="system">
                             @else
-                                <label for="paymentMethod" class="form-label fw-bold text-dark small">اختر طريقة الدفع المناسبة <span class="text-danger">*</span></label>
+                                <label for="paymentMethod" class="form-label fw-bold text-dark small">{{ __('dashboard.choose_preferred_payment_method') }} <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i class="fa-solid fa-wallet"></i></span>
                                     <select class="form-select rounded-end-3 shadow-none border-start-0 py-2.5" id="paymentMethod" name="paymentMethod" required>
-                                        <option value="">-- اختر طريقة الدفع --</option>
-                                        <option value="Chargily">💳 Chargily (البطاقة الذهبية / CIB)</option>
-                                        <option value="baridimob">📱 بريدي موب BaridiMob</option>
-                                        <option value="ccp">🏦 الحساب البريدي CCP</option>
-                                        <option value="wallet">👛 المحفظة الإلكترونية Wallet</option>
+                                        <option value="">-- {{ __('dashboard.choose_preferred_payment_method') }} --</option>
+                                        <option value="Chargily">💳 Chargily (EDAHABIA / CIB)</option>
+                                        <option value="baridimob">📱 {{ __('dashboard.baridi_mob') }} BaridiMob</option>
+                                        <option value="ccp">🏦 {{ __('dashboard.algerie_poste_ccp') }}</option>
+                                        <option value="wallet">👛 {{ __('dashboard.wallet') }}</option>
                                     </select>
                                 </div>
                             @endif
@@ -180,14 +180,14 @@
                         <button type="submit"
                             class="btn btn-supplier-primary w-100 rounded-3 py-3 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 fs-6">
                             <i class="fa-solid fa-shield-halved"></i>
-                            <span>تأكيد الطلب والمتابعة للدفع</span>
+                            <span>{{ __('dashboard.confirm_and_proceed_to_payment') }}</span>
                         </button>
                     </form>
 
-                    <!-- ملاحظة التفعيل -->
+                    <!-- {{ __('dashboard.activation_note') }} -->
                     <div class="text-center mt-4">
                         <span class="badge bg-light text-muted fw-normal px-3 py-2 rounded-pill border">
-                            <i class="fa-solid fa-lock text-success me-1"></i> سيتم تفعيل الخطة مباشرة بعد تأكيد عملية الدفع.
+                            <i class="fa-solid fa-lock text-success me-1"></i> {{ __('dashboard.plan_activated_after_payment_confirmed') }}
                         </span>
                     </div>
                 </div>

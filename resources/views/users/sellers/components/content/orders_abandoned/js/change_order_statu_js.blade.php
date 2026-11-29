@@ -45,19 +45,19 @@
 
                     Swal.fire({
                         icon: "success",
-                        title: "تم التحديث!",
-                        text: "تم تحديث حالة الطلب بنجاح.",
+                        title: @json(__("dashboard.updated_success")),
+                        text: @json(__("dashboard.order_status_updated")),
                         timer: 2000,
                         showConfirmButton: false
                     });
                 }
             },
             error: function (xhr) {
-                console.log("حدث خطأ:", xhr.responseText);
+                console.log("An error occurred:", xhr.responseText);
                 Swal.fire({
                     icon: "error",
-                    title: "خطأ!",
-                    text: "لم يتم تحديث الحالة، حاول مرة أخرى.",
+                    title: @json(__("dashboard.error")),
+                    text: @json(__("dashboard.error_updating_status")),
                     timer: 2000,
                     showConfirmButton: false
                 });

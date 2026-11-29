@@ -24,8 +24,8 @@
 
     <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
         <div>
-            💼 <strong>محادثة حول إثبات دفع مرفوض #{{ $proof->id ?? '—' }}</strong><br>
-            <small>رقم الطلبية: {{ $proof->order_number ?? '—' }}</small>
+            💼 <strong>{{ __('dashboard.chat_about_refused_proof') }} #{{ $proof->id ?? '-' }}</strong><br>
+            <small>{{ __('dashboard.order_number_colon') }} {{ $proof->order_number ?? '-' }}</small>
         </div>
         <button id="closeChatBtn" class="btn btn-sm btn-light text-primary border-0">✖</button>
     </div>
@@ -36,7 +36,7 @@
     <div class="card-footer bg-white">
         <form id="supplierChatForm" enctype="multipart/form-data" method="POST"> {{-- Changed form ID --}}
             <div class="input-group">
-                <input type="text" name="message" class="form-control" placeholder="✍️ اكتب رسالة..." required>
+                <input type="text" name="message" class="form-control" placeholder="✍️ {{ __('dashboard.type_your_message_dots') }}" required>
                 <label class="btn btn-outline-secondary mb-0">📎
                     <input type="file" name="attachments[]" multiple hidden>
                 </label>

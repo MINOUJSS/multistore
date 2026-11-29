@@ -67,27 +67,27 @@ $(document).ready(function () {
                     // تنبيه نجاح
                     Swal.fire({
                         icon: "success",
-                        title: "تم التحديث!",
-                        text: "تم تحديث حالة التأكيد بنجاح.",
+                        title: @json(__("dashboard.updated_success")),
+                        text: @json(__("dashboard.confirmation_status_updated")),
                         timer: 2000,
                         showConfirmButton: false
                     });
                 } else {
                     Swal.fire({
                         icon: "error",
-                        title: "فشل العملية!",
-                        text: response.message || "تعذر تحديث حالة التأكيد.",
+                        title: @json(__("dashboard.error")),
+                        text: response.message || @json(__("dashboard.error_updating_status")),
                         timer: 2000,
                         showConfirmButton: false
                     });
                 }
             },
             error: function (xhr) {
-                console.log("خطأ:", xhr.responseText);
+                console.log("Error:", xhr.responseText);
                 Swal.fire({
                     icon: "error",
-                    title: "خطأ!",
-                    text: "حدث خطأ أثناء تحديث حالة التأكيد.",
+                    title: @json(__("dashboard.error")),
+                    text: @json(__("dashboard.error_updating_status")),
                     timer: 2000,
                     showConfirmButton: false
                 });

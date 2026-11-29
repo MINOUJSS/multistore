@@ -36,7 +36,7 @@
 @endsection
 
 @section('title')
-    شحن الرصيد
+    {{ __('dashboard.charge_balance_title') }}
 @endsection
 
 @section('sidbar')

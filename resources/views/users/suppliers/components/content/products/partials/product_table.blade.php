@@ -22,5 +22,5 @@
 </tr>
 @endforeach    
 @else
-<tr><td colspan="11" class="text-center">لم يتم العثور على أي منتج</td></tr> 
+<tr><td colspan="11" class="text-center">{{ __('dashboard.no_products_found') }}</td></tr> 
 @endif

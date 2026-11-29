@@ -36,7 +36,7 @@
 
 
 @section('title')
-    الدفع عن طريق البطاقة الذهبية أو CIB
+    {{ __('dashboard.pay_via_baridimob_title') }}
 @endsection
 
 @section('sidbar')

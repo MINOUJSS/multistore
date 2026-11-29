@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  الصفحة التطبيقات
+  {{ __('dashboard.apps_and_integrations') }}
 @endsection
 
 @section('navbar')

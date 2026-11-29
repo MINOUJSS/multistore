@@ -8,8 +8,8 @@
             <i class="fa-solid fa-triangle-exclamation fs-6"></i>
         </span>
         <div class="small">
-            <strong class="d-block mb-0.5">بيانات الحساب غير متوفرة حالياً</strong>
-            <span>يرجى التواصل مع إدارة المنصة لتزويدك ببيانات التحويل المعتمدة.</span>
+            <strong class="d-block mb-0.5">{{ __('dashboard.account_data_not_available') }}</strong>
+            <span>{{ __('dashboard.contact_admin_for_details') }}</span>
         </div>
     </div>
 @else
@@ -39,13 +39,13 @@
             <div class="d-flex align-items-center gap-2">
                 <i class="{{ $iconClass }} fs-6"></i>
                 <span class="fw-bold fs-7">{{ $acc->type_label }}</span>
-                @if($acc->bank_name && $acc->bank_name !== 'بريد الجزائر')
+                @if($acc->bank_name && $acc->bank_name !== 'بريد الجزائر' && $acc->bank_name !== __('dashboard.algerie_poste_ccp'))
                     <span class="badge bg-white bg-opacity-25 rounded-pill px-2 py-0.5 small">{{ $acc->bank_name }}</span>
                 @endif
             </div>
             @if($acc->is_default)
                 <span class="badge bg-white text-dark rounded-pill px-2.5 py-0.5 small fw-bold">
-                    <i class="fa-solid fa-star text-warning me-1"></i> الحساب الرسمي
+                    <i class="fa-solid fa-star text-warning me-1"></i> {{ __('dashboard.official_account_card') }}
                 </span>
             @endif
         </div>
@@ -55,7 +55,7 @@
             <!-- Account Holder Name -->
             <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom">
                 <span class="text-muted small">
-                    <i class="fa-solid fa-user text-plum me-1"></i> اسم صاحب الحساب:
+                    <i class="fa-solid fa-user text-plum me-1"></i> {{ __('dashboard.account_holder_name_colon') }}
                 </span>
                 <span class="fw-bold text-dark fs-7">{{ $acc->account_name }}</span>
             </div>
@@ -64,7 +64,7 @@
             @if($isCcp && $acc->account_number)
                 <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom">
                     <span class="text-muted small">
-                        <i class="fa-solid fa-hashtag text-plum me-1"></i> رقم الحساب البريدي (CCP):
+                        <i class="fa-solid fa-hashtag text-plum me-1"></i> {{ __('dashboard.account_number_label') }}:
                     </span>
                     <div class="d-flex align-items-center gap-2" dir="ltr" style="direction: ltr !important; unicode-bidi: isolate;">
                         <span class="fw-bold text-dark font-monospace fs-6 px-2 py-0.5 bg-light rounded-2 border">
@@ -77,7 +77,7 @@
                         @endif
                         <button type="button" class="btn btn-sm btn-outline-secondary rounded-2 px-2 py-1 copy-btn"
                             data-copy-target="{{ $acc->account_number }}{{ $acc->ccp_key ? ' ' . $acc->ccp_key : '' }}"
-                            title="نسخ رقم الحساب">
+                            title="{{ __('dashboard.copy_account_number') }}">
                             <i class="fa-regular fa-copy"></i>
                         </button>
                     </div>
@@ -89,13 +89,13 @@
                 <div class="p-2.5 rounded-3 bg-light border mb-2">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <span class="text-muted small fw-bold">
-                            <i class="fa-solid fa-fingerprint text-success me-1"></i> رقم الـ RIP (للتحويل المالي السريع):
+                            <i class="fa-solid fa-fingerprint text-success me-1"></i> {{ __('dashboard.copy_rip') }}:
                         </span>
                         <button type="button" class="btn btn-sm btn-success rounded-2 px-2 py-1 copy-btn d-inline-flex align-items-center gap-1 shadow-none"
                             data-copy-target="{{ $acc->rip }}"
-                            title="نسخ رقم RIP">
+                            title="{{ __('dashboard.copy_rip') }}">
                             <i class="fa-regular fa-copy fs-7"></i>
-                            <span class="fs-8 fw-bold">نسخ الـ RIP</span>
+                            <span class="fs-8 fw-bold">{{ __('dashboard.copy_rip') }}</span>
                         </button>
                     </div>
                     <div class="font-monospace fw-bold text-dark text-center fs-6 py-1.5 bg-white rounded-2 border border-success-subtle letter-spacing-1 user-select-all"
@@ -109,7 +109,7 @@
             @if($isBank)
                 @if($acc->account_number && !$acc->rip)
                     <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom">
-                        <span class="text-muted small">رقم الحساب البنكي:</span>
+                        <span class="text-muted small">{{ __('dashboard.bank_account_number_colon') }}</span>
                         <div class="d-flex align-items-center gap-2" dir="ltr" style="direction: ltr !important; unicode-bidi: isolate;">
                             <span class="fw-bold text-dark font-monospace px-2 py-0.5 bg-light rounded border">{{ $acc->account_number }}</span>
                             <button type="button" class="btn btn-sm btn-outline-secondary rounded-2 px-2 py-1 copy-btn" data-copy-target="{{ $acc->account_number }}">
@@ -120,13 +120,13 @@
                 @endif
                 @if($acc->iban)
                     <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom">
-                        <span class="text-muted small">رقم IBAN:</span>
+                        <span class="text-muted small">{{ __('dashboard.iban_number') }}:</span>
                         <span class="fw-bold font-monospace small text-dark" dir="ltr" style="direction: ltr !important; unicode-bidi: isolate;">{{ $acc->iban }}</span>
                     </div>
                 @endif
                 @if($acc->swift_code)
                     <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom">
-                        <span class="text-muted small">رمز SWIFT/BIC:</span>
+                        <span class="text-muted small">{{ __('dashboard.swift_bic_code') }}:</span>
                         <span class="fw-bold font-monospace small text-dark" dir="ltr" style="direction: ltr !important; unicode-bidi: isolate;">{{ $acc->swift_code }}</span>
                     </div>
                 @endif
@@ -158,7 +158,7 @@
                 const originalHtml = btn.innerHTML;
                 btn.classList.remove('btn-outline-secondary', 'btn-success');
                 btn.classList.add('btn-dark');
-                btn.innerHTML = '<i class="fa-solid fa-check text-success"></i> <span class="fs-8 fw-bold">تم النسخ!</span>';
+                btn.innerHTML = '<i class="fa-solid fa-check text-success"></i> <span class="fs-8 fw-bold">{{ __('dashboard.copied_exclamation') }}</span>';
 
                 setTimeout(function() {
                     btn.classList.remove('btn-dark');
@@ -178,7 +178,7 @@
                 document.body.removeChild(textarea);
 
                 const originalHtml = btn.innerHTML;
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span class="fs-8">تم!</span>';
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span class="fs-8">{{ __('dashboard.copied_exclamation') }}</span>';
                 setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
             });
         });

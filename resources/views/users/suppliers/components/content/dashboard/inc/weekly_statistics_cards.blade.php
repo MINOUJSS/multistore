@@ -6,9 +6,9 @@
                     <span class="stat-icon-wrapper bg-indigo-subtle text-indigo">
                         <i class="fa-solid fa-cart-arrow-down fa-lg"></i>
                     </span>
-                    <span class="badge bg-indigo-subtle text-indigo px-2.5 py-1 rounded-pill fw-semibold small">الأسبوع</span>
+                    <span class="badge bg-indigo-subtle text-indigo px-2.5 py-1 rounded-pill fw-semibold small">{{ __("dashboard.this_week") }}</span>
                 </div>
-                <h6 class="text-muted fw-semibold small mb-1">طلبات هذا الأسبوع</h6>
+                <h6 class="text-muted fw-semibold small mb-1">{{ __("dashboard.week_orders") }}</h6>
                 <h3 class="fw-bold mb-2 text-dark">{{ $supplier->ordersThisWeek->count() }}</h3>
                 <div class="d-flex align-items-center gap-1 small">
                     @if ($isWeekAllIncrease)
@@ -16,7 +16,7 @@
                     @else
                         <span class="badge bg-rose-subtle text-rose border-0 rounded-pill"><i class="fa-solid fa-arrow-down me-1"></i>{{ $percentageAllWeekChange }}%</span>
                     @endif
-                    <span class="text-muted small ms-1">عن الأسبوع الماضي</span>
+                    <span class="text-muted small ms-1">{{ __("dashboard.vs_last_week") }}</span>
                 </div>
             </div>
         </div>
@@ -28,9 +28,9 @@
                     <span class="stat-icon-wrapper bg-emerald-subtle text-emerald">
                         <i class="fa-solid fa-cart-plus fa-lg"></i>
                     </span>
-                    <span class="badge bg-emerald-subtle text-emerald px-2.5 py-1 rounded-pill fw-semibold small">الأسبوع</span>
+                    <span class="badge bg-emerald-subtle text-emerald px-2.5 py-1 rounded-pill fw-semibold small">{{ __("dashboard.this_week") }}</span>
                 </div>
-                <h6 class="text-muted fw-semibold small mb-1">المؤكدة هذا الأسبوع</h6>
+                <h6 class="text-muted fw-semibold small mb-1">{{ __("dashboard.confirmed_week") }}</h6>
                 <h3 class="fw-bold mb-2 text-dark">{{ $supplier->ordersConfirmedThisWeek->count() }}</h3>
                 <div class="d-flex align-items-center gap-1 small">
                     @if ($isWeekDeliveredIncrease)
@@ -38,7 +38,7 @@
                     @else
                         <span class="badge bg-rose-subtle text-rose border-0 rounded-pill"><i class="fa-solid fa-arrow-down me-1"></i>{{ $percentageDeliveredWeekChange }}%</span>
                     @endif
-                    <span class="text-muted small ms-1">عن الأسبوع الماضي</span>
+                    <span class="text-muted small ms-1">{{ __("dashboard.vs_last_week") }}</span>
                 </div>
             </div>
         </div>
@@ -50,9 +50,9 @@
                     <span class="stat-icon-wrapper bg-rose-subtle text-rose">
                         <i class="fa-solid fa-cart-shopping fa-lg"></i>
                     </span>
-                    <span class="badge bg-rose-subtle text-rose px-2.5 py-1 rounded-pill fw-semibold small">الأسبوع</span>
+                    <span class="badge bg-rose-subtle text-rose px-2.5 py-1 rounded-pill fw-semibold small">{{ __("dashboard.this_week") }}</span>
                 </div>
-                <h6 class="text-muted fw-semibold small mb-1">الملغاة هذا الأسبوع</h6>
+                <h6 class="text-muted fw-semibold small mb-1">{{ __("dashboard.cancelled_week") }}</h6>
                 <h3 class="fw-bold mb-2 text-dark">{{ $supplier->ordersCanceledThisWeek->count() }}</h3>
                 <div class="d-flex align-items-center gap-1 small">
                     @if ($isWeekCanceledIncrease)
@@ -60,7 +60,7 @@
                     @else
                         <span class="badge bg-emerald-subtle text-emerald border-0 rounded-pill"><i class="fa-solid fa-arrow-down me-1"></i>{{ $PercentageCanceledWeekChange }}%</span>
                     @endif
-                    <span class="text-muted small ms-1">عن الأسبوع الماضي</span>
+                    <span class="text-muted small ms-1">{{ __("dashboard.vs_last_week") }}</span>
                 </div>
             </div>
         </div>
@@ -72,9 +72,9 @@
                     <span class="stat-icon-wrapper bg-indigo-subtle text-indigo">
                         <i class="fa-solid fa-dolly fa-lg"></i>
                     </span>
-                    <span class="badge bg-indigo-subtle text-indigo px-2.5 py-1 rounded-pill fw-semibold small">الأسبوع</span>
+                    <span class="badge bg-indigo-subtle text-indigo px-2.5 py-1 rounded-pill fw-semibold small">{{ __("dashboard.this_week") }}</span>
                 </div>
-                <h6 class="text-muted fw-semibold small mb-1">المكتملة هذا الأسبوع</h6>
+                <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.completed_this_week') }}</h6>
                 <h3 class="fw-bold mb-2 text-dark">{{ $supplier->ordersdeliveredThisWeek->count() }}</h3>
                 <div class="d-flex align-items-center gap-1 small">
                     @if ($isWeekConfirmedIncrease)
@@ -82,7 +82,7 @@
                     @else
                         <span class="badge bg-rose-subtle text-rose border-0 rounded-pill"><i class="fa-solid fa-arrow-down me-1"></i>{{ $percentageConfirmedWeekChange }}%</span>
                     @endif
-                    <span class="text-muted small ms-1">عن الأسبوع الماضي</span>
+                    <span class="text-muted small ms-1">{{ __("dashboard.vs_last_week") }}</span>
                 </div>
             </div>
         </div>

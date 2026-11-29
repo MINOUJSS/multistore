@@ -58,7 +58,7 @@ $(document).ready(function() {
                 editBenefitModal.hide();
                 Swal.fire({
                     icon: 'success',
-                    title: 'نجاح!',
+                    title: "{{ __('dashboard.success_title') }}",
                     text: response.message || 'Benefit updated successfully',
                     confirmButtonText: 'OK'
                 }).then(() => {

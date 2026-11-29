@@ -60,4 +60,5 @@ return [
     'reset_password_title' => 'Set New Password',
     'reset_password_heading' => 'Set a New Password',
     'reset_password_button' => 'Reset Password',
+    'join_merchants_count' => 'Join +19,181 merchants',
 ];

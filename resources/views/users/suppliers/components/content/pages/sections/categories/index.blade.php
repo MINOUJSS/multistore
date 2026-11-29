@@ -186,15 +186,15 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-shapes text-warning"></i>
-                    <span class="fw-semibold">{{ __('تخصيص تصنيفات متجر التوريد بالجملة') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.customize_wholesale_categories') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    📁 إدارة تصنيفات وأقسام متجر التوريد 🏷️
+                    📁 {{ __('dashboard.wholesale_categories_page_title') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6 text-start">
-                    تنظيم وتصنيف المنتجات في أقسام عامة وتخصيص طريقة عرضها بصور مميزة وترتيب مخصص لتسهيل تصفح المتجر للتجار والمشترين بالجملة وزيادة المبيعات.
+                    {{ __('dashboard.wholesale_categories_page_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -202,7 +202,7 @@
                     <a href="{{ route('supplier.dashboard') }}"
                         class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-arrow-right"></i>
-                        <span>لوحة التحكم</span>
+                        <span>{{ __('dashboard.dashboard') }}</span>
                     </a>
                 </div>
             </div>
@@ -239,19 +239,19 @@
                         </div>
                         <div class="flex-grow-1">
                             <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                                <h5 class="fw-bold text-dark mb-0">عرض شريط الأقسام على متجر التوريد</h5>
+                                <h5 class="fw-bold text-dark mb-0">{{ __('dashboard.show_categories_bar_wholesale') }}</h5>
                                 @if ($categories_status->value == 'true')
                                     <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill small fw-bold">
-                                        <i class="fa-solid fa-circle-check me-1"></i> مفعل على واجهة المتجر
+                                        <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.enabled_on_storefront') }}
                                     </span>
                                 @else
                                     <span class="badge bg-secondary-subtle text-muted border border-secondary-subtle px-2.5 py-1 rounded-pill small fw-bold">
-                                        <i class="fa-solid fa-circle-xmark me-1"></i> معطل حالياً
+                                        <i class="fa-solid fa-circle-xmark me-1"></i> {{ __('dashboard.currently_disabled') }}
                                     </span>
                                 @endif
                             </div>
                             <p class="text-muted small mb-0 lh-base">
-                                يمكنك التحكم في ظهور شريط التصنيفات للتجار في الصفحة الرئيسية لمتجر التوريد لتسهيل استعراض البضائع.
+                                {{ __('dashboard.show_categories_bar_wholesale_desc') }}
                             </p>
                         </div>
                     </div>
@@ -266,11 +266,11 @@
                                     style="width: 2.75rem; height: 1.4rem;"
                                     @if ($categories_status->value == 'true') checked @endif>
                                 <label class="form-check-label fw-bold text-dark small cursor-pointer" for="categories_status">
-                                    {{ $categories_status->value == 'true' ? 'تفعيل العرض' : 'تعطيل العرض' }}
+                                    {{ $categories_status->value == 'true' ? __('dashboard.enable_display') : __('dashboard.disable_display') }}
                                 </label>
                             </div>
                             <button type="submit" class="btn btn-supplier-primary btn-sm rounded-3 px-3.5 py-1.5 fw-bold shadow-sm">
-                                <i class="fa-solid fa-check me-1"></i> حفظ الإعداد
+                                <i class="fa-solid fa-check me-1"></i> {{ __('dashboard.save_setting') }}
                             </button>
                         </form>
                     </div>
@@ -284,14 +284,14 @@
         <div class="card-header bg-white py-3.5 px-4 border-bottom border-light-subtle d-flex align-items-center justify-content-between flex-wrap gap-2 card-header-actions">
             <div class="d-flex align-items-center gap-2.5">
                 <i class="fa-solid fa-store text-navy fs-5"></i>
-                <h5 class="fw-bold mb-0 text-dark">أقسام متجر التوريد (Store Categories)</h5>
+                <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.wholesale_categories_badge') }}</h5>
                 <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1 small fw-bold">
-                    {{ count($storeCategories) }} قسم
+                    {{ count($storeCategories) }} {{ __('dashboard.category_unit') }}
                 </span>
             </div>
             <button id="addStoreCategoryBtn" class="btn btn-supplier-primary px-3.5 py-2 rounded-3 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
                 <i class="fas fa-plus"></i>
-                <span>إضافة قسم للمتجر</span>
+                <span>{{ __('dashboard.add_wholesale_category') }}</span>
             </button>
         </div>
 
@@ -301,10 +301,10 @@
                     <thead class="table-light text-muted small">
                         <tr>
                             <th class="ps-4" style="width: 60px;">#</th>
-                            <th style="width: 90px;" class="text-center">الصورة</th>
-                            <th>القسم العام المرتبط</th>
-                            <th style="width: 110px;" class="text-center">ترتيب العرض</th>
-                            <th style="width: 120px;" class="text-center pe-4">الإجراءات</th>
+                            <th style="width: 90px;" class="text-center">{{ __('dashboard.image') }}</th>
+                            <th>{{ __('dashboard.linked_global_category') }}</th>
+                            <th style="width: 110px;" class="text-center">{{ __('dashboard.display_order') }}</th>
+                            <th style="width: 120px;" class="text-center pe-4">{{ __('dashboard.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -313,7 +313,7 @@
                                 <td class="ps-4 text-muted fw-bold small" data-label="#">
                                     {{ $index + 1 }}
                                 </td>
-                                <td class="text-center" data-label="الصورة">
+                                <td class="text-center" data-label="{{ __('dashboard.image') }}">
                                     @if ($storeCategory->image)
                                         <div class="category-thumb-box shadow-sm mx-auto">
                                             <img src="{{ asset($storeCategory->image) }}" alt="{{ $storeCategory->category->name ?? 'Category' }}">
@@ -324,24 +324,24 @@
                                         </div>
                                     @endif
                                 </td>
-                                <td data-label="القسم العام المرتبط">
+                                <td data-label="{{ __('dashboard.linked_global_category') }}">
                                     <span class="fw-bold text-dark fs-7 d-block">
-                                        {{ $storeCategory->category->name ?? 'قسم غير متوفر' }}
+                                        {{ $storeCategory->category->name ?? __('dashboard.category_not_available') }}
                                     </span>
                                 </td>
-                                <td class="text-center" data-label="ترتيب العرض">
+                                <td class="text-center" data-label="{{ __('dashboard.display_order') }}">
                                     <span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-pill font-monospace fw-bold">
                                         {{ $storeCategory->order }}
                                     </span>
                                 </td>
-                                <td class="text-center pe-4" data-label="الإجراءات">
+                                <td class="text-center pe-4" data-label="{{ __('dashboard.actions') }}">
                                     <div class="d-inline-flex align-items-center gap-1.5">
                                         <button class="btn btn-circle btn-primary edit-store-category text-white shadow-sm"
-                                            data-id="{{ $storeCategory->id }}" title="تعديل قسم المتجر">
+                                            data-id="{{ $storeCategory->id }}" title="{{ __('dashboard.edit_store_category') }}">
                                             <i class="fas fa-edit"></i>
                                         </button>
                                         <button class="btn btn-circle btn-danger delete-store-category text-white shadow-sm"
-                                            data-id="{{ $storeCategory->id }}" title="حذف قسم المتجر">
+                                            data-id="{{ $storeCategory->id }}" title="{{ __('dashboard.delete_store_category') }}">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </div>
@@ -355,8 +355,8 @@
                                             style="width: 70px; height: 70px;">
                                             <i class="fa-solid fa-store-slash text-muted fs-2"></i>
                                         </div>
-                                        <h6 class="fw-bold text-dark mb-1">لم يتم تخصيص أقسام لمتجر التوريد بعد</h6>
-                                        <p class="text-muted small mb-3">اختر قسماً عاماً وحدد صورته وترتيبه ليظهر في متجر التوريد.</p>
+                                        <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.no_wholesale_categories_customized') }}</h6>
+                                        <p class="text-muted small mb-3">{{ __('dashboard.no_wholesale_categories_desc') }}</p>
                                     </div>
                                 </td>
                             </tr>
@@ -372,14 +372,14 @@
         <div class="card-header bg-white py-3.5 px-4 border-bottom border-light-subtle d-flex align-items-center justify-content-between flex-wrap gap-2 card-header-actions">
             <div class="d-flex align-items-center gap-2.5">
                 <i class="fa-solid fa-sitemap text-navy fs-5"></i>
-                <h5 class="fw-bold mb-0 text-dark">الأقسام العامة للمنتجات</h5>
+                <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.global_product_categories') }}</h5>
                 <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1 small fw-bold">
-                    {{ count($globalCategories) }} قسم
+                    {{ count($globalCategories) }} {{ __('dashboard.category_unit') }}
                 </span>
             </div>
             <button id="addGlobalCategoryBtn" class="btn btn-outline-primary px-3.5 py-2 rounded-3 fw-bold shadow-none d-inline-flex align-items-center gap-2">
                 <i class="fas fa-plus"></i>
-                <span>إضافة قسم عام</span>
+                <span>{{ __('dashboard.add_global_category') }}</span>
             </button>
         </div>
 
@@ -389,10 +389,10 @@
                     <thead class="table-light text-muted small">
                         <tr>
                             <th class="ps-4" style="width: 60px;">#</th>
-                            <th>الاسم</th>
-                            <th>الوصف</th>
-                            <th style="width: 140px;">القسم الأب</th>
-                            <th style="width: 120px;" class="text-center pe-4">الإجراءات</th>
+                            <th>{{ __('dashboard.name') }}</th>
+                            <th>{{ __('dashboard.description') }}</th>
+                            <th style="width: 140px;">{{ __('dashboard.parent_category') }}</th>
+                            <th style="width: 120px;" class="text-center pe-4">{{ __('dashboard.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -401,35 +401,35 @@
                                 <td class="ps-4 text-muted fw-bold small" data-label="#">
                                     {{ $index + 1 }}
                                 </td>
-                                <td data-label="الاسم">
+                                <td data-label="{{ __('dashboard.name') }}">
                                     <span class="fw-bold text-dark fs-7 d-block">
                                         {{ $category->name }}
                                     </span>
                                 </td>
-                                <td data-label="الوصف">
+                                <td data-label="{{ __('dashboard.description') }}">
                                     <span class="text-muted small text-wrap d-block" style="max-width: 420px; line-height: 1.4;">
                                         {{ Str::limit($category->description, 60) ?? '—' }}
                                     </span>
                                 </td>
-                                <td data-label="القسم الأب">
+                                <td data-label="{{ __('dashboard.parent_category') }}">
                                     @if ($category->parent)
                                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2.5 py-1 rounded-pill small fw-semibold">
                                             <i class="fa-solid fa-folder me-1"></i> {{ $category->parent->name }}
                                         </span>
                                     @else
                                         <span class="badge bg-secondary-subtle text-muted px-2.5 py-1 rounded-pill small fw-semibold">
-                                            قسم رئيسي
+                                            {{ __('dashboard.main_category') }}
                                         </span>
                                     @endif
                                 </td>
-                                <td class="text-center pe-4" data-label="الإجراءات">
+                                <td class="text-center pe-4" data-label="{{ __('dashboard.actions') }}">
                                     <div class="d-inline-flex align-items-center gap-1.5">
                                         <button class="btn btn-circle btn-primary edit-global-category text-white shadow-sm"
-                                            data-id="{{ $category->slug }}" title="تعديل القسم العام">
+                                            data-id="{{ $category->slug }}" title="{{ __('dashboard.edit_global_category') }}">
                                             <i class="fas fa-edit"></i>
                                         </button>
                                         <button class="btn btn-circle btn-danger delete-global-category text-white shadow-sm"
-                                            data-id="{{ $category->slug }}" title="حذف القسم العام">
+                                            data-id="{{ $category->slug }}" title="{{ __('dashboard.delete_global_category') }}">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </div>
@@ -443,8 +443,8 @@
                                             style="width: 70px; height: 70px;">
                                             <i class="fa-solid fa-folder-open text-muted fs-2"></i>
                                         </div>
-                                        <h6 class="fw-bold text-dark mb-1">لا توجد أقسام عامة مسجلة</h6>
-                                        <p class="text-muted small mb-3">أضف أقساماً عامة لتصنيف منتجات متجر التوريد وتنظيمها.</p>
+                                        <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.no_global_categories_registered') }}</h6>
+                                        <p class="text-muted small mb-3">{{ __('dashboard.no_global_categories_wholesale_desc') }}</p>
                                     </div>
                                 </td>
                             </tr>
@@ -466,10 +466,10 @@
 @if (session('success'))
     <script>
         Swal.fire({
-            title: 'نجاح!',
+            title: '{{ __('dashboard.success_exclamation') }}',
             text: "{{ session('success') }}",
             icon: 'success',
-            confirmButtonText: 'حسنًا'
+            confirmButtonText: '{{ __('dashboard.ok_btn') }}'
         });
     </script>
 @endif

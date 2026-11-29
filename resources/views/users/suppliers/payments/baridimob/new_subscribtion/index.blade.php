@@ -36,7 +36,7 @@
 
 
 @section('title')
-    الدفع عن طريق baridimob
+    {{ __('dashboard.pay_via_baridimob_title') }}
 @endsection
 
 @section('sidbar')

@@ -32,14 +32,14 @@ document.addEventListener("DOMContentLoaded", function () {
                         <td>${newIndex}</td>
                         <td>${JSON.parse(data.data.data).pixel_id}</td>
                         <td><span class="badge ${data.data.status === 'active' ? 'bg-success' : 'bg-secondary'}">
-                            ${data.data.status === 'active' ? 'مفعل' : 'غير مفعل'}</span>
+                            ${data.data.status === 'active' ? '{{ __('dashboard.enabled') }}' : '{{ __('dashboard.disabled') }}'}</span>
                         </td>
                         <td>
                             <button class="btn btn-warning btn-sm edit-btn" data-id="${data.data.id}">
-                                <i class="fas fa-edit"></i> تعديل
+                                <i class="fas fa-edit"></i> {{ __('dashboard.edit') }}
                             </button>
                             <button class="btn btn-danger btn-sm delete-btn" data-id="${data.data.id}">
-                                <i class="fas fa-trash"></i> حذف
+                                <i class="fas fa-trash"></i> {{ __('dashboard.delete') }}
                             </button>
                         </td>
                     </tr>
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 Swal.fire({
                     icon: "success",
-                    title: "تم الحفظ!",
+                    title: "{{ __('dashboard.saved_successfully') }}",
                     text: data.message,
                     timer: 2000,
                     showConfirmButton: false
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 //console.log(data);
                 Swal.fire({
                     icon: "error",
-                    title: "خطأ !",
+                    title: "{{ __('dashboard.error_title') }}",
                     text: data.message,
                     timer: 2000,
                     showConfirmButton: true
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => {
-            console.error("خطأ أثناء الحفظ:", error);
+            console.error("Error during save:", error);
         });
     });
 });

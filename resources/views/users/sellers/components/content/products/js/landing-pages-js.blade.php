@@ -19,13 +19,13 @@
 
         currentLandingPagesProductId = productId;
         $('#lpTargetProductId').val(productId);
-        $('#landingProductSubtitle').text('إدارة صفحات الهبوط لمنتج: ' + productName);
+        $('#landingProductSubtitle').text(@json(__('dashboard.manage_lps_for_product')) + ' ' + productName);
 
         $('#landingPagesTableBody').html(`
             <tr>
                 <td colspan="5" class="text-center py-4 text-muted">
                     <div class="spinner-border spinner-border-sm text-plum me-2" role="status"></div>
-                    جاري جلب صفحات الهبوط والرصيد...
+                    {{ __('dashboard.fetching_lps_and_balance') }}
                 </td>
             </tr>
         `);
@@ -53,7 +53,7 @@
                 $('#landingPagesTableBody').html(`
                     <tr>
                         <td colspan="5" class="text-center py-4 text-danger">
-                            <i class="fa-solid fa-triangle-exclamation me-1"></i> تعذر تحميل بيانات صفحات الهبوط، يرجى المحاولة لاحقاً.
+                            <i class="fa-solid fa-triangle-exclamation me-1"></i> {{ __('dashboard.failed_to_load_lps_try_later') }}
                         </td>
                     </tr>
                 `);
@@ -63,15 +63,15 @@
 
     // Render table rows
     function renderLandingPagesTable(pages) {
-        $('#lpCountBadge').text(pages.length + ' صفحة');
+        $('#lpCountBadge').text(pages.length + ' ' + @json(__('dashboard.page_unit')));
 
         if (!pages || pages.length === 0) {
             $('#landingPagesTableBody').html(`
                 <tr>
                     <td colspan="5" class="text-center py-4 text-muted">
                         <i class="fa-solid fa-layer-group fa-2x mb-2 text-secondary d-block"></i>
-                        لا توجد أي صفحات هبوط منشأة لهذا المنتج بعد.<br>
-                        <small class="text-muted">اختر الزاوية التسويقية بالأعلى واضغط على "توليد صفحة الهبوط الآن".</small>
+                        {{ __('dashboard.no_lps_for_product_yet') }}<br>
+                        <small class="text-muted">{{ __('dashboard.choose_angle_and_generate') }}</small>
                     </td>
                 </tr>
             `);
@@ -98,10 +98,10 @@
                             <a href="${publicUrl}" target="_blank" class="text-plum fw-semibold text-truncate small d-inline-block" style="max-width: 250px;" title="${publicUrl}" dir="ltr">
                                 ${escapeHtml(displayUrl)}
                             </a>
-                            <button type="button" class="btn btn-sm btn-light border p-1 rounded-2 copy-lp-link" data-url="${publicUrl}" title="نسخ الرابط">
+                            <button type="button" class="btn btn-sm btn-light border p-1 rounded-2 copy-lp-link" data-url="${publicUrl}" title="{{ __('dashboard.copy_link') }}">
                                 <i class="fa-regular fa-copy"></i>
                             </button>
-                            <a href="${publicUrl}" target="_blank" class="btn btn-sm btn-light border p-1 rounded-2 text-primary" title="معاينة الصفحة">
+                            <a href="${publicUrl}" target="_blank" class="btn btn-sm btn-light border p-1 rounded-2 text-primary" title="{{ __('dashboard.preview_page') }}">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
@@ -113,17 +113,17 @@
                     </td>
                     <td class="text-center">
                         <span class="badge ${isPublished ? 'bg-success-subtle text-success border border-success' : 'bg-warning-subtle text-warning border border-warning'} px-2.5 py-1 rounded-pill fw-bold">
-                            ${isPublished ? 'منشورة' : 'معطلة'}
+                            ${isPublished ? @json(__('dashboard.published')) : @json(__('dashboard.disabled'))}
                         </span>
                     </td>
                     <td class="pe-3 text-end">
-                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-2 px-2 py-1 toggle-lp-status" data-id="${page.id}" title="${isPublished ? 'إيقاف مؤقت' : 'تفعيل النشر'}">
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-2 px-2 py-1 toggle-lp-status" data-id="${page.id}" title="${isPublished ? @json(__('dashboard.pause_publishing')) : @json(__('dashboard.enable_publishing'))}">
                             <i class="fa-solid ${isPublished ? 'fa-pause' : 'fa-play'}"></i>
                         </button>
-                        <button type="button" class="btn btn-sm btn-outline-plum rounded-2 px-2 py-1 edit-lp-btn" data-id="${page.id}" title="تعديل المحتوى">
+                        <button type="button" class="btn btn-sm btn-outline-plum rounded-2 px-2 py-1 edit-lp-btn" data-id="${page.id}" title="{{ __('dashboard.edit_content') }}">
                             <i class="fa-solid fa-pen"></i>
                         </button>
-                        <button type="button" class="btn btn-sm btn-outline-danger rounded-2 px-2 py-1 delete-lp-btn" data-id="${page.id}" title="حذف">
+                        <button type="button" class="btn btn-sm btn-outline-danger rounded-2 px-2 py-1 delete-lp-btn" data-id="${page.id}" title="{{ __('dashboard.delete') }}">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </td>
@@ -136,13 +136,13 @@
 
     function getMarketingAngleTitle(angle) {
         switch(angle) {
-            case 'pain_relief': return 'حل المشكلة وتخفيف الألم';
-            case 'gift': return 'الهدية المثالية';
-            case 'luxury': return 'الفخامة والمكانة';
-            case 'savings': return 'التوفير وأفضل قيمة';
-            case 'speed': return 'السرعة والسهولة';
-            case 'custom': return 'زاوية مخصصة';
-            default: return 'عامة وشاملة';
+            case 'pain_relief': return @json(__('dashboard.angle_pain_relief'));
+            case 'gift': return @json(__('dashboard.angle_gift'));
+            case 'luxury': return @json(__('dashboard.angle_luxury'));
+            case 'savings': return @json(__('dashboard.angle_savings'));
+            case 'speed': return @json(__('dashboard.angle_speed'));
+            case 'custom': return @json(__('dashboard.angle_custom'));
+            default: return @json(__('dashboard.angle_general'));
         }
     }
 
@@ -172,7 +172,7 @@
 
         btn.prop('disabled', true).html(`
             <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-            جاري كتابة وتوليد الصفحة بالذكاء الاصطناعي...
+            {{ __('dashboard.writing_generating_lp_ai') }}
         `);
 
         $.ajax({
@@ -187,9 +187,9 @@
                 if (res.success) {
                     Swal.fire({
                         icon: 'success',
-                        title: 'تم التوليد بنجاح! 🚀',
+                        title: @json(__('dashboard.generated_success_rocket')),
                         text: res.message,
-                        confirmButtonText: 'ممتاز',
+                        confirmButtonText: @json(__('dashboard.excellent')),
                         confirmButtonColor: '#B03882'
                     });
 
@@ -204,15 +204,15 @@
             },
             error: function(xhr) {
                 btn.prop('disabled', false).html(originalHtml);
-                let msg = 'حدث خطأ أثناء محاولة التوليد.';
+                let msg = @json(__('dashboard.error_generating_lp'));
                 if (xhr.responseJSON && xhr.responseJSON.message) {
                     msg = xhr.responseJSON.message;
                 }
                 Swal.fire({
                     icon: 'warning',
-                    title: 'تنبيه',
+                    title: @json(__('dashboard.warning')),
                     text: msg,
-                    confirmButtonText: 'حسناً',
+                    confirmButtonText: @json(__('dashboard.ok')),
                     confirmButtonColor: '#B03882'
                 });
             }
@@ -240,14 +240,14 @@
     $(document).on('click', '.delete-lp-btn', function() {
         const id = $(this).data('id');
         Swal.fire({
-            title: 'هل أنت متأكد من الحذف؟',
-            text: 'لن تتمكن من استرجاع صفحة الهبوط بعد حذفها.',
+            title: @json(__('dashboard.confirm_delete_lp_title')),
+            text: @json(__('dashboard.cannot_recover_lp_after_delete')),
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#ef4444',
             cancelButtonColor: '#6b7280',
-            confirmButtonText: 'نعم، احذف الصفحة',
-            cancelButtonText: 'إلغاء'
+            confirmButtonText: @json(__('dashboard.yes_delete_page')),
+            cancelButtonText: @json(__('dashboard.cancel'))
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -261,7 +261,7 @@
                             $(`#lp-row-${id}`).fadeOut(300, function() { $(this).remove(); });
                             Swal.fire({
                                 icon: 'success',
-                                title: 'تم الحذف بنجاح',
+                                title: @json(__('dashboard.deleted_success')),
                                 timer: 1500,
                                 showConfirmButton: false
                             });
@@ -298,7 +298,7 @@
         e.preventDefault();
         const id = $('#editLpId').val();
         const btn = $('#btnSaveEditLp');
-        btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> جاري الحفظ...');
+        btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> ' + @json(__('dashboard.saving_ellipsis')));
 
         $.ajax({
             url: `/seller-panel/landing-pages/${id}/update`,
@@ -308,12 +308,12 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(res) {
-                btn.prop('disabled', false).html('<i class="fa-solid fa-floppy-disk me-1"></i> حفظ التعديلات');
+                btn.prop('disabled', false).html('<i class="fa-solid fa-floppy-disk me-1"></i> ' + @json(__('dashboard.save_changes')));
                 if (res.success) {
                     $('#editLandingPageModal').modal('hide');
                     Swal.fire({
                         icon: 'success',
-                        title: 'تم التحديث بنجاح',
+                        title: @json(__('dashboard.updated_successfully')),
                         timer: 1500,
                         showConfirmButton: false
                     });
@@ -321,11 +321,11 @@
                 }
             },
             error: function() {
-                btn.prop('disabled', false).html('<i class="fa-solid fa-floppy-disk me-1"></i> حفظ التعديلات');
+                btn.prop('disabled', false).html('<i class="fa-solid fa-floppy-disk me-1"></i> ' + @json(__('dashboard.save_changes')));
                 Swal.fire({
                     icon: 'error',
-                    title: 'خطأ',
-                    text: 'حدث خطأ أثناء حفظ التعديلات.'
+                    title: @json(__('dashboard.error')),
+                    text: @json(__('dashboard.error_saving_changes'))
                 });
             }
         });

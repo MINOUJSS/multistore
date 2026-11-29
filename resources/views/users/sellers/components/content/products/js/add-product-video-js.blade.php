@@ -1,20 +1,20 @@
 <script>
-    // عند الضغط على زر إضافة فيديو
+    
     $("#add_video").on("click", function (e) {
         e.preventDefault();
 
         let videoContainer = document.getElementById("product_video");
 
-        // إنشاء عنصر الفيديو الجديد
+        
         let videoHtml = `
         <div class="video_container border position-relative p-3 mt-3 mb-3 row bg-light rounded shadow-sm">
             <div class="col-md-4">
-                <label class="form-label">عنوان الفيديو</label>
-                <input type="text" name="videos[title][]" class="form-control" placeholder="مثلاً: إعلان المنتج">
+                <label class="form-label">{{ __('dashboard.video_title') }}</label>
+                <input type="text" name="videos[title][]" class="form-control" placeholder="{{ __('dashboard.video_title_placeholder') }}">
             </div>
 
             <div class="col-md-4">
-                <label class="form-label">نوع الفيديو</label>
+                <label class="form-label">{{ __('dashboard.video_type') }}</label>
                 <select name="videos[type][]" class="form-select video-type-select">
                     <option value="youtube">YouTube</option>
                     <option value="vimeo">Vimeo</option>
@@ -23,24 +23,24 @@
             </div>
 
             <div class="col-md-4 youtube-input">
-                <label class="form-label">رابط فيديو YouTube || Vimeo</label>
+                <label class="form-label">{{ __('dashboard.video_url_youtube_vimeo') }}</label>
                 <input type="url" name="videos[youtube_url][]" class="form-control" placeholder="https://youtube.com/watch?v=xxxx || https://vimeo.com/xxxx">
             </div>
 
             <div class="col-md-4 local-input d-none">
-                <label class="form-label">ملف الفيديو</label>
+                <label class="form-label">{{ __('dashboard.video_file') }}</label>
                 <input type="file" name="videos[file][]" accept="video/*" class="form-control">
             </div>
 
             <div class="col-md-8">
-                <label class="form-label">الوصف</label>
-                <textarea name="videos[description][]" class="form-control" rows="2" placeholder="وصف مختصر..."></textarea>
+                <label class="form-label">{{ __('dashboard.video_description') }}</label>
+                <textarea name="videos[description][]" class="form-control" rows="2" placeholder="{{ __('dashboard.short_desc_placeholder') }}"></textarea>
             </div>
 
             <div class="col-md-4 d-flex align-items-center">
                 <div class="form-check form-switch mt-4">
                     <input class="form-check-input" name="videos[is_active][]" type="checkbox" checked>
-                    <label class="form-check-label">مفعل</label>
+                    <label class="form-check-label">{{ __('dashboard.enabled') }}</label>
                 </div>
             </div>
 
@@ -51,7 +51,7 @@
         $(videoContainer).append(videoHtml);
     });
 
-    // تغيير نوع الفيديو (يوتيوب / محلي)
+    
     $(document).on("change", ".video-type-select", function () {
         let container = $(this).closest(".video_container");
         let type = $(this).val();
@@ -67,22 +67,22 @@
         }
     });
 
-    // حذف الفيديو من الصفحة فقط (قبل الحفظ)
+    
     $(document).on("click", ".remove_video", function () {
         $(this).closest(".video_container").remove();
     });
 
-    // حذف فيديو من قاعدة البيانات بعد الحفظ (بـ Ajax)
+    
     function remove_video_form_data(videoId) {
         if (!videoId) return;
 
         Swal.fire({
-            title: 'هل أنت متأكد؟',
-            text: "سيتم حذف الفيديو نهائيًا!",
+            title: @json(__('dashboard.confirm_delete_video_title')),
+            text: @json(__('dashboard.confirm_delete_video_text')),
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonText: 'نعم، احذف',
-            cancelButtonText: 'إلغاء'
+            confirmButtonText: @json(__('dashboard.yes_delete')),
+            cancelButtonText: @json(__('dashboard.cancel'))
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -92,12 +92,12 @@
                         _token: $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (response) {
-                        Swal.fire('تم الحذف!', response.message || 'تم حذف الفيديو بنجاح.', 'success');
+                        Swal.fire(@json(__('dashboard.deleted')), response.message || @json(__('dashboard.video_deleted_success')), 'success');
                         $(`#video-${videoId}`).remove();
                     },
                     error: function (xhr) {
-                        console.error("خطاء في حذف الفيديو:", xhr.responseText);
-                        Swal.fire('خطأ', 'حدث خطأ أثناء حذف الفيديو.', 'error');
+                        console.error("Error deleting video:", xhr.responseText);
+                        Swal.fire(@json(__('dashboard.error')), @json(__('dashboard.video_delete_error')), 'error');
                     }
                 });
             }
@@ -105,26 +105,26 @@
     }
 </script>
 {{-- <script>
-    // عند الضغط على زر إضافة فيديو
+    
     $("#add_video").click(function(e){
         e.preventDefault();
         add_video();
     });
 
-    // دالة إضافة فيديو جديد
+    
     function add_video() {
         var container = $("#add_product_video");
 
         var videoHtml = `
         <div class="video_container border position-relative p-3 mt-3 mb-3 row rounded">
             <div class="col-md-8">
-                <label for="video_url" class="form-label">رابط الفيديو (YouTube أو ملف محلي)</label>
+                <label for="video_url" class="form-label">{{ __('dashboard.video_url_youtube_local') }}</label>
                 <input type="text" name="video_url[]" class="form-control video-required" placeholder="https://www.youtube.com/watch?v=xxxx" onchange="preview_video(this)">
                 <span class="text-danger error-video_url error-validation"></span>
             </div>
 
             <div class="col-md-4 text-center">
-                <label class="form-label">معاينة الفيديو</label>
+                <label class="form-label">{{ __('dashboard.video_preview') }}</label>
                 <div class="video_preview" style="border:1px solid #ccc; border-radius:8px; overflow:hidden;">
                     <iframe width="100%" height="200" src="" allowfullscreen></iframe>
                 </div>
@@ -136,16 +136,16 @@
         container.append(videoHtml);
     }
 
-    // عند الضغط على زر حذف الفيديو
+    
     $("#add_product_video").on("click", ".remove_video", function (e) {
         e.preventDefault();
         $(this).closest(".video_container").remove();
     });
 
-    // حذف الفيديو من قاعدة البيانات
+    
     function remove_video_form_data(id) {
         if (!id) {
-            console.error("خطأ: لم يتم توفير معرف الفيديو.");
+            console.error("Error: Video ID not provided.");
             return;
         }
 
@@ -160,12 +160,12 @@
                 $(".video_container[data-id='" + id + "']").remove();
             },
             error: function(xhr) {
-                console.error("خطأ أثناء حذف الفيديو:", xhr.responseText);
+                console.error("Error deleting video:", xhr.responseText);
             }
         });
     }
 
-    // عرض المعاينة في حال كان الرابط من YouTube
+    
     function preview_video(input) {
         let url = $(input).val().trim();
         let iframe = $(input).closest(".video_container").find("iframe");

@@ -89,7 +89,7 @@
                     processData: !hasFiles,
                     contentType: hasFiles ? false : 'application/x-www-form-urlencoded',
                     success: function(response) {
-                        Swal.fire('نجاح!', response.message, 'success').then(() => {
+                        Swal.fire('{{ __('dashboard.success_exclamation') }}', response.message, 'success').then(() => {
                             window.location.reload();
                         });
                     },
@@ -108,14 +108,14 @@
             return function() {
                 const id = $(this).data('id');
                 Swal.fire({
-                    title: 'هل أنت متأكد؟',
-                    text: "لن تتمكن من استعادة هذا القسم!",
+                    title: '{{ __('dashboard.confirm_delete_title') }}',
+                    text: "{{ __('dashboard.cannot_revert_category') }}",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
                     cancelButtonColor: '#d33',
-                    confirmButtonText: 'نعم، احذفه!',
-                    cancelButtonText: 'إلغاء'
+                    confirmButtonText: '{{ __('dashboard.confirm_delete_btn') }}',
+                    cancelButtonText: '{{ __('dashboard.cancel') }}'
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $.ajax({
@@ -125,7 +125,7 @@
                                 '_token': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
-                                Swal.fire('تم الحذف!', response.message, 'success')
+                                Swal.fire('{{ __('dashboard.deleted_success') }}', response.message, 'success')
                                     .then(() => window.location.reload());
                             },
                             error: handleError
@@ -150,11 +150,11 @@
         }
 
         function handleError(xhr) {
-            let message = 'حدث خطأ غير متوقع';
+            let message = '{{ __('dashboard.unexpected_error_occurred') }}';
             if (xhr.responseJSON && xhr.responseJSON.message) {
                 message = xhr.responseJSON.message;
             }
-            Swal.fire('خطأ!', message, 'error');
+            Swal.fire('{{ __('dashboard.error_exclamation') }}', message, 'error');
         }
     });
 </script>

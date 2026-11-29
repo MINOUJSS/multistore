@@ -35,13 +35,13 @@ document.querySelectorAll(".edit-btn").forEach(button => {
             if (data.success) {
                 document.getElementById(`row-${id}`).querySelector("td:nth-child(2)").textContent = JSON.parse(data.data.data).chat_id;
                 document.getElementById(`row-${id}`).querySelector("span").className = data.data.status === 'active' ? "badge bg-success" : "badge bg-secondary";
-                document.getElementById(`row-${id}`).querySelector("span").textContent = data.data.status === 'active' ? "مفعل" : "غير مفعل";
+                document.getElementById(`row-${id}`).querySelector("span").textContent = data.data.status === 'active' ? "{{ __('dashboard.active') }}" : "{{ __('dashboard.disabled') }}";
 
-                Swal.fire({ icon: "success", title: "تم التحديث!", text: data.message, timer: 2000, showConfirmButton: false });
+                Swal.fire({ icon: "success", title: "{{ __('dashboard.updated_title') }}", text: data.message, timer: 2000, showConfirmButton: false });
                 form.reset();
                 bootstrap.Modal.getInstance(document.getElementById('editTelegramModal')).hide();
             }
         })
-        .catch(error => console.error("خطأ أثناء التحديث:", error));
+        .catch(error => console.error("Error during update:", error));
     });
 </script>   

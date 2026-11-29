@@ -47,36 +47,29 @@
                             <p class="text-center">{{ Auth::user()->email }}</p>
                             <hr>
                             @if (get_seller_data(auth()->user()->tenant_id)->plan_subscription->plan_id == 1)
-                                <p class="text-center"><i class=""></i>متوفر <span
-                                        class="text-success">({{ auth()->user()->freeOrder->quantity }})</span> طلب
-                                    مجاناً</p>
+                                <p class="text-center"><i class=""></i>{{ __("dashboard.available_free_orders", ["count" => auth()->user()->freeOrder->quantity]) }}</p>
                                 <hr>
                             @endif
                         </div>
                         <li><a class="dropdown-item" href="{{ route('seller.subscription') }}"><i
                                     class="fa-solid fa-boxes-packing"></i>
-                                الخطة{{ get_seller_plan_data(get_seller_subscription_data(get_seller_data(auth()->user()->tenant_id)->id)->plan_id)->name }}</a>
+                                {{ __('dashboard.plan') }}: {{ get_seller_plan_data(get_seller_subscription_data(get_seller_data(auth()->user()->tenant_id)->id)->plan_id)->name }}</a>
                             <span>
                                 @if (get_seller_data(auth()->user()->tenant_id)->plan_subscription->plan_id == 1)
-                                    (صلاحية الخطة مدى الحياة)
+                                    ({{ __("dashboard.lifetime_validity") }})
                                 @else
-                                    (صلاحية الخطة
-                                    {{ appDiffInDays(now(), get_seller_data(auth()->user()->tenant_id)->plan_subscription->subscription_end_date) }}
-                                    يوم)
+                                    ({{ __("dashboard.plan_validity_days", ["days" => appDiffInDays(now(), get_seller_data(auth()->user()->tenant_id)->plan_subscription->subscription_end_date)]) }})
                                 @endif
                             </span>
                         </li>
                         <li><a class="dropdown-item" href="{{ route('seller.profile') }}"><i
-                                    class="fa-solid fa-user"></i> حسابي</a></li>
+                                    class="fa-solid fa-user"></i> {{ __("dashboard.my_account") }}</a></li>
                         <li>
-                            {{-- <a class="dropdown-item text-danger" href="#"><i
-                                    class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</a> --}}
                             <form action="{{ route('seller.logout') }}" method="POST">
                                 @csrf
-                                <button type="submit" class="dropdown-item text-danger">تسجيل الخروج</button>
+                                <button type="submit" class="dropdown-item text-danger">{{ __("dashboard.logout") }}</button>
                             </form>
                         </li>
-
                     </ul>
                 </li>
             </ul>
@@ -89,17 +82,17 @@
                 <li class="nav-item">
                     <div class="rasidi-box text-center">
                         <a class="nav-link dz-small-nav-text" aria-current="page"
-                            href="{{ route('seller.wallet') }}">الرصيد</a>
+                            href="{{ route('seller.wallet') }}">{{ __("dashboard.balance") }}</a>
                         <span class="text-success">{{ get_user_data(Auth::user()->tenant->id)->balance->balance }}
-                            د.ج</span>
+                            {{ __("dashboard.currency") }}</span>
 
                         <div class="vr m-2"></div>
 
                         <a class="nav-link dz-small-nav-text" aria-current="page"
-                            href="{{ route('seller.billing') }}">مستحقات الدفع</a>
+                            href="{{ route('seller.billing') }}">{{ __("dashboard.outstanding_dues") }}</a>
                         <span
                             class="text-danger">{{ get_user_data(Auth::user()->tenant->id)->balance->outstanding_amount }}
-                            د.ج</span>
+                            {{ __("dashboard.currency") }}</span>
                     </div>
                 </li>
                 <div class="vr m-2"></div>
@@ -116,8 +109,7 @@
                             @if ($ProofsRefused && $ProofsRefused->messages())
                                 @foreach ($ProofsRefused->messages()->where('is_read_by_seller', false)->get() as $Message)
                                     <li><a class="dropdown-item"
-                                            href="{{ route('seller.payments_proofs_refused.show', $Message->payment_proof_id) }}">رسالة
-                                            من {{ $Message->sender_type }}</a></li>
+                                            href="{{ route('seller.payments_proofs_refused.show', $Message->payment_proof_id) }}">{{ __("dashboard.message_from") }} {{ $Message->sender_type }}</a></li>
                                 @endforeach
                             @endif
                             @if ($user_notifications && $user_notifications->count() > 0)
@@ -125,18 +117,11 @@
                                     <li><a class="dropdown-item"
                                             onclick="mark_seller_notification_as_read({{ $not->id }})"
                                             href="{{ $not->action_url }}">{{ $not->title }}</a></li>
-                                    {{-- <li onclick="mark_notification_as_read({{$not->id}})">{{ $not->title }}</li> --}}
                                 @endforeach
                             @endif
                         </ul>
                     @endif
                 </li>
-                <!--<li class="nav-item position-relative">
-          <a class="dz-nav-icon" href="#"><i class="fa-solid fa-bell"></i></a>
-          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-              0
-            </span>
-      </li> -->
                 <li class="nav-item position-relative">
                     <a class="dz-nav-icon" href="{{ route('seller.orders') }}"><i
                             class="fa-solid fa-cart-shopping"></i></a>
@@ -159,34 +144,27 @@
                         <p class="text-center">{{ Auth::user()->email }}</p>
                         <hr>
                         @if (get_seller_data(auth()->user()->tenant_id)->plan_subscription->plan_id == 1)
-                            <p class="text-center"><i class=""></i>متوفر <span
-                                    class="text-success">({{ auth()->user()->freeOrder->quantity }})</span> طلب مجاناً
-                            </p>
+                            <p class="text-center"><i class=""></i>{{ __("dashboard.available_free_orders", ["count" => auth()->user()->freeOrder->quantity]) }}</p>
                             <hr>
                         @endif
                     </div>
                     <li class="text-center"><a class="dropdown-item" href="{{ route('seller.subscription') }}"><i
-                                class="fa-solid fa-boxes-packing"></i> الخطة
+                                class="fa-solid fa-boxes-packing"></i> {{ __("dashboard.plan") }}:
                             {{ get_seller_plan_data(get_seller_subscription_data(get_seller_data(auth()->user()->tenant_id)->id)->plan_id)->name }}</a>
                         <span>
                             @if (get_seller_data(auth()->user()->tenant_id)->plan_subscription->plan_id == 1)
-                                (صلاحية الخطة مدى الحياة)
+                                ({{ __("dashboard.lifetime_validity") }})
                             @else
-                                (صلاحية الخطة
-                                {{ appDiffInDays(now(), get_seller_data(auth()->user()->tenant_id)->plan_subscription->subscription_end_date) }}
-                                يوم)
+                                ({{ __("dashboard.plan_validity_days", ["days" => appDiffInDays(now(), get_seller_data(auth()->user()->tenant_id)->plan_subscription->subscription_end_date)]) }})
                             @endif
                         </span>
                     </li>
                     <li><a class="dropdown-item" href="{{ route('seller.profile') }}"><i
-                                class="fa-solid fa-user"></i> حسابي</a></li>
+                                class="fa-solid fa-user"></i> {{ __("dashboard.my_account") }}</a></li>
                     <li>
-                        {{-- <a class="dropdown-item text-danger" href="{{ route('seller.logout') }}"><i class="fa-solid fa-right-from-bracket"></i>
-               تسجيل الخروج  
-              </a> --}}
                         <form action="{{ route('seller.logout') }}" method="POST">
                             @csrf
-                            <button type="submit" class="dropdown-item text-danger">تسجيل الخروج</button>
+                            <button type="submit" class="dropdown-item text-danger">{{ __("dashboard.logout") }}</button>
                         </form>
                     </li>
                 </ul>

@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  قسم الأسئلة الشائعة
+  {{ __('dashboard.faqs_section_title') }}
 @endsection
 
 @section('style')

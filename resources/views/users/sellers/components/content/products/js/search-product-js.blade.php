@@ -6,7 +6,7 @@
         let search = $("#searchFilter").val();
 
         $.ajax({
-            url: "/seller-panel/filter-products", // يجب أن تقوم بإعداد هذا المسار في Laravel
+            url: "/seller-panel/filter-products", 
             method: "GET",
             data: {
                 category: category,
@@ -14,23 +14,23 @@
                 search: search
             },
             beforeSend: function() {
-                $("#productList").html('<tr><td colspan="10" class="text-center">جارٍ تحميل البيانات...</td></tr>');
+                $("#productList").html('<tr><td colspan="10" class="text-center">' + @json(__('dashboard.loading_data')) + '</td></tr>');
             },
             success: function(response) {
                 $("#productList").html(response);
             },
             error: function(xhr) {
-                console.log("حدث خطأ:", xhr.responseText);
+                console.log("An error occurred:", xhr.responseText);
             }
         });
     }
 
-    // تشغيل الفلتر عند تغيير القيم في `select` أو `input`
+    
     $("#categoryFilter, #statusFilter, #searchFilter").on("change keyup", function() {
         filterProducts();
     });
 
-    // تشغيل الفلتر عند الضغط على زر البحث
+    
     $("#searchBtn").on("click", function() {
         filterProducts();
     });

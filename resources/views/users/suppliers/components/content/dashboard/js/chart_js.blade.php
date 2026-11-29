@@ -28,7 +28,7 @@
             data: {
                 labels: chartData.daily.labels,
                 datasets: [{
-                    label:'كل الطلبات',
+                    label: @json(__('dashboard.all_orders')),
                     data: chartData.daily.data,
                     backgroundColor: 'rgba(37, 99, 235, 0.2)',
                     borderColor: 'rgba(37, 99, 235, 1)',
@@ -90,7 +90,7 @@
         // توليد المصفوفة المناسبة للألوان
         let backgroundColors = labels.map(label => statusColors[label]?.bg || 'rgba(0,0,0,0.3)');
         let borderColors = labels.map(label => statusColors[label]?.border || 'rgba(0,0,0,1)');
-        //
+        const statusMap = { "قيد الانتظار": @json(__('dashboard.status_pending')), "قيد المعالجة": @json(__('dashboard.status_processing')), "تم الشحن": @json(__('dashboard.status_shipped')), "مكتمل": @json(__('dashboard.status_completed')), "ملغى": @json(__('dashboard.status_cancelled')) };
 
         // إنشاء الرسم
         if (labels.length > 0 && data.length > 0) {
@@ -98,7 +98,7 @@
             let statusChart = new Chart(ctx2, {
                 type: 'pie',
                 data: {
-                    labels: labels,
+                    labels: labels.map(l => statusMap[l] || l),
                     datasets: [{
                         data: data,
                         backgroundColor: backgroundColors,
@@ -126,7 +126,7 @@
             let statusChart = new Chart(ctx2, {
                 type: 'pie',
                 data: {
-                    labels: ['لا يوجد طلبات'],
+                    labels: [@json(__('dashboard.no_orders'))],
                     datasets: [{
                         data: [1],
                         backgroundColor: ['rgba(255,255,255,0.1)'],
@@ -200,7 +200,7 @@
             data: {
                 labels: chartData.weekly.labels,
                 datasets: [{
-                    label: 'عدد الطلبات',
+                    label: @json(__('dashboard.orders_count')),
                     data: chartData.weekly.data,
                     backgroundColor: 'rgba(37, 99, 235, 0.2)',
                     borderColor: 'rgba(37, 99, 235, 1)',

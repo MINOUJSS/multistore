@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  خدمات وباقات المنصة
+  {{ __('dashboard.platform_services_packages_title') }}
 @endsection
 
 @section('navbar')
@@ -326,7 +326,7 @@
         <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 d-flex align-items-center mb-4" role="alert">
             <i class="fa-solid fa-circle-check fs-4 me-3 text-success"></i>
             <div>
-                <strong>تم بنجاح!</strong> {{ session('success') }}
+                <strong>{{ __('dashboard.done_successfully') }}</strong> {{ session('success') }}
             </div>
             <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -336,7 +336,7 @@
         <div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm border-0 d-flex align-items-center mb-4" role="alert">
             <i class="fa-solid fa-triangle-exclamation fs-4 me-3 text-danger"></i>
             <div>
-                <strong>تنبيه:</strong> {{ session('error') }}
+                <strong>{{ __('dashboard.alert_label') }}</strong> {{ session('error') }}
             </div>
             <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -348,24 +348,24 @@
             <div class="col-lg-7 mb-4 mb-lg-0">
                 <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-20 text-white small mb-3">
                     <i class="fa-solid fa-wand-magic-sparkles text-warning"></i>
-                    <span>باقات وخدمات المنصة بالاستخدام</span>
+                    <span>{{ __('dashboard.pay_as_you_go_packages') }}</span>
                 </div>
-                <h2 class="fw-bold mb-2 text-white">باقات مرنة حسب عدد الطلبات والاستخدام ⚡</h2>
+                <h2 class="fw-bold mb-2 text-white">{{ __('dashboard.flexible_packages_by_usage') }}</h2>
                 <p class="text-white-50 mb-3 fs-6" style="max-width: 580px;">
-                    اشترِ باقات طلبات حسب حاجتك الفعلية: طلبات دفع إلكتروني عبر شارجلي، أو طلبات دفع بالتحويل البنكي لزبائن متجرك، أو نقاط لتوليد صفحات الهبوط بالذكاء الاصطناعي. الرصيد تراكمي ولا ينتهي!
+                    {{ __('dashboard.flexible_packages_desc') }}
                 </p>
                 <div class="d-flex flex-wrap gap-2 pt-1">
                     <span class="stat-pill text-white">
                         <i class="fa-solid fa-bolt text-warning"></i>
-                        <span>شارجلي المتبقي: <strong>{{ number_format($chargilyRemainingOrders) }}</strong> طلب</span>
+                        <span>{{ __('dashboard.chargily_remaining_orders') }} <strong>{{ number_format($chargilyRemainingOrders) }}</strong> {{ __('dashboard.orders_count_unit') }}</span>
                     </span>
                     <span class="stat-pill text-white">
                         <i class="fa-solid fa-building-columns text-info"></i>
-                        <span>التحويل البنكي المتبقي: <strong>{{ number_format($bankTransferRemainingOrders) }}</strong> طلب</span>
+                        <span>{{ __('dashboard.bank_transfer_remaining_orders') }} <strong>{{ number_format($bankTransferRemainingOrders) }}</strong> {{ __('dashboard.orders_count_unit') }}</span>
                     </span>
                     <span class="stat-pill text-white">
                         <i class="fa-solid fa-brain text-white-50"></i>
-                        <span>نقاط الذكاء الاصطناعي: <strong>{{ number_format($aiCreditsBalance) }}</strong> نقطة</span>
+                        <span>{{ __('dashboard.ai_credits_balance') }} <strong>{{ number_format($aiCreditsBalance) }}</strong> {{ __('dashboard.points_count_unit') }}</span>
                     </span>
                 </div>
             </div>
@@ -374,17 +374,17 @@
                 <div class="wallet-highlight-card text-white">
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <span class="text-white-50 small d-flex align-items-center gap-2">
-                            <i class="fa-solid fa-wallet text-warning fs-6"></i> رصيد محفظتك المتاح
+                            <i class="fa-solid fa-wallet text-warning fs-6"></i> {{ __('dashboard.available_wallet_balance') }}
                         </span>
                         <a href="{{ route('seller.wallet') }}" class="btn btn-sm btn-light rounded-pill px-3 py-1 fw-bold text-dark d-flex align-items-center gap-1 shadow-sm">
-                            <i class="fa-solid fa-plus-circle text-primary"></i> شحن الرصيد
+                            <i class="fa-solid fa-plus-circle text-primary"></i> {{ __('dashboard.wallet_recharge') }}
                         </a>
                     </div>
                     <div class="fs-2 fw-bolder mb-1 font-monospace">
-                        {{ number_format($currentBalance, 2) }} <span class="fs-6 fw-normal">د.ج</span>
+                        {{ number_format($currentBalance, 2) }} <span class="fs-6 fw-normal">{{ __('dashboard.currency_dzd') }}</span>
                     </div>
                     <p class="small text-white-50 mb-0">
-                        <i class="fa-solid fa-circle-check text-success me-1"></i> يتم شراء جميع الباقات بخصم فوري ومباشر من رصيد المحفظة.
+                        <i class="fa-solid fa-circle-check text-success me-1"></i> {{ __('dashboard.services_wallet_deduction_info') }}
                     </p>
                 </div>
             </div>
@@ -395,21 +395,21 @@
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div class="d-flex flex-wrap gap-2" id="categoryFilters">
             <button type="button" class="service-filter-btn active" data-filter="all">
-                <i class="fa-solid fa-cubes"></i> الكل ({{ $services->count() }})
+                <i class="fa-solid fa-cubes"></i> {{ __('dashboard.tab_all_services') }} ({{ $services->count() }})
             </button>
             <button type="button" class="service-filter-btn" data-filter="payment">
-                <i class="fa-solid fa-credit-card"></i> بوابات الدفع (شارجلي)
+                <i class="fa-solid fa-credit-card"></i> {{ __('dashboard.tab_chargily_gateways') }}
             </button>
             <button type="button" class="service-filter-btn" data-filter="store_features">
-                <i class="fa-solid fa-building-columns"></i> الدفع بالتحويل البنكي
+                <i class="fa-solid fa-building-columns"></i> {{ __('dashboard.tab_bank_transfer_service') }}
             </button>
             <button type="button" class="service-filter-btn" data-filter="ai_tools">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> أدوات الذكاء الاصطناعي
+                <i class="fa-solid fa-wand-magic-sparkles"></i> {{ __('dashboard.tab_ai_tools_service') }}
             </button>
         </div>
 
         <div class="text-muted small">
-            <i class="fa-solid fa-layer-group text-primary me-1"></i> الرصيد تراكمي ويضاف مباشرةً عند كل عملية شراء
+            <i class="fa-solid fa-layer-group text-primary me-1"></i> {{ __('dashboard.cumulative_balance_notice') }}
         </div>
     </div>
 
@@ -441,11 +441,11 @@
 
                             @if($service->isOrderQuota())
                                 <span class="quota-badge-pill">
-                                    <i class="fa-solid fa-cart-shopping"></i> {{ $service->orders_limit }} طلبات
+                                    <i class="fa-solid fa-cart-shopping"></i> {{ $service->orders_limit }} {{ __('dashboard.orders_count_unit') }}
                                 </span>
                             @elseif($service->isCreditPack())
                                 <span class="quota-badge-pill" style="background: #fdf2f8; color: #9d174d; border-color: #fbcfe8;">
-                                    <i class="fa-solid fa-wand-magic-sparkles"></i> {{ $service->credits_amount }} نقطة
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> {{ $service->credits_amount }} {{ __('dashboard.points_count_unit') }}
                                 </span>
                             @endif
                         </div>
@@ -472,21 +472,21 @@
                         {{-- Pricing Summary Box --}}
                         <div class="service-pricing-box">
                             <div>
-                                <span class="text-muted small d-block">سعر الباقة الإجمالي</span>
+                                <span class="text-muted small d-block">{{ __('dashboard.total_package_price') }}</span>
                                 <span class="fs-4 fw-bold text-dark font-monospace">{{ number_format($service->price, 0) }}</span>
-                                <span class="small fw-semibold text-muted">د.ج</span>
+                                <span class="small fw-semibold text-muted">{{ __('dashboard.currency_dzd') }}</span>
                             </div>
                             <div class="text-end">
                                 @if($service->isOrderQuota() && $service->price_per_order)
                                     <span class="badge bg-success bg-opacity-10 text-success fw-bold rounded-pill px-3 py-1 d-block mb-1">
-                                        {{ $service->price_per_order }} د.ج / طلب
+                                        {{ $service->price_per_order }} {{ __('dashboard.per_order_unit') }}
                                     </span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">(صالحة حتى الاستهلاك)</span>
+                                    <span class="text-muted" style="font-size: 0.75rem;">{{ __('dashboard.valid_until_consumed') }}</span>
                                 @elseif($service->isCreditPack())
                                     <span class="badge bg-info bg-opacity-10 text-info fw-bold rounded-pill px-3 py-1 d-block mb-1">
-                                        {{ $service->credits_amount }} نقطة AI
+                                        {{ $service->credits_amount }} {{ __('dashboard.ai_points_unit') }}
                                     </span>
-                                    <span class="text-muted" style="font-size: 0.75rem;">(دون انتهاء صلاحية)</span>
+                                    <span class="text-muted" style="font-size: 0.75rem;">{{ __('dashboard.no_expiration') }}</span>
                                 @endif
                             </div>
                         </div>
@@ -498,7 +498,7 @@
                                 class="btn btn-purchase-service"
                                 data-bs-toggle="modal" 
                                 data-bs-target="#purchaseModal_{{ $service->id }}">
-                            <i class="fa-solid fa-plus-circle"></i> شراء وإضافة للرصيد
+                            <i class="fa-solid fa-plus-circle"></i> {{ __('dashboard.buy_and_add_to_balance') }}
                         </button>
                     </div>
                 </div>
@@ -515,7 +515,7 @@
                                     <i class="{{ $service->icon }} text-warning fs-5"></i>
                                 </div>
                                 <div>
-                                    <h6 class="modal-title fw-bold text-white mb-0">تأكيد شراء الباقة</h6>
+                                    <h6 class="modal-title fw-bold text-white mb-0">{{ __('dashboard.confirm_package_purchase') }}</h6>
                                     <span class="text-white-50 small">{{ $service->name_ar }}</span>
                                 </div>
                             </div>
@@ -533,29 +533,29 @@
                                     <i class="fa-solid fa-circle-check text-success"></i>
                                     <span class="fw-bold text-dark">
                                         @if($service->isOrderQuota())
-                                            ستحصل على: <span class="text-primary">{{ $service->orders_limit }} طلبات جديدة</span> تضاف فوراً لحسابك
+                                            {{ __('dashboard.you_will_get_orders', ['count' => $service->orders_limit]) }}
                                         @elseif($service->isCreditPack())
-                                            ستحصل على: <span class="text-primary">{{ $service->credits_amount }} نقطة AI</span> تضاف فوراً لحسابك
+                                            {{ __('dashboard.you_will_get_ai_credits', ['count' => $service->credits_amount]) }}
                                         @endif
                                     </span>
                                 </div>
-                                <span class="text-muted small">يتم الخصم المباشر من رصيد محفظتك، والرصيد تراكمي ولا ينتهي بموعد زمني محدد.</span>
+                                <span class="text-muted small">{{ __('dashboard.wallet_deduct_cumulative_desc') }}</span>
                             </div>
 
                             {{-- Financial Ledger Simulation --}}
                             <div class="balance-breakdown-box mb-3">
                                 <div class="d-flex justify-content-between py-1 border-bottom border-light">
-                                    <span class="text-muted small">رصيدك الحالي في المحفظة:</span>
-                                    <span class="fw-bold font-monospace">{{ number_format($currentBalance, 2) }} د.ج</span>
+                                    <span class="text-muted small">{{ __('dashboard.current_wallet_balance_label') }}</span>
+                                    <span class="fw-bold font-monospace">{{ number_format($currentBalance, 2) }} {{ __('dashboard.currency_dzd') }}</span>
                                 </div>
                                 <div class="d-flex justify-content-between py-1 border-bottom border-light text-danger">
-                                    <span class="small">سعر الباقة المطلوب:</span>
-                                    <span class="fw-bold font-monospace">- {{ number_format($service->price, 2) }} د.ج</span>
+                                    <span class="small">{{ __('dashboard.required_package_price_label') }}</span>
+                                    <span class="fw-bold font-monospace">- {{ number_format($service->price, 2) }} {{ __('dashboard.currency_dzd') }}</span>
                                 </div>
                                 <div class="d-flex justify-content-between pt-2">
-                                    <span class="fw-bold text-dark small">رصيدك المتبقي بعد الخصم:</span>
+                                    <span class="fw-bold text-dark small">{{ __('dashboard.remaining_balance_after_deduction') }}</span>
                                     <span class="fw-bold font-monospace {{ $hasEnoughBalance ? 'text-success' : 'text-danger' }}">
-                                        {{ number_format($balanceAfterPurchase, 2) }} د.ج
+                                        {{ number_format($balanceAfterPurchase, 2) }} {{ __('dashboard.currency_dzd') }}
                                     </span>
                                 </div>
                             </div>
@@ -563,30 +563,30 @@
                             @if($hasEnoughBalance)
                                 <div class="alert alert-success d-flex align-items-center py-2 px-3 rounded-3 small mb-0">
                                     <i class="fa-solid fa-circle-check fs-5 me-2 text-success"></i>
-                                    <span>رصيدك كافٍ لإتمام عملية الشراء فوراً وإضافة الرصيد إلى متجرك.</span>
+                                    <span>{{ __('dashboard.sufficient_balance_notice') }}</span>
                                 </div>
                             @else
                                 <div class="alert alert-danger py-2 px-3 rounded-3 small mb-3">
                                     <div class="d-flex align-items-center mb-1">
                                         <i class="fa-solid fa-triangle-exclamation fs-5 me-2 text-danger"></i>
-                                        <strong>رصيدك غير كافٍ!</strong>
+                                        <strong>{{ __('dashboard.insufficient_balance_title') }}</strong>
                                     </div>
-                                    <span>تحتاج إلى شحن <strong>{{ number_format(abs($balanceAfterPurchase), 2) }} د.ج</strong> إضافية لإتمام شراء هذه الباقة.</span>
+                                    <span>{{ __('dashboard.need_to_recharge_prefix') }} <strong>{{ number_format(abs($balanceAfterPurchase), 2) }} {{ __('dashboard.currency_dzd') }}</strong> {{ __('dashboard.need_to_recharge_suffix') }}</span>
                                 </div>
                                 <a href="{{ route('seller.wallet') }}" class="btn btn-warning w-100 fw-bold py-2 rounded-3 text-dark d-flex align-items-center justify-content-center gap-2">
-                                    <i class="fa-solid fa-plus-circle"></i> شحن المحفظة الآن
+                                    <i class="fa-solid fa-plus-circle"></i> {{ __('dashboard.recharge_wallet_now') }}
                                 </a>
                             @endif
                         </div>
 
                         <div class="modal-footer bg-light p-3 border-0">
-                            <button type="button" class="btn btn-outline-secondary px-4 rounded-3" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="button" class="btn btn-outline-secondary px-4 rounded-3" data-bs-dismiss="modal">{{ __('dashboard.cancel_btn') }}</button>
                             
                             @if($hasEnoughBalance)
                                 <form action="{{ route('seller.services.purchase', $service->id) }}" method="POST" class="m-0">
                                     @csrf
                                     <button type="submit" class="btn btn-purchase-service px-4">
-                                        <i class="fa-solid fa-check-circle"></i> تأكيد الخصم والشراء
+                                        <i class="fa-solid fa-check-circle"></i> {{ __('dashboard.confirm_deduction_and_purchase') }}
                                     </button>
                                 </form>
                             @endif
@@ -599,8 +599,8 @@
         @empty
             <div class="col-12 text-center py-5">
                 <i class="fa-solid fa-box-open fs-1 text-muted mb-3 d-block"></i>
-                <h5 class="text-muted">لا توجد خدمات متاحة حالياً</h5>
-                <p class="text-muted small">سيتم إضافة باقات وخدمات جديدة قريباً من قبل إدارة المنصة.</p>
+                <h5 class="text-muted">{{ __('dashboard.no_services_available_title') }}</h5>
+                <p class="text-muted small">{{ __('dashboard.no_services_available_desc') }}</p>
             </div>
         @endforelse
     </div>

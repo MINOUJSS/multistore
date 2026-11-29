@@ -26,21 +26,21 @@ document.addEventListener("DOMContentLoaded", function () {
                         <td>${JSON.parse(data.data.data).chat_id}</td>
                         <td>
                             <span class="badge ${data.data.status === 'active' ? 'bg-success' : 'bg-secondary'}">
-                                ${data.data.status === 'active' ? 'مفعل' : 'غير مفعل'}
+                                ${data.data.status === 'active' ? '{{ __('dashboard.active') }}' : '{{ __('dashboard.disabled') }}'}
                             </span>
                         </td>
                         <td>
                             <button class="btn btn-warning btn-sm edit-btn" data-id="${data.data.id}">
-                                <i class="fas fa-edit"></i> تعديل
+                                <i class="fas fa-edit"></i> {{ __('dashboard.edit') }}
                             </button>
                             <button class="btn btn-danger btn-sm delete-btn" data-id="${data.data.id}">
-                                <i class="fas fa-trash"></i> حذف
+                                <i class="fas fa-trash"></i> {{ __('dashboard.delete') }}
                             </button>
                         </td>
                     </tr>
                 `;
                 document.querySelector("tbody").insertAdjacentHTML("beforeend", newRow);
-                Swal.fire({ icon: "success", title: "تم الحفظ!", text: data.message, timer: 2000, showConfirmButton: false });
+                Swal.fire({ icon: "success", title: "{{ __('dashboard.saved_successfully') }}", text: data.message, timer: 2000, showConfirmButton: false });
                 form.reset();
                 bootstrap.Modal.getInstance(document.getElementById('addTelegramModal')).hide();
 
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 //console.log(data);
                 Swal.fire({
                     icon: "error",
-                    title: "خطأ !",
+                    title: "{{ __('dashboard.error') }} !",
                     text: data.message,
                     timer: 2000,
                     showConfirmButton: true
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 bootstrap.Modal.getInstance(document.getElementById('addTelegramModal')).hide();
             }
         })
-        .catch(error => console.error("خطأ أثناء الحفظ:", error));
+        .catch(error => console.error("Error during save:", error));
     });
 });
 </script>

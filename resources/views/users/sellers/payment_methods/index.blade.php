@@ -23,7 +23,7 @@
 @endsection
 
 @section('title')
-    طرق ووسائل الدفع
+    {{ __('dashboard.payment_methods_title') }}
 @endsection
 
 @section('navbar')

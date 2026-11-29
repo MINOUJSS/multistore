@@ -46,3 +46,40 @@
 /*****************************************
                   settings 
  **************************************** */
+
+/* LTR Direction Overrides (English & French) */
+html[dir="ltr"] .app-sidebar.side {
+  margin-left: -250px !important;
+  margin-right: 0 !important;
+}
+
+html[dir="ltr"] .left-nav-menu {
+  padding-left: 0 !important;
+  padding-right: 10px !important;
+}
+
+html[dir="ltr"] .left-nav-menu .dropdown-menu[data-bs-popper] {
+  right: 0 !important;
+  left: auto !important;
+}
+
+html[dir="ltr"] .dz-nav-box {
+  margin-left: 0 !important;
+  margin-right: 10px !important;
+  padding-left: 5px !important;
+  padding-right: 20px !important;
+}
+
+html[dir="ltr"] .app-sidebar {
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+html[dir="ltr"] .menu .item.active>a,
+html[dir="ltr"] .menu .item a.active {
+  border-right: none !important;
+  border-left: 4px solid #ffffff !important;
+}
+
+html[dir="ltr"] .menu .item a:hover {
+  transform: translateX(3px) !important;
+}

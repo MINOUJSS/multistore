@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-wallet text-warning"></i>
-                    <span class="fw-semibold">{{ __('الدفع المباشر من رصيد المحفظة للتوريد') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.pay_subscription_direct_wallet_wholesale') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    الدفع عبر رصيد المحفظة للتوريد 👛
+                    {{ __('dashboard.pay_subscription_direct_wallet_wholesale') }} 👛
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    استخدم رصيد محفظتك المتاح لتسديد اشتراك خطة التوريد فوريًا وبدون الحاجة لانتظار التحقق الحسابي.
+                    {{ __('dashboard.wallet_subscription_wholesale_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('supplier.subscription') }}"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>الرجوع للخطط</span>
+                    <span>{{ __('dashboard.back_to_plans') }}</span>
                 </a>
             </div>
         </div>
@@ -57,64 +57,64 @@
                         style="width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-wallet fs-3"></i>
                     </span>
-                    <span class="text-muted d-block small mb-1 fw-bold">رصيدك الحالي في المحفظة</span>
+                    <span class="text-muted d-block small mb-1 fw-bold">{{ __('dashboard.current_wallet_balance') }}</span>
                     <h2 class="display-6 fw-bold mb-0 {{ $isBalanceSufficient ? 'text-success' : 'text-danger' }}">
-                        {{ number_format($userBalance, 2) }} <span class="fs-5">د.ج</span>
+                        {{ number_format($userBalance, 2) }} <span class="fs-5">{{ __('dashboard.currency_dzd') }}</span>
                     </h2>
                 </div>
 
-                <!-- معلومات الاشتراك والخصم -->
+                <!-- {{ __('dashboard.subscription_info') }} -->
                 <div class="text-start bg-light-subtle rounded-4 p-4 border mb-4">
                     <h6 class="fw-bold text-navy mb-3 border-bottom pb-2">
-                        <i class="fa-solid fa-receipt me-1"></i> تفاصيل عملية الخصم:
+                        <i class="fa-solid fa-receipt me-1"></i> {{ __('dashboard.deduction_process_details') }}
                     </h6>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">الخطة المطلوبة:</span>
+                        <span class="text-muted small">{{ __('dashboard.plan_name_colon') }}</span>
                         <span class="fw-bold text-dark fs-6">{{ get_supplier_plan_data($order->plan_id)->name }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">مدة الاشتراك:</span>
-                        <span class="fw-bold text-dark">{{ $order->duration }} يوم</span>
+                        <span class="text-muted small">{{ __('dashboard.duration_colon') }}</span>
+                        <span class="fw-bold text-dark">{{ $order->duration }} {{ __('dashboard.days_unit') }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">المبلغ الخاضع للخصم:</span>
+                        <span class="text-muted small">{{ __('dashboard.amount_to_deduct_colon') }}</span>
                         <span class="fw-bold text-navy fs-5">
                             @if ($old_subscription->plan_id == 1 && in_array($order->plan_id, [2, 3]))
-                                {{ number_format($order->price, 2) }} د.ج
+                                {{ number_format($order->price, 2) }} {{ __('dashboard.currency_dzd') }}
                             @else
-                                {{ get_rest_off_current_supplier_plan($order->supplier_id, $old_subscription->plan_id, $order->plan_id, $rest_days) }} د.ج
+                                {{ get_rest_off_current_supplier_plan($order->supplier_id, $old_subscription->plan_id, $order->plan_id, $rest_days) }} {{ __('dashboard.currency_dzd') }}
                             @endif
                         </span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center pt-1 small">
-                        <span class="text-muted">حالة العملية:</span>
+                        <span class="text-muted">{{ __('dashboard.status') }}:</span>
                         @if($order->payment_status === 'paid')
                             <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-1 fw-bold">
-                                <i class="fa-solid fa-circle-check me-1"></i> مدفوع
+                                <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.paid') }}
                             </span>
                         @elseif($isBalanceSufficient)
                             <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-1 fw-bold">
-                                <i class="fa-solid fa-circle-check me-1"></i> رصيد كافٍ للخصم
+                                <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.sufficient_balance') }}
                             </span>
                         @else
                             <span class="badge bg-danger-subtle text-danger border border-danger rounded-pill px-3 py-1 fw-bold">
-                                <i class="fa-solid fa-triangle-exclamation me-1"></i> رصيد غير كافٍ
+                                <i class="fa-solid fa-triangle-exclamation me-1"></i> {{ __('dashboard.insufficient_balance') }}
                             </span>
                         @endif
                     </div>
                 </div>
 
-                <!-- التنبيهات ونموذج الخصم -->
+                <!-- {{ __('dashboard.payment_form_and_proof') }} -->
                 @if($order->payment_status === 'paid')
                     <div class="alert alert-success border-0 bg-success-subtle text-success-emphasis rounded-3 p-3 mb-0">
-                        <i class="fa-solid fa-circle-check me-1"></i> تم تأكيد دفع هذا الطلب واقتطاعه من المحفظة بنجاح.
+                        <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.order_paid_deducted_success') }}
                     </div>
                 @else
                     @if($isBalanceSufficient)
                         <div class="alert alert-success border-0 bg-success-subtle text-success-emphasis rounded-3 p-3 mb-4 text-start">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="fa-solid fa-circle-check fs-5 flex-shrink-0"></i>
-                                <span class="fw-semibold">يمكنك تأكيد الخصم المباشر والتفعيل الفوري للخطة من رصيد محفظتك.</span>
+                                <span class="fw-semibold">{{ __('dashboard.can_confirm_direct_deduction') }}</span>
                             </div>
                         </div>
 
@@ -131,21 +131,21 @@
                             <button type="submit"
                                 class="btn btn-supplier-primary w-100 rounded-3 py-3 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 fs-6">
                                 <i class="fa-solid fa-bolt"></i>
-                                <span>تأكيد الخصم والدفع الفوري من المحفظة</span>
+                                <span>{{ __('dashboard.confirm_wallet_deduction_btn') }}</span>
                             </button>
                         </form>
                     @else
                         <div class="alert alert-danger border-0 bg-danger-subtle text-danger-emphasis rounded-3 p-3 mb-4 text-start">
                             <div class="d-flex align-items-center gap-2">
                                 <i class="fa-solid fa-triangle-exclamation fs-5 flex-shrink-0"></i>
-                                <span class="fw-semibold">رصيدك الحالي غير كافٍ لإتمام هذه العملية. يرجى شحن محفظتك أولاً للاستمرار.</span>
+                                <span class="fw-semibold">{{ __('dashboard.insufficient_balance_warning') }}</span>
                             </div>
                         </div>
 
                         <a href="{{ route('supplier.wallet') }}"
                             class="btn btn-warning text-dark w-100 rounded-3 py-3 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 fs-6">
                             <i class="fa-solid fa-plus-circle"></i>
-                            <span>شحن المحفظة الآن</span>
+                            <span>{{ __('dashboard.charge_wallet_now') }}</span>
                         </a>
                     @endif
                 @endif
@@ -154,14 +154,14 @@
     </div>
 </div>
 
-<!-- إشعار النجاح -->
+<!-- {{ __('dashboard.success_alert') }} -->
 @if(session()->has('success'))
 <script>
     Swal.fire({
         icon: 'success',
-        title: 'تم الدفع بنجاح',
+        title: '{{ __('dashboard.payment_completed_successfully') }}',
         text: '{{ session('success') }}',
-        confirmButtonText: 'موافق',
+        confirmButtonText: '{{ __('dashboard.ok_btn') }}',
         timer: 3000
     });
 </script>

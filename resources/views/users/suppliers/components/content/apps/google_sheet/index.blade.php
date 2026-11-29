@@ -13,15 +13,15 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-table text-warning"></i>
-                    <span class="fw-semibold">{{ __('مزامنة طلبات وبيانات التوريد التلقائية') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.badge_google_sheet_supplier') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إعدادات جوجل شيت Google Sheets للتوريد 📊
+                    {{ __('dashboard.google_sheet_wholesale_header') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    ربط متجر التوريد الخاص بك بجداول بيانات Google Sheets لمزامنة الطلبات وتحديث البيانات تلقائيًا وبسهولة.
+                    {{ __('dashboard.google_sheet_wholesale_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -29,14 +29,14 @@
                     <a href="{{ route('supplier.apps') }}"
                         class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-arrow-right"></i>
-                        <span>الرجوع للتطبيقات</span>
+                        <span>{{ __('dashboard.back_to_apps') }}</span>
                     </a>
                     <button
                         class="btn btn-warning text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
                         data-bs-toggle="modal" data-bs-target="#addSheetModal"
                         @if ($plan_id == 1 || ($plan_id == 2 && $apps_count >= 1) || ($plan_id == 3 && $apps_count >= 1)) disabled @endif>
                         <i class="fas fa-plus"></i>
-                        <span>إضافة جدول جديد</span>
+                        <span>{{ __('dashboard.add_new_sheet') }}</span>
                     </button>
                 </div>
             </div>
@@ -60,10 +60,10 @@
                         <span class="avatar avatar-md rounded-3 bg-navy-subtle text-navy fw-bold">
                             <i class="fa-solid fa-file-excel fs-5"></i>
                         </span>
-                        <span class="badge bg-light text-secondary rounded-pill small">الكل</span>
+                        <span class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.all') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $sheets->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">إجمالي الجداول المضافة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_sheets_added') }}</p>
                 </div>
             </div>
         </div>
@@ -76,10 +76,10 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-circle-check fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill small">نشط</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.active') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $sheets->where('status', 'active')->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">جداول البيانات المفعلة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.active_sheets') }}</p>
                 </div>
             </div>
         </div>
@@ -92,10 +92,10 @@
                         <span class="avatar avatar-md rounded-3 bg-secondary-subtle text-secondary fw-bold">
                             <i class="fa-solid fa-circle-pause fs-5"></i>
                         </span>
-                        <span class="badge bg-secondary-subtle text-secondary rounded-pill small">معطل</span>
+                        <span class="badge bg-secondary-subtle text-secondary rounded-pill small">{{ __('dashboard.disabled') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $sheets->where('status', '!=', 'active')->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">جداول البيانات المعطلة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.disabled_sheets') }}</p>
                 </div>
             </div>
         </div>
@@ -108,12 +108,12 @@
                         <span class="avatar avatar-md rounded-3 bg-info-subtle text-info fw-bold">
                             <i class="fa-solid fa-layer-group fs-5"></i>
                         </span>
-                        <span class="badge bg-info-subtle text-info rounded-pill small">حد الخطة</span>
+                        <span class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.plan_limit') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">
                         {{ $plan_id == 1 ? '0' : '1' }}
                     </h3>
-                    <p class="text-muted small mb-0 fw-semibold">الحد الأقصى المسموح بالخطة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.max_allowed_in_plan') }}</p>
                 </div>
             </div>
         </div>
@@ -128,14 +128,14 @@
                     style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     <i class="fa-solid fa-file-csv fs-6"></i>
                 </span>
-                <h5 class="fw-bold mb-0 text-dark fs-6">قائمة إعدادات Google Sheets للتوريد</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.google_sheets_wholesale_list') }}</h5>
             </div>
             <button
                 class="btn btn-supplier-primary rounded-3 px-3 py-2 fs-6 fw-bold shadow-sm d-inline-flex align-items-center gap-2"
                 data-bs-toggle="modal" data-bs-target="#addSheetModal"
                 @if ($plan_id == 1 || ($plan_id == 2 && $apps_count >= 1) || ($plan_id == 3 && $apps_count >= 1)) disabled @endif>
                 <i class="fas fa-plus"></i>
-                <span>إضافة جدول جديد</span>
+                <span>{{ __('dashboard.add_new_sheet') }}</span>
             </button>
         </div>
         <div class="card-body p-0 p-md-3">
@@ -144,9 +144,9 @@
                     <thead class="bg-light-subtle text-secondary small text-uppercase fw-bold border-bottom">
                         <tr>
                             <th width="60" class="ps-4 text-nowrap">#</th>
-                            <th class="text-nowrap">معرف Google Sheet</th>
-                            <th width="140" class="text-center text-nowrap">الحالة</th>
-                            <th width="180" class="text-center pe-4 text-nowrap">الإجراء</th>
+                            <th class="text-nowrap">{{ __('dashboard.google_sheet_id') }}</th>
+                            <th width="140" class="text-center text-nowrap">{{ __('dashboard.status') }}</th>
+                            <th width="180" class="text-center pe-4 text-nowrap">{{ __('dashboard.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -155,7 +155,7 @@
                                 <td scope="row" data-label="#" class="ps-md-4 fw-bold text-secondary">
                                     {{ $index + 1 }}
                                 </td>
-                                <td data-label="معرف Google Sheet">
+                                <td data-label="{{ __('dashboard.google_sheet_id') }}">
                                     <div class="d-flex align-items-center gap-2">
                                         <span class="avatar avatar-xs rounded-circle bg-navy-subtle text-navy fw-bold me-1"
                                             style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px;">
@@ -166,13 +166,13 @@
                                         </span>
                                     </div>
                                 </td>
-                                <td data-label="الحالة" class="text-center">
+                                <td data-label="{{ __('dashboard.status') }}" class="text-center">
                                     <span
                                         class="badge {{ $sheet->status === 'active' ? 'bg-success-subtle text-success border border-success' : 'bg-secondary-subtle text-secondary border border-secondary' }} rounded-pill px-3 py-1.5 fw-semibold">
-                                        {{ $sheet->status === 'active' ? 'مفعل' : 'غير مفعل' }}
+                                        {{ $sheet->status === 'active' ? __('dashboard.enabled') : __('dashboard.disabled') }}
                                     </span>
                                 </td>
-                                <td data-label="الإجراء" class="text-center pe-md-4">
+                                <td data-label="{{ __('dashboard.action') }}" class="text-center pe-md-4">
                                     <div class="d-flex align-items-center justify-content-center gap-2">
                                         <!-- زر التعديل -->
                                         <button
@@ -181,7 +181,7 @@
                                             data-sheet_id="{{ json_decode($sheet->data)->sheet_id }}"
                                             data-status="{{ $sheet->status }}">
                                             <i class="fas fa-edit"></i>
-                                            <span>تعديل</span>
+                                            <span>{{ __('dashboard.edit') }}</span>
                                         </button>
 
                                         <!-- زر الحذف -->
@@ -189,7 +189,7 @@
                                             class="btn btn-danger btn-sm rounded-3 px-3 py-1.5 delete-btn d-inline-flex align-items-center gap-1"
                                             data-id="{{ $sheet->id }}">
                                             <i class="fas fa-trash"></i>
-                                            <span>حذف</span>
+                                            <span>{{ __('dashboard.delete') }}</span>
                                         </button>
                                     </div>
                                 </td>
@@ -213,31 +213,31 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-table"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="addSheetModalLabel">إضافة إعدادات Google Sheets</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="addSheetModalLabel">{{ __('dashboard.add_google_sheets_settings') }}</h5>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                    aria-label="إغلاق"></button>
+                    aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <form id="AddGoogleSheetForm">
                     <input type="hidden" name="app_name" value="google_sheets">
 
                     <div class="mb-3.5">
-                        <label class="form-label fw-bold text-dark small">معرف Google Sheet (Deployment ID) <span
+                        <label class="form-label fw-bold text-dark small">{{ __('dashboard.google_sheet_deployment_id') }} <span
                                 class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i
                                     class="fa-solid fa-key"></i></span>
                             <input type="text" name="sheet_id" id="sheet_id"
                                 class="form-control rounded-end-3 shadow-none border-start-0"
-                                placeholder="أدخل Deployment ID">
+                                placeholder="{{ __('dashboard.enter_deployment_id') }}">
                         </div>
                         <div class="invalid-feedback d-block mt-1 small" id="error-sheet_id"></div>
                     </div>
 
                     <div class="p-3 bg-light rounded-3 border mb-4">
                         <div class="form-check form-switch d-flex align-items-center justify-content-between p-0 mb-0">
-                            <label class="form-check-label fw-bold text-dark small mb-0" for="status">تفعيل الجدول تلقائيًا</label>
+                            <label class="form-check-label fw-bold text-dark small mb-0" for="status">{{ __('dashboard.auto_activate_sheet') }}</label>
                             <input class="form-check-input ms-0 shadow-none" type="checkbox" name="status"
                                 id="status" checked style="width: 2.5em; height: 1.25em;">
                         </div>
@@ -246,7 +246,7 @@
                     <button type="submit"
                         class="btn btn-supplier-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        <span>حفظ وإضافة الجدول</span>
+                        <span>{{ __('dashboard.save_and_add_sheet') }}</span>
                     </button>
                 </form>
             </div>
@@ -266,10 +266,10 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fas fa-edit"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="editSheetModalLabel">تعديل إعدادات Google Sheets</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="editSheetModalLabel">{{ __('dashboard.edit_google_sheets_settings') }}</h5>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                    aria-label="إغلاق"></button>
+                    aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <form id="EditGoogleSheetForm">
@@ -277,21 +277,21 @@
                     <input type="hidden" name="app_name" value="google_sheets">
 
                     <div class="mb-3.5">
-                        <label class="form-label fw-bold text-dark small">معرف Google Sheet <span
+                        <label class="form-label fw-bold text-dark small">{{ __('dashboard.google_sheet_id') }} <span
                                 class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i
                                     class="fa-solid fa-key"></i></span>
                             <input type="text" name="sheet_id" id="edit_sheet_id"
                                 class="form-control rounded-end-3 shadow-none border-start-0"
-                                placeholder="أدخل Sheet ID">
+                                placeholder="{{ __('dashboard.enter_sheet_id') }}">
                         </div>
                         <div class="invalid-feedback d-block mt-1 small" id="error-sheet_id"></div>
                     </div>
 
                     <div class="p-3 bg-light rounded-3 border mb-4">
                         <div class="form-check form-switch d-flex align-items-center justify-content-between p-0 mb-0">
-                            <label class="form-check-label fw-bold text-dark small mb-0" for="edit_status">تفعيل الجدول</label>
+                            <label class="form-check-label fw-bold text-dark small mb-0" for="edit_status">{{ __('dashboard.activate_sheet') }}</label>
                             <input class="form-check-input ms-0 shadow-none" type="checkbox" name="status"
                                 id="edit_status" checked style="width: 2.5em; height: 1.25em;">
                         </div>
@@ -300,7 +300,7 @@
                     <button type="submit"
                         class="btn btn-supplier-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        <span>حفظ التعديلات</span>
+                        <span>{{ __('dashboard.save_changes') }}</span>
                     </button>
                 </form>
             </div>
@@ -391,7 +391,7 @@
             padding-bottom: 0.5rem !important;
         }
 
-        .google-sheet-table-responsive table.google-sheet-table tbody td[data-label="الإجراء"] {
+        .google-sheet-table-responsive table.google-sheet-table tbody td[data-label="الإجراء"], .google-sheet-table-responsive table.google-sheet-table tbody td[data-label="{{ __('dashboard.action') }}"] {
             grid-column: 1 / -1;
             border-bottom: none !important;
             padding-top: 0.5rem !important;

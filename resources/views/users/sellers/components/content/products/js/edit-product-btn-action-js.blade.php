@@ -105,11 +105,11 @@
                         $('#edit_digital_status_badge')
                             .removeClass('bg-danger-subtle text-danger border-danger-subtle')
                             .addClass('bg-success-subtle text-success border-success-subtle')
-                            .html('<i class="fa-solid fa-check-circle me-1"></i> متوفر على الخادم');
+                            .html('<i class="fa-solid fa-check-circle me-1"></i> ' + @json(__('dashboard.available_on_server')));
 
-                        $('#edit_digital_file_name').text(fileInfo.file_name || 'ملف رقمي').attr('title', fileInfo.file_name || '');
-                        $('#edit_digital_file_size').text(fileInfo.file_size || 'حجم غير معروف');
-                        $('#edit_digital_file_type').text((fileInfo.file_ext || 'ملف').toUpperCase());
+                        $('#edit_digital_file_name').text(fileInfo.file_name || @json(__('dashboard.digital_file_default'))).attr('title', fileInfo.file_name || '');
+                        $('#edit_digital_file_size').text(fileInfo.file_size || @json(__('dashboard.unknown_size')));
+                        $('#edit_digital_file_type').text((fileInfo.file_ext || 'FILE').toUpperCase());
 
                         // عرض ديسك التخزين (Cloudflare R2 أو سيرفر محلي)
                         if (fileInfo.file_disk) {
@@ -161,7 +161,7 @@
                         $('#edit_digital_status_badge')
                             .removeClass('bg-success-subtle text-success border-success-subtle')
                             .addClass('bg-danger-subtle text-danger border-danger-subtle')
-                            .html('<i class="fa-solid fa-circle-xmark me-1"></i> غير متوفر');
+                            .html('<i class="fa-solid fa-circle-xmark me-1"></i> ' + @json(__('dashboard.not_available_on_server')));
                         $('#edit_digital_file_download_btn')
                             .attr('href', '#')
                             .addClass('disabled opacity-50');
@@ -241,12 +241,12 @@
             <input type="hidden" name="update_videos_id[]" value="${v.id}">
             
             <div class="col-md-4">
-                <label class="form-label">عنوان الفيديو</label>
-                <input type="text" name="update_videos[title][]" class="form-control" value="${v.title ?? ''}" placeholder="مثلاً: إعلان المنتج">
+                <label class="form-label">{{ __('dashboard.video_title') }}</label>
+                <input type="text" name="update_videos[title][]" class="form-control" value="${v.title ?? ''}" placeholder="{{ __('dashboard.video_title_placeholder') }}">
             </div>
 
             <div class="col-md-4">
-                <label class="form-label">نوع الفيديو</label>
+                <label class="form-label">{{ __('dashboard.video_type') }}</label>
                 <select name="update_videos[type][]" class="form-select video-type-select">
                     <option value="youtube" ${v.type === 'youtube' ? 'selected' : ''}>YouTube</option>
                     <option value="vimeo" ${v.type === 'vimeo' ? 'selected' : ''}>Vimeo</option>
@@ -255,25 +255,25 @@
             </div>
 
             <div class="col-md-4 youtube-input ${youtubeClass}">
-                <label class="form-label">رابط فيديو YouTube || Vimeo</label>
+                <label class="form-label">{{ __('dashboard.video_url_youtube_vimeo') }}</label>
                 <input type="url" name="update_videos[youtube_url][]" class="form-control" value="${v.youtube_url ?? ''}" placeholder="https://youtube.com/watch?v=xxxx || https://vimeo.com/xxxx">
             </div>
 
             <div class="col-md-4 local-input ${localClass}">
-                <label class="form-label">ملف الفيديو</label>
+                <label class="form-label">{{ __('dashboard.video_file') }}</label>
                 <input type="file" name="update_videos[file][]" accept="video/*" class="form-control">
-                ${v.file_path ? `<small class="text-muted mt-1 d-block">ملف حالي: <a href="/storage/${v.file_path}" target="_blank">${v.file_path.split('/').pop()}</a></small>` : ''}
+                ${v.file_path ? `<small class="text-muted mt-1 d-block">{{ __('dashboard.current_file') }}: <a href="/storage/${v.file_path}" target="_blank">${v.file_path.split('/').pop()}</a></small>` : ''}
             </div>
 
             <div class="col-md-8">
-                <label class="form-label">الوصف</label>
-                <textarea name="update_videos[description][]" class="form-control" rows="2" placeholder="وصف مختصر...">${v.description ?? ''}</textarea>
+                <label class="form-label">{{ __('dashboard.video_description') }}</label>
+                <textarea name="update_videos[description][]" class="form-control" rows="2" placeholder="{{ __('dashboard.short_desc_placeholder') }}">${v.description ?? ''}</textarea>
             </div>
 
             <div class="col-md-4 d-flex align-items-center">
                 <div class="form-check form-switch mt-4">
                     <input class="form-check-input" name="update_videos[is_active][]" type="checkbox" ${checked}>
-                    <label class="form-check-label">مفعل</label>
+                    <label class="form-check-label">{{ __('dashboard.enabled') }}</label>
                 </div>
             </div>
 
@@ -295,21 +295,21 @@
                 <div id="attribute_container_${e.id}" class="attribute_container border position-relative p-3 mt-3 mb-3 row">
                     <input type="hidden" name="update_attribute_id[]" value="${e.id}">
                     <div class="col-6">
-                        <label class="form-label">إختر الخاصية</label>
+                        <label class="form-label">{{ __('dashboard.select_attribute') }}</label>
                         <select class="form-select select_attribute" name="update_product_attribute[]">
                             ${optionsHtml}
                         </select>
                     </div>
                     <div class="col-3">
-                        <label class="form-label">قيمة الخاصية</label>
+                        <label class="form-label">{{ __('dashboard.attribute_value') }}</label>
                         <input value="${e.value}" class="form-control" type="text" name="update_attribute_value[]" required>
                     </div>
                     <div class="col-3">
-                        <label class="form-label">السعر الإضافي</label>
+                        <label class="form-label">{{ __('dashboard.extra_price') }}</label>
                         <input value="${e.additional_price}" class="form-control" type="number" min="0" name="update_attribute_add_price[]">
                     </div>
                     <div class="col-3">
-                        <label class="form-label">الكمية في المخزن</label>
+                        <label class="form-label">{{ __('dashboard.quantity_in_stock') }}</label>
                         <input value="${e.stock_quantity}" class="form-control" type="number" min="0" name="update_attribute_stock_qty[]">
                     </div>
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger p-2" 
@@ -325,14 +325,14 @@
                         '<div class="col-6">' +
                         '<input type="hidden" name="update_varition_id[]" value="' + e.id +
                         '">' +
-                        '<label for="inputSku" class="form-label">اسم المنتج مع اللون  ..</label>' +
-                        '<input type="text" class="form-control variation-required" name="update_product_sku[]" placeholder="مثال:T-Shirt-Red-Siz-XXL" value="' +
+                        '<label for="inputSku" class="form-label">{{ __('dashboard.product_color_variant_name') }}</label>' +
+                        '<input type="text" class="form-control variation-required" name="update_product_sku[]" placeholder="{{ __('dashboard.example_sku_size') }}" value="' +
                         e.sku + '">' +
                         '<span class="text-danger error-product_sku_' + e.id +
                         ' error-validation"></span>' +
                         '</div>' +
                         '<div class="col-3">' +
-                        '<label for="inputColor" class="form-label">لون المنتج</label>' +
+                        '<label for="inputColor" class="form-label">{{ __('dashboard.product_color') }}</label>' +
                         '<input type="color" class="form-control form-control-color variation-required" name="update_product_color[]" value="' +
                         e.color + '">' +
                         '<span class="text-danger error-product_color_' + e.id +
@@ -354,7 +354,7 @@
                         // '<span class="text-danger error-product_variation_add_price_'+e.id+' error-validation"></span>' +
                         // '</div>' +
                         '<div class="col-3">' +
-                        '<label for="inputStock" class="form-label">الكمية في المخزن</label>' +
+                        '<label for="inputStock" class="form-label">{{ __('dashboard.quantity_in_stock') }}</label>' +
                         '<input type="number" min="0" name="update_product_variation_stock[]" class="form-control variation-required" value="' +
                         e.stock_quantity + '">' +
                         '<span class="text-danger error-product_variation_stock_' + e.id +
@@ -369,7 +369,7 @@
                 var product_discount = document.getElementById("product_discount");
 
                 if (!product_discount) {
-                    console.error("العنصر product_discount غير موجود في الصفحة.");
+                    console.error("Element product_discount not found on page.");
                     return;
                 }
 
@@ -383,27 +383,27 @@
                 </div>
                 <div id="discount_container" class="discount_container border position-relative p-3 mt-3 mb-3 row">
                     <div class="col-3">
-                        <label for="discount_amount" class="form-label">السعر الجديد</label>
+                        <label for="discount_amount" class="form-label">{{ __('dashboard.new_price') }}</label>
                         <input value="${discount.discount_amount || ''}" id="discount_amount" 
                             name="discount_amount" type="number" class="form-control discount-required" 
                             onchange="calc_discount_percentage();" min="0">
                         <span class="text-danger error-discount_amount error-validation"></span>
                     </div>
                     <div class="col-3">
-                        <label for="discount_percentage" class="form-label">نسبة التخفيض</label>
+                        <label for="discount_percentage" class="form-label">{{ __('dashboard.discount_percentage') }}</label>
                         <input value="${discount.discount_percentage || ''}" id="discount_percentage" 
                             name="discount_percentage" type="text" class="form-control discount-required" 
                             onchange="calc_discount_amount();" max="100">
                         <span class="text-danger error-discount_percentage error-validation"></span>
                     </div>
                     <div class="col-3">
-                        <label for="discount_start_date" class="form-label">تاريخ بداية التخفيض</label>
+                        <label for="discount_start_date" class="form-label">{{ __('dashboard.discount_start_date') }}</label>
                         <input name="discount_start_date" type="date" class="form-control discount-required" 
                             value="${discount.start_date || ''}">
                         <span class="text-danger error-discount_start_date error-validation"></span>
                     </div>
                     <div class="col-3">
-                        <label for="discount_end_date" class="form-label">تاريخ نهاية التخفيض</label>
+                        <label for="discount_end_date" class="form-label">{{ __('dashboard.discount_end_date') }}</label>
                         <input name="discount_end_date" type="date" class="form-control discount-required" 
                             value="${discount.end_date || ''}">
                         <span class="text-danger error-discount_end_date error-validation"></span>
@@ -411,17 +411,17 @@
                     <div class="form-check form-switch mt-3">
                         <input class="form-check-input" name="discount_status" type="checkbox" 
                             ${discount.status === 'active' ? 'checked' : ''}>
-                        <label class="form-check-label">مفعل</label>
+                        <label class="form-check-label">{{ __('dashboard.enabled') }}</label>
                     </div>
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger p-2" 
                         style="width:30px;cursor:pointer" onclick="remove_discount_form_data(${discount.id || 0});">X</span>
                 </div>`;
 
-                    console.log("تم العثور على بيانات الخصم:", discount);
+                    console.log("Discount data found:", discount);
                     $(product_discount).html(discountHtml);
                     $("#add_discount").hide();
                 } else {
-                    console.warn("لم يتم العثور على بيانات الخصم.");
+                    console.warn("Discount data not found.");
                     $(product_discount).html('');
                     $("#add_discount").show();
                 }

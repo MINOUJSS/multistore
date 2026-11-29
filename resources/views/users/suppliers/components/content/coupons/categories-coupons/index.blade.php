@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-tags text-warning"></i>
-                    <span class="fw-semibold">{{ __('إدارة عروض الأقسام والتوريد') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.manage_wholesale_categories_offers_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    ربط كوبونات التوريد بالتصنيفات والأقسام 🏷️
+                    {{ __('dashboard.assign_wholesale_coupons_categories_title') }} 🏷️
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    تخصيص وتحديد كوبونات التوريد لأقسام وتصنيفات محددة، متابعة التخفيضات المخصصة وإدارة العلاقات بسهولة وسرعة.
+                    {{ __('dashboard.manage_wholesale_coupons_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                     <a href="#linkFormSection" class="btn btn-warning text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-plus"></i>
-                        <span>ربط جديد</span>
+                        <span>{{ __('dashboard.new_link_badge') }}</span>
                     </a>
                 </div>
             </div>
@@ -46,10 +46,10 @@
                         <span class="avatar avatar-md rounded-3 bg-navy-subtle text-navy fw-bold">
                             <i class="fa-solid fa-link fs-5"></i>
                         </span>
-                        <span class="badge bg-light text-secondary rounded-pill small">الروابط</span>
+                        <span class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.links_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ count($linkedCategories) }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">إجمالي الكوبونات المرتبطة بأقسام</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_linked_coupons') }}</p>
                 </div>
             </div>
         </div>
@@ -62,10 +62,10 @@
                         <span class="avatar avatar-md rounded-3 bg-info-subtle text-info fw-bold">
                             <i class="fa-solid fa-ticket fs-5"></i>
                         </span>
-                        <span class="badge bg-info-subtle text-info rounded-pill small">المتاحة</span>
+                        <span class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.available_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ count($coupons) }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">كوبونات التوريد المتاحة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.available_wholesale_coupons') }}</p>
                 </div>
             </div>
         </div>
@@ -78,10 +78,10 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-layer-group fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill small">الأصناف</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.categories_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ count($categories) }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">التصنيفات المتاحة للتخصيص</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.available_wholesale_categories') }}</p>
                 </div>
             </div>
         </div>
@@ -93,7 +93,7 @@
             <span class="avatar avatar-md rounded-3 bg-navy-subtle text-navy fw-bold me-1" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                 <i class="fa-solid fa-plus-minus fs-6"></i>
             </span>
-            <h5 class="fw-bold mb-0 text-dark fs-6">تخصيص وربط كوبون بقسم للتوريد</h5>
+            <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.assign_wholesale_coupons_categories_title') }}</h5>
         </div>
         <div class="card-body p-3.5 p-md-4">
             <form action="{{ route('supplier.categories-coupons.store') }}" method="POST">
@@ -101,13 +101,13 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label for="coupon_id" class="form-label fw-semibold text-secondary small">
-                            <i class="fa-solid fa-ticket me-1 text-navy"></i> اختر الكوبون
+                            <i class="fa-solid fa-ticket me-1 text-navy"></i> {{ __('dashboard.select_coupon') }}
                         </label>
                         <select name="coupon_id" id="coupon_id" class="form-select rounded-3 border-light-subtle shadow-none" required>
-                            <option value="">-- اختر الكوبون --</option>
+                            <option value="">{{ __('dashboard.select_coupon_option') }}</option>
                             @foreach($coupons as $coupon)
                                 <option value="{{ $coupon->id }}">
-                                    {{ $coupon->code }} ({{ $coupon->description ?? 'بدون وصف' }})
+                                    {{ $coupon->code }} ({{ $coupon->description ?? __('dashboard.no_description') }})
                                 </option>
                             @endforeach
                         </select>
@@ -115,10 +115,10 @@
 
                     <div class="col-md-6">
                         <label for="category_id" class="form-label fw-semibold text-secondary small">
-                            <i class="fa-solid fa-tags me-1 text-navy"></i> اختر القسم
+                            <i class="fa-solid fa-tags me-1 text-navy"></i> {{ __('dashboard.select_category') }}
                         </label>
                         <select name="category_id" id="category_id" class="form-select rounded-3 border-light-subtle shadow-none" required>
-                            <option value="">-- اختر القسم --</option>
+                            <option value="">{{ __('dashboard.select_category_option') }}</option>
                             @foreach($categories as $category)
                                 <option value="{{ $category->id }}">
                                     {{ $category->name }}
@@ -130,7 +130,7 @@
                     <div class="col-12 mt-4 text-end">
                         <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
                             <i class="fa fa-link"></i>
-                            <span>ربط الكوبون بالقسم المحدد</span>
+                            <span>{{ __('dashboard.link_coupon_to_categories_btn') }}</span>
                         </button>
                     </div>
                 </div>
@@ -145,10 +145,10 @@
                 <span class="avatar avatar-md rounded-3 bg-navy-subtle text-navy fw-bold me-1" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     <i class="fa-solid fa-table-list fs-6"></i>
                 </span>
-                <h5 class="fw-bold mb-0 text-dark fs-6">جدول الأقسام المربوطة حالياً للتوريد</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.current_wholesale_relations_table') }}</h5>
             </div>
             <span class="badge bg-light text-dark border px-3 py-1.5 rounded-pill small fw-semibold">
-                <i class="fa-solid fa-layer-group me-1 text-navy"></i> إجمالي الروابط: {{ count($linkedCategories) }}
+                <i class="fa-solid fa-layer-group me-1 text-navy"></i> {{ __('dashboard.total_links') }}: {{ count($linkedCategories) }}
             </span>
         </div>
         <div class="card-body p-0 p-md-3">
@@ -157,10 +157,10 @@
                     <thead class="bg-light-subtle text-secondary small text-uppercase fw-bold border-bottom">
                         <tr>
                             <th width="60" class="ps-4 text-nowrap">#</th>
-                            <th class="text-nowrap">الكوبون</th>
-                            <th class="text-nowrap">القسم</th>
-                            <th class="text-nowrap">تاريخ الإنشاء</th>
-                            <th class="pe-4 text-end text-nowrap">إجراءات</th>
+                            <th class="text-nowrap">{{ __('dashboard.coupon') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.category') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.created_at') }}</th>
+                            <th class="pe-4 text-end text-nowrap">{{ __('dashboard.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -169,23 +169,23 @@
                                 <td data-label="#" class="ps-md-4">
                                     <span class="fw-bold text-secondary">{{ $loop->iteration }}</span>
                                 </td>
-                                <td data-label="الكوبون">
+                                <td data-label="{{ __('dashboard.coupon') }}">
                                     <span class="badge bg-navy-subtle text-navy fw-bold font-monospace px-3 py-1.5 fs-6 rounded-3 border border-navy-subtle">
                                         <i class="fa-solid fa-ticket me-1"></i>{{ $link->coupon->code }}
                                     </span>
                                 </td>
-                                <td data-label="القسم">
+                                <td data-label="{{ __('dashboard.category') }}">
                                     <span class="fw-bold text-dark fs-6">{{ $link->category->name }}</span>
                                 </td>
-                                <td data-label="تاريخ الإنشاء">
+                                <td data-label="{{ __('dashboard.created_at') }}">
                                     <span class="text-secondary small fw-medium"><i class="fa-regular fa-clock me-1 text-muted"></i>{{ $link->created_at->format('Y-m-d H:i') }}</span>
                                 </td>
-                                <td data-label="إجراءات" class="pe-md-4 text-end">
-                                    <form action="{{ route('supplier.categories-coupons.destroy', $link->id) }}" method="POST" class="d-inline delete-form" onsubmit="return confirm('هل أنت متأكد من حذف هذا الربط؟');">
+                                <td data-label="{{ __('dashboard.actions') }}" class="pe-md-4 text-end">
+                                    <form action="{{ route('supplier.categories-coupons.destroy', $link->id) }}" method="POST" class="d-inline delete-form" onsubmit="return confirm('{{ __('dashboard.confirm_delete_relation') }}');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-outline-danger rounded-3 px-3 py-1 shadow-2xs fw-semibold">
-                                            <i class="fa fa-trash me-1"></i> حذف
+                                            <i class="fa fa-trash me-1"></i> {{ __('dashboard.delete') }}
                                         </button>
                                     </form>
                                 </td>
@@ -194,7 +194,7 @@
                             <tr>
                                 <td colspan="5" class="text-center text-muted py-5 fw-semibold">
                                     <i class="fa-solid fa-circle-exclamation text-secondary fs-4 d-block mb-2"></i>
-                                    لا توجد روابط بين الأقسام والكوبونات بعد.
+                                    {{ __('dashboard.no_relations_yet') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -286,7 +286,7 @@
             padding-bottom: 0.5rem !important;
         }
 
-        .categories-coupons-table-responsive table.categories-coupons-table tbody td[data-label="إجراءات"] {
+        .categories-coupons-table-responsive table.categories-coupons-table tbody td[data-label="إجراءات"], .categories-coupons-table-responsive table.categories-coupons-table tbody td[data-label="{{ __('dashboard.actions') }}"] {
             grid-column: 1 / -1;
             border-bottom: none !important;
             justify-content: flex-end !important;

@@ -35,7 +35,7 @@
                 //    console.log(response);
                 $('#dayra').html(response);
                 $('#baladia').html(
-                    '<option value="0" selected>إختر البلدية...</option value="0"><option>...</option>');
+                    '<option value="0" selected>{{ __('dashboard.select_municipality') }}</option value="0"><option>...</option>');
             },
             error: function(xhr) {
                 console.log(xhr)
@@ -91,12 +91,12 @@
 
             // التحقق من الحقول المطلوبة
             if (!selectWilaya.value || selectWilaya.value === '0') {
-                alert('الرجاء اختيار الولاية');
+                alert(@json(__('dashboard.please_select_state')));
                 return;
             }
 
             if (!shipping_type) {
-                alert('الرجاء اختيار نوع التوصيل');
+                alert(@json(__('dashboard.please_select_delivery_type')));
                 return;
             }
 
@@ -121,21 +121,21 @@
 
             // تحديث واجهة المستخدم بعد استلام البيانات
             $('#shipping_cost').val(response.shipping_cost);
-            $('#summary_shipping').text(response.shipping_cost + ' د.ج');
+            $('#summary_shipping').text(response.shipping_cost + ' {{ __('dashboard.currency_dzd') }}');
             //
             //get sub_total
             $sub_total = parseFloat($('#summary_sub_total').text().match(/\d+\.?\d*/)[0]);
             //get discount
             $discount = parseFloat($('#summary_discount').text().match(/\d+\.?\d*/)[0]);
-            $('#summary_total').text($sub_total + parseFloat(response.shipping_cost) + ' د.ج');
+            $('#summary_total').text($sub_total + parseFloat(response.shipping_cost) + ' {{ __('dashboard.currency_dzd') }}');
 
 
 
             return response.shipping_cost;
 
         } catch (error) {
-            console.error("حدث خطأ:", error.responseText || error);
-            alert('حدث خطأ في حساب تكلفة الشحن');
+            console.error("An error occurred:", error.responseText || error);
+            alert(@json(__('dashboard.shipping_cost_calc_error')));
             throw error; // يمكن إعادة throw الخطأ للتعامل معه في مكان آخر
         }
     }
@@ -145,7 +145,7 @@
             const cost = await get_shipping_cost();
             // console.log('تم حساب التكلفة بنجاح:', cost);
         } catch (error) {
-            console.error('فشل في حساب التكلفة:', error);
+            console.error('Failed to calculate cost:', error);
         }
     }
 </script>

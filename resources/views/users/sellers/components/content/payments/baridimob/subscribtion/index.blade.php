@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-mobile-screen-button text-warning"></i>
-                    <span class="fw-semibold">{{ __('الدفع الإلكتروني السريع عبر BaridiMob') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.pay_via_baridimob_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    الدفع عبر بريدي موب BaridiMob 📱
+                    {{ __('dashboard.pay_via_baridimob_sub_heading') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    قم بتحويل مبلغ الاشتراك عبر تطبيق بريدي موب وارفع إيصال التحويل أدناه لتأكيد وتفعيل خطتك مباشرة.
+                    {{ __('dashboard.pay_via_baridimob_sub_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('seller.subscription') }}"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>الرجوع للخطط</span>
+                    <span>{{ __('dashboard.back_to_plans') }}</span>
                 </a>
             </div>
         </div>
@@ -41,48 +41,48 @@
         <div class="col-12 col-lg-5">
             <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-white text-center p-4">
                 <div class="p-3 bg-light rounded-4 mb-3 d-inline-block">
-                    <img src="{{ asset('asset/v1/users/dashboard/img/payments/baridimaobe.png') }}" alt="بريدي موب"
+                    <img src="{{ asset('asset/v1/users/dashboard/img/payments/baridimaobe.png') }}" alt="{{ __('dashboard.baridi_mob') }}"
                         class="img-fluid" style="max-height: 90px; object-fit: contain;">
                 </div>
-                <h5 class="fw-bold text-dark mb-2">تعليمات الدفع عبر بريدي موب</h5>
+                <h5 class="fw-bold text-dark mb-2">{{ __('dashboard.baridimob_payment_instructions') }}</h5>
                 <p class="text-muted small mb-3">
-                    يرجى تحويل المبلغ إلى الحساب الموضح أدناه ثم رفع إيصال التحويل لتأكيد الترقية:
+                    {{ __('dashboard.transfer_amount_and_upload_proof') }}
                 </p>
 
-                <!-- بطاقة حساب بريدي موب المعتمد -->
+                <!-- {{ __('dashboard.official_account_card') }} -->
                 @include('users.sellers.components.content.payments.inc.admin_account_card', ['type' => 'baridimob'])
 
                 <div class="text-start bg-light-subtle rounded-3 p-3.5 border">
                     <h6 class="fw-bold text-plum mb-3 border-bottom pb-2">
-                        <i class="fa-solid fa-receipt me-1"></i> معلومات طلب الاشتراك:
+                        <i class="fa-solid fa-receipt me-1"></i> {{ __('dashboard.order_subscription_info') }}
                     </h6>
                     <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">الخطة المطلوبة:</span>
+                        <span class="text-muted">{{ __('dashboard.requested_plan_colon') }}</span>
                         <span class="fw-bold text-dark fs-6">{{ get_seller_plan_data($order->plan_id)->name }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">المدة:</span>
-                        <span class="fw-bold text-dark">{{ $order->duration }} يوم</span>
+                        <span class="text-muted">{{ __('dashboard.duration_colon') }}</span>
+                        <span class="fw-bold text-dark">{{ $order->duration }} {{ __('dashboard.days') }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">المبلغ الواجب دفعه:</span>
+                        <span class="text-muted">{{ __('dashboard.total_due_amount') }}</span>
                         <span class="fw-bold text-success fs-6">
                             @if ($old_subscription->plan_id == 1 && in_array($order->plan_id, [2, 3]))
-                                {{ number_format($order->price, 2) }} د.ج
+                                {{ number_format($order->price, 2) }} {{ __('dashboard.currency_dzd') }}
                             @else
-                                {{ get_rest_off_current_seller_plan($order->seller_id, $old_subscription->plan_id, $order->plan_id, $rest_days) }} د.ج
+                                {{ get_rest_off_current_seller_plan($order->seller_id, $old_subscription->plan_id, $order->plan_id, $rest_days) }} {{ __('dashboard.currency_dzd') }}
                             @endif
                         </span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center pt-2 border-top small">
-                        <span class="text-muted">حالة العملية:</span>
+                        <span class="text-muted">{{ __('dashboard.operation_status_colon') }}</span>
                         @if($order->payment_status === 'paid')
                             <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-1 fw-bold">
-                                <i class="fa-solid fa-circle-check me-1"></i> مدفوع
+                                <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.paid') }}
                             </span>
                         @else
                             <span class="badge bg-warning-subtle text-warning-emphasis border border-warning rounded-pill px-3 py-1 fw-bold">
-                                <i class="fa-solid fa-clock me-1"></i> قيد الانتظار
+                                <i class="fa-solid fa-clock me-1"></i> {{ __('dashboard.pending') }}
                             </span>
                         @endif
                     </div>
@@ -98,8 +98,8 @@
                         <div class="avatar avatar-xl rounded-circle bg-success-subtle text-success mb-3" style="width: 72px; height: 72px; display: inline-flex; align-items: center; justify-content: center;">
                             <i class="fa-solid fa-circle-check fs-1"></i>
                         </div>
-                        <h4 class="fw-bold text-dark mb-2">تم تأكيد عملية الدفع بنجاح</h4>
-                        <p class="text-muted mb-0">تم استلام الإيصال وتفعيل الاشتراك في الخطة المحددة. شكراً لك!</p>
+                        <h4 class="fw-bold text-dark mb-2">{{ __('dashboard.payment_confirmed_success_heading') }}</h4>
+                        <p class="text-muted mb-0">{{ __('dashboard.receipt_received_plan_activated') }}</p>
                     </div>
                 </div>
             @else
@@ -110,7 +110,7 @@
                                 style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                                 <i class="fa-solid fa-upload fs-6"></i>
                             </span>
-                            <h5 class="fw-bold mb-0 text-dark fs-6">رفع إيصال الدفع</h5>
+                            <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.upload_payment_receipt') }}</h5>
                         </div>
                     </div>
                     <div class="card-body p-4 p-md-5">
@@ -120,11 +120,11 @@
                             <input type="hidden" name="payment_method" value="baridimob">
 
                             <div class="mb-4">
-                                <label for="payment_proof" class="form-label fw-bold text-dark small">إرفاق إيصال الدفع <span class="text-danger">*</span></label>
+                                <label for="payment_proof" class="form-label fw-bold text-dark small">{{ __('dashboard.upload_receipt_image_or_pdf') }} <span class="text-danger">*</span></label>
                                 <div class="p-4 rounded-4 border-2 border-dashed bg-light text-center cursor-pointer hover-border-plum transition-all position-relative">
                                     <i class="fa-solid fa-cloud-arrow-up display-5 text-plum mb-2"></i>
-                                    <h6 class="fw-bold text-dark mb-1">اختر ملف الإيصال أو اسحبه هنا</h6>
-                                    <p class="text-muted small mb-3">الملفات المسموح بها: (PDF, PNG, JPG, JPEG)</p>
+                                    <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.drag_or_choose_proof_file') }}</h6>
+                                    <p class="text-muted small mb-3">{{ __('dashboard.allowed_proof_formats_detailed') }}</p>
                                     <input type="file" name="payment_proof" id="payment_proof" class="form-control rounded-3 shadow-none" accept="application/pdf, image/jpeg, image/png" required>
                                 </div>
                             </div>
@@ -132,7 +132,7 @@
                             <button type="submit"
                                 class="btn btn-seller-primary w-100 rounded-3 py-3 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 fs-6">
                                 <i class="fa-solid fa-paper-plane"></i>
-                                <span>إرسال وتأكيد الدفع</span>
+                                <span>{{ __('dashboard.confirm_and_send_payment') }}</span>
                             </button>
                         </form>
                     </div>
@@ -142,14 +142,14 @@
     </div>
 </div>
 
-<!-- إشعار النجاح -->
+<!-- {{ __('dashboard.success_alert') }} -->
 @if(session()->has('success'))
 <script>
     Swal.fire({
         icon: 'success',
-        title: 'تم إرسال الدفع بنجاح',
+        title: '{{ __('dashboard.payment_submitted_success') }}',
         text: '{{ session('success') }}',
-        confirmButtonText: 'حسناً',
+        confirmButtonText: '{{ __('dashboard.ok') }}',
         timer: 3000
     });
 </script>

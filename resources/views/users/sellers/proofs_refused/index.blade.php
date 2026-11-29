@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  صفحة إثباتات الدفع المرفوضة
+  {{ __('dashboard.refused_proofs_page_title') }}
 @endsection
 
 @section('navbar')

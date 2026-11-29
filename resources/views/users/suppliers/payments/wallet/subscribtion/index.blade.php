@@ -36,7 +36,7 @@
 @endsection
 
 @section('title')
-    شحن الرصيد
+    {{ __('dashboard.pay_subscription_via_wallet_title') }}
 @endsection
 
 @section('sidbar')

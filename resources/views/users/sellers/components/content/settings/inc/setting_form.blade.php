@@ -2,7 +2,7 @@
     <div class="col-lg-10">
         <div class="card shadow-lg border-0 rounded-lg">
             <div class="card-header bg-primary text-white py-3">
-                <h3 class="mb-0 text-center"><i class="fas fa-store-alt me-2"></i>{{ __('إعدادات المتجر') }}</h3>
+                <h3 class="mb-0 text-center"><i class="fas fa-store-alt me-2"></i>{{ __('dashboard.store_settings') }}</h3>
             </div>
 
             <div class="card-body p-4">
@@ -20,7 +20,7 @@
                     <!-- قسم المعلومات الأساسية -->
                     <div class="mb-5 p-4 bg-light rounded-3">
                         <h5 class="mb-4 text-primary border-bottom pb-2">
-                            <i class="fas fa-info-circle me-2"></i>{{ __('المعلومات الأساسية') }}
+                            <i class="fas fa-info-circle me-2"></i>{{ __('dashboard.basic_info') }}
                         </h5>
                         
                         <div class="row g-3">
@@ -54,18 +54,18 @@
                             @endphp
                             <div class="col-md-6">
                                 <label for="store_language" class="form-label fw-bold">
-                                    <i class="fas fa-language me-1 text-primary"></i> {{ __('لغة المتجر الأساسية') }}
+                                    <i class="fas fa-language me-1 text-primary"></i> {{ __('dashboard.primary_store_language') }}
                                 </label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-globe"></i></span>
                                     <select class="form-select rounded-end" id="store_language" name="store_language" required>
-                                        <option value="ar" {{ $currentStoreLang == 'ar' ? 'selected' : '' }}>🇩🇿 العربية (RTL - من اليمين لليسار)</option>
+                                        <option value="ar" {{ $currentStoreLang == 'ar' ? 'selected' : '' }}>{{ __('dashboard.arabic_rtl_label') }}</option>
                                         <option value="fr" {{ $currentStoreLang == 'fr' ? 'selected' : '' }}>🇫🇷 Français (LTR - De gauche à droite)</option>
                                         <option value="en" {{ $currentStoreLang == 'en' ? 'selected' : '' }}>🇬🇧 English (LTR - Left to Right)</option>
                                     </select>
                                 </div>
                                 <div class="form-text text-muted small">
-                                    {{ __('حدد اللغة الافتراضية لواجهة متجرك (القوائم، الأزرار، السلة، ونموذج إتمام الطلب).') }}
+                                    {{ __('dashboard.primary_store_language_desc') }}
                                 </div>
                                 @error('store_language')
                                     <div class="text-danger small mt-1">{{ $message }}</div>
@@ -73,7 +73,7 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="store_welcome_message" class="form-label fw-bold">{{$settings[18]['description'] ?? __('رسالة الترحيب')}}</label>
+                                <label for="store_welcome_message" class="form-label fw-bold">{{$settings[18]['description'] ?? __('dashboard.welcome_message')}}</label>
                                 <input type="text" class="form-control" id="store_welcome_message" name="store_welcome_message" 
                                           value="{{ old('store_welcome_message', $settings[18]['value'] ?? '') }}"/>
                                 @error('store_welcome_message')
@@ -95,7 +95,7 @@
                     <!-- قسم معلومات الاتصال -->
                     <div class="mb-5 p-4 bg-light rounded-3">
                         <h5 class="mb-4 text-primary border-bottom pb-2">
-                            <i class="fas fa-address-book me-2"></i>{{ __('معلومات الاتصال') }}
+                            <i class="fas fa-address-book me-2"></i>{{ __('dashboard.contact_info') }}
                         </h5>
                         
                         <div class="row g-3">
@@ -128,7 +128,7 @@
 <!-- قسم طرق الدفع -->
 <div class="mb-5 p-4 bg-light rounded-3">
     <h5 class="mb-4 text-primary border-bottom pb-2">
-        <i class="fas fa-credit-card me-2"></i>طرق الدفع المتاحة
+        <i class="fas fa-credit-card me-2"></i>{{ __('dashboard.payment_methods_available') }}
     </h5>
     
     <div class="row g-3">
@@ -157,16 +157,16 @@
         <div class="col-md-6">
             <label class="form-label fw-bold d-block">
                 @switch($key)
-                    @case('Chargily_Pay') شارجيلي باي @break
-                    @case('Ccp') الدفع عبر CCP @break
-                    @case('Edahabia') الدفع عبر EDAHABIA @break
-                    @case('CIB') الدفع عبر CIB @break
-                    @case('BaridiMob') بريدي موب @break
-                    @case('Mastercard') ماستركارد @break
-                    @case('Visa') فيزا @break
-                    @case('Paypal') باي بال @break
-                    @case('Cash') الدفع عند الإستلام @break
-                    @case('Bank_Transfer') حوالة بنكية @break
+                    @case('Chargily_Pay') {{ __('dashboard.payment_chargily') }} @break
+                    @case('Ccp') {{ __('dashboard.payment_ccp') }} @break
+                    @case('Edahabia') {{ __('dashboard.payment_edahabia') }} @break
+                    @case('CIB') {{ __('dashboard.payment_cib') }} @break
+                    @case('BaridiMob') {{ __('dashboard.payment_baridimob') }} @break
+                    @case('Mastercard') {{ __('dashboard.payment_mastercard') }} @break
+                    @case('Visa') {{ __('dashboard.payment_visa') }} @break
+                    @case('Paypal') {{ __('dashboard.payment_paypal') }} @break
+                    @case('Cash') {{ __('dashboard.payment_cash') }} @break
+                    @case('Bank_Transfer') {{ __('dashboard.payment_bank_transfer') }} @break
                     @default {{ $key }}
                 @endswitch
             </label>
@@ -176,7 +176,7 @@
                        name="store_payment_methods[{{ $key }}][status]" 
                        value="active" 
                        {{ ($method['status'] ?? 'active') == 'active' ? 'checked' : '' }}>
-                <label class="form-check-label" for="payment_{{ Str::slug($key) }}">تفعيل</label>
+                <label class="form-check-label" for="payment_{{ Str::slug($key) }}">{{ __('dashboard.enable_payment_label') }}</label>
                 <input type="hidden" name="store_payment_methods[{{ $key }}][name]" value="{{ $method['name'] ?? $key }}">
             </div>
         </div>
@@ -184,14 +184,14 @@
     </div>
     
     @error('store_payment_methods')
-        <div class="alert alert-danger mt-3">خطأ: {{ $message }}</div>
+        <div class="alert alert-danger mt-3">{{ __('dashboard.error_prefix') }} {{ $message }}</div>
     @enderror
 </div>
 
                     <!-- قسم وسائل التواصل الاجتماعي -->
                     <div class="mb-5 p-4 bg-light rounded-3">
                         <h5 class="mb-4 text-primary border-bottom pb-2">
-                            <i class="fas fa-share-alt me-2"></i>{{ __('وسائل التواصل الاجتماعي') }}
+                            <i class="fas fa-share-alt me-2"></i>{{ __('dashboard.social_media') }}
                         </h5>
                         
                         <div class="row g-3">
@@ -272,7 +272,7 @@
                     <!-- قسم حقوق النشر -->
                     <div class="mb-4 p-4 bg-light rounded-3">
                         <h5 class="mb-4 text-primary border-bottom pb-2">
-                            <i class="fas fa-copyright me-2"></i>{{ __('حقوق النشر') }}
+                            <i class="fas fa-copyright me-2"></i>{{ __('dashboard.copyright') }}
                         </h5>
                         <div class="row g-3">
                             <div class="col-md-6">
@@ -291,7 +291,7 @@
 
                     <div class="d-flex justify-content-end mt-4">
                         <button type="submit" class="btn btn-primary px-4 py-2 rounded-pill">
-                            <i class="fas fa-save me-2"></i>{{ __('حفظ الإعدادات') }}
+                            <i class="fas fa-save me-2"></i>{{ __('dashboard.save_settings') }}
                         </button>
                     </div>
                 </form>

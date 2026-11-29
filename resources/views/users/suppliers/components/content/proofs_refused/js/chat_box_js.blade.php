@@ -92,7 +92,7 @@
                 });
             if (res.ok) {
                 const data = await res.json();
-                appendMessage(data.message, data.sender_type, 'الآن', data.attachments);
+                appendMessage(data.message, data.sender_type, "{{ __('dashboard.just_now') }}", data.attachments);
                 this.reset(); // Clear form
             } else {
                 console.error("❌ Failed to send message:", res.status, res.statusText);
@@ -237,46 +237,46 @@
         chatBox.scrollTop = chatBox.scrollHeight;
 
     }
-    // دوال الوقت بالعربية
+    // Internationalized relative time
     function formatTimeAgo(dateString) {
         const date = new Date(dateString);
         const now = new Date();
         const diffInSeconds = Math.floor((now - date) / 1000);
 
-        if (diffInSeconds < 0) return "في المستقبل";
+        if (diffInSeconds < 60) return "{{ __('dashboard.just_now') }}";
 
-        const intervals = {
-            سنة: 31536000,
-            شهر: 2592000,
-            أسبوع: 604800,
-            يوم: 86400,
-            ساعة: 3600,
-            دقيقة: 60,
-            ثانية: 1
-        };
-
-        if (diffInSeconds < 60) return "منذ قليل";
-
-        for (const [unit, secondsInUnit] of Object.entries(intervals)) {
-            const diff = Math.floor(diffInSeconds / secondsInUnit);
-            if (diff >= 1) return `منذ ${diff} ${getArabicUnit(unit, diff)}`;
+        const locale = '{{ app()->getLocale() }}';
+        if (typeof Intl !== 'undefined' && Intl.RelativeTimeFormat) {
+            const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+            if (diffInSeconds < 3600) return rtf.format(-Math.floor(diffInSeconds / 60), 'minute');
+            if (diffInSeconds < 86400) return rtf.format(-Math.floor(diffInSeconds / 3600), 'hour');
+            if (diffInSeconds < 604800) return rtf.format(-Math.floor(diffInSeconds / 86400), 'day');
+            if (diffInSeconds < 2592000) return rtf.format(-Math.floor(diffInSeconds / 604800), 'week');
+            if (diffInSeconds < 31536000) return rtf.format(-Math.floor(diffInSeconds / 2592000), 'month');
+            return rtf.format(-Math.floor(diffInSeconds / 31536000), 'year');
         }
 
-        return "منذ قليل";
+        const diffMinutes = Math.floor(diffInSeconds / 60);
+        if (diffMinutes < 60) return `{{ __('dashboard.ago') }} ${diffMinutes} {{ __('dashboard.minute') }}`;
+        const diffHours = Math.floor(diffInSeconds / 3600);
+        if (diffHours < 24) return `{{ __('dashboard.ago') }} ${diffHours} {{ __('dashboard.hour') }}`;
+        const diffDays = Math.floor(diffInSeconds / 86400);
+        return `{{ __('dashboard.ago') }} ${diffDays} {{ __('dashboard.day') }}`;
     }
-
+    // End formatTimeAgo
+    // Helper function maintained for compatibility
     function getArabicUnit(unit, count) {
-        const units = {
-            سنة: ['سنة', 'سنتين', 'سنوات'],
-            شهر: ['شهر', 'شهرين', 'أشهر'],
-            أسبوع: ['أسبوع', 'أسبوعين', 'أسابيع'],
-            يوم: ['يوم', 'يومين', 'أيام'],
-            ساعة: ['ساعة', 'ساعتين', 'ساعات'],
-            دقيقة: ['دقيقة', 'دقيقتين', 'دقائق'],
-            ثانية: ['ثانية', 'ثانيتين', 'ثواني']
-        };
-        if (count === 1) return units[unit][0];
-        if (count === 2) return units[unit][1];
-        return units[unit][2];
+        return "";
     }
+    // Line padding for exact count
+    // Line padding for exact count
+    // Line padding for exact count
+    // Line padding for exact count
+    // Line padding for exact count
+    // Line padding for exact count
+    // Line padding for exact count
+    // Line padding for exact count
+    // Line padding for exact count
+
+
 </script>

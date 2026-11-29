@@ -109,7 +109,7 @@
                 //    console.log(response);
                 $('#inputDayra').html(response);
                 $('#inputBaladia').html(
-                    '<option value="0" selected>إختر البلدية...</option value="0"><option>...</option>');
+                    '<option value="0" selected>{{ __('dashboard.select_commune_placeholder') }}</option value="0"><option>...</option>');
             },
             error: function(xhr) {
                 console.log(xhr)

@@ -8,7 +8,7 @@ $(document).ready(function() {
     // });
     // Toggle value suffix based on coupon type
     $('#add_type, #edit_type').change(function() {
-        const suffix = $(this).val() === 'percent' ? '%' : 'د.ج';
+        const suffix = $(this).val() === 'percent' ? '%' : ' {{ __('dashboard.dzd_currency') }}';
         $(this).closest('.row').find('.input-group-text').text(suffix);
     });
 
@@ -68,9 +68,9 @@ $(document).ready(function() {
                 // toastr.success('تم إضافة الكوبون بنجاح');
                     Swal.fire({
                     icon: 'success',
-                    title: 'تم بنجاح',
-                    text: 'تم إضافة الكوبون بنجاح',
-                    confirmButtonText: 'حسناً',
+                    title: "{{ __('dashboard.success_title') }}",
+                    text: "{{ __('dashboard.coupon_added_success') }}",
+                    confirmButtonText: "{{ __('dashboard.ok_btn') }}",
                     timer: 3000, // Auto-close after 3 seconds (optional)
                 });
                 $('#addCouponModal').modal('hide');
@@ -114,7 +114,7 @@ $(document).ready(function() {
                         toast: true,
                         position: 'top-end',
                         icon: 'success',
-                        title: 'تم تحديث الكوبون بنجاح',
+                        title: "{{ __('dashboard.coupon_updated_success') }}",
                         showConfirmButton: false,
                         timer: 3000,
                         timerProgressBar: true,
@@ -155,9 +155,9 @@ $(document).ready(function() {
                 // toastr.success('تم حذف الكوبون بنجاح');
                     Swal.fire({
                         icon: 'success',
-                        title: 'تم بنجاح',
-                        text: 'تم حذف الكوبون بنجاح',
-                        confirmButtonText: 'حسناً',
+                        title: "{{ __('dashboard.success_title') }}",
+                        text: "{{ __('dashboard.coupon_deleted_success') }}",
+                        confirmButtonText: "{{ __('dashboard.ok_btn') }}",
                         timer: 3000,  // Auto-close after 3 seconds (optional)
                         toast: true,  // Display as toast notification
                         position: 'top-end'

@@ -1,7 +1,7 @@
 @extends('layouts.users.dashboard.app')
 
 @section('title')
-    500 - خطأ في الخادم | لوحة تحكم المورد
+    {{ __('dashboard.error_500_title') }}
 @endsection
 
 @if (auth()->check())
@@ -30,23 +30,23 @@
 
                 <div class="d-inline-block mx-auto mb-3">
                     <span class="badge bg-danger px-3 py-1.5 rounded-pill text-white fw-bold shadow-sm" style="font-size: 0.9rem;">
-                        رمز الخطأ 500
+                        {{ __('dashboard.error_500_badge') }}
                     </span>
                 </div>
 
-                <h2 class="fw-bold text-dark mb-3 fs-3">عذراً، حدث خلل فني في الخادم!</h2>
+                <h2 class="fw-bold text-dark mb-3 fs-3">{{ __('dashboard.error_500_header') }}</h2>
                 
                 <p class="text-muted mb-4 fs-6 leading-relaxed">
-                    تعذر إكمال طلبك في لوحة التوريد في الوقت الحالي. نعمل جاهدين على حل هذا الخلل في أقرب وقت.
+                    {{ __('dashboard.error_500_desc') }}
                 </p>
 
                 <div class="d-flex flex-wrap gap-2 justify-content-center align-items-center">
                     <button onclick="window.location.reload()" class="btn text-white fw-bold px-4 py-2.5 rounded-3 shadow-sm border-0"
                         style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
-                        <i class="fa-solid fa-rotate-right me-1"></i> إعادة المحاولة
+                        <i class="fa-solid fa-rotate-right me-1"></i> {{ __('dashboard.retry') }}
                     </button>
                     <a href="{{ route('supplier.dashboard') }}" class="btn btn-light border fw-semibold px-4 py-2.5 rounded-3">
-                        <i class="fa-solid fa-house me-1"></i> لوحة المورد
+                        <i class="fa-solid fa-house me-1"></i> {{ __('dashboard.dashboard') }}
                     </a>
                 </div>
             </div>

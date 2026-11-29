@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  الأقسام 
+  {{ __('dashboard.categories_section_title') }} 
 @endsection
 
 @section('style')

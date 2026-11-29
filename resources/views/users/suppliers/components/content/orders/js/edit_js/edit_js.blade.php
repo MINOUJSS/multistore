@@ -128,7 +128,7 @@
                     summaryHTML += `
                     <div class="d-flex justify-content-between">
                         <span>${name} × ${qty}</span>
-                        <span>${total.toFixed(2)} د.ج</span>
+                        <span>${total.toFixed(2)} {{ __('dashboard.currency_dzd') }}</span>
                     </div>`;
                 }
             });
@@ -143,10 +143,10 @@
         function updateSummaryDisplay(subTotal, discount, shipping, totalPrice, summaryHTML) {
             if (summaryItems) summaryItems.innerHTML = summaryHTML;
             
-            setElementText('summary_sub_total', subTotal.toFixed(2) + ' د.ج');
-            setElementText('summary_discount', discount.toFixed(2) + ' د.ج');
-            setElementText('summary_shipping', shipping.toFixed(2) + ' د.ج');
-            setElementText('summary_total', totalPrice.toFixed(2) + ' د.ج');
+            setElementText('summary_sub_total', subTotal.toFixed(2) + ' {{ __('dashboard.currency_dzd') }}');
+            setElementText('summary_discount', discount.toFixed(2) + ' {{ __('dashboard.currency_dzd') }}');
+            setElementText('summary_shipping', shipping.toFixed(2) + ' {{ __('dashboard.currency_dzd') }}');
+            setElementText('summary_total', totalPrice.toFixed(2) + ' {{ __('dashboard.currency_dzd') }}');
             
             const totalPriceInput = document.getElementById('total_price');
             if (totalPriceInput) totalPriceInput.value = totalPrice.toFixed(2);
@@ -186,20 +186,20 @@
 
         function showDeleteConfirmation() {
             return Swal.fire({
-                title: 'هل أنت متأكد؟',
-                text: "سيتم حذف هذا العنصر من الطلب",
+                title: @json(__('dashboard.are_you_sure')),
+                text: @json(__('dashboard.confirm_remove_product_from_order')),
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#6c757d',
-                confirmButtonText: 'نعم، احذف!',
-                cancelButtonText: 'إلغاء'
+                confirmButtonText: @json(__('dashboard.yes_delete')),
+                cancelButtonText: @json(__('dashboard.cancel'))
             });
         }
 
         function removeLocalItem(row) {
             row.remove();
-            showSuccessMessage('تم الحذف', 'تم حذف العنصر من القائمة');
+            showSuccessMessage(@json(__('dashboard.deleted')), @json(__('dashboard.item_removed_from_list')));
             updateSummary();
         }
 
@@ -216,13 +216,13 @@
                 
                 if (data.success) {
                     row.remove();
-                    showSuccessMessage('تم الحذف', 'تم حذف العنصر من الطلب بنجاح');
+                    showSuccessMessage(@json(__('dashboard.deleted')), @json(__('dashboard.item_removed_from_order')));
                     updateSummary();
                 } else {
-                    showErrorMessage('خطأ', 'تعذر حذف العنصر');
+                    showErrorMessage(@json(__('dashboard.error')), @json(__('dashboard.cannot_remove_item')));
                 }
             } catch (error) {
-                showErrorMessage('خطأ', 'تعذر الاتصال بالخادم');
+                showErrorMessage(@json(__('dashboard.error')), @json(__('dashboard.cannot_connect_server')));
             }
         }
 
@@ -284,7 +284,7 @@
             const select = document.getElementById(selectId);
             if (!select) return;
 
-            select.innerHTML = '<option value="">بدون</option>';
+            select.innerHTML = '<option value="">{{ __('dashboard.without') }}</option>';
             
             items.forEach(item => {
                 const option = document.createElement('option');
@@ -314,7 +314,7 @@
         function addNewItem() {
             const productId = document.getElementById('new_product').value;
             if (!productId) {
-                alert('يرجى اختيار منتج');
+                alert(@json(__('dashboard.please_select_product')));
                 return;
             }
 
@@ -349,13 +349,13 @@
                 <td class="item-name">${data.productName}</td>
                 <td>
                     <select name="new_items[${data.productId}][variation_id]" class="form-select">
-                        <option value="">بدون</option>
+                        <option value="">{{ __('dashboard.without') }}</option>
                         ${data.variationId ? `<option value="${data.variationId}" selected>${data.variationName}</option>` : ''}
                     </select>
                 </td>
                 <td>
                     <select name="new_items[${data.productId}][attribute_id]" class="form-select">
-                        <option value="">بدون</option>
+                        <option value="">{{ __('dashboard.without') }}</option>
                         ${data.attributeId ? `<option value="${data.attributeId}" selected>${data.attributeName}</option>` : ''}
                     </select>
                 </td>
@@ -383,13 +383,13 @@
                 const data = await response.json();
                 
                 if (data.success) {
-                    showSuccessMessage('تم الحفظ', 'تم تحديث الطلب بنجاح');
+                    showSuccessMessage(@json(__('dashboard.saved')), @json(__('dashboard.order_updated_successfully')));
                 } else {
-                    showErrorMessage('خطأ', 'حدث خطأ أثناء الحفظ');
+                    showErrorMessage(@json(__('dashboard.error')), @json(__('dashboard.error_saving')));
                 }
             } catch (error) {
                 console.error('Save error:', error);
-                showErrorMessage('خطأ', 'تعذر الاتصال بالخادم');
+                showErrorMessage(@json(__('dashboard.error')), @json(__('dashboard.cannot_connect_server')));
             }
         }
     });

@@ -44,14 +44,14 @@
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
                             <span class="badge bg-warning bg-opacity-15 text-dark border border-warning border-opacity-30 rounded-pill px-2.5 py-1 small fw-bold">
-                                <i class="fa-solid fa-bell me-1 text-warning"></i> إجراء إلزامي مطلوب
+                                <i class="fa-solid fa-bell me-1 text-warning"></i> {{ __('dashboard.mandatory_action_required') }}
                             </span>
                             <span class="badge bg-dark bg-opacity-10 text-secondary rounded-pill px-2 py-0.5 small">
-                                لديك {{ $digitalPaymentStatus['digital_products_count'] }} منتج رقمي بانتظار التفعيل
+                                {{ __('dashboard.digital_products_pending_activation', ['count' => $digitalPaymentStatus['digital_products_count']]) }}
                             </span>
                         </div>
                         <h5 class="fw-bold text-dark mb-0">
-                            فعّل وسائل الدفع الإلكترونية لتتمكن من بيع منتجاتك الرقمية! 🚀
+                            {{ __('dashboard.enable_digital_payments_hero') }}
                         </h5>
                     </div>
                 </div>
@@ -60,16 +60,16 @@
                 <div class="d-flex flex-wrap gap-2">
                     <a href="{{ route('seller.profile') }}" class="btn btn-warning text-dark fw-bold px-3 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-1.5" style="background-color: #f59e0b; border: none;">
                         <i class="fa-solid fa-user-gear"></i>
-                        <span>الملف الشخصي</span>
+                        <span>{{ __('dashboard.page_profile') }}</span>
                     </a>
                     <a href="{{ route('seller.settings') }}" class="btn btn-outline-dark fw-bold px-3 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-1.5">
                         <i class="fa-solid fa-sliders"></i>
-                        <span>إعدادات المتجر</span>
+                        <span>{{ __('dashboard.store_settings_tab') }}</span>
                     </a>
                     @if (Route::has('seller.services.index'))
-                        <a href="{{ route('seller.services.index') }}" class="btn btn-light border text-secondary fw-semibold px-2.5 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-1" title="ترقية الباقة أو شراء رصيد خدمات">
+                        <a href="{{ route('seller.services.index') }}" class="btn btn-light border text-secondary fw-semibold px-2.5 py-2 rounded-3 shadow-sm d-inline-flex align-items-center gap-1" title="{{ __('dashboard.upgrade_or_buy_services_tooltip') }}">
                             <i class="fa-solid fa-gem text-plum"></i>
-                            <span class="d-none d-lg-inline">الباقات والخدمات</span>
+                            <span class="d-none d-lg-inline">{{ __('dashboard.additional_services_packages') }}</span>
                         </a>
                     @endif
                 </div>
@@ -77,7 +77,7 @@
 
             <!-- Explanatory Text -->
             <p class="text-dark small mb-3 leading-relaxed">
-                لديك منتجات رقمية معروضة في متجرك، ولكن <strong>زبائنك لن يتمكنوا من إتمام عملية الشراء</strong> حالياً لأن وسائل الدفع غير مفعلة. تقتضي سياسة بيع المنتجات الرقمية الدفع المسبق المؤكد، ويجب استيفاء الشروط التالية لتفعيل عملية البيع:
+                {{ __('dashboard.digital_payment_alert_policy_desc') }}
             </p>
 
             <!-- 3 Required Conditions Grid -->
@@ -93,30 +93,30 @@
                                     @else
                                         <i class="fa-solid fa-circle-xmark text-danger me-1"></i>
                                     @endif
-                                    1. توثيق الحساب (شرط أساسي)
+                                    {{ __('dashboard.req_1_account_verification') }}
                                 </span>
                                 @if ($digitalPaymentStatus['is_approved'])
                                     <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5 small">
-                                        موثق <i class="fa-solid fa-check ms-1"></i>
+                                        {{ __('dashboard.verified_badge') }} <i class="fa-solid fa-check ms-1"></i>
                                     </span>
                                 @else
                                     <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2 py-0.5 small">
-                                        غير موثق <i class="fa-solid fa-xmark ms-1"></i>
+                                        {{ __('dashboard.unverified_badge') }} <i class="fa-solid fa-xmark ms-1"></i>
                                     </span>
                                 @endif
                             </div>
                             <p class="text-muted small mb-3" style="font-size: 0.82rem; line-height: 1.5;">
                                 @if ($digitalPaymentStatus['is_approved'])
-                                    تم اعتماد وتوثيق متجرك في المنصة بنجاح، ويمكنك استقبال المدفوعات فور اكتمال أي وسيلة دفع أدناه.
+                                    {{ __('dashboard.store_verified_success_desc') }}
                                 @else
-                                    حساب متجرك غير موثق حالياً أو بانتظار المراجعة؛ يلزم اعتماد الحساب أولاً لتتمكن من استقبال المدفوعات الرقمية.
+                                    {{ __('dashboard.store_unverified_warning_desc') }}
                                 @endif
                             </p>
                         </div>
                         <div class="pt-2 border-top">
                             <span class="text-secondary small d-inline-flex align-items-center gap-1" style="font-size: 0.78rem;">
                                 <i class="fa-solid fa-shield-halved text-warning"></i>
-                                شرط إلزامي مشترك لكافة بوابات الدفع
+                                {{ __('dashboard.mandatory_condition_all_gateways') }}
                             </span>
                         </div>
                     </div>
@@ -128,16 +128,16 @@
                         <div>
                             <div class="d-flex align-items-center justify-content-between mb-2">
                                 <span class="fw-bold text-dark small">
-                                    <i class="fa-solid fa-credit-card text-info me-1"></i> 2. بوابة شارجيلي (Chargily)
+                                    <i class="fa-solid fa-credit-card text-info me-1"></i> {{ __('dashboard.req_2_chargily_gateway') }}
                                 </span>
                                 <!-- سكريبت التحكم في Badge شارجيلي (السطور 106 إلى 110) -->
                                 @if ($digitalPaymentStatus['chargily']['ready'])
                                     <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5 small">
-                                        جاهزة <i class="fa-solid fa-check ms-1"></i>
+                                        {{ __('dashboard.ready_badge') }} <i class="fa-solid fa-check ms-1"></i>
                                     </span>
                                 @else
                                     <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5 small">
-                                        غير مكتملة <i class="fa-solid fa-clock ms-1"></i>
+                                        {{ __('dashboard.incomplete_badge') }} <i class="fa-solid fa-clock ms-1"></i>
                                     </span>
                                 @endif
                             </div>
@@ -151,13 +151,13 @@
                                         @else
                                             <i class="fa-solid fa-circle-xmark text-danger"></i>
                                         @endif
-                                        <span>صلاحية البوابة (باقة / رصيد)</span>
+                                        <span>{{ __('dashboard.gateway_validity_quota') }}</span>
                                     </span>
                                     @if ($digitalPaymentStatus['chargily']['auth'])
-                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">متاحة</span>
+                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">{{ __('dashboard.available') }}</span>
                                     @else
                                         <a href="{{ route('seller.services.index') }}" class="badge bg-danger-subtle text-danger text-decoration-none px-1.5 py-0.5 small">
-                                            ترقية / شحن <i class="fa-solid fa-arrow-left ms-1"></i>
+                                            {{ __('dashboard.upgrade_recharge_btn') }} <i class="fa-solid fa-arrow-left ms-1"></i>
                                         </a>
                                     @endif
                                 </li>
@@ -170,18 +170,18 @@
                                         @else
                                             <i class="fa-solid fa-circle-xmark text-danger"></i>
                                         @endif
-                                        <span>مفاتيح الربط (API Keys)</span>
+                                        <span>{{ __('dashboard.api_keys_label') }}</span>
                                     </span>
                                     @if ($digitalPaymentStatus['chargily']['credentials'])
                                         <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small d-inline-flex align-items-center gap-1">
-                                            <span>مضافة</span>
+                                            <span>{{ __('dashboard.keys_added_badge') }}</span>
                                             @if (!empty($digitalPaymentStatus['chargily']['mode']))
                                                 <span class="text-uppercase fw-normal opacity-75">({{ $digitalPaymentStatus['chargily']['mode'] }})</span>
                                             @endif
                                         </span>
                                     @else
                                         <a href="{{ route('seller.profile') }}" class="badge bg-danger-subtle text-danger text-decoration-none px-1.5 py-0.5 small">
-                                            إضافة الآن <i class="fa-solid fa-arrow-left ms-1"></i>
+                                            {{ __('dashboard.add_now_btn') }} <i class="fa-solid fa-arrow-left ms-1"></i>
                                         </a>
                                     @endif
                                 </li>
@@ -194,13 +194,13 @@
                                         @else
                                             <i class="fa-solid fa-circle-xmark text-danger"></i>
                                         @endif
-                                        <span>تفعيل الخيار في المتجر</span>
+                                        <span>{{ __('dashboard.enable_option_in_store') }}</span>
                                     </span>
                                     @if ($digitalPaymentStatus['chargily']['active'])
-                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">مفعل</span>
+                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">{{ __('dashboard.active') }}</span>
                                     @else
                                         <a href="{{ route('seller.settings') }}" class="badge bg-warning-subtle text-warning-emphasis text-decoration-none px-1.5 py-0.5 small">
-                                            تفعيل الآن <i class="fa-solid fa-arrow-left ms-1"></i>
+                                            {{ __('dashboard.enable_now_btn') }} <i class="fa-solid fa-arrow-left ms-1"></i>
                                         </a>
                                     @endif
                                 </li>
@@ -215,16 +215,16 @@
                         <div>
                             <div class="d-flex align-items-center justify-content-between mb-2">
                                 <span class="fw-bold text-dark small">
-                                    <i class="fa-solid fa-building-columns text-primary me-1"></i> 3. التحويل البنكي (CCP / بريدي موب)
+                                    <i class="fa-solid fa-building-columns text-primary me-1"></i> {{ __('dashboard.req_3_bank_transfer') }}
                                 </span>
                                 <!-- سكريبت للتحكم في Badge التحويل البنكي (السطور 183 إلى 187) -->
                                 @if ($digitalPaymentStatus['bank']['ready'])
                                     <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5 small">
-                                        جاهز <i class="fa-solid fa-check ms-1"></i>
+                                        {{ __('dashboard.ready_masc_badge') }} <i class="fa-solid fa-check ms-1"></i>
                                     </span>
                                 @else
                                     <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-2 py-0.5 small">
-                                        غير مكتمل <i class="fa-solid fa-clock ms-1"></i>
+                                        {{ __('dashboard.incomplete_masc_badge') }} <i class="fa-solid fa-clock ms-1"></i>
                                     </span>
                                 @endif
                             </div>
@@ -238,13 +238,13 @@
                                         @else
                                             <i class="fa-solid fa-circle-xmark text-danger"></i>
                                         @endif
-                                        <span>صلاحية التحويل (باقة / رصيد)</span>
+                                        <span>{{ __('dashboard.transfer_validity_quota') }}</span>
                                     </span>
                                     @if ($digitalPaymentStatus['bank']['auth'])
-                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">متاحة</span>
+                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">{{ __('dashboard.available') }}</span>
                                     @else
                                         <a href="{{ route('seller.services.index') }}" class="badge bg-danger-subtle text-danger text-decoration-none px-1.5 py-0.5 small">
-                                            ترقية / شحن <i class="fa-solid fa-arrow-left ms-1"></i>
+                                            {{ __('dashboard.upgrade_recharge_btn') }} <i class="fa-solid fa-arrow-left ms-1"></i>
                                         </a>
                                     @endif
                                 </li>
@@ -257,13 +257,13 @@
                                         @else
                                             <i class="fa-solid fa-circle-xmark text-danger"></i>
                                         @endif
-                                        <span>بيانات الحساب البنكي / CCP</span>
+                                        <span>{{ __('dashboard.bank_account_ccp_data') }}</span>
                                     </span>
                                     @if ($digitalPaymentStatus['bank']['credentials'])
-                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">مضافة</span>
+                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">{{ __('dashboard.keys_added_badge') }}</span>
                                     @else
                                         <a href="{{ route('seller.profile') }}" class="badge bg-danger-subtle text-danger text-decoration-none px-1.5 py-0.5 small">
-                                            إضافة الآن <i class="fa-solid fa-arrow-left ms-1"></i>
+                                            {{ __('dashboard.add_now_btn') }} <i class="fa-solid fa-arrow-left ms-1"></i>
                                         </a>
                                     @endif
                                 </li>
@@ -276,13 +276,13 @@
                                         @else
                                             <i class="fa-solid fa-circle-xmark text-danger"></i>
                                         @endif
-                                        <span>تفعيل الخيار في المتجر</span>
+                                        <span>{{ __('dashboard.enable_option_in_store') }}</span>
                                     </span>
                                     @if ($digitalPaymentStatus['bank']['active'])
-                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">مفعل</span>
+                                        <span class="badge bg-success-subtle text-success px-1.5 py-0.5 small">{{ __('dashboard.active') }}</span>
                                     @else
                                         <a href="{{ route('seller.settings') }}" class="badge bg-warning-subtle text-warning-emphasis text-decoration-none px-1.5 py-0.5 small">
-                                            تفعيل الآن <i class="fa-solid fa-arrow-left ms-1"></i>
+                                            {{ __('dashboard.enable_now_btn') }} <i class="fa-solid fa-arrow-left ms-1"></i>
                                         </a>
                                     @endif
                                 </li>
@@ -295,7 +295,7 @@
             <!-- Footer Note -->
             <div class="mt-3 pt-2 text-start d-flex align-items-center gap-2 text-muted small" style="font-size: 0.8rem;">
                 <i class="fa-solid fa-lightbulb text-warning"></i>
-                <span>يكفيك تفعيل <strong>وسيلة دفع واحدة على الأقل</strong> (شارجيلي أو التحويل البنكي) لإتاحة الشراء الفوري لمنتجاتك الرقمية واختفاء هذا التنبيه تلقائياً.</span>
+                <span>{{ __('dashboard.one_method_sufficient_notice') }}</span>
             </div>
         </div>
 

@@ -80,7 +80,7 @@
 @endsection
 
 @section('title')
-    تأكيد الاشتراك
+    {{ __('dashboard.confirm_subscription') }}
 @endsection
 
 @section('sidbar')

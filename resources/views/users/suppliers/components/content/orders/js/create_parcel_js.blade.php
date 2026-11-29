@@ -52,7 +52,7 @@
             },
             error: function(xhr) {
                 console.log(xhr);
-                let msg = "فشل الاتصال بالسيرفر";
+                let msg = @json(__('dashboard.server_connection_failed'));
 
                 if (xhr.responseText) {
                     try {

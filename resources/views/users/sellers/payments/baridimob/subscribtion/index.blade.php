@@ -36,7 +36,7 @@
 @endsection
 
 @section('title')
-    الدفع عن طريق بريدي موب
+    {{ __('dashboard.pay_via_baridimob_title') }}
 @endsection
 
 @section('sidbar')

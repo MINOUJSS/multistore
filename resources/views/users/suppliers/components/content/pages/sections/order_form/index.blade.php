@@ -74,15 +74,15 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-boxes-stacked text-warning"></i>
-                    <span class="fw-semibold">{{ __('طلبيات الجملة والتوريد (Wholesale Checkout)') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.customize_order_form_wholesale') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    📝 تخصيص نموذج إستمارة طلب التوريد (Wholesale Order Form) 📦
+                    {{ __('dashboard.order_form_wholesale_page_title') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6 text-start">
-                    تخصيص الحقول والنصوص التوجيهية في إستمارة حجز طلبيات الجملة بمتجر التوريد لتسهيل تسجيل طلبات التجار وتحديد تفاصيل الاستلام بدقة.
+                    {{ __('dashboard.order_form_wholesale_page_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -90,12 +90,12 @@
                     <button id="saveOrderForm" type="submit"
                         class="btn btn-warning text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-save"></i>
-                        <span>حفظ التعديلات</span>
+                        <span>{{ __('dashboard.save_changes_btn') }}</span>
                     </button>
                     <a href="{{ route('supplier.dashboard') }}"
                         class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-arrow-right"></i>
-                        <span>لوحة التحكم</span>
+                        <span>{{ __('dashboard.dashboard') }}</span>
                     </a>
                 </div>
             </div>
@@ -126,7 +126,7 @@
         <div class="col-12 col-lg-6">
             <div class="d-flex align-items-center gap-2 mb-3 px-1">
                 <i class="fa-solid fa-sliders text-navy fs-5"></i>
-                <h5 class="fw-bold mb-0 text-dark">إعدادات وحقول إستمارة التوريد</h5>
+                <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.order_form_wholesale_settings_fields_section') }}</h5>
             </div>
             @include('users.suppliers.components.content.pages.sections.order_form.partials.order_form_control')
         </div>
@@ -137,11 +137,11 @@
                 <div class="d-flex align-items-center justify-content-between mb-3 px-1">
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-mobile-screen text-navy fs-5"></i>
-                        <h5 class="fw-bold mb-0 text-dark">المعاينة الحية الفورية</h5>
+                        <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.order_form_live_preview_section') }}</h5>
                     </div>
                     <div class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 small fw-semibold d-inline-flex align-items-center gap-1.5">
                         <span class="pulsing-dot"></span>
-                        <span>مباشر (Live)</span>
+                        <span>{{ __('dashboard.direct_link') }}</span>
                     </div>
                 </div>
 
@@ -149,7 +149,7 @@
                     <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
                         <div class="card-header bg-light bg-opacity-50 py-3 px-4 border-bottom border-light-subtle d-flex align-items-center justify-content-between">
                             <span class="text-muted small fw-semibold">
-                                <i class="fa-solid fa-eye me-1"></i> شكل الإستمارة كما تظهر للتجار في متجر التوريد
+                                <i class="fa-solid fa-eye me-1"></i> {{ __('dashboard.order_form_wholesale_client_view_hint') }}
                             </span>
                             <span class="badge bg-light text-secondary border small">Preview</span>
                         </div>

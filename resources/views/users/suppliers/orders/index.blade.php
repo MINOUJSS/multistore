@@ -32,7 +32,7 @@
 @endsection
 
 @section('title')
-  الصفحة الطلبات
+  {{ __('dashboard.orders') }}
 @endsection
 
 @section('navbar')

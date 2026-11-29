@@ -157,7 +157,7 @@
             <img class="logo-image" src="{{ asset('asset/v1/users/dashboard') }}/img/logo/store.png" alt="Supplier Logo"
                 width="56" height="56">
             @if (get_supplier_data(Auth::user()->tenant_id)->approval_status == 'approved')
-                <span class="verified-badge" title="مورد موثق">
+                <span class="verified-badge" title="{{ __("dashboard.verified_supplier") }}">
                     <i class="bi bi-check-lg"></i>
                 </span>
             @endif
@@ -189,7 +189,7 @@
                 <img class="logo-image" src="{{ asset('asset/v1/users/dashboard') }}/img/logo/store.png"
                     alt="Supplier Logo" width="56" height="56">
                 @if (get_supplier_data(Auth::user()->tenant_id)->approval_status == 'approved')
-                    <span class="verified-badge" title="مورد موثق">
+                    <span class="verified-badge" title="{{ __("dashboard.verified_supplier") }}">
                         <i class="bi bi-check-lg"></i>
                     </span>
                 @endif

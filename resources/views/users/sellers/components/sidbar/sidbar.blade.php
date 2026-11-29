@@ -157,7 +157,7 @@
             <img class="logo-image" src="{{ get_store_logo(Auth::user()->tenant_id) }}" alt="Store Logo" width="56"
                 height="56">
             @if (get_seller_data(Auth::user()->tenant_id)->approval_status == 'approved')
-                <span class="verified-badge" title="متجر موثق">
+                <span class="verified-badge" title="{{ __("dashboard.verified_store") }}">
                     <i class="bi bi-check-lg"></i>
                 </span>
             @endif
@@ -189,7 +189,7 @@
                 <img class="logo-image" src="{{ get_store_logo(Auth::user()->tenant_id) }}" alt="Store Logo"
                     width="56" height="56">
                 @if (get_seller_data(Auth::user()->tenant_id)->approval_status == 'approved')
-                    <span class="verified-badge" title="متجر موثق">
+                    <span class="verified-badge" title="{{ __("dashboard.verified_store") }}">
                         <i class="bi bi-check-lg"></i>
                     </span>
                 @endif

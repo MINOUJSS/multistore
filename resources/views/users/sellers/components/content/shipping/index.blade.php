@@ -1,10 +1,10 @@
 @if (session('success'))
     <script>
         Swal.fire({
-            title: 'نجاح!',
+            title: "{{ __('dashboard.success_title') }}",
             text: "{{ session('success') }}",
             icon: 'success',
-            confirmButtonText: 'حسنًا'
+            confirmButtonText: "{{ __('dashboard.ok_btn') }}"
         });
     </script>
 @endif
@@ -18,15 +18,15 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-truck-fast text-warning"></i>
-                    <span class="fw-semibold">{{ __('إدارة شركات وتكاملات الشحن') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.shipping_company_integrations_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إدارة شركات الشحن والتكامل الذكي 📦
+                    {{ __('dashboard.manage_shipping_companies_title') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    ربط شركات الشحن الجزائرية (Yalidine, ZRexpress, Maystro, DHD...)، تفعيل الخدمات، وإدارة التسعيرات المخصصة لمتجرك بكل سهولة.
+                    {{ __('dashboard.manage_shipping_companies_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -34,12 +34,12 @@
                     <button class="btn btn-warning text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
                         data-bs-toggle="modal" data-bs-target="#ShippingCompaniesModal">
                         <i class="fas fa-plus"></i>
-                        <span>إضافة شركة شحن</span>
+                        <span>{{ __('dashboard.add_shipping_company') }}</span>
                     </button>
                     <a class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
                         href="{{ route('seller.shipping.edit') }}">
                         <i class="fas fa-calculator me-1 text-plum"></i>
-                        <span>تسعير الشحن</span>
+                        <span>{{ __('dashboard.shipping_pricing') }}</span>
                     </a>
                 </div>
             </div>
@@ -63,10 +63,10 @@
                         <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold">
                             <i class="fa-solid fa-truck-ramp-box fs-5"></i>
                         </span>
-                        <span class="badge bg-light text-secondary rounded-pill small">المدمجة</span>
+                        <span class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.integrated_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $companies->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">إجمالي الشركات المدمجة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_integrated_companies') }}</p>
                 </div>
             </div>
         </div>
@@ -79,10 +79,10 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-circle-check fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill small">نشط</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.active') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $companies->where('status', 'active')->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">خدمات الشحن المفعلة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.active_shipping_services') }}</p>
                 </div>
             </div>
         </div>
@@ -95,10 +95,10 @@
                         <span class="avatar avatar-md rounded-3 bg-info-subtle text-info fw-bold">
                             <i class="fa-solid fa-plug-circle-check fs-5"></i>
                         </span>
-                        <span class="badge bg-info-subtle text-info rounded-pill small">البوابات</span>
+                        <span class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.gateways_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">11</h3>
-                    <p class="text-muted small mb-0 fw-semibold">بوابة شركة شحن متاحة للربط</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.available_courier_gateways') }}</p>
                 </div>
             </div>
         </div>
@@ -111,11 +111,11 @@
                 <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold me-1" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     <i class="fa-solid fa-boxes-packing fs-6"></i>
                 </span>
-                <h5 class="fw-bold mb-0 text-dark fs-6">شركات الشحن المدمجة بالحساب</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.connected_shipping_companies') }}</h5>
             </div>
             <button class="btn btn-sm btn-seller-primary rounded-3 px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" data-bs-toggle="modal" data-bs-target="#ShippingCompaniesModal">
                 <i class="fa-solid fa-plus"></i>
-                <span>ربط شركة جديدة</span>
+                <span>{{ __('dashboard.connect_new_company') }}</span>
             </button>
         </div>
         <div class="card-body p-3.5 p-md-4">
@@ -130,11 +130,11 @@
                                 {{-- حالة التفعيل --}}
                                 @if ($company->status == 'active')
                                     <span class="badge bg-success-subtle text-success border border-success position-absolute top-0 end-0 m-3 px-3 py-1.5 rounded-pill fw-bold small">
-                                        <i class="fa-solid fa-circle-check me-1"></i>مفعل
+                                        <i class="fa-solid fa-circle-check me-1"></i>{{ __('dashboard.active') }}
                                     </span>
                                 @else
                                     <span class="badge bg-secondary-subtle text-secondary border position-absolute top-0 end-0 m-3 px-3 py-1.5 rounded-pill fw-bold small">
-                                        <i class="fa-solid fa-circle-pause me-1"></i>معطل
+                                        <i class="fa-solid fa-circle-pause me-1"></i>{{ __('dashboard.disabled') }}
                                     </span>
                                 @endif
 
@@ -150,7 +150,7 @@
 
                                     {{-- وصف --}}
                                     <p class="card-text text-muted small mb-4 leading-relaxed">
-                                        رفع طلبات العملاء إلى شركة الشحن <strong class="text-plum">{{ $company->name }}</strong> بضغطة زر واحدة تلقائياً.
+                                        {!! __('dashboard.push_orders_to_courier_desc', ['name' => '<strong class="text-plum">' . $company->name . '</strong>']) !!}
                                     </p>
 
                                     {{-- أدوات التحكم --}}
@@ -160,24 +160,24 @@
                                             <input class="form-check-input toggle-shipping me-2 ms-0" type="checkbox"
                                                 data-company-id="{{ $company->id }}"
                                                 {{ $company->status == 'active' ? 'checked' : '' }}>
-                                            <label class="form-check-label small fw-semibold text-secondary mb-0">تفعيل الشحن</label>
+                                            <label class="form-check-label small fw-semibold text-secondary mb-0">{{ __('dashboard.enable_shipping') }}</label>
                                         </div>
 
                                         {{-- زر الإعدادات --}}
                                         <button class="btn btn-sm btn-outline-plum rounded-3 px-3 py-1.5 fw-semibold" data-bs-toggle="modal"
                                             data-bs-target="#{{ $company->name }}Modal">
-                                            <i class="fa-solid fa-gear me-1"></i> إعدادات
+                                            <i class="fa-solid fa-gear me-1"></i> {{ __('dashboard.settings') }}
                                         </button>
 
                                         {{-- زر الحذف --}}
                                         <form action="{{ route('seller.shipping-company.delete', $company->id) }}"
                                             method="POST" class="d-inline"
-                                            onsubmit="return confirm('هل أنت متأكد من حذف شركة الشحن؟')">
+                                            onsubmit="return confirm('{{ __('dashboard.confirm_delete_shipping_company') }}')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
                                                 class="btn btn-sm btn-outline-danger rounded-3 px-3 py-1.5 fw-semibold delete-shipping-btn">
-                                                <i class="fa-solid fa-trash me-1"></i> حذف
+                                                <i class="fa-solid fa-trash me-1"></i> {{ __('dashboard.delete') }}
                                             </button>
                                         </form>
                                     </div>
@@ -194,14 +194,14 @@
                                         alt="delivery" height="80" class="img-fluid mb-2">
                                 </div>
 
-                                <h4 class="card-title fw-bold text-dark mb-2">لا توجد شركات شحن مرتبطة بالحساب حالياً</h4>
-                                <p class="text-muted mb-4 max-w-md mx-auto fs-6">قم بإضافة وتفعيل إحدى شركات الشحن المتاحة لتمكين خيارات التوصيل والطلب التلقائي لعملائك.</p>
+                                <h4 class="card-title fw-bold text-dark mb-2">{{ __('dashboard.no_shipping_companies_connected') }}</h4>
+                                <p class="text-muted mb-4 max-w-md mx-auto fs-6">{{ __('dashboard.connect_courier_hint') }}</p>
 
                                 <div class="d-flex justify-content-center">
                                     <button class="btn btn-seller-primary rounded-3 px-4 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center gap-2" data-bs-toggle="modal"
                                         data-bs-target="#ShippingCompaniesModal">
                                         <i class="fa-solid fa-plus"></i>
-                                        <span>إضافة شركة شحن جديدة</span>
+                                        <span>{{ __('dashboard.add_new_shipping_company') }}</span>
                                     </button>
                                 </div>
                             </div>
@@ -222,12 +222,12 @@
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-seller-header py-3.5 px-4">
                 <h5 class="modal-title fw-bold text-white fs-6" id="ShippingCompaniesModalLabel">
-                    <i class="fa-solid fa-truck-ramp-box me-2"></i>ربط وتكامل شركات الشحن
+                    <i class="fa-solid fa-truck-ramp-box me-2"></i>{{ __('dashboard.connect_and_integrate_couriers') }}
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
-                <p class="text-muted small mb-3">اختر شركة الشحن المراد ربط حسابك بها لإدخال بيانات الـ API والتفعيل:</p>
+                <p class="text-muted small mb-3">{{ __('dashboard.select_courier_to_connect_desc') }}</p>
                 
                 <div class="row g-3">
                     <!-- 1. YALIDINE -->
@@ -353,7 +353,7 @@
                 </div>
             </div>
             <div class="modal-footer bg-light border-0 py-3 px-4">
-                <button type="button" class="btn btn-light rounded-3 px-4 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
+                <button type="button" class="btn btn-light rounded-3 px-4 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
             </div>
         </div>
     </div>
@@ -371,7 +371,7 @@
 
                 <div class="modal-header bg-seller-header py-3.5 px-4">
                     <h5 class="modal-title fw-bold text-white fs-6">
-                        <i class="fa-solid fa-plug me-2"></i>ربط شركة Yalidine Express
+                        <i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} Yalidine Express
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -382,34 +382,34 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="yl-wilaya" class="form-label fw-semibold text-secondary small">ولاية الشحن الأساسية:</label>
+                        <label for="yl-wilaya" class="form-label fw-semibold text-secondary small">{{ __('dashboard.origin_shipping_wilaya') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none" id="yl-wilaya" name="wilaya"
-                            value="{{ old('wilaya', isset($yalidin) && $yalidin->count() ? json_decode($yalidin->data)->wilaya : '') }}" placeholder="مثال: Alger">
+                            value="{{ old('wilaya', isset($yalidin) && $yalidin->count() ? json_decode($yalidin->data)->wilaya : '') }}" placeholder="{{ __('dashboard.example_alger') }}">
                         <div class="invalid-feedback" id="error-yl-wilaya"></div>
                     </div>
 
                     <div class="mb-3">
                         <label for="yl-api_id" class="form-label fw-semibold text-secondary small">API ID:</label>
                         <input type="text" class="form-control rounded-3 shadow-none font-monospace" id="yl-api_id" name="api_id"
-                            value="{{ old('api_id', isset($yalidin) && $yalidin->count() ? json_decode($yalidin->data)->api_id : '') }}" placeholder="أدخل API ID الخاص بحساب ياليدين">
+                            value="{{ old('api_id', isset($yalidin) && $yalidin->count() ? json_decode($yalidin->data)->api_id : '') }}" placeholder="{{ __('dashboard.enter_yalidine_api_id') }}">
                         <div class="invalid-feedback" id="error-yl-api_id"></div>
                     </div>
 
                     <div class="mb-3">
                         <label for="yl-api_token" class="form-label fw-semibold text-secondary small">API TOKEN:</label>
                         <input type="text" class="form-control rounded-3 shadow-none font-monospace" id="yl-api_token" name="api_token"
-                            value="{{ old('api_token', isset($yalidin) && $yalidin->count() ? json_decode($yalidin->data)->api_token : '') }}" placeholder="أدخل API Token الخاص بحساب ياليدين">
+                            value="{{ old('api_token', isset($yalidin) && $yalidin->count() ? json_decode($yalidin->data)->api_token : '') }}" placeholder="{{ __('dashboard.enter_yalidine_api_token') }}">
                         <div class="invalid-feedback" id="error-yl-api_token"></div>
                     </div>
                 </div>
 
                 <div class="modal-footer bg-light border-0 py-3 px-4">
                     <button type="button" class="btn btn-outline-success rounded-3 px-3 fw-bold" id="testYalidineConnection">
-                        <i class="fa-solid fa-wifi me-1"></i>اختبار الاتصال
+                        <i class="fa-solid fa-wifi me-1"></i>{{ __('dashboard.test_connection') }}
                     </button>
-                    <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
+                    <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
                     <button type="submit" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">
-                        <i class="fa-solid fa-save me-1"></i>حفظ البيانات
+                        <i class="fa-solid fa-save me-1"></i>{{ __('dashboard.save_data') }}
                     </button>
                 </div>
             </form>
@@ -428,7 +428,7 @@
 
                 <div class="modal-header bg-seller-header py-3.5 px-4">
                     <h5 class="modal-title fw-bold text-white fs-6">
-                        <i class="fa-solid fa-plug me-2"></i>ربط شركة ZR Express
+                        <i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} ZR Express
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -439,24 +439,24 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="zr-token" class="form-label fw-semibold text-secondary small">Token المفتاح:</label>
+                        <label for="zr-token" class="form-label fw-semibold text-secondary small">{{ __('dashboard.token_key') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none font-monospace" id="zr-token" name="token"
-                            value="{{ old('token', isset($zrexpress) && $zrexpress->count() ? json_decode($zrexpress->data)->token : '') }}" placeholder="أدخل Token">
+                            value="{{ old('token', isset($zrexpress) && $zrexpress->count() ? json_decode($zrexpress->data)->token : '') }}" placeholder="{{ __('dashboard.enter_token') }}">
                         <div class="invalid-feedback" id="error-zr-token"></div>
                     </div>
 
                     <div class="mb-3">
-                        <label for="zr-cle" class="form-label fw-semibold text-secondary small">Cle السر المفتاحي:</label>
+                        <label for="zr-cle" class="form-label fw-semibold text-secondary small">{{ __('dashboard.cle_secret') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none font-monospace" id="zr-cle" name="cle"
-                            value="{{ old('cle', isset($zrexpress) && $zrexpress->count() ? json_decode($zrexpress->data)->cle : '') }}" placeholder="أدخل Cle">
+                            value="{{ old('cle', isset($zrexpress) && $zrexpress->count() ? json_decode($zrexpress->data)->cle : '') }}" placeholder="{{ __('dashboard.enter_cle') }}">
                         <div class="invalid-feedback" id="error-zr-cle"></div>
                     </div>
                 </div>
 
                 <div class="modal-footer bg-light border-0 py-3 px-4">
-                    <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
+                    <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
                     <button type="submit" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">
-                        <i class="fa-solid fa-save me-1"></i>حفظ البيانات
+                        <i class="fa-solid fa-save me-1"></i>{{ __('dashboard.save_data') }}
                     </button>
                 </div>
             </form>
@@ -470,7 +470,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-seller-header py-3.5 px-4">
-                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>ربط شركة Ecotrack</h5>
+                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} Ecotrack</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
@@ -479,7 +479,7 @@
                         <img src="https://i.imgur.com/aNXHaac.png" alt="Ecotrack" height="45" class="img-fluid" />
                     </div>
                     <div class="mb-3">
-                        <label for="ec-wilaya" class="form-label fw-semibold text-secondary small">ولاية الشحن :</label>
+                        <label for="ec-wilaya" class="form-label fw-semibold text-secondary small">{{ __('dashboard.origin_wilaya') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none" id="ec-wilaya" name="wilaya">
                     </div>
                     <div class="mb-3">
@@ -493,8 +493,8 @@
                 </form>
             </div>
             <div class="modal-footer bg-light border-0 py-3 px-4">
-                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
-                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">حفظ</button>
+                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
+                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save') }}</button>
             </div>
         </div>
     </div>
@@ -506,7 +506,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-seller-header py-3.5 px-4">
-                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>ربط شركة Yalitec</h5>
+                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} Yalitec</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
@@ -515,7 +515,7 @@
                         <img src="https://i.imgur.com/IsBfZGd.png" alt="Yalitec" height="45" class="img-fluid" />
                     </div>
                     <div class="mb-3">
-                        <label for="yt-wilaya" class="form-label fw-semibold text-secondary small">ولاية الشحن :</label>
+                        <label for="yt-wilaya" class="form-label fw-semibold text-secondary small">{{ __('dashboard.origin_wilaya') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none" id="yt-wilaya" name="wilaya">
                     </div>
                     <div class="mb-3">
@@ -529,8 +529,8 @@
                 </form>
             </div>
             <div class="modal-footer bg-light border-0 py-3 px-4">
-                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
-                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">حفظ</button>
+                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
+                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save') }}</button>
             </div>
         </div>
     </div>
@@ -547,7 +547,7 @@
 
                 <div class="modal-header bg-seller-header py-3.5 px-4">
                     <h5 class="modal-title fw-bold text-white fs-6">
-                        <i class="fa-solid fa-plug me-2"></i>ربط شركة Maystro Delivery
+                        <i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} Maystro Delivery
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -560,23 +560,23 @@
                     <div class="mb-3">
                         <label for="api_id" class="form-label fw-semibold text-secondary small">API ID:</label>
                         <input type="text" class="form-control rounded-3 shadow-none font-monospace" id="api_id" name="id"
-                            value="{{ old('id', isset($maystro) && $maystro->count() ? json_decode($maystro->data)->id : '') }}" placeholder="أدخل API ID">
+                            value="{{ old('id', isset($maystro) && $maystro->count() ? json_decode($maystro->data)->id : '') }}" placeholder="{{ __('dashboard.enter_api_id') }}">
                     </div>
 
                     <div class="mb-3">
                         <label for="api_token" class="form-label fw-semibold text-secondary small">API KEY:</label>
                         <input type="text" class="form-control rounded-3 shadow-none font-monospace" id="api_token" name="key"
-                            value="{{ old('key', isset($maystro) && $maystro->count() ? json_decode($maystro->data)->key : '') }}" placeholder="أدخل API Key">
+                            value="{{ old('key', isset($maystro) && $maystro->count() ? json_decode($maystro->data)->key : '') }}" placeholder="{{ __('dashboard.enter_api_key') }}">
                     </div>
                 </div>
 
                 <div class="modal-footer bg-light border-0 py-3 px-4">
                     <button type="button" class="btn btn-outline-success rounded-3 px-3 fw-bold" id="testMAYSTRO_DELIVERYConnection">
-                        <i class="fa-solid fa-wifi me-1"></i>اختبار الاتصال
+                        <i class="fa-solid fa-wifi me-1"></i>{{ __('dashboard.test_connection') }}
                     </button>
-                    <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
+                    <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
                     <button type="submit" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">
-                        <i class="fa-solid fa-save me-1"></i>حفظ البيانات
+                        <i class="fa-solid fa-save me-1"></i>{{ __('dashboard.save_data') }}
                     </button>
                 </div>
             </form>
@@ -590,7 +590,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-seller-header py-3.5 px-4">
-                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>ربط شركة ProColis</h5>
+                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} ProColis</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
@@ -599,7 +599,7 @@
                         <img src="https://i.imgur.com/DJqdUc3.png" alt="ProColis" height="45" class="img-fluid" />
                     </div>
                     <div class="mb-3">
-                        <label for="pc-wilaya" class="form-label fw-semibold text-secondary small">ولاية الشحن :</label>
+                        <label for="pc-wilaya" class="form-label fw-semibold text-secondary small">{{ __('dashboard.origin_wilaya') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none" id="pc-wilaya" name="wilaya">
                     </div>
                     <div class="mb-3">
@@ -613,8 +613,8 @@
                 </form>
             </div>
             <div class="modal-footer bg-light border-0 py-3 px-4">
-                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
-                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">حفظ</button>
+                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
+                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save') }}</button>
             </div>
         </div>
     </div>
@@ -626,7 +626,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-seller-header py-3.5 px-4">
-                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>ربط شركة Noest</h5>
+                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} Noest</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
@@ -635,7 +635,7 @@
                         <img src="https://noest-dz.com/assets/img/logo_colors_new.png" alt="Noest" height="45" class="img-fluid" />
                     </div>
                     <div class="mb-3">
-                        <label for="no-wilaya" class="form-label fw-semibold text-secondary small">ولاية الشحن :</label>
+                        <label for="no-wilaya" class="form-label fw-semibold text-secondary small">{{ __('dashboard.origin_wilaya') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none" id="no-wilaya" name="wilaya">
                     </div>
                     <div class="mb-3">
@@ -649,8 +649,8 @@
                 </form>
             </div>
             <div class="modal-footer bg-light border-0 py-3 px-4">
-                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
-                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">حفظ</button>
+                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
+                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save') }}</button>
             </div>
         </div>
     </div>
@@ -662,7 +662,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-seller-header py-3.5 px-4">
-                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>ربط شركة Expedigo</h5>
+                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} Expedigo</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
@@ -671,7 +671,7 @@
                         <img src="https://i.imgur.com/P7Yma2X.png" alt="Expedigo" height="45" class="img-fluid" />
                     </div>
                     <div class="mb-3">
-                        <label for="ex-wilaya" class="form-label fw-semibold text-secondary small">ولاية الشحن :</label>
+                        <label for="ex-wilaya" class="form-label fw-semibold text-secondary small">{{ __('dashboard.origin_wilaya') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none" id="ex-wilaya" name="wilaya">
                     </div>
                     <div class="mb-3">
@@ -685,8 +685,8 @@
                 </form>
             </div>
             <div class="modal-footer bg-light border-0 py-3 px-4">
-                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
-                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">حفظ</button>
+                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
+                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save') }}</button>
             </div>
         </div>
     </div>
@@ -698,7 +698,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-seller-header py-3.5 px-4">
-                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>ربط شركة Elogistia</h5>
+                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} Elogistia</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
@@ -707,7 +707,7 @@
                         <img src="https://i.imgur.com/aHASodC.png" alt="Elogistia" height="45" class="img-fluid" />
                     </div>
                     <div class="mb-3">
-                        <label for="el-wilaya" class="form-label fw-semibold text-secondary small">ولاية الشحن :</label>
+                        <label for="el-wilaya" class="form-label fw-semibold text-secondary small">{{ __('dashboard.origin_wilaya') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none" id="el-wilaya" name="wilaya">
                     </div>
                     <div class="mb-3">
@@ -721,8 +721,8 @@
                 </form>
             </div>
             <div class="modal-footer bg-light border-0 py-3 px-4">
-                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
-                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">حفظ</button>
+                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
+                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save') }}</button>
             </div>
         </div>
     </div>
@@ -734,7 +734,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-seller-header py-3.5 px-4">
-                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>ربط شركة Guepex</h5>
+                <h5 class="modal-title fw-bold text-white fs-6"><i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} Guepex</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body p-4">
@@ -743,7 +743,7 @@
                         <img src="https://www.guepex.com/assets/images/logo/logo-dark.webp" alt="Guepex" height="45" class="img-fluid" />
                     </div>
                     <div class="mb-3">
-                        <label for="gu-wilaya" class="form-label fw-semibold text-secondary small">ولاية الشحن :</label>
+                        <label for="gu-wilaya" class="form-label fw-semibold text-secondary small">{{ __('dashboard.origin_wilaya') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none" id="gu-wilaya" name="wilaya">
                     </div>
                     <div class="mb-3">
@@ -757,8 +757,8 @@
                 </form>
             </div>
             <div class="modal-footer bg-light border-0 py-3 px-4">
-                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
-                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">حفظ</button>
+                <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
+                <button type="button" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save') }}</button>
             </div>
         </div>
     </div>
@@ -775,7 +775,7 @@
 
                 <div class="modal-header bg-seller-header py-3.5 px-4">
                     <h5 class="modal-title fw-bold text-white fs-6">
-                        <i class="fa-solid fa-plug me-2"></i>ربط شركة DHD Express
+                        <i class="fa-solid fa-plug me-2"></i>{{ __('dashboard.connect_courier_prefix') }} DHD Express
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -786,19 +786,19 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="dhd-token" class="form-label fw-semibold text-secondary small">API TOKEN المفتاح المفتاحي:</label>
+                        <label for="dhd-token" class="form-label fw-semibold text-secondary small">{{ __('dashboard.api_token') }}:</label>
                         <input type="text" class="form-control rounded-3 shadow-none font-monospace" id="dhd-token" name="token"
-                            value="{{ old('token', isset($dhd) && $dhd->count() ? json_decode($dhd->data)->token : '') }}" placeholder="أدخل API Token">
+                            value="{{ old('token', isset($dhd) && $dhd->count() ? json_decode($dhd->data)->token : '') }}" placeholder="{{ __('dashboard.enter_api_token') }}">
                     </div>
                 </div>
 
                 <div class="modal-footer bg-light border-0 py-3 px-4">
                     <button type="button" class="btn btn-outline-success rounded-3 px-3 fw-bold" id="testDHDConnection">
-                        <i class="fa-solid fa-wifi me-1"></i>اختبار الاتصال
+                        <i class="fa-solid fa-wifi me-1"></i>{{ __('dashboard.test_connection') }}
                     </button>
-                    <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">إغلاق</button>
+                    <button type="button" class="btn btn-light rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
                     <button type="submit" class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm">
-                        <i class="fa-solid fa-save me-1"></i>حفظ البيانات
+                        <i class="fa-solid fa-save me-1"></i>{{ __('dashboard.save_data') }}
                     </button>
                 </div>
             </form>

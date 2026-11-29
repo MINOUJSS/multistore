@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-user-gear text-warning"></i>
-                    <span class="fw-semibold">{{ __('إعدادات الحساب والملف الشخصي') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.badge_profile_settings') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    الملف الشخصي وإعدادات الحساب 👤
+                    {{ __('dashboard.profile_settings_title') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    إدارة بياناتك الشخصية، معلومات المتجر، إعدادات الأمان، وتفاصيل حسابات الدفع والبنك.
+                    {{ __('dashboard.profile_settings_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('seller.dashboard') }}"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>لوحة التحكم</span>
+                    <span>{{ __('dashboard.dashboard') }}</span>
                 </a>
             </div>
         </div>
@@ -72,7 +72,7 @@
                 <div class="avatar-upload mb-3 position-relative mx-auto" style="width: 120px; height: 120px;">
                     <img id="avatarPreview"
                         src="{{ is_seller_has_avatar($seller->tenant_id) ? $seller->avatar : asset('asset/v1/users/dashboard/img/avatars/man.png') }}"
-                        class="rounded-circle border border-4 border-white shadow-sm" alt="صورة الملف الشخصي"
+                        class="rounded-circle border border-4 border-white shadow-sm" alt="{{ __('dashboard.profile_image_alt') }}"
                         style="width: 100%; height: 120px; object-fit: cover;">
                     <form enctype="multipart/form-data">
                         <input id="avatarInput" type="file" name="avatar_Image" style="display: none;">
@@ -93,7 +93,7 @@
                 <!-- مستوى اكتمال الملف (متوافق 100% مع progress_bar_js.blade.php) -->
                 <div class="progress-wrapper p-3 bg-light-subtle rounded-4 border mb-3">
                     <div class="d-flex justify-content-between mb-2 small">
-                        <span class="fw-bold text-dark">اكتمال الملف</span>
+                        <span class="fw-bold text-dark">{{ __('dashboard.profile_completion') }}</span>
                         <span class="text-primary fw-bold">75%</span>
                     </div>
                     <div class="progress rounded-pill" style="height: 8px;">
@@ -108,12 +108,12 @@
                             @csrf
                         </form>
                         <button id="submit-validation-request" type="submit" class="btn btn-seller-primary w-100 rounded-3 py-2 fw-bold shadow-sm">
-                            <i class="fa-solid fa-shield-check me-1"></i> طلب توثيق الحساب
+                            <i class="fa-solid fa-shield-check me-1"></i> {{ __('dashboard.request_account_verification') }}
                         </button>
                     </div>
                 @else
                     <div class="d-inline-flex align-items-center gap-1.5 px-3 py-1.5 bg-success-subtle text-success border border-success border-opacity-25 rounded-pill small fw-bold">
-                        <i class="fa-solid fa-circle-check"></i> حسابك موثق ومفعل
+                        <i class="fa-solid fa-circle-check"></i> {{ __('dashboard.account_verified_active') }}
                     </div>
                 @endif
             </div>
@@ -128,25 +128,25 @@
                         <li class="nav-item" role="presentation">
                             <button class="nav-link rounded-3 fw-bold px-3.5 py-2.5 active" id="personal-tab" data-bs-toggle="pill"
                                 data-bs-target="#personal" type="button">
-                                <i class="fas fa-user me-1.5 text-plum"></i> المعلومات الأساسية
+                                <i class="fas fa-user me-1.5 text-plum"></i> {{ __('dashboard.tab_basic_info') }}
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link rounded-3 fw-bold px-3.5 py-2.5" id="security-tab" data-bs-toggle="pill"
                                 data-bs-target="#security" type="button">
-                                <i class="fas fa-lock me-1.5 text-danger"></i> الأمان وكلمة المرور
+                                <i class="fas fa-lock me-1.5 text-danger"></i> {{ __('dashboard.tab_security_password') }}
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link rounded-3 fw-bold px-3.5 py-2.5" id="chargily-tab" data-bs-toggle="pill"
                                 data-bs-target="#chargily" type="button">
-                                <i class="fas fa-credit-card me-1.5 text-primary"></i> حساب شارجيلي
+                                <i class="fas fa-credit-card me-1.5 text-primary"></i> {{ __('dashboard.tab_chargily_account') }}
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link rounded-3 fw-bold px-3.5 py-2.5" id="bank-tab" data-bs-toggle="pill"
                                 data-bs-target="#bank" type="button">
-                                <i class="fas fa-bank me-1.5 text-success"></i> حسابي البنكي / CCP
+                                <i class="fas fa-bank me-1.5 text-success"></i> {{ __('dashboard.tab_bank_account_ccp') }}
                             </button>
                         </li>
                     </ul>
@@ -159,53 +159,53 @@
                             <form action="{{ route('seller.profile.update') }}" method="POST" class="row g-4" enctype="multipart/form-data">
                                 @csrf
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">الاسم الكامل</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.full_name_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-muted"></i></span>
                                         <input name="full_name" type="text" class="form-control border-start-0" value="{{ $seller->full_name }}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">اللقب</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.last_name_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-user-tag text-muted"></i></span>
                                         <input name="last_name" type="text" class="form-control border-start-0" value="{{ $seller->last_name }}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">الإسم الأول</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.first_name_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-muted"></i></span>
                                         <input name="first_name" type="text" class="form-control border-start-0" value="{{ $seller->first_name }}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">البريد الإلكتروني</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.email_address_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
                                         <input type="email" name="email" class="form-control border-start-0" value="{{ $user->email }}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">رقم الهاتف</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.phone_number_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-phone text-muted"></i></span>
                                         <input type="tel" name="phone" class="form-control border-start-0" value="{{ $user->phone }}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">الجنس</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.gender_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-venus-mars text-muted"></i></span>
                                         <select class="form-select border-start-0" name="sex" id="sex">
-                                            <option value="null">غير محددة</option>
-                                            <option value="male" {{ $seller->sex == 'male' ? 'selected' : '' }}>ذكر</option>
-                                            <option value="female" {{ $seller->sex == 'female' ? 'selected' : '' }}>انثى</option>
+                                            <option value="null">{{ __('dashboard.not_specified') }}</option>
+                                            <option value="male" {{ $seller->sex == 'male' ? 'selected' : '' }}>{{ __('dashboard.gender_male') }}</option>
+                                            <option value="female" {{ $seller->sex == 'female' ? 'selected' : '' }}>{{ __('dashboard.gender_female') }}</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">تاريخ الميلاد</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.birth_date_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-calendar-day text-muted"></i></span>
                                         <input type="date" class="form-control border-start-0" name="birth_date" id="birth_date"
@@ -213,30 +213,30 @@
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">قائمة التجار الموثوقين</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.trusted_merchants_list') }}</label>
                                     <div class="p-2.5 border rounded-3 bg-light-subtle d-flex align-items-center gap-3">
                                         <div class="form-check form-switch mb-0">
                                             <input class="form-check-input cursor-pointer" type="checkbox"
                                                 id="approved_list_chekbox" name="part_of_approved_list"
                                                 {{ $seller->part_of_approved_list == 'yes' ? 'checked' : '' }}>
-                                            <label class="form-check-label fw-bold text-dark small cursor-pointer" for="approved_list_chekbox">تفعيل الظهور في القائمة</label>
+                                            <label class="form-check-label fw-bold text-dark small cursor-pointer" for="approved_list_chekbox">{{ __('dashboard.enable_appearance_in_list') }}</label>
                                         </div>
                                     </div>
-                                    <small class="text-muted fs-7 mt-1 d-block">إذا كنت ترغب في أن يظهر اسمك واسم متجرك على المنصة قم بتفعيل هذا الخيار.</small>
+                                    <small class="text-muted fs-7 mt-1 d-block">{{ __('dashboard.trusted_merchants_desc') }}</small>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">اسم المتجر</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.store_name_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-store text-muted"></i></span>
                                         <input type="text" name="store_name" class="form-control border-start-0" value="{{ $seller->store_name }}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">الولاية</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.wilaya') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-map-marker-alt text-muted"></i></span>
                                         <select id="inputWilaya" name="wilaya" class="form-select border-start-0 @error('wilaya') is-invalid @enderror">
-                                            <option value="null">إختر الولاية...</option>
+                                            <option value="null">{{ __('dashboard.select_wilaya_placeholder') }}</option>
                                             @foreach ($wilayas as $wilaya)
                                                 <option value="{{ $wilaya->id }}"
                                                     {{ old('wilaya', $seller->wilaya) == $wilaya->id ? 'selected' : '' }}>
@@ -250,11 +250,11 @@
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">الدائرة</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.daira') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-map-marked-alt text-muted"></i></span>
                                         <select id="inputDayra" name="dayra" class="form-select border-start-0 @error('dayra') is-invalid @enderror">
-                                            <option value="null">إختر الدائرة...</option>
+                                            <option value="null">{{ __('dashboard.select_daira_placeholder') }}</option>
                                             @php
                                                 $sellerDayra = (!empty($seller->dayra) && $seller->dayra !== 'null' && is_numeric($seller->dayra))
                                                     ? \App\Models\Dayra::find($seller->dayra)
@@ -271,11 +271,11 @@
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">البلدية</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.commune') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-map-pin text-muted"></i></span>
                                         <select id="inputBaladia" class="form-select border-start-0" name="baladia">
-                                            <option value="null">غير محددة</option>
+                                            <option value="null">{{ __('dashboard.not_specified') }}</option>
                                             @php
                                                 $sellerBaladia = (!empty($seller->baladia) && $seller->baladia !== 'null' && is_numeric($seller->baladia))
                                                     ? \App\Models\Baladia::find($seller->baladia)
@@ -289,30 +289,30 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label fw-bold text-dark small">العنوان الكامل</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.full_address_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-map-marked-alt text-muted"></i></span>
-                                        <textarea name="address" class="form-control border-start-0" rows="3" placeholder="العنوان التفصيلي...">{{ $seller->address }}</textarea>
+                                        <textarea name="address" class="form-control border-start-0" rows="3" placeholder="{{ __('dashboard.detailed_address_placeholder') }}">{{ $seller->address }}</textarea>
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label fw-bold text-dark small">صورة بطاقة التعريف الوطنية (أو جواز السفر)</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.id_card_label') }}</label>
                                     <div class="input-group mb-1">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-id-card text-muted"></i></span>
                                         <input type="file" class="form-control border-start-0" name="id_card_image" id="id_card_image" accept="image/*">
                                     </div>
-                                    <small class="text-muted fs-7">مطلوبة لتوثيق حسابك وتفعيل خدمة الدفع Chargily و BaridiMob و CCP.</small>
+                                    <small class="text-muted fs-7">{{ __('dashboard.id_card_req_desc') }}</small>
                                 </div>
                                 @if ($seller->id_card_image != null)
                                     <div class="col-12 text-center">
                                         <div class="p-2 border rounded-4 bg-light-subtle d-inline-block shadow-sm">
-                                            <img src="{{ $seller->id_card_image }}" alt="وثيقة الهوية" class="img-fluid rounded-3" style="max-height: 200px; object-fit: contain;">
+                                            <img src="{{ $seller->id_card_image }}" alt="{{ __('dashboard.id_card_alt') }}" class="img-fluid rounded-3" style="max-height: 200px; object-fit: contain;">
                                         </div>
                                     </div>
                                 @endif
                                 <div class="col-12 text-end">
                                     <button type="submit" class="btn btn-seller-primary px-5 py-2.5 rounded-3 fw-bold shadow-sm">
-                                        <i class="fas fa-save me-1"></i> حفظ التغييرات
+                                        <i class="fas fa-save me-1"></i> {{ __('dashboard.save_changes_btn') }}
                                     </button>
                                 </div>
                             </form>
@@ -324,12 +324,12 @@
                                 @csrf
                                 <div class="col-12">
                                     <div class="alert alert-info border-0 rounded-3 bg-plum-subtle text-plum p-3">
-                                        <i class="fas fa-info-circle me-1"></i> اترك الحقول فارغة إذا كنت لا تريد تغيير كلمة المرور الحالية.
+                                        <i class="fas fa-info-circle me-1"></i> {{ __('dashboard.leave_password_blank_info') }}
                                     </div>
                                 </div>
 
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">كلمة المرور الحالية</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.current_password_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
                                         <input name="old_password" type="password"
@@ -345,7 +345,7 @@
                                 </div>
 
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">كلمة المرور الجديدة</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.new_password_label') }}</label>
                                     <div class="input-group mb-1">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
                                         <input name="password" type="password"
@@ -355,14 +355,14 @@
                                             <i class="fas fa-eye"></i>
                                         </button>
                                     </div>
-                                    <small class="text-muted fs-7">8 أحرف على الأقل مع رموز وأرقام.</small>
+                                    <small class="text-muted fs-7">{{ __('dashboard.password_min_chars_info') }}</small>
                                     @error('password')
                                         <div class="invalid-feedback d-block">{{ $message }}</div>
                                     @enderror
                                 </div>
 
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">تأكيد كلمة المرور الجديدة</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.confirm_new_password_label') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
                                         <input name="password_confirmation" type="password"
@@ -379,7 +379,7 @@
 
                                 <div class="col-12 text-end">
                                     <button type="submit" class="btn btn-seller-primary px-5 py-2.5 rounded-3 fw-bold shadow-sm">
-                                        <i class="fas fa-lock me-1"></i> تحديث كلمة المرور
+                                        <i class="fas fa-lock me-1"></i> {{ __('dashboard.update_password_btn') }}
                                     </button>
                                 </div>
                             </form>
@@ -396,11 +396,11 @@
                                     </div>
                                     <div class="flex-grow-1">
                                         <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
-                                            <h6 class="fw-bold text-dark mb-0">تنبيه هام لإتمام ربط بوابة Chargily Pay بنجاح</h6>
-                                            <span class="badge bg-warning text-dark px-2 py-0.5 rounded-pill small fw-bold">مطلوب</span>
+                                            <h6 class="fw-bold text-dark mb-0">{{ __('dashboard.chargily_webhook_alert_title') }}</h6>
+                                            <span class="badge bg-warning text-dark px-2 py-0.5 rounded-pill small fw-bold">{{ __('dashboard.required_badge') }}</span>
                                         </div>
                                         <p class="text-muted small mb-2 lh-base">
-                                            لاستقبال تأكيدات الدفع التلقائية وتحديث حالات طلبات متجرك فورياً، يرجى نسخ رابط الـ <strong>Webhook</strong> الموضح أدناه ولصقه في الخانة المخصصة له داخل حسابك على منصة <strong>Chargily</strong> (من خلال: <code>لوحة التحكم &gt; Developers &gt; Webhooks</code>):
+                                            {!! __('dashboard.chargily_webhook_full_guide') !!}
                                         </p>
                                         <div class="input-group input-group-sm">
                                             <input type="text" 
@@ -411,9 +411,9 @@
                                                    dir="ltr">
                                             <button class="btn btn-warning text-dark fw-bold px-3 d-flex align-items-center gap-1 shadow-none" 
                                                     type="button" 
-                                                    onclick="const inp = document.getElementById('chargilyWebhookInput'); if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(inp.value); } else { inp.select(); document.execCommand('copy'); } const lbl = this.querySelector('.btn-copy-label'); const orig = lbl.innerText; lbl.innerText = 'تم النسخ!'; setTimeout(() => lbl.innerText = orig, 2000);">
+                                                    onclick="const inp = document.getElementById('chargilyWebhookInput'); if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(inp.value); } else { inp.select(); document.execCommand('copy'); } const lbl = this.querySelector('.btn-copy-label'); const orig = lbl.innerText; lbl.innerText = '{{ __('dashboard.copied_btn_label') }}'; setTimeout(() => lbl.innerText = orig, 2000);">
                                                 <i class="fas fa-copy"></i>
-                                                <span class="btn-copy-label">نسخ الرابط</span>
+                                                <span class="btn-copy-label">{{ __('dashboard.copy_link_btn') }}</span>
                                             </button>
                                         </div>
                                     </div>
@@ -423,7 +423,7 @@
                             <form action="{{ route('seller.profile.chargily-settings.update') }}" method="POST" class="row g-4">
                                 @csrf
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">المفتاح العام (Public key)</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.chargily_public_key') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-key text-muted"></i></span>
                                         <input type="text" name="public_key" class="form-control border-start-0"
@@ -431,7 +431,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">المفتاح السري (Secret key)</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.chargily_secret_key') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-key text-muted"></i></span>
                                         <input type="text" name="secret_key" class="form-control border-start-0"
@@ -439,19 +439,19 @@
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">وضع التشغيل (Live / Test Mode)</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.chargily_mode_label') }}</label>
                                     <div class="p-2.5 border rounded-3 bg-light-subtle d-flex align-items-center gap-3">
                                         <div class="form-check form-switch mb-0">
                                             <input class="form-check-input cursor-pointer" type="checkbox" name="mode"
                                                 id="flexSwitchCheckDefault"
                                                 @if ($chargily_settings != null && $chargily_settings->mode == 'live') checked @endif>
-                                            <label class="form-check-label fw-bold text-dark small cursor-pointer" for="flexSwitchCheckDefault">Live Mode (وضع الحقيقي)</label>
+                                            <label class="form-check-label fw-bold text-dark small cursor-pointer" for="flexSwitchCheckDefault">{{ __('dashboard.live_mode_label') }}</label>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-seller-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm">
-                                        <i class="fas fa-save me-1"></i> حفظ إعدادات Chargily
+                                        <i class="fas fa-save me-1"></i> {{ __('dashboard.save_chargily_settings') }}
                                     </button>
                                 </div>
                             </form>
@@ -460,8 +460,8 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-outline-danger w-100 rounded-3 py-2.5 fw-bold mt-3"
-                                        onsubmit="return confirm('هل أنت متأكد من حذف حساب Chargily؟')">
-                                        <i class="fas fa-trash me-1"></i> حذف حساب Chargily
+                                        onsubmit="return confirm('{{ __('dashboard.confirm_delete_chargily_account') }}')">
+                                        <i class="fas fa-trash me-1"></i> {{ __('dashboard.delete_chargily_account') }}
                                     </button>
                                 </form>
                             @endif
@@ -472,25 +472,25 @@
                             <form action="{{ route('seller.profile.bank-settings.update') }}" method="POST" class="row g-4">
                                 @csrf
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">الاسم الكامل للحساب البنكي</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.bank_account_holder_name') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-muted"></i></span>
                                         <input type="text" name="name" class="form-control border-start-0"
                                             @if ($bank_settings != null) value="{{ $bank_settings->name }}" @endif
-                                            placeholder="اسمك الحقيقي في البنك...">
+                                            placeholder="{{ __('dashboard.bank_name_placeholder') }}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">اسم البنك / المؤسسة</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.bank_institution_name') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-bank text-muted"></i></span>
                                         <input type="text" name="bank_name" class="form-control border-start-0"
                                             @if ($bank_settings != null) value="{{ $bank_settings->bank_name }}" @endif
-                                            placeholder="مثال: بريد الجزائر (CCP)، BNA، BEA ...">
+                                            placeholder="{{ __('dashboard.bank_example_placeholder') }}">
                                     </div>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label class="form-label fw-bold text-dark small">رقم الحساب (RIP / RIB)</label>
+                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.bank_account_number_rip') }}</label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-light border-end-0"><i class="fas fa-key text-muted"></i></span>
                                         <input type="text" name="account_number" class="form-control border-start-0"
@@ -500,7 +500,7 @@
                                 </div>
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-seller-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm">
-                                        <i class="fas fa-save me-1"></i> حفظ البيانات البنكية
+                                        <i class="fas fa-save me-1"></i> {{ __('dashboard.save_bank_details') }}
                                     </button>
                                 </div>
                             </form>
@@ -510,8 +510,8 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-outline-danger w-100 rounded-3 py-2.5 fw-bold mt-3"
-                                        onsubmit="return confirm('هل أنت متأكد من حذف البيانات البنكية؟')">
-                                        <i class="fas fa-trash me-1"></i> حذف البيانات البنكية
+                                        onsubmit="return confirm('{{ __('dashboard.confirm_delete_bank_details') }}')">
+                                        <i class="fas fa-trash me-1"></i> {{ __('dashboard.delete_bank_details') }}
                                     </button>
                                 </form>
                             @endif

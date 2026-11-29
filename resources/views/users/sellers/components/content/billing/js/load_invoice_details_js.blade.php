@@ -2,7 +2,7 @@
 <script>
     function loadInvoiceDetails(invoiceId) {
         const container = document.getElementById('invoice-details-content');
-        container.innerHTML = `<div class="text-center">جاري التحميل...</div>`;
+        container.innerHTML = `<div class="text-center">{{ __('dashboard.loading_dots') }}</div>`;
 
         fetch(`/seller-panel/billing/invoice/data/${invoiceId}`)
             .then(response => response.json())
@@ -10,13 +10,13 @@
                 let statusBadge = data.status === 'paid' ? 'bg-success' : 'bg-warning';
 
                 let html = `
-                    <h5>رقم الفاتورة: <span>${data.invoice_number}</span></h5>
-                    <p><strong>التاريخ:</strong> <span>${data.invoice_date}</span></p>
-                    <p><strong>المبلغ الإجمالي:</strong> <span>${Number(data.total_amount).toLocaleString()} د.ج</span></p>
-                    <p><strong>طريقة الدفع:</strong> <span>${data.payment_method==null?'غير متوفر':data.payment_method}</span></p>
-                    <p><strong>الحالة:</strong> <span class="badge ${statusBadge}">${data.status === 'paid' ? 'مدفوعة' : 'غير مدفوعة'}</span></p>
+                    <h5>{{ __('dashboard.invoice_number_colon') }} <span>${data.invoice_number}</span></h5>
+                    <p><strong>{{ __('dashboard.date') }}:</strong> <span>${data.invoice_date}</span></p>
+                    <p><strong>{{ __('dashboard.total_amount') }}:</strong> <span>${Number(data.total_amount).toLocaleString()} {{ __('dashboard.currency_dzd') }}</span></p>
+                    <p><strong>{{ __('dashboard.payment_method') }}:</strong> <span>${data.payment_method==null?'{{ __('dashboard.not_available') }}':data.payment_method}</span></p>
+                    <p><strong>{{ __('dashboard.status') }}:</strong> <span class="badge ${statusBadge}">${data.status === 'paid' ? '{{ __('dashboard.paid') }}' : '{{ __('dashboard.unpaid') }}'}</span></p>
                     <hr>
-                    <h5>تفاصيل البنود:</h5>
+                    <h5>{{ __('dashboard.items_details_colon') }}</h5>
                     <ul class="list-group mb-3">
                 `;
 
@@ -24,7 +24,7 @@
                     html += `
                         <li class="list-group-item d-flex justify-content-between align-items-center">
                             ${index + 1}. ${item.item_name}
-                            <span>${item.quantity} × ${Number(item.unit_price).toLocaleString()} د.ج</span>
+                            <span>${item.quantity} × ${Number(item.unit_price).toLocaleString()} {{ __('dashboard.currency_dzd') }}</span>
                         </li>
                     `;
                 });
@@ -37,16 +37,16 @@
                             <input type="hidden" name="_token" value="${document.querySelector('meta[name=csrf-token]').content}">
                             <input type="hidden" name="invoice_id" value="${invoiceId}">
 
-                            <h5>اختر طريقة الدفع</h5>
+                            <h5>{{ __('dashboard.select_payment_method') }}</h5>
                             <select class="form-select mb-3" name="payment_method" required>
-                                <option value="">-- اختر طريقة --</option>
-                                <option value="wallet">رصيدي على المنصة</option>
-                                <option value="credit-card">بطاقة ائتمان</option>
-                                <option value="baridi-mob">بريدي موب</option>
-                                <option value="ccp">بريد الجزائر</option>
+                                <option value="">{{ __('dashboard.select_method_option') }}</option>
+                                <option value="wallet">{{ __('dashboard.my_platform_balance') }}</option>
+                                <option value="credit-card">{{ __('dashboard.credit_card') }}</option>
+                                <option value="baridi-mob">{{ __('dashboard.baridi_mob') }}</option>
+                                <option value="ccp">{{ __('dashboard.algerie_poste_ccp') }}</option>
                             </select>
 
-                            <button type="submit" class="btn btn-success w-100">إتمام الدفع</button>
+                            <button type="submit" class="btn btn-success w-100">{{ __('dashboard.complete_payment') }}</button>
                         </form>
                     `;
                 }
@@ -55,7 +55,7 @@
             })
             .catch(err => {
                 console.error(err);
-                container.innerHTML = `<div class="text-danger text-center">حدث خطأ أثناء تحميل التفاصيل.</div>`;
+                container.innerHTML = `<div class="text-danger text-center">{{ __('dashboard.error_loading_invoice_details') }}</div>`;
             });
     }
 </script>

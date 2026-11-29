@@ -1,46 +1,36 @@
 @forelse($orders as $order)
     <tr class="{!! get_order_status_class($order->status) !!}">
-        <td data-label="رقم الطلب">#{{ $order->order_number }}</td>
-        <td data-label="العميل">{{ $order->customer_name }}</td>
-        <td data-label="رقم الهاتف">{!! supplier_order_display_phone($order->id) !!}</td>
-        {{-- <td>{{ $order->items_count }} منتجات</td> --}}
-        <td data-label="الإجمالي">{{ number_format($order->total_price, 2) }} د.ج</td>
+        <td data-label="{{ __('dashboard.order_number') }}">#{{ $order->order_number }}</td>
+        <td data-label="{{ __('dashboard.customer') }}">{{ $order->customer_name }}</td>
+        <td data-label="{{ __('dashboard.phone') }}">{!! supplier_order_display_phone($order->id) !!}</td>
+        {{-- <td>{{ __('dashboard.items_count', ['count' => $order->items_count]) }}</td> --}}
+        <td data-label="{{ __('dashboard.total') }}">{{ number_format($order->total_price, 2) }} {{ __('dashboard.currency') }}</td>
         <td>
-            {{-- <select class="form-select form-select-sm confirm-status" data-order-id="{{ $order->id }}">
-                <option value="pending" {{ $order->confirmation_status == 'pending' ? 'selected' : '' }}>لم يتم الاتصال بعد</option>
-                <option value="call1" {{ $order->confirmation_status == 'call1' ? 'selected' : '' }}>أول اتصال</option>
-                <option value="call2" {{ $order->confirmation_status == 'call2' ? 'selected' : '' }}>ثاني اتصال</option>
-                <option value="call3" {{ $order->confirmation_status == 'call3' ? 'selected' : '' }}>ثالث اتصال</option>
-                <option value="error_phone" {{ $order->confirmation_status == 'error_phone' ? 'selected' : '' }}>رقم الهاتف خاطئ</option>
-                <option value="no_answer" {{ $order->confirmation_status == 'no_answer' ? 'selected' : '' }}>لم يجب</option>
-                <option value="confirmed" {{ $order->confirmation_status == 'confirmed' ? 'selected' : '' }}>تم التأكيد</option>
-            </select> --}}
-            <select class="form-select confirmation-status" data-order-id="{{ $order->id }}" data-label=" تأكيد الطلب">
-                <option value="pending" {{ $order->confirmation_status == 'pending' ? 'selected' : '' }}>قيد الانتظار
+            <select class="form-select confirmation-status" data-order-id="{{ $order->id }}" data-label="{{ __('dashboard.order_confirmation') }}">
+                <option value="pending" {{ $order->confirmation_status == 'pending' ? 'selected' : '' }}>{{ __('dashboard.call_status_pending') }}
                 </option>
-                <option value="call1" {{ $order->confirmation_status == 'call1' ? 'selected' : '' }}>الاتصال الأول
+                <option value="call1" {{ $order->confirmation_status == 'call1' ? 'selected' : '' }}>{{ __('dashboard.call_status_call1') }}
                 </option>
-                <option value="call2" {{ $order->confirmation_status == 'call2' ? 'selected' : '' }}>الاتصال الثاني
+                <option value="call2" {{ $order->confirmation_status == 'call2' ? 'selected' : '' }}>{{ __('dashboard.call_status_call2') }}
                 </option>
-                <option value="call3" {{ $order->confirmation_status == 'call3' ? 'selected' : '' }}>الاتصال الثالث
+                <option value="call3" {{ $order->confirmation_status == 'call3' ? 'selected' : '' }}>{{ __('dashboard.call_status_call3') }}
                 </option>
-                <option value="error_phone" {{ $order->confirmation_status == 'error_phone' ? 'selected' : '' }}>رقم
-                    الهاتف خاطئ</option>
-                <option value="no_answer" {{ $order->confirmation_status == 'no_answer' ? 'selected' : '' }}>لم يجب
+                <option value="error_phone" {{ $order->confirmation_status == 'error_phone' ? 'selected' : '' }}>{{ __('dashboard.call_status_error_phone') }}</option>
+                <option value="no_answer" {{ $order->confirmation_status == 'no_answer' ? 'selected' : '' }}>{{ __('dashboard.call_status_no_answer') }}
                 </option>
-                <option value="confirmed" {{ $order->confirmation_status == 'confirmed' ? 'selected' : '' }}>تم التأكيد
+                <option value="confirmed" {{ $order->confirmation_status == 'confirmed' ? 'selected' : '' }}>{{ __('dashboard.call_status_confirmed') }}
                 </option>
             </select>
 
         </td>
-        <td data-label="تاريخ الطلب">{{ $order->created_at->format('Y-m-d') }}</td>
+        <td data-label="{{ __('dashboard.order_date') }}">{{ $order->created_at->format('Y-m-d') }}</td>
         <td>
-            <select class="form-select form-select-sm order-status" data-order-id="{{ $order->id }}" data-label="حالة الشحن">
-                <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>قيد الانتظار</option>
-                <option value="processing" {{ $order->status == 'processing' ? 'selected' : '' }}>قيد المعالجة</option>
-                <option value="shipped" {{ $order->status == 'shipped' ? 'selected' : '' }}>تم الشحن</option>
-                <option value="delivered" {{ $order->status == 'delivered' ? 'selected' : '' }}>مكتمل</option>
-                <option value="canceled" {{ $order->status == 'canceled' ? 'selected' : '' }}>ملغي</option>
+            <select class="form-select form-select-sm order-status" data-order-id="{{ $order->id }}" data-label="{{ __('dashboard.shipping_status') }}">
+                <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>{{ __('dashboard.call_status_pending') }}</option>
+                <option value="processing" {{ $order->status == 'processing' ? 'selected' : '' }}>{{ __('dashboard.status_processing') }}</option>
+                <option value="shipped" {{ $order->status == 'shipped' ? 'selected' : '' }}>{{ __('dashboard.status_shipped') }}</option>
+                <option value="delivered" {{ $order->status == 'delivered' ? 'selected' : '' }}>{{ __('dashboard.status_delivered') }}</option>
+                <option value="canceled" {{ $order->status == 'canceled' ? 'selected' : '' }}>{{ __('dashboard.status_cancelled') }}</option>
             </select>
         </td>
         <td>
@@ -83,7 +73,7 @@
     </tr>
 @empty
     <tr>
-        <td colspan="8" class="text-center">لا توجد طلبات متاحة</td>
+        <td colspan="8" class="text-center">{{ __('dashboard.no_orders_available') }}</td>
     </tr>
 @endforelse
 <!---->

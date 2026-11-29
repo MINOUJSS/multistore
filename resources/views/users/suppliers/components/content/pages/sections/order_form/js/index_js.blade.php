@@ -115,8 +115,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const wilayaId = wilayaSelect.value;
         
         // Reset dependent selects
-        dayraSelect.innerHTML = '<option value="0" selected>إختر الدائرة...</option>';
-        baladiaSelect.innerHTML = '<option value="0" selected>إختر البلدية...</option>';
+        dayraSelect.innerHTML = '<option value="0" selected>{{ __('dashboard.select_daira') }}</option>';
+        baladiaSelect.innerHTML = '<option value="0" selected>{{ __('dashboard.select_commune') }}</option>';
         
         if (wilayaId !== "0") {
             // In a real implementation, you would fetch data based on the selected wilaya
@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Show shipping options
             shippingMethodSection.style.display = 'flex';
-            showShippingPrice.textContent = 'إختر طريقة التوصيل';
+            showShippingPrice.textContent = '{{ __('dashboard.select_delivery_method') }}';
             
             // Set default shipping method
             homeShippingOption.checked = true;
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             // Hide shipping options if no wilaya selected
             shippingMethodSection.style.display = 'none';
-            showShippingPrice.textContent = 'إختر الولاية';
+            showShippingPrice.textContent = '{{ __('dashboard.select_state_wilaya') }}';
             shippingCost = 0;
         }
         
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const dayraId = dayraSelect.value;
         
         // Reset baladia select
-        baladiaSelect.innerHTML = '<option value="0" selected>إختر البلدية...</option>';
+        baladiaSelect.innerHTML = '<option value="0" selected>{{ __('dashboard.select_commune') }}</option>';
         
         if (dayraId !== "0") {
             // In a real implementation, you would fetch data based on the selected dayra
@@ -169,13 +169,13 @@ document.addEventListener('DOMContentLoaded', function() {
         // In a real implementation, you would make an AJAX request to your server
         
         // Clear previous options
-        dayraSelect.innerHTML = '<option value="0" selected>إختر الدائرة...</option>';
+        dayraSelect.innerHTML = '<option value="0" selected>{{ __('dashboard.select_daira') }}</option>';
         
         // Add sample options based on wilaya
         const dayras = [
-            {id: 1, name: 'دائرة 1'},
-            {id: 2, name: 'دائرة 2'},
-            {id: 3, name: 'دائرة 3'}
+            {id: 1, name: '{{ __('dashboard.sample_daira_1') }}'},
+            {id: 2, name: '{{ __('dashboard.sample_daira_2') }}'},
+            {id: 3, name: '{{ __('dashboard.sample_daira_3') }}'}
         ];
         
         dayras.forEach(dayra => {
@@ -199,13 +199,13 @@ document.addEventListener('DOMContentLoaded', function() {
         // In a real implementation, you would make an AJAX request to your server
         
         // Clear previous options
-        baladiaSelect.innerHTML = '<option value="0" selected>إختر البلدية...</option>';
+        baladiaSelect.innerHTML = '<option value="0" selected>{{ __('dashboard.select_commune') }}</option>';
         
         // Add sample options based on dayra
         const baladias = [
-            {id: 1, name: 'بلدية 1'},
-            {id: 2, name: 'بلدية 2'},
-            {id: 3, name: 'بلدية 3'}
+            {id: 1, name: '{{ __('dashboard.sample_commune_1') }}'},
+            {id: 2, name: '{{ __('dashboard.sample_commune_2') }}'},
+            {id: 3, name: '{{ __('dashboard.sample_commune_3') }}'}
         ];
         
         baladias.forEach(baladia => {
@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 shippingCost = deskCost;
             }
             
-            showShippingPrice.textContent = `${shippingCost} د.ج`;
+            showShippingPrice.textContent = `${shippingCost} {{ __('dashboard.currency_dzd') }}`;
         }
     }
     
@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', function() {
             shippingCost = parseInt(toDesckPrice.textContent);
         }
         
-        showShippingPrice.textContent = `${shippingCost} د.ج`;
+        showShippingPrice.textContent = `${shippingCost} {{ __('dashboard.currency_dzd') }}`;
     }
     
     function applyCoupon() {
@@ -271,10 +271,10 @@ document.addEventListener('DOMContentLoaded', function() {
             // For demo purposes, we'll simulate a 10% discount for coupon "SAVE10"
             if (couponCode === 'SAVE10') {
                 discountAmount = (unitPrice + selectedAttributePrice + selectedVariationPrice) * currentQty * 0.1;
-                alert('تم تطبيق كود الخصم بنجاح!');
+                alert('{{ __('dashboard.discount_code_applied_success') }}');
             } else {
                 discountAmount = 0;
-                alert('كود الخصم غير صالح');
+                alert('{{ __('dashboard.invalid_discount_code') }}');
             }
         } else {
             discountAmount = 0;

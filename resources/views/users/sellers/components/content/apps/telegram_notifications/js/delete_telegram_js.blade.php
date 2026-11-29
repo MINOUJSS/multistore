@@ -5,13 +5,13 @@
             let id = this.dataset.id;
 
             Swal.fire({
-                title: "هل أنت متأكد؟",
-                text: "لن تتمكن من استعادة هذا الإعداد!",
+                title: "{{ __('dashboard.are_you_sure') }}",
+                text: "{{ __('dashboard.cant_restore_item') }}",
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#d33",
                 cancelButtonColor: "#3085d6",
-                confirmButtonText: "نعم، احذف!"
+                confirmButtonText: "{{ __('dashboard.yes_delete_it') }}"
             }).then((result) => {
                 if (result.isConfirmed) {
                     fetch(`{{ route('seller.app.delete-telegram-notification', '') }}/${id}`, {
@@ -25,12 +25,12 @@
                     .then(data => {
                         if (data.success) {
                             document.getElementById(`row-${id}`).remove();
-                            Swal.fire({ icon: "success", title: "تم الحذف!", text: data.message, timer: 2000, showConfirmButton: false });
+                            Swal.fire({ icon: "success", title: "{{ __('dashboard.deleted_title') }}", text: data.message, timer: 2000, showConfirmButton: false });
                             //تحديث الصفحة
                             location.reload();
                         }
                     })
-                    .catch(error => console.error("خطأ أثناء الحذف:", error));
+                    .catch(error => console.error("Error during deletion:", error));
                 }
             });
         });

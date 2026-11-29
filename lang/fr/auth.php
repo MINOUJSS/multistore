@@ -59,4 +59,5 @@ return [
     'reset_password_title' => 'Nouveau mot de passe',
     'reset_password_heading' => 'Définir un nouveau mot de passe',
     'reset_password_button' => 'Réinitialiser le mot de passe',
+    'join_merchants_count' => 'Rejoignez +19 181 commerçants',
 ];

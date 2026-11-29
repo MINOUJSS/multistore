@@ -9,14 +9,14 @@
                 const form = this.closest('form');
     
                 Swal.fire({
-                    title: 'هل أنت متأكد؟',
-                    text: "لن تتمكن من التراجع بعد الحذف!",
+                    title: "{{ __('dashboard.are_you_sure') }}",
+                    text: "{{ __('dashboard.cant_revert') }}",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#d33',
                     cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'نعم، احذفها',
-                    cancelButtonText: 'إلغاء'
+                    confirmButtonText: "{{ __('dashboard.yes_delete') }}",
+                    cancelButtonText: "{{ __('dashboard.cancel') }}"
                 }).then((result) => {
                     if (result.isConfirmed) {
                         form.submit();

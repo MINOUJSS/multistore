@@ -1,9 +1,7 @@
 <script>
     $(document).ready(function () {
         $(document).on('click', '.move_to_order', function (e) {
-            //get data-order-id
             let order_id = $(this).data('order-id');
-            //
             $('#order_id_to_delete_btn').attr('data-order-id-to-delete', order_id);
             $.ajax({
                 url: '/seller-panel/order-abandoned/move-to-order',
@@ -14,15 +12,15 @@
                 },
                 success: function (response) {
                      Swal.fire({
-                        title: "تم التحويل!",
-                        text: "تم تحويل الطلب بنجاح.",
+                        title: @json(__('dashboard.order_converted_success')),
+                        text: @json(__('dashboard.order_converted_success')),
                         icon: "success",
-                        confirmButtonText: "حسنًا"
+                        confirmButtonText: @json(__('dashboard.ok'))
                     }).then(() => {
-                        location.reload(); // Reload page after successful deletion
+                        location.reload();
                     });
                 }
-            })
-        })
-    })
+            });
+        });
+    });
 </script>

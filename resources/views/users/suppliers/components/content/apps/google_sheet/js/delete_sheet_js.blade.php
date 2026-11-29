@@ -6,14 +6,14 @@
             let row = document.getElementById(`row-${sheetId}`);
 
             Swal.fire({
-                title: "هل أنت متأكد؟",
-                text: "لن تتمكن من استعادة هذا السجل بعد الحذف!",
+                title: "{{ __('dashboard.confirm_delete_title') }}",
+                text: "{{ __('dashboard.cannot_recover_record_after_delete') }}",
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#d33",
                 cancelButtonColor: "#3085d6",
-                confirmButtonText: "نعم، احذفه!",
-                cancelButtonText: "إلغاء"
+                confirmButtonText: "{{ __('dashboard.confirm_delete_btn') }}",
+                cancelButtonText: "{{ __('dashboard.cancel') }}"
             }).then((result) => {
                 if (result.isConfirmed) {
                     fetch(`{{ url('supplier-panel/apps/google-sheet/delete') }}/${sheetId}`, {
@@ -27,16 +27,16 @@
                     .then(data => {
                         if (data.success) {
                             row.remove();
-                            Swal.fire("تم الحذف!", "تم حذف الإعداد بنجاح.", "success");
+                            Swal.fire("{{ __('dashboard.deleted_title') }}", "{{ __('dashboard.setting_deleted_success') }}", "success");
                         
                              //تحديث الصفحة
                             location.reload();
 
                         } else {
-                            Swal.fire("خطأ!", "حدثت مشكلة أثناء الحذف، حاول مرة أخرى.", "error");
+                            Swal.fire("{{ __('dashboard.error_title') }}", "{{ __('dashboard.delete_error_try_again') }}", "error");
                         }
                     })
-                    .catch(error => Swal.fire("خطأ!", "تعذر الاتصال بالخادم.", "error"));
+                    .catch(error => Swal.fire(@json(__('dashboard.error_title')), @json(__('dashboard.cannot_connect_server')), "error"));
                 }
             });
         }

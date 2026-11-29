@@ -35,11 +35,11 @@
                     @enderror
                 </div>
                 <div class="col-md-4">
-                    <label for="inputWilaya" class="form-label">الولاية</label>
+                    <label for="inputWilaya" class="form-label">{{ __('dashboard.wilaya_state') }}</label>
                     <select id="inputWilaya" name="wilaya" class="form-select @error('wilaya') is-invalid @enderror">
-                        <option value="0" selected>إختر الولاية...</option>
+                        <option value="0" selected>{{ __('dashboard.select_state_wilaya') }}</option>
                             <option value="1">
-                                أدرار
+                                {{ __('dashboard.sample_state_adrar') }}
                             </option>
                     </select>
 
@@ -48,9 +48,9 @@
                     @enderror
                 </div>
                 <div class="col-md-4">
-                    <label for="inputDayra" class="form-label">الدئرة</label>
+                    <label for="inputDayra" class="form-label">{{ __('dashboard.daira') }}</label>
                     <select id="inputDayra" name="dayra" class="form-select @error('dayrea') is-invalid @enderror">
-                        <option value="0" selected>إختر الدائرة...</option>
+                        <option value="0" selected>{{ __('dashboard.select_daira') }}</option>
                         <option value="0">...</option>
                     </select>
                     @error('dayrea')
@@ -58,9 +58,9 @@
                     @enderror
                 </div>
                 <div class="col-md-4">
-                    <label for="inputBaladia" class="form-label">البلدية</label>
+                    <label for="inputBaladia" class="form-label">{{ __('dashboard.commune') }}</label>
                     <select id="inputBaladia" name="baladia" class="form-select @error('baladia') is-invalid @enderror">
-                        <option value="0" selected>إختر البلدية...</option>
+                        <option value="0" selected>{{ __('dashboard.select_commune') }}</option>
                         <option value="0">...</option>
                     </select>
                     @error('baladia')
@@ -72,9 +72,9 @@
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <h5>
                                 <i class="fas fa-truck"></i>
-                                التوصيل
+                                {{ __('dashboard.delivery') }}
                             </h5>
-                                <p id="show_shipping_price">إختر الولاية</p>
+                                <p id="show_shipping_price">{{ __('dashboard.select_state_wilaya') }}</p>
                         </div>
                         <div id="shipping_method" class="row d-flex justify-content-between align-items-center"
                             style="display: none !important;">
@@ -84,8 +84,8 @@
                                     <input class="form-check-input d-none" type="radio" id="to_home"
                                         name="shipping_and_point" value="home"
                                         {{ old('shipping_and_point', 'home') == 'home' ? 'checked' : '' }}>
-                                    <label class="form-check-label fw-bold" for="to_home">التوصيل للمنزل</label>
-                                    <p id="to_home_price">00</p><sup> د.ج</sup>
+                                    <label class="form-check-label fw-bold" for="to_home">{{ __('dashboard.home_delivery') }}</label>
+                                    <p id="to_home_price">00</p><sup> {{ __('dashboard.currency_dzd') }}</sup>
                                 </div>
                             </div>
 
@@ -94,8 +94,8 @@
                                     <input class="form-check-input d-none" type="radio" id="to_descktop"
                                         name="shipping_and_point" value="descktop"
                                         {{ old('shipping_and_point') == 'descktop' ? 'checked' : '' }}>
-                                    <label class="form-check-label fw-bold" for="to_descktop">التوصيل للمكتب</label>
-                                    <p id="to_desck_price">00</p><sup> د.ج</sup>
+                                    <label class="form-check-label fw-bold" for="to_descktop">{{ __('dashboard.office_delivery') }}</label>
+                                    <p id="to_desck_price">00</p><sup> {{ __('dashboard.currency_dzd') }}</sup>
                                 </div>
                             </div>
 
@@ -109,7 +109,7 @@
                 <!--product options-->
                     <div class="row mt-3 mb-3">
                         <div class="col-md-12">
-                            <h5>إختر اللون</h5>
+                            <h5>{{ __('dashboard.select_color') }}</h5>
                                 <input class="form-check-input" type="radio" name="product_varition"
                                     value="1"
                                     style="background-color:#ff00ff;width:30px;height:30px;border:1px solid #000;">
@@ -117,7 +117,7 @@
                     </div>
                     <div class="row mt-3 mb-3">
                         <div class="col-md-12">
-                                    <h5>إختر الخاصية</h5>
+                                    <h5>{{ __('dashboard.select_property') }}</h5>
 
                                     {{-- <input class="form-check-input" type="radio" name="product_attribute"
                                         value="{{ $product_attribute->id }}" onchange="get_attribute_id(this);" @if ($product_attributes[0]['id'] == $product_attribute['id']) checked @endif> --}}
@@ -125,7 +125,7 @@
                                         data-unit-price="300"
                                         data-aditional-price="100"
                                         value="1">
-                                    <label for="product_attribute">الماركة</label>
+                                    <label for="product_attribute">{{ __('dashboard.brand') }}</label>
                         </div>
                     </div>
                 <!--/product options-->
@@ -133,7 +133,7 @@
 
                 <div class="row mb-4 mt-4">
                     <div class="col-md-12">
-                        <h5 class="mb-3 fw-bold text-dark sub-title">طريقة الدفع</h5>
+                        <h5 class="mb-3 fw-bold text-dark sub-title">{{ __('dashboard.payment_method_label') }}</h5>
                         <div class="d-flex flex-wrap gap-3">
 
                             <!-- الدفع عند الاستلام -->
@@ -143,7 +143,7 @@
                                 <label for="cod" class="payment-label">
                                     <div class="payment-content">
                                         <i class="fas fa-money-bill-wave payment-icon"></i>
-                                        <span class="payment-text">الدفع عند الاستلام</span>
+                                        <span class="payment-text">{{ __('dashboard.cash_on_delivery') }}</span>
                                     </div>
                                 </label>
                             </div>
@@ -166,7 +166,7 @@
                                     <label for="bank_transfer" class="payment-label">
                                         <div class="payment-content">
                                             <i class="fas fa-university payment-icon"></i>
-                                            <span class="payment-text">تحويل بنكي</span>
+                                            <span class="payment-text">{{ __('dashboard.bank_transfer_option') }}</span>
                                         </div>
                                     </label>
                                 </div>
@@ -220,7 +220,7 @@
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#flush-collapseOne" aria-expanded="false"
                                     aria-controls="flush-collapseOne">
-                                    <i class="fas fa-shopping-cart"></i> ملخص الطلبية
+                                    <i class="fas fa-shopping-cart"></i> {{ __('dashboard.order_summary') }}
                                 </button>
                             </h2>
                             <div id="flush-collapseOne" class="accordion-collapse collapse"
@@ -232,50 +232,50 @@
                                                 alt="">
                                         </div>
                                         <div class="sm-product-name w-60" style="width: 50%;">
-                                            <h3 class="">إسم المنتج</h3>
+                                            <h3 class="">{{ __('dashboard.product_name') }}</h3>
                                         </div>
                                         <div class="qty" style="width: 10%;">
                                             X<span id="qty">1</span>
                                         </div>
                                         <div class="sm-product-price" style="width: 20%;">
                                                 <span id="unit_price" class="price">300.00
-                                                </span><sup>د.ج</sup>
+                                                </span><sup>{{ __('dashboard.currency_dzd') }}</sup>
                                         </div>
                                     </div>
                                     <hr>
                                     <div class="row">
                                         <div class="shipping" style="width: 80%;">
-                                            <i class="fas fa-calculator"></i> المجموع الفرعي
+                                            <i class="fas fa-calculator"></i> {{ __('dashboard.subtotal') }}
                                         </div>
                                         <div class="shipping-price" style="width: 20%;">
                                                 <span id="sub_total" class="price">300.00
-                                                </span><sup>د.ج</sup>
+                                                </span><sup>{{ __('dashboard.currency_dzd') }}</sup>
                                         </div>
                                     </div>
                                     <hr>
                                     <div class="row">
                                         <div class="shipping" style="width: 80%;">
-                                            <i class="fas fa-truck"></i> التوصيل
+                                            <i class="fas fa-truck"></i> {{ __('dashboard.delivery') }}
                                         </div>
                                         <div class="shipping-price" style="width: 20%;">
                                             <span id="shipping_price"
-                                                class="price">{{ number_format(00, 2) }}</span><sup> د.ج</sup>
+                                                class="price">{{ number_format(00, 2) }}</span><sup> {{ __('dashboard.currency_dzd') }}</sup>
                                         </div>
                                     </div>
                                     <hr>
                                     <div class="row">
                                         <div class="discount" style="width: 80%;">
-                                            <i class="fas fa-percentage"></i> الخصم
+                                            <i class="fas fa-percentage"></i> {{ __('dashboard.discount') }}
                                         </div>
                                         <div class="shipping-price" style="width: 20%;">
                                             <span id="discount"
-                                                class="price">{{ number_format(00, 2) }}</span><sup> د.ج</sup>
+                                                class="price">{{ number_format(00, 2) }}</span><sup> {{ __('dashboard.currency_dzd') }}</sup>
                                         </div>
                                     </div>
                                     <hr>
                                     <div class="row">
                                         <div class="sum-text" style="width: 80%;">
-                                            <b><i class="fa fa-calculator"></i> المجموع </b>
+                                            <b><i class="fa fa-calculator"></i> {{ __('dashboard.total') }} </b>
                                         </div>
                                         <div class="sum-value" style="width: 20%;">
                                             <b>
@@ -283,7 +283,7 @@
                                                 <span id="total_price"
                                                     data-totalprice="300">
                                                     300.00
-                                                    <sup>د.ج</sup>
+                                                    <sup>{{ __('dashboard.currency_dzd') }}</sup>
                                                 </span>
                                             </b>
                                         </div>

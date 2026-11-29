@@ -10,8 +10,8 @@
     <td>{{ $product->cost }}</td>
     <td>{{ $product->qty }}</td>    
     @else
-    <td>غير مكلف</td>
-    <td>غير محدود</td>   
+    <td>{{ __('dashboard.no_cost') }}</td>
+    <td>{{ __('dashboard.unlimited') }}</td>   
     @endif
     <td>{{$product->product_type}}</td>
     <td>{{seller_p_has_free_shipping($product->id)}}</td>
@@ -27,5 +27,5 @@
 </tr>
 @endforeach    
 @else
-<tr><td colspan="11" class="text-center">لم يتم العثور على أي منتج</td></tr> 
+<tr><td colspan="11" class="text-center">{{ __('dashboard.no_products_found') }}</td></tr> 
 @endif

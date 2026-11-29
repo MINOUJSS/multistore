@@ -37,7 +37,7 @@
 <link href="https://unpkg.com/filepond/dist/filepond.min.css" rel="stylesheet">
 @endsection
 @section('title')
-  الصفحة المنتجات
+  {{ __('dashboard.products_page_title') }}
 @endsection
 
 @section('style')

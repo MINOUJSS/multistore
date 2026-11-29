@@ -41,11 +41,11 @@
         var payment_value = $('input[name="pay_method"]:checked').val();
         console.log(payment_value);
         if (payment_value == "algerian_credit_card") {
-            $('#plan-pay-method').html('<p> الدفع عن طريق البطاقة الذهبية أو CIB</p>');
+            $('#plan-pay-method').html('<p> {{ __('dashboard.pay_via_cib_title') }}</p>');
         } else if (payment_value == "baridimob") {
-            $('#plan-pay-method').html('<p>لدفع عن طريق تطبيق بريدي موب</p>');
+            $('#plan-pay-method').html('<p>{{ __('dashboard.pay_via_baridimob_title') }}</p>');
         } else {
-            $('#plan-pay-method').html('<p>الدفع عن طريق بريد الجزائر CCP</p');
+            $('#plan-pay-method').html('<p>{{ __('dashboard.pay_via_ccp_title') }}</p>');
         }
     }
 
@@ -57,7 +57,7 @@
             success: function(response) {
                 //add the plan name to the
                 $('#plan-name').html(response[0].name);
-                $('#plan-price').html(`${response[0].price}<sup>د.ج</sup>/30 يوم`);
+                $('#plan-price').html(`${response[0].price}<sup>{{ __('dashboard.currency_dzd') }}</sup>/30 {{ __('dashboard.days') }}`);
                 //console.log(response[0].price);
                 if (response[0].price == 0) {
                     $('#non_methode').show();
@@ -80,7 +80,7 @@
                     } else {
                         // Element does not exist
                         $('#plan_pricing').html(
-                            '<div id="plan-pricing-step" class="tab">نوع الإشتراك:<div id ="pricing-details"></div></div>'
+                            '<div id="plan-pricing-step" class="tab">{{ __('dashboard.step_plan_pricing_title') }}<div id ="pricing-details"></div></div>'
                             );
                         $('#steps_indicator').html(
                             '<span class="step"></span><span class="step"></span><span class="step"></span><span class="step">'
@@ -88,17 +88,17 @@
                     }
                     var details = `
                     <div class="form-check">
-                      <input class="form-check-input" type="radio" name="plan_price" id="flexRadioDefault1" data-sub-plan-id="0" value="${response[0].price}<sup>د.ج</sup>/${response[0].price == 0 ? 'مدى الحياة' : '30 يوم'}" checked onclick="print_plan_price();">
+                      <input class="form-check-input" type="radio" name="plan_price" id="flexRadioDefault1" data-sub-plan-id="0" value="${response[0].price}<sup>{{ __('dashboard.currency_dzd') }}</sup>/${response[0].price == 0 ? '{{ __('dashboard.lifetime') }}' : '30 {{ __('dashboard.days') }}'}" checked onclick="print_plan_price();">
                       <label class="form-check-label" for="flexRadioDefault1">
-                        ${response[0].price}<sup>د.ج</sup>/${response[0].price == 0 ? 'مدى الحياة' : '30 يوم'}
+                        ${response[0].price}<sup>{{ __('dashboard.currency_dzd') }}</sup>/${response[0].price == 0 ? '{{ __('dashboard.lifetime') }}' : '30 {{ __('dashboard.days') }}'}
                       </label>
                     </div>`;
                     response[1].forEach((pricing) => {
                         // console.log(pricing);
                         details += `<div class="form-check">
-                <input class="form-check-input" type="radio" name="plan_price" id="flexRadioDefault1" data-sub-plan-id="${pricing.id}" value="${pricing.price}<sup>د.ج</sup>/${pricing.duration} يوم" onclick="print_plan_price();">
+                <input class="form-check-input" type="radio" name="plan_price" id="flexRadioDefault1" data-sub-plan-id="${pricing.id}" value="${pricing.price}<sup>{{ __('dashboard.currency_dzd') }}</sup>/${pricing.duration} {{ __('dashboard.days') }}" onclick="print_plan_price();">
                 <label class="form-check-label" for="flexRadioDefault1">
-                  ${pricing.price}<sup>د.ج</sup>/${pricing.duration} يوم
+                  ${pricing.price}<sup>{{ __('dashboard.currency_dzd') }}</sup>/${pricing.duration} {{ __('dashboard.days') }}
                 </label>
               </div>`;
                     });
@@ -107,7 +107,7 @@
             },
             error: function(error) {
                 console.error(error);
-                $('#pricing-details').html('فشل في تحميل البيانات');
+                $('#pricing-details').html('{{ __('dashboard.data_fetch_error') }}');
             },
         });
     }
@@ -122,7 +122,7 @@
             },
             error: function(error) {
                 console.error(error);
-                $('#plan-authorizations').html('فشل في تحميل البيانات');
+                $('#plan-authorizations').html('{{ __('dashboard.data_fetch_error') }}');
             },
         });
     }
@@ -146,9 +146,9 @@
         }
 
         if (n === (tabs.length - 1)) {
-            document.getElementById("nextBtn").innerHTML = "تأكيد الإشتراك";
+            document.getElementById("nextBtn").innerHTML = "{{ __('dashboard.confirm_subscription') }}";
         } else {
-            document.getElementById("nextBtn").innerHTML = "التالي";
+            document.getElementById("nextBtn").innerHTML = "{{ __('dashboard.next') }}";
         }
 
         fixStepIndicator(n);

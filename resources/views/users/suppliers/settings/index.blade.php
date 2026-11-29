@@ -28,7 +28,7 @@
 @endsection
 
 @section('title')
-  الصفحة الإعدادات
+  {{ __('dashboard.page_settings') }}
 @endsection
 
 @section('style')

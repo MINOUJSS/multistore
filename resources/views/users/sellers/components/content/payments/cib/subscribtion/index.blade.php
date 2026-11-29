@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-credit-card text-warning"></i>
-                    <span class="fw-semibold">{{ __('الدفع الإلكتروني الفوري ChargilyPay') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.pay_via_chargily_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    الدفع عبر ChargilyPay (البطاقة الذهبية / CIB) 💳
+                    {{ __('dashboard.pay_via_chargily_fast_heading') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    سيتم توجيهك بأمان إلى بوابة الدفع الوطنية ChargilyPay لإتمام عملية التسديد وتفعيل اشتراكك تلقائيًا.
+                    {{ __('dashboard.pay_via_chargily_fast_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('seller.subscription') }}"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>الرجوع للخطط</span>
+                    <span>{{ __('dashboard.back_to_plans') }}</span>
                 </a>
             </div>
         </div>
@@ -43,46 +43,46 @@
                     <img src="{{ asset('asset/v1/users/dashboard/img/payments/eldhahabia.png') }}" alt="ChargilyPay"
                         class="img-fluid" style="max-height: 100px; object-fit: contain;">
                 </div>
-                <h4 class="fw-bold text-dark mb-2">الدفع الإلكتروني عبر ChargilyPay</h4>
+                <h4 class="fw-bold text-dark mb-2">{{ __('dashboard.charge_via_chargily_title') }}</h4>
                 <p class="text-muted small mb-4">
-                    يمكنك استكمال العملية مباشرة باستخدام بطاقتك الذهبية (Edahabia) أو بطاقة CIB البنكية.
+                    {{ __('dashboard.pay_via_chargily_card_instructions') }}
                 </p>
 
-                <!-- معلومات الاشتراك -->
+                <!-- {{ __('dashboard.subscription_info') }} -->
                 <div class="text-start bg-light-subtle rounded-4 p-4 border mb-4">
                     <h6 class="fw-bold text-plum mb-3 border-bottom pb-2">
-                        <i class="fa-solid fa-receipt me-1"></i> ملخص طلب الاشتراك:
+                        <i class="fa-solid fa-receipt me-1"></i> {{ __('dashboard.order_subscription_info') }}
                     </h6>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">الخطة المطلوبة:</span>
+                        <span class="text-muted small">{{ __('dashboard.requested_plan_colon') }}</span>
                         <span class="fw-bold text-dark fs-6">{{ get_seller_plan_data($order->plan_id)->name }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">مدة الاشتراك:</span>
-                        <span class="fw-bold text-dark">{{ $order->duration }} يوم</span>
+                        <span class="text-muted small">{{ __('dashboard.subscription_duration') }}:</span>
+                        <span class="fw-bold text-dark">{{ $order->duration }} {{ __('dashboard.days') }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom">
-                        <span class="text-muted small">المبلغ الكلي للدفع:</span>
-                        <span class="fw-bold text-success fs-5">{{ number_format($order->price, 2) }} د.ج</span>
+                        <span class="text-muted small">{{ __('dashboard.total_amount_to_pay_colon') }}</span>
+                        <span class="fw-bold text-success fs-5">{{ number_format($order->price, 2) }} {{ __('dashboard.currency_dzd') }}</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center pt-1 small">
-                        <span class="text-muted">حالة العملية:</span>
+                        <span class="text-muted">{{ __('dashboard.operation_status_colon') }}</span>
                         @if($order->payment_status === 'paid')
                             <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-1 fw-bold">
-                                <i class="fa-solid fa-circle-check me-1"></i> مدفوع
+                                <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.paid') }}
                             </span>
                         @else
                             <span class="badge bg-warning-subtle text-warning-emphasis border border-warning rounded-pill px-3 py-1 fw-bold">
-                                <i class="fa-solid fa-clock me-1"></i> قيد الانتظار
+                                <i class="fa-solid fa-clock me-1"></i> {{ __('dashboard.pending') }}
                             </span>
                         @endif
                     </div>
                 </div>
 
-                <!-- زر الدفع والتوجيه -->
+                <!-- {{ __('dashboard.payment_form_and_proof') }} -->
                 @if($order->payment_status === 'paid')
                     <div class="alert alert-success border-0 bg-success-subtle text-success-emphasis rounded-3 p-3 mb-0">
-                        <i class="fa-solid fa-circle-check me-1"></i> تم تأكيد دفع هذا الطلب بنجاح.
+                        <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.order_paid_deducted_success') }}
                     </div>
                 @else
                     <form action="{{ route('seller.chargilypay.redirect') }}" method="POST">
@@ -95,7 +95,7 @@
                         <button type="submit"
                             class="btn btn-seller-primary w-100 rounded-3 py-3 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 fs-6">
                             <i class="fa-solid fa-lock"></i>
-                            <span>المتابعة والدفع عبر ChargilyPay</span>
+                            <span>{{ __('dashboard.proceed_and_pay_chargily') }}</span>
                         </button>
                     </form>
                 @endif
@@ -104,14 +104,14 @@
     </div>
 </div>
 
-<!-- إشعار النجاح -->
+<!-- {{ __('dashboard.success_alert') }} -->
 @if(session()->has('success'))
 <script>
     Swal.fire({
         icon: 'success',
-        title: 'تم إرسال الطلب إلى Chargily',
+        title: '{{ __('dashboard.payment_submitted_success') }}',
         text: '{{ session('success') }}',
-        confirmButtonText: 'حسناً',
+        confirmButtonText: '{{ __('dashboard.ok') }}',
         timer: 3000
     });
 </script>

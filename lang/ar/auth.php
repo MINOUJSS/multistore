@@ -60,4 +60,5 @@ return [
     'reset_password_title' => 'تغيير كلمة المرور',
     'reset_password_heading' => 'تعيين كلمة مرور جديدة',
     'reset_password_button' => 'تغيير كلمة المرور',
+    'join_merchants_count' => 'انضم إلى +19,181 تاجر',
 ];

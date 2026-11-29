@@ -9,20 +9,20 @@
                 url:'/supplier-panel/attributes/create',
                 type: "POST",
                 data: formData,
-                processData: false, // تعطيل معالجة البيانات
+                processData: false, 
                 contentType: false,
                 success: function(response) {
                     console.log(response);
                     //alert success message
                     Swal.fire({
                             icon: 'success', // Type of alert (success, error, info, warning)
-                            title: 'تم إضافة الخاصية بنجاح !', // Title of the alert
+                            title: @json(__("dashboard.attribute_added_success")), // Title of the alert
                             // text: 'تم تعديل المنتج بنجاح، يمكنك الآن العودة إلى الصفحة الرئيسية.', // Text under the title
                             showConfirmButton: true, // Whether to show the confirm button
-                            confirmButtonText: 'حسناً', // Text of the confirm button
+                            confirmButtonText: @json(__("dashboard.ok")), // Text of the confirm button
                             confirmButtonColor: '#a40c72', // Color of the confirm button
                         });
-                    //العودة إلى فورم التعديل
+                    
                 },
                 error: function(xhr) {
                     console.log(xhr.responseJSON);
@@ -30,7 +30,7 @@
             });
         }else
         {
-            alert('يجب أن تدخل إسم الخاصية')
+            alert(@json(__('dashboard.must_enter_attribute_name')))
         }
     });
     //functions

@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-gear text-warning"></i>
-                    <span class="fw-semibold">{{ __('مركز إعدادات متجر التوريد والهوية البصرية') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.wholesale_settings_center_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إعدادات المتجر والتصميم للتوريد ⚙️
+                    {{ __('dashboard.wholesale_settings_design') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    تخصيص الهوية البصرية، ألوان الثيم، بيانات المتجر الأساسية، الصفحات التعريفية، وأقسام الواجهة من مكان واحد.
+                    {{ __('dashboard.store_settings_design_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('supplier.dashboard') }}"
                     class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                     <i class="fas fa-arrow-right"></i>
-                    <span>لوحة التحكم</span>
+                    <span>{{ __('dashboard.dashboard') }}</span>
                 </a>
             </div>
         </div>
@@ -56,7 +56,7 @@
                     <button class="nav-link rounded-3 fw-bold px-3.5 py-2.5 {{ session('active_tab') == 'store_setting' ? '' : 'active' }}"
                         id="theme-tab" data-bs-toggle="tab" data-bs-target="#theme" type="button" role="tab"
                         aria-controls="theme" aria-selected="true">
-                        <i class="fa-solid fa-palette me-1.5 text-navy"></i> الثيم والهوية
+                        <i class="fa-solid fa-palette me-1.5 text-navy"></i> {{ __('dashboard.theme_and_identity') }}
                     </button>
                 </li>
 
@@ -65,7 +65,7 @@
                     <button class="nav-link rounded-3 fw-bold px-3.5 py-2.5 {{ session('active_tab') == 'store_setting' ? 'active' : '' }}"
                         id="store-setting-tab" data-bs-toggle="tab" data-bs-target="#store-setting" type="button"
                         role="tab" aria-controls="store-setting" aria-selected="false">
-                        <i class="fas fa-store-alt me-1.5 text-primary"></i> إعدادات المتجر
+                        <i class="fas fa-store-alt me-1.5 text-primary"></i> {{ __('dashboard.store_settings_tab') }}
                     </button>
                 </li>
 
@@ -73,7 +73,7 @@
                 <li class="nav-item" role="presentation">
                     <button class="nav-link rounded-3 fw-bold px-3.5 py-2.5" id="about-store-tab" data-bs-toggle="tab" data-bs-target="#about-store"
                         type="button" role="tab" aria-controls="about-store" aria-selected="false">
-                        <i class="fa-solid fa-file-contract me-1.5 text-success"></i> صفحات المتجر
+                        <i class="fa-solid fa-file-contract me-1.5 text-success"></i> {{ __('dashboard.store_pages_tab') }}
                     </button>
                 </li>
 
@@ -81,7 +81,7 @@
                 <li class="nav-item" role="presentation">
                     <button class="nav-link rounded-3 fw-bold px-3.5 py-2.5" id="content-store-tab" data-bs-toggle="tab" data-bs-target="#content-store"
                         type="button" role="tab" aria-controls="content-store" aria-selected="false">
-                        <i class="fa-solid fa-cubes-stacked me-1.5 text-info"></i> محتوى الواجهة
+                        <i class="fa-solid fa-cubes-stacked me-1.5 text-info"></i> {{ __('dashboard.interface_content_tab') }}
                     </button>
                 </li>
             </ul>
@@ -98,17 +98,17 @@
                         <!-- الشعار والهوية البصرية -->
                         <div class="card border rounded-4 p-4 mb-4 bg-light-subtle">
                             <h5 class="fw-bold text-dark mb-3 border-bottom pb-2">
-                                <i class="fa-solid fa-image text-navy me-1"></i> شعار وهوية المتجر
+                                <i class="fa-solid fa-image text-navy me-1"></i> {{ __('dashboard.store_logo_identity') }}
                             </h5>
 
                             <div class="row align-items-center g-4">
                                 <div class="col-12 col-md-5 col-lg-4">
-                                    <label for="storeLogo" class="form-label fw-bold text-dark mb-1">رفع شعار المتجر</label>
-                                    <p class="text-muted small mb-2">المواصفات الفنية الموصى بها للشعار:</p>
+                                    <label for="storeLogo" class="form-label fw-bold text-dark mb-1">{{ __('dashboard.upload_store_logo') }}</label>
+                                    <p class="text-muted small mb-2">{{ __('dashboard.logo_specs_desc') }}</p>
                                     <ul class="text-muted small ps-3 mb-0">
-                                        <li>الأبعاد الموصى بها: 300 × 300 بيكسل</li>
-                                        <li>الامتدادات المقبولة: JPEG, PNG, JPG</li>
-                                        <li>حجم الملف الأقصى: 2 ميجابايت</li>
+                                        <li>{{ __('dashboard.logo_spec_dims') }}</li>
+                                        <li>{{ __('dashboard.logo_spec_formats') }}</li>
+                                        <li>{{ __('dashboard.logo_spec_size') }}</li>
                                     </ul>
                                 </div>
 
@@ -117,14 +117,14 @@
                                         class="p-3 border border-2 border-dashed rounded-4 bg-white cursor-pointer transition-all hover-shadow text-center d-flex flex-column align-items-center justify-content-center mx-auto"
                                         style="width: 100% !important; max-width: 220px; min-height: 150px !important; height: auto !important;">
                                         <i class="fa-solid fa-cloud-arrow-up fs-2 text-navy mb-2"></i>
-                                        <span class="d-block fw-bold text-dark small lh-sm mb-1">اضغط هنا لاختيار الشعار</span>
-                                        <span class="text-muted fs-7 lh-sm">أو اسحب وأفلت الملف</span>
+                                        <span class="d-block fw-bold text-dark small lh-sm mb-1">{{ __('dashboard.click_to_select_logo') }}</span>
+                                        <span class="text-muted fs-7 lh-sm">{{ __('dashboard.or_drag_drop') }}</span>
                                         <input type="file" name="image" class="form-control" id="storeLogo" accept="image/*" style="display: none;">
                                     </div>
                                 </div>
 
                                 <div class="col-12 col-md-3 col-lg-4 text-center">
-                                    <span class="d-block fw-bold text-dark small mb-2">معاينة الشعار الحالي</span>
+                                    <span class="d-block fw-bold text-dark small mb-2">{{ __('dashboard.preview_current_logo') }}</span>
                                     <div id="logoPreview" class="preview rounded-4 border p-2 bg-white d-inline-block shadow-sm"
                                         style="width: 150px; height: 150px; background-image: url('{{ get_store_logo(Auth::user()->tenant_id) }}'); background-size: contain; background-repeat: no-repeat; background-position: center;">
                                     </div>
@@ -135,13 +135,13 @@
                         <!-- قسم الألوان -->
                         <div class="card border rounded-4 p-4 mb-4 bg-light-subtle">
                             <h5 class="fw-bold text-dark mb-3 border-bottom pb-2">
-                                <i class="fa-solid fa-swatchbook text-navy me-1"></i> ألوان الثيم وتنسيق النصوص
+                                <i class="fa-solid fa-swatchbook text-navy me-1"></i> {{ __('dashboard.theme_colors_typography') }}
                             </h5>
 
                             <div class="row g-4">
                                 <div class="col-12 col-md-4">
                                     <div class="bg-white p-3.5 rounded-3 border text-start">
-                                        <label for="primaryColor" class="form-label fw-bold text-dark small mb-2">اللون الرئيسي للمتجر</label>
+                                        <label for="primaryColor" class="form-label fw-bold text-dark small mb-2">{{ __('dashboard.primary_store_color') }}</label>
                                         <div class="d-flex align-items-center gap-3">
                                             <input type="color" class="form-control form-control-color w-100 rounded-3 cursor-pointer" id="primaryColor"
                                                 value="{{ get_store_parimary_color(Auth::user()->tenant_id) }}" style="height: 45px;">
@@ -153,7 +153,7 @@
 
                                 <div class="col-12 col-md-4">
                                     <div class="bg-white p-3.5 rounded-3 border text-start">
-                                        <label for="bodytextcolor" class="form-label fw-bold text-dark small mb-2">لون الخط الرئيسي للمتجر</label>
+                                        <label for="bodytextcolor" class="form-label fw-bold text-dark small mb-2">{{ __('dashboard.main_font_color') }}</label>
                                         <div class="d-flex align-items-center gap-3">
                                             <input type="color" class="form-control form-control-color w-100 rounded-3 cursor-pointer" id="bodytextcolor"
                                                 value="{{ get_store_body_text_color(Auth::user()->tenant_id) }}" style="height: 45px;">
@@ -165,7 +165,7 @@
 
                                 <div class="col-12 col-md-4">
                                     <div class="bg-white p-3.5 rounded-3 border text-start">
-                                        <label for="footertextcolor" class="form-label fw-bold text-dark small mb-2">لون الخط في الفوتر (Footer)</label>
+                                        <label for="footertextcolor" class="form-label fw-bold text-dark small mb-2">{{ __('dashboard.footer_font_color') }}</label>
                                         <div class="d-flex align-items-center gap-3">
                                             <input type="color" class="form-control form-control-color w-100 rounded-3 cursor-pointer" id="footertextcolor"
                                                 value="{{ get_store_footer_text_color(Auth::user()->tenant_id) }}" style="height: 45px;">
@@ -180,7 +180,7 @@
                         <!-- زر الحفظ -->
                         <div class="text-end">
                             <button type="submit" class="btn btn-supplier-primary px-5 py-2.5 rounded-3 fw-bold shadow-sm">
-                                <i class="fa-solid fa-floppy-disk me-1"></i> حفظ إعدادات الثيم
+                                <i class="fa-solid fa-floppy-disk me-1"></i> {{ __('dashboard.save_theme_settings') }}
                             </button>
                         </div>
                     </form>
@@ -203,18 +203,18 @@
                                             <div class="d-flex justify-content-between align-items-start mb-2">
                                                 <h5 class="card-title fw-bold text-dark mb-0">{{ $page['title'] }}</h5>
                                                 @if($page['status'] == 'published')
-                                                    <span class="badge bg-success-subtle text-success border border-success rounded-pill px-2.5 py-1 small">منشورة</span>
+                                                    <span class="badge bg-success-subtle text-success border border-success rounded-pill px-2.5 py-1 small">{{ __('dashboard.published_badge') }}</span>
                                                 @else
-                                                    <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1 small">مسودة</span>
+                                                    <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1 small">{{ __('dashboard.draft_badge') }}</span>
                                                 @endif
                                             </div>
                                             <p class="card-text text-muted small leading-relaxed line-clamp-3 mb-3">
-                                                {{ $page['meta_description'] ?: 'لا يوجد وصف مختصر لهذه الصفحة.' }}
+                                                {{ $page['meta_description'] ?: __('dashboard.no_meta_description') }}
                                             </p>
                                         </div>
                                         <button class="btn btn-outline-navy w-100 rounded-3 fw-bold mt-3" data-bs-toggle="modal"
                                             data-bs-target="#editModal{{ $page['id'] }}">
-                                            <i class="fa-solid fa-pen-to-square me-1"></i> تعديل المحتوى
+                                            <i class="fa-solid fa-pen-to-square me-1"></i> {{ __('dashboard.edit_content') }}
                                         </button>
                                     </div>
                                 </div>
@@ -231,22 +231,22 @@
 
                                             <div class="modal-header bg-navy-subtle border-bottom">
                                                 <h5 class="modal-title fw-bold text-navy" id="editModalLabel{{ $page->id }}">
-                                                    <i class="fa-solid fa-file-pen me-1"></i> تعديل محتوى: {{ $page->title }}
+                                                    <i class="fa-solid fa-file-pen me-1"></i> {{ __('dashboard.edit_page_content_prefix') }} {{ $page->title }}
                                                 </h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
                                             </div>
 
                                             <div class="modal-body p-4 text-start">
                                                 <!-- العنوان -->
                                                 <div class="mb-3">
-                                                    <label class="form-label fw-bold text-dark small">عنوان الصفحة</label>
+                                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.page_title_label') }}</label>
                                                     <input type="text" class="form-control rounded-3" name="title"
                                                         value="{{ $page->title }}" required>
                                                 </div>
 
                                                 <!-- المحتوى -->
                                                 <div class="mb-3">
-                                                    <label class="form-label fw-bold text-dark small">محتوى الصفحة</label>
+                                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.page_content_label') }}</label>
                                                     <div id="editor{{ $page->id }}" class="quill-editor bg-white rounded-3 border"
                                                         style="height: 300px;">{!! $page->content !!}</div>
                                                     <input type="hidden" name="content" id="contentInput{{ $page->id }}">
@@ -254,39 +254,39 @@
 
                                                 <!-- ميتا تايتل -->
                                                 <div class="mb-3">
-                                                    <label class="form-label fw-bold text-dark small">العنوان المحسن (Meta Title)</label>
+                                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.meta_title_label') }}</label>
                                                     <input type="text" class="form-control rounded-3" name="meta_title"
                                                         value="{{ $page->meta_title }}">
                                                 </div>
 
                                                 <!-- ميتا وصف -->
                                                 <div class="mb-3">
-                                                    <label class="form-label fw-bold text-dark small">الوصف المحسن (Meta Description)</label>
+                                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.meta_description_label') }}</label>
                                                     <textarea class="form-control rounded-3" name="meta_description" rows="3">{{ $page->meta_description }}</textarea>
                                                 </div>
 
                                                 <!-- كلمات مفتاحية -->
                                                 <div class="mb-3">
-                                                    <label class="form-label fw-bold text-dark small">الكلمات المفتاحية (Meta Keywords)</label>
+                                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.meta_keywords_label') }}</label>
                                                     <input type="text" class="form-control rounded-3" name="meta_keywords"
                                                         value="{{ $page->meta_keywords }}">
                                                 </div>
 
                                                 <!-- الحالة -->
                                                 <div class="mb-3">
-                                                    <label class="form-label fw-bold text-dark small">حالة النشر</label>
+                                                    <label class="form-label fw-bold text-dark small">{{ __('dashboard.publish_status_label') }}</label>
                                                     <select class="form-select rounded-3" name="status">
-                                                        <option value="published" {{ $page->status == 'published' ? 'selected' : '' }}>منشورة العامة</option>
-                                                        <option value="draft" {{ $page->status == 'draft' ? 'selected' : '' }}>مسودة غير منشورة</option>
+                                                        <option value="published" {{ $page->status == 'published' ? 'selected' : '' }}>{{ __('dashboard.status_published_public') }}</option>
+                                                        <option value="draft" {{ $page->status == 'draft' ? 'selected' : '' }}>{{ __('dashboard.status_draft_unpublished') }}</option>
                                                     </select>
                                                 </div>
                                             </div>
 
                                             <div class="modal-footer bg-light-subtle border-top">
                                                 <button type="submit" class="btn btn-supplier-primary px-4 rounded-3 fw-bold"
-                                                    onclick="saveEditorContent({{ $page->id }})">حفظ التغييرات</button>
+                                                    onclick="saveEditorContent({{ $page->id }})">{{ __('dashboard.save_page_changes') }}</button>
                                                 <button type="button" class="btn btn-light text-dark px-4 rounded-3 fw-bold"
-                                                    data-bs-dismiss="modal">إغلاق</button>
+                                                    data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
                                             </div>
                                         </form>
                                     </div>
@@ -306,13 +306,13 @@
                                         <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 bg-navy-subtle text-navy mb-3">
                                             <i class="fa-solid fa-images fs-4"></i>
                                         </div>
-                                        <h5 class="card-title fw-bold text-dark mb-2">قسم السلايدر (Sliders)</h5>
+                                        <h5 class="card-title fw-bold text-dark mb-2">{{ __('dashboard.sliders_section_title') }}</h5>
                                         <p class="card-text text-muted small leading-relaxed">
-                                            إدارة صور البانرات الإعلانية المتحركة في الواجهة الرئيسية لمتجر التوريد.
+                                            {{ __('dashboard.wholesale_sliders_section_desc') }}
                                         </p>
                                     </div>
                                     <a href="{{ route('supplier.sliders.index') }}" class="btn btn-supplier-primary w-100 rounded-3 fw-bold mt-3">
-                                        <i class="fa-solid fa-pen-to-square me-1"></i> تعديل المحتوى
+                                        <i class="fa-solid fa-pen-to-square me-1"></i> {{ __('dashboard.edit_content') }}
                                     </a>
                                 </div>
                             </div>
@@ -325,13 +325,13 @@
                                         <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 bg-primary-subtle text-primary mb-3">
                                             <i class="fa-solid fa-list-check fs-4"></i>
                                         </div>
-                                        <h5 class="card-title fw-bold text-dark mb-2">قسم أصناف المنتجات</h5>
+                                        <h5 class="card-title fw-bold text-dark mb-2">{{ __('dashboard.product_categories_section_title') }}</h5>
                                         <p class="card-text text-muted small leading-relaxed">
-                                            تنظيم وترتيب فئات وأقسام منتجات التوريد المعروضة للزبائن.
+                                            {{ __('dashboard.wholesale_categories_section_desc') }}
                                         </p>
                                     </div>
                                     <a href="{{ route('supplier.categories.index') }}" class="btn btn-supplier-primary w-100 rounded-3 fw-bold mt-3">
-                                        <i class="fa-solid fa-pen-to-square me-1"></i> تعديل المحتوى
+                                        <i class="fa-solid fa-pen-to-square me-1"></i> {{ __('dashboard.edit_content') }}
                                     </a>
                                 </div>
                             </div>
@@ -344,13 +344,13 @@
                                         <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 bg-success-subtle text-success mb-3">
                                             <i class="fa-solid fa-gem fs-4"></i>
                                         </div>
-                                        <h5 class="card-title fw-bold text-dark mb-2">قسم {{ $benefit_section->title }}</h5>
+                                        <h5 class="card-title fw-bold text-dark mb-2">{{ __('dashboard.section_title_prefix') }} {{ $benefit_section->title }}</h5>
                                         <p class="card-text text-muted small leading-relaxed">
-                                            تعديل مزايا وخصائص المبيعات والضمانات المعروضة في المتجر.
+                                            {{ __('dashboard.benefits_section_desc') }}
                                         </p>
                                     </div>
                                     <a href="{{ route('supplier.benefits.element.index') }}" class="btn btn-supplier-primary w-100 rounded-3 fw-bold mt-3">
-                                        <i class="fa-solid fa-pen-to-square me-1"></i> تعديل المحتوى
+                                        <i class="fa-solid fa-pen-to-square me-1"></i> {{ __('dashboard.edit_content') }}
                                     </a>
                                 </div>
                             </div>
@@ -363,13 +363,13 @@
                                         <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 bg-warning-subtle text-warning-emphasis mb-3">
                                             <i class="fa-solid fa-circle-question fs-4"></i>
                                         </div>
-                                        <h5 class="card-title fw-bold text-dark mb-2">قسم الأسئلة الشائعة</h5>
+                                        <h5 class="card-title fw-bold text-dark mb-2">{{ __('dashboard.faqs_section_title') }}</h5>
                                         <p class="card-text text-muted small leading-relaxed">
-                                            إضافة وتعديل الأسئلة الشائعة والإجابات الجاهزة للعملاء.
+                                            {{ __('dashboard.faqs_section_desc') }}
                                         </p>
                                     </div>
                                     <a href="{{ route('supplier.faqs.index') }}" class="btn btn-supplier-primary w-100 rounded-3 fw-bold mt-3">
-                                        <i class="fa-solid fa-pen-to-square me-1"></i> تعديل المحتوى
+                                        <i class="fa-solid fa-pen-to-square me-1"></i> {{ __('dashboard.edit_content') }}
                                     </a>
                                 </div>
                             </div>
@@ -382,13 +382,13 @@
                                         <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 bg-info-subtle text-info mb-3">
                                             <i class="fa-solid fa-wpforms fs-4"></i>
                                         </div>
-                                        <h5 class="card-title fw-bold text-dark mb-2">قسم فورم الطلب</h5>
+                                        <h5 class="card-title fw-bold text-dark mb-2">{{ __('dashboard.order_form_section_title') }}</h5>
                                         <p class="card-text text-muted small leading-relaxed">
-                                            تحديد الحقول المطلوبة والشكل العام لاستمارة الشراء المباشر.
+                                            {{ __('dashboard.order_form_section_desc') }}
                                         </p>
                                     </div>
                                     <a href="{{ route('supplier.order-form.index') }}" class="btn btn-supplier-primary w-100 rounded-3 fw-bold mt-3">
-                                        <i class="fa-solid fa-pen-to-square me-1"></i> تعديل المحتوى
+                                        <i class="fa-solid fa-pen-to-square me-1"></i> {{ __('dashboard.edit_content') }}
                                     </a>
                                 </div>
                             </div>

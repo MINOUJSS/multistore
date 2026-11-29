@@ -2,7 +2,7 @@
   $price=explode('<sup>د.ج</sup>/',$request->plan_price);
 @endphp
 <div class="container">
-    <h1>بيانات الدفع</h1>
+    <h1>{{ __('dashboard.payment_data_title') }}</h1>
     <div class="messages">
         @if (session()->has('success'))
             <div class="alert alert-success">
@@ -25,7 +25,7 @@
                 <input type="hidden" name="full_name" value="{{$payment_data['full_name']}}">
                 <input type="hidden" name="phone_number" value="{{$payment_data['phone_number']}}"> --}}
 
-                <input type="submit" class="btn btn-primary" value="دفع">
+                <input type="submit" class="btn btn-primary" value="{{ __('dashboard.pay') }}">
             </form>
         </div>
     </div>

@@ -1,10 +1,10 @@
 @if (session('success'))
     <script>
         Swal.fire({
-            title: 'نجاح!',
+            title: '{{ __('dashboard.success_alert') }}',
             text: "{{ session('success') }}",
             icon: 'success',
-            confirmButtonText: 'حسنًا'
+            confirmButtonText: '{{ __('dashboard.ok') }}'
         });
     </script>
 @endif
@@ -24,22 +24,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-gem text-warning"></i>
-                    <span class="fw-semibold">{{ __('خطط الاشتراكات والترقية') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.subscription_plans_and_pricing') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    اشتراك الباقة والترقية 💳
+                    {{ __('dashboard.subscription_plans_and_pricing') }} 💳
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    اختر الباقة المناسبة لطموح متجرك واستمتع بجميع المميزات المتقدمة للتجارة الإلكترونية لتكبير مبيعاتك.
+                    {{ __('dashboard.subscription_plans_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 @if ($currentPlan)
                     <div
                         class="d-inline-flex flex-column align-items-lg-end bg-white bg-opacity-10 p-3 rounded-4 border border-white border-opacity-15 backdrop-blur">
-                        <span class="text-white-50 small mb-1">الخطة الحالية لمتجرك</span>
+                        <span class="text-white-50 small mb-1">{{ __('dashboard.current_store_plan') }}</span>
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge bg-warning text-dark fw-bold px-3 py-1.5 fs-6 rounded-pill">
                                 {{ $currentPlan->name }}
@@ -67,15 +67,15 @@
                     style="width: 64px; height: 64px;">
                     <i class="fa-solid fa-clock-rotate-left fs-2"></i>
                 </div>
-                <h4 class="fw-bold text-dark mb-2">طلب الاشتراك قيد المعالجة</h4>
+                <h4 class="fw-bold text-dark mb-2">{{ __('dashboard.subscription_request_under_review') }}</h4>
                 <div class="alert alert-success border-0 bg-success-subtle text-success-emphasis rounded-3 p-3 mb-0 d-inline-block text-start"
                     style="max-width: 650px;">
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-circle-check fs-5 flex-shrink-0"></i>
                         <span class="fw-semibold">
-                            تم إستلام طلب إشتراككم في الخطة
+                            {{ __('dashboard.subscription_request_received') }}
                             <b>{{ get_seller_plan_data(get_seller_data(auth()->user()->tenant_id)->orderPlan[0]->plan_id)->name }}</b>.
-                            سيتم تفعيل إشتراككم في أقرب وقت ممكن . شكراً لكم.
+                            {{ __('dashboard.subscription_will_be_activated_soon') }}.
                         </span>
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                         style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-layer-group fs-6"></i>
                     </span>
-                    <h4 class="fw-bold mb-0 text-dark fs-5">الخطط المتاحة للاشتراك والترقية</h4>
+                    <h4 class="fw-bold mb-0 text-dark fs-5">{{ __('dashboard.available_plans_for_subscription') }}</h4>
                 </div>
             </div>
 
@@ -113,7 +113,7 @@
                                 <div class="position-absolute top-0 end-0 m-3 z-2">
                                     <span
                                         class="badge bg-plum-subtle text-plum border border-plum-subtle rounded-pill px-3 py-1.5 fw-bold">
-                                        <i class="fa-solid fa-circle-check me-1"></i> الخطة الحالية
+                                        <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.current_plan') }}
                                     </span>
                                 </div>
                             @endif
@@ -124,21 +124,21 @@
                                     <i
                                         class="fa-solid {{ $plan->id == 1 ? 'fa-rocket' : ($plan->id == 2 ? 'fa-bolt' : 'fa-crown') }} fs-3"></i>
                                 </span>
-                                <h4 class="fw-bold text-dark mb-2">الخطة {{ $plan->name }}</h4>
+                                <h4 class="fw-bold text-dark mb-2">{{ __('dashboard.plan') }} {{ $plan->name }}</h4>
 
                                 <form action="{{ route('seller.subscription.order.plan', $plan->id) }}" method="POST"
                                     class="text-center">
                                     @csrf
                                     <div class="d-flex align-items-baseline justify-content-center gap-1 mb-3">
                                         <span class="display-6 fw-bold text-dark">{{ $plan->price }}</span>
-                                        <span class="fw-bold text-secondary">د.ج</span>
-                                        <span class="text-muted small">/ الشهر</span>
+                                        <span class="fw-bold text-secondary">{{ __('dashboard.currency_dzd') }}</span>
+                                        <span class="text-muted small">{{ __('dashboard.per_month') }}</span>
                                     </div>
 
                                     @if ($pricing->count() > 0 && $canUpgrade)
                                         <div class="p-3 bg-light rounded-3 text-start mb-3">
                                             <h6 class="fw-bold text-dark mb-2 small"><i
-                                                    class="fa-solid fa-tags me-1 text-plum"></i> عروض ومدد الاشتراك:
+                                                    class="fa-solid fa-tags me-1 text-plum"></i> {{ __('dashboard.subscription_offers_and_durations') }}:
                                             </h6>
                                             <div class="d-flex flex-column gap-2">
                                                 <label
@@ -146,10 +146,10 @@
                                                     <div class="d-flex align-items-center gap-2">
                                                         <input type="radio" name="sub_plan_id" value="0" checked
                                                             class="form-check-input shadow-none">
-                                                        <span class="fw-semibold small text-dark">30 يوم</span>
+                                                        <span class="fw-semibold small text-dark">30 {{ __('dashboard.days') }}</span>
                                                     </div>
                                                     <span class="badge bg-light text-dark fw-bold">{{ $plan->price }}
-                                                        د.ج</span>
+                                                        {{ __('dashboard.currency_dzd') }}</span>
                                                 </label>
                                                 @foreach ($pricing as $price)
                                                     <label
@@ -160,11 +160,11 @@
                                                                 class="form-check-input shadow-none">
                                                             <span
                                                                 class="fw-semibold small text-dark">{{ $price->duration }}
-                                                                يوم</span>
+                                                                {{ __('dashboard.days') }}</span>
                                                         </div>
                                                         <span
                                                             class="badge bg-plum-subtle text-plum fw-bold">{{ $price->price }}
-                                                            د.ج</span>
+                                                            {{ __('dashboard.currency_dzd') }}</span>
                                                     </label>
                                                 @endforeach
                                             </div>
@@ -174,7 +174,7 @@
 
                             <div class="card-body p-4 pt-0 d-flex flex-column justify-content-between">
                                 <div>
-                                    <h6 class="fw-bold text-secondary small mb-3 border-bottom pb-2">مميزات الخطة:</h6>
+                                    <h6 class="fw-bold text-secondary small mb-3 border-bottom pb-2">{{ __('dashboard.plan_features') }}:</h6>
                                     <ul class="list-unstyled mb-4 d-flex flex-column gap-2">
                                         @foreach ($authorizations as $authorization)
                                             <li class="d-flex align-items-start gap-2.5 small">
@@ -188,8 +188,8 @@
                                                         class="fa-solid fa-circle-xmark text-danger opacity-50 fs-6 mt-0.5 flex-shrink-0"></i>
                                                     <span
                                                         class="text-muted text-decoration-line-through">{{ $authorization['description'] }}</span>
-                                                    <span class="badge bg-light text-muted ms-auto small">(غير
-                                                        متاح)</span>
+                                                    <span class="badge bg-light text-muted ms-auto small">({{ __("dashboard.unavailable") }}
+                                                        )</span>
                                                 @endif
                                             </li>
                                         @endforeach
@@ -200,7 +200,7 @@
                                     <button type="submit"
                                         class="btn btn-seller-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 mt-3">
                                         <i class="fa-solid fa-bolt"></i>
-                                        <span>قم بالترقية الآن</span>
+                                        <span>{{ __('dashboard.upgrade_now') }}</span>
                                     </button>
                                 @endif
                                 </form>

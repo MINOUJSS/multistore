@@ -9,14 +9,14 @@
             success: function(response) {
                 if (response.status == 'blocked') {
                     Swal.fire({
-                        title: "هل أنت متأكد من الغاء حظر العميل؟",
-                        text: " سيتمكن هذا العميل من تقديم أي طلب على متجرك حتى تقوم بإضافته إلى قائمة العملاء المحظورين!",
+                        title: @json(__("dashboard.confirm_unblock_customer")),
+                        text: @json(__("dashboard.unblock_customer_desc")),
                         icon: "warning",
                         showCancelButton: true,
                         confirmButtonColor: "#d33",
                         cancelButtonColor: "#3085d6",
-                        confirmButtonText: "نعم،الغي  حظر العميل",
-                        cancelButtonText: "إلغاء"
+                        confirmButtonText: @json(__("dashboard.yes_unblock")),
+                        cancelButtonText: @json(__("dashboard.cancel"))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             $.ajax({
@@ -29,20 +29,20 @@
                                 success: function(response) {
                                     if (response.status == 'blocked') {
                                         Swal.fire({
-                                            title: "تم الحظر!",
-                                            text: "تم حظر العميل بنجاح.",
+                                            title: @json(__("dashboard.customer_blocked_title")),
+                                            text: @json(__("dashboard.customer_blocked_success")),
                                             icon: "success",
-                                            confirmButtonText: "حسنًا"
+                                            confirmButtonText: @json(__("dashboard.ok"))
                                         }).then(() => {
                                             location
                                         .reload(); // Reload page after successful deletion
                                         });
                                     } else {
                                         Swal.fire({
-                                            title: "تم إلغاء الحظر!",
-                                            text: "تم إلغاء حظر العميل بنجاح.",
+                                            title: @json(__("dashboard.customer_unblocked_title")),
+                                            text: @json(__("dashboard.customer_unblocked_success")),
                                             icon: "success",
-                                            confirmButtonText: "حسنًا"
+                                            confirmButtonText: @json(__("dashboard.ok"))
                                         }).then(() => {
                                             location
                                         .reload(); // Reload page after successful deletion
@@ -53,11 +53,11 @@
                                 },
                                 error: function(xhr) {
                                     Swal.fire({
-                                        title: "خطأ!",
-                                        text: "حدث خطأ أثناء حظر العميل: " + xhr
+                                        title: @json(__("dashboard.error")),
+                                        text: @json(__("dashboard.error_blocking_customer")) + ": " + xhr
                                             .responseText,
                                         icon: "error",
-                                        confirmButtonText: "حسنًا"
+                                        confirmButtonText: @json(__("dashboard.ok"))
                                     });
                                 }
                             });
@@ -65,14 +65,14 @@
                     });
                 } else {
                     Swal.fire({
-                        title: "هل أنت متأكد من حظر العميل؟",
-                        text: "لن يتمكن هذا العميل من تقديم أي طلب على متجرك حتى تقوم بحذفه من قائمة العملاء المحظورين!",
+                        title: @json(__("dashboard.confirm_block_customer")),
+                        text: @json(__("dashboard.block_customer_desc")),
                         icon: "warning",
                         showCancelButton: true,
                         confirmButtonColor: "#d33",
                         cancelButtonColor: "#3085d6",
-                        confirmButtonText: "نعم،  حظر العميل",
-                        cancelButtonText: "إلغاء"
+                        confirmButtonText: @json(__("dashboard.yes_block")),
+                        cancelButtonText: @json(__("dashboard.cancel"))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             $.ajax({
@@ -85,20 +85,20 @@
                                 success: function(response) {
                                     if (response.status == 'blocked') {
                                         Swal.fire({
-                                            title: "تم الحظر!",
-                                            text: "تم حظر العميل بنجاح.",
+                                            title: @json(__("dashboard.customer_blocked_title")),
+                                            text: @json(__("dashboard.customer_blocked_success")),
                                             icon: "success",
-                                            confirmButtonText: "حسنًا"
+                                            confirmButtonText: @json(__("dashboard.ok"))
                                         }).then(() => {
                                             location
                                         .reload(); // Reload page after successful deletion
                                         });
                                     } else {
                                         Swal.fire({
-                                            title: "تم إلغاء الحظر!",
-                                            text: "تم إلغاء حظر العميل بنجاح.",
+                                            title: @json(__("dashboard.customer_unblocked_title")),
+                                            text: @json(__("dashboard.customer_unblocked_success")),
                                             icon: "success",
-                                            confirmButtonText: "حسنًا"
+                                            confirmButtonText: @json(__("dashboard.ok"))
                                         }).then(() => {
                                             location
                                         .reload(); // Reload page after successful deletion
@@ -109,11 +109,11 @@
                                 },
                                 error: function(xhr) {
                                     Swal.fire({
-                                        title: "خطأ!",
-                                        text: "حدث خطأ أثناء حظر العميل: " + xhr
+                                        title: @json(__("dashboard.error")),
+                                        text: @json(__("dashboard.error_blocking_customer")) + ": " + xhr
                                             .responseText,
                                         icon: "error",
-                                        confirmButtonText: "حسنًا"
+                                        confirmButtonText: @json(__("dashboard.ok"))
                                     });
                                 }
                             });
@@ -125,22 +125,22 @@
             },
             error: function(xhr) {
                 Swal.fire({
-                    title: "خطأ!",
-                    text: "حدث خطأ أثناء حظر العميل: " + xhr.responseText,
+                    title: @json(__("dashboard.error")),
+                    text: @json(__("dashboard.error_blocking_customer")) + ": " + xhr.responseText,
                     icon: "error",
-                    confirmButtonText: "حسنًا"
+                    confirmButtonText: @json(__("dashboard.ok"))
                 });
             }
         });
         // Swal.fire({
-        //     title: "هل أنت متأكد من حظر العميل؟",
-        //     text: "لن يتمكن هذا العميل من تقديم أي طلب على متجرك حتى تقوم بحذفه من قائمة العملاء المحظورين!",
+        //     title: @json(__("dashboard.confirm_block_customer")),
+        //     text: @json(__("dashboard.block_customer_desc")),
         //     icon: "warning",
         //     showCancelButton: true,
         //     confirmButtonColor: "#d33",
         //     cancelButtonColor: "#3085d6",
-        //     confirmButtonText: "نعم،  حظر العميل",
-        //     cancelButtonText: "إلغاء"
+        //     confirmButtonText: @json(__("dashboard.yes_block")),
+        //     cancelButtonText: @json(__("dashboard.cancel"))
         // }).then((result) => {
         //     if (result.isConfirmed) {
         //         $.ajax({
@@ -153,20 +153,20 @@
         //                 if(response.status =='blocked')
         //                 {
         //                                  Swal.fire({
-        //                     title: "تم الحظر!",
-        //                     text: "تم حظر العميل بنجاح.",
+        //                     title: @json(__("dashboard.customer_blocked_title")),
+        //                     text: @json(__("dashboard.customer_blocked_success")),
         //                     icon: "success",
-        //                     confirmButtonText: "حسنًا"
+        //                     confirmButtonText: @json(__("dashboard.ok"))
         //                     }).then(() => {
         //                     location.reload(); // Reload page after successful deletion
         //                 });  
         //                 }else
         //                 {
         //                     Swal.fire({
-        //                     title: "تم إلغاء الحظر!",
-        //                     text: "تم إلغاء حظر العميل بنجاح.",
+        //                     title: @json(__("dashboard.customer_unblocked_title")),
+        //                     text: @json(__("dashboard.customer_unblocked_success")),
         //                     icon: "success",
-        //                     confirmButtonText: "حسنًا"
+        //                     confirmButtonText: @json(__("dashboard.ok"))
         //                     }).then(() => {
         //                     location.reload(); // Reload page after successful deletion
         //                 }); 
@@ -176,10 +176,10 @@
         //             },
         //             error: function (xhr) {
         //                 Swal.fire({
-        //                     title: "خطأ!",
-        //                     text: "حدث خطأ أثناء حظر العميل: " + xhr.responseText,
+        //                     title: @json(__("dashboard.error")),
+        //                     text: @json(__("dashboard.error_blocking_customer")) + ": " + xhr.responseText,
         //                     icon: "error",
-        //                     confirmButtonText: "حسنًا"
+        //                     confirmButtonText: @json(__("dashboard.ok"))
         //                 });
         //             }
         //         });

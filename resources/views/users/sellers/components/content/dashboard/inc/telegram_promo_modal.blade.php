@@ -22,19 +22,19 @@
                 
                 <div class="d-flex justify-content-between align-items-start position-relative z-1 mb-3">
                     <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-20 rounded-pill text-white small border border-white border-opacity-25 backdrop-blur">
-                        <span class="badge bg-warning text-dark fw-bold rounded-pill px-2 py-0.5"><i class="fas fa-bolt me-1"></i> مجاني 100%</span>
-                        <span class="fw-semibold">ميزة حصرية لزيادة مبيعاتك</span>
+                        <span class="badge bg-warning text-dark fw-bold rounded-pill px-2 py-0.5"><i class="fas fa-bolt me-1"></i> {{ __('dashboard.free_100_percent') }}</span>
+                        <span class="fw-semibold">{{ __("dashboard.exclusive_feature") }}</span>
                     </div>
-                    <button type="button" class="btn-close btn-close-white opacity-75 hover-opacity-100" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                    <button type="button" class="btn-close btn-close-white opacity-75 hover-opacity-100" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
                 </div>
 
                 <div class="row align-items-center position-relative z-1">
                     <div class="col-lg-9">
                         <h3 class="fw-black mb-2 text-white display-6 fs-3" id="telegramPromoModalLabel">
-                            لا تفوّت أي طلبية بعد اليوم! 🚀
+                            {{ __("dashboard.telegram_promo_title") }}
                         </h3>
                         <p class="text-white-50 mb-0 fs-6 leading-relaxed">
-                            حوّل هاتفك إلى مركز إشعارات ذكي لمتجرك واستقبل تنبيهات فورية بالصوت لكل طلب جديد ومبيعة، وتقارير دورية لأداء الزوار عبر <strong class="text-white">تليجرام (Telegram)</strong> مجاناً.
+                            {{ __('dashboard.telegram_promo_desc') }}
                         </p>
                     </div>
                     <div class="col-lg-3 text-center d-none d-lg-block">
@@ -58,11 +58,11 @@
                                 <div class="stat-icon-wrapper bg-info-subtle text-info rounded-3">
                                     <i class="fas fa-bell fs-5"></i>
                                 </div>
-                                <span class="badge bg-danger-subtle text-danger fw-bold rounded-pill small">خلال 1 ثانية</span>
+                                <span class="badge bg-danger-subtle text-danger fw-bold rounded-pill small">{{ __("dashboard.in_1_second") }}</span>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">إشعارات لحظية للطلبات</h6>
+                            <h6 class="fw-bold text-dark mb-1">{{ __("dashboard.instant_notifications") }}</h6>
                             <p class="text-muted small mb-0 leading-relaxed">
-                                تنبيه فوري بالصوت والاهتزاز فور قيام أي زبون بالطلب، لتتصل به مباشرة وتضاعف نسبة تأكيد طلبياتك قبل أن يلغيها.
+                                {{ __("dashboard.instant_notifications_desc") }}
                             </p>
                         </div>
                     </div>
@@ -74,11 +74,11 @@
                                 <div class="stat-icon-wrapper bg-success-subtle text-success rounded-3">
                                     <i class="fas fa-chart-line fs-5"></i>
                                 </div>
-                                <span class="badge bg-success-subtle text-success fw-bold rounded-pill small">تقارير ذكية</span>
+                                <span class="badge bg-success-subtle text-success fw-bold rounded-pill small">{{ __('dashboard.smart_reports') }}</span>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">تقارير الزوار الدورية</h6>
+                            <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.periodic_visitors_sales_reports') }}</h6>
                             <p class="text-muted small mb-0 leading-relaxed">
-                                ملخص دوري (يومي، أسبوعي، شهري) يوضح عدد زوار متجرك، والمنتجات الأكثر طلباً ومعدلات التحويل بدون عناء تسجيل الدخول.
+                                {{ __('dashboard.periodic_visitors_desc') }}
                             </p>
                         </div>
                     </div>
@@ -90,11 +90,11 @@
                                 <div class="stat-icon-wrapper bg-warning-subtle text-warning rounded-3">
                                     <i class="fas fa-bolt fs-5"></i>
                                 </div>
-                                <span class="badge bg-warning-subtle text-warning fw-bold rounded-pill small">بدون رسوم</span>
+                                <span class="badge bg-warning-subtle text-warning fw-bold rounded-pill small">{{ __('dashboard.always_free') }}</span>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">ربط سريع ومجاني</h6>
+                            <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.fast_free_connect') }}</h6>
                             <p class="text-muted small mb-0 leading-relaxed">
-                                ربط فوري خلال أقل من دقيقة بخطوتين فقط، متوافق بالكامل مع جميع الأجهزة والهواتف دون أي تكلفة إضافية.
+                                {{ __('dashboard.fast_connect_desc') }}
                             </p>
                         </div>
                     </div>
@@ -106,9 +106,9 @@
                         <i class="fas fa-shield-alt fa-2x"></i>
                     </div>
                     <div class="flex-grow-1">
-                        <div class="fw-bold text-dark small">سرعة التأكيد ترفع مبيعاتك بنسبة تفوق 40%!</div>
+                        <div class="fw-bold text-dark small">{{ __('dashboard.fast_confirmation_boosts_sales') }}</div>
                         <div class="text-muted" style="font-size: 0.8rem;">
-                            التجار الذين يتصلون بالزبون خلال الدقائق الخمس الأولى يضمنون أعلى نسبة استلام وتوصيل ناجح.
+                            {{ __('dashboard.call_customer_5_mins_desc') }}
                         </div>
                     </div>
                 </div>
@@ -117,11 +117,11 @@
             <!-- Modal Footer: Clear Call to Actions -->
             <div class="modal-footer p-3 p-md-4 bg-white border-top-0 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
                 <button type="button" class="btn btn-light text-secondary rounded-3 px-3 py-2 fw-semibold order-2 order-sm-1" data-bs-dismiss="modal">
-                    سأقوم بالربط لاحقاً
+                    {{ __('dashboard.will_connect_later') }}
                 </button>
                 <a href="{{ route('seller.app.telegram-notifications') }}" class="btn btn-primary tg-action-btn fw-bold px-4 py-2.5 rounded-3 shadow d-inline-flex align-items-center gap-2 order-1 order-sm-2 text-white">
                     <i class="fab fa-telegram-plane fs-5"></i>
-                    <span>تفعيل إشعارات تليجرام الآن (مجاناً)</span>
+                    <span>{{ __('dashboard.activate_telegram_now') }}</span>
                     <i class="fas fa-arrow-left small me-1"></i>
                 </a>
             </div>

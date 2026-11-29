@@ -6,9 +6,9 @@
                     <span class="stat-icon-wrapper bg-indigo-subtle text-indigo">
                         <i class="fa-solid fa-cart-arrow-down fa-lg"></i>
                     </span>
-                    <span class="badge bg-indigo-subtle text-indigo px-2.5 py-1 rounded-pill fw-semibold small">الشهر</span>
+                    <span class="badge bg-indigo-subtle text-indigo px-2.5 py-1 rounded-pill fw-semibold small">{{ __("dashboard.this_month") }}</span>
                 </div>
-                <h6 class="text-muted fw-semibold small mb-1">طلبات هذا الشهر</h6>
+                <h6 class="text-muted fw-semibold small mb-1">{{ __("dashboard.month_orders") }}</h6>
                 <h3 class="fw-bold mb-2 text-dark">{{ $seller->ordersThisMonth->count() }}</h3>
                 <div class="d-flex align-items-center gap-1 small">
                     @if ($isAllIncrease)
@@ -16,7 +16,7 @@
                     @else
                         <span class="badge bg-rose-subtle text-rose border-0 rounded-pill"><i class="fa-solid fa-arrow-down me-1"></i>{{ $percentageAllChange }}%</span>
                     @endif
-                    <span class="text-muted small ms-1">عن الشهر الماضي</span>
+                    <span class="text-muted small ms-1">{{ __("dashboard.vs_last_month") }}</span>
                 </div>
             </div>
         </div>
@@ -28,9 +28,9 @@
                     <span class="stat-icon-wrapper bg-emerald-subtle text-emerald">
                         <i class="fa-solid fa-cart-plus fa-lg"></i>
                     </span>
-                    <span class="badge bg-emerald-subtle text-emerald px-2.5 py-1 rounded-pill fw-semibold small">الشهر</span>
+                    <span class="badge bg-emerald-subtle text-emerald px-2.5 py-1 rounded-pill fw-semibold small">{{ __("dashboard.this_month") }}</span>
                 </div>
-                <h6 class="text-muted fw-semibold small mb-1">المؤكدة هذا الشهر</h6>
+                <h6 class="text-muted fw-semibold small mb-1">{{ __("dashboard.confirmed_month") }}</h6>
                 <h3 class="fw-bold mb-2 text-dark">{{ $seller->ordersConfirmedThisMonth->count() }}</h3>
                 <div class="d-flex align-items-center gap-1 small">
                     @if ($isDeliveredIncrease)
@@ -38,7 +38,7 @@
                     @else
                         <span class="badge bg-rose-subtle text-rose border-0 rounded-pill"><i class="fa-solid fa-arrow-down me-1"></i>{{ $percentageDeliveredChange }}%</span>
                     @endif
-                    <span class="text-muted small ms-1">عن الشهر الماضي</span>
+                    <span class="text-muted small ms-1">{{ __("dashboard.vs_last_month") }}</span>
                 </div>
             </div>
         </div>
@@ -50,9 +50,9 @@
                     <span class="stat-icon-wrapper bg-rose-subtle text-rose">
                         <i class="fa-solid fa-cart-shopping fa-lg"></i>
                     </span>
-                    <span class="badge bg-rose-subtle text-rose px-2.5 py-1 rounded-pill fw-semibold small">الشهر</span>
+                    <span class="badge bg-rose-subtle text-rose px-2.5 py-1 rounded-pill fw-semibold small">{{ __("dashboard.this_month") }}</span>
                 </div>
-                <h6 class="text-muted fw-semibold small mb-1">الملغاة هذا الشهر</h6>
+                <h6 class="text-muted fw-semibold small mb-1">{{ __("dashboard.cancelled_month") }}</h6>
                 <h3 class="fw-bold mb-2 text-dark">{{ $seller->ordersCanceledThisMonth->count() }}</h3>
                 <div class="d-flex align-items-center gap-1 small">
                     @if ($isCanceledIncrease)
@@ -60,7 +60,7 @@
                     @else
                         <span class="badge bg-emerald-subtle text-emerald border-0 rounded-pill"><i class="fa-solid fa-arrow-down me-1"></i>{{ $percentageCanceledChange }}%</span>
                     @endif
-                    <span class="text-muted small ms-1">عن الشهر الماضي</span>
+                    <span class="text-muted small ms-1">{{ __("dashboard.vs_last_month") }}</span>
                 </div>
             </div>
         </div>
@@ -72,9 +72,9 @@
                     <span class="stat-icon-wrapper bg-indigo-subtle text-indigo">
                         <i class="fa-solid fa-dolly fa-lg"></i>
                     </span>
-                    <span class="badge bg-indigo-subtle text-indigo px-2.5 py-1 rounded-pill fw-semibold small">الشهر</span>
+                    <span class="badge bg-indigo-subtle text-indigo px-2.5 py-1 rounded-pill fw-semibold small">{{ __("dashboard.this_month") }}</span>
                 </div>
-                <h6 class="text-muted fw-semibold small mb-1">المكتملة هذا الشهر</h6>
+                <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.completed_this_month') }}</h6>
                 <h3 class="fw-bold mb-2 text-dark">{{ $seller->ordersDeliveredThisMonth->count() }}</h3>
                 <div class="d-flex align-items-center gap-1 small">
                     @if ($isDeliveredIncrease)
@@ -82,7 +82,7 @@
                     @else
                         <span class="badge bg-rose-subtle text-rose border-0 rounded-pill"><i class="fa-solid fa-arrow-down me-1"></i>{{ $percentageDeliveredChange }}%</span>
                     @endif
-                    <span class="text-muted small ms-1">عن الشهر الماضي</span>
+                    <span class="text-muted small ms-1">{{ __("dashboard.vs_last_month") }}</span>
                 </div>
             </div>
         </div>

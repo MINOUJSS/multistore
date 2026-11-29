@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-wallet text-warning"></i>
-                    <span class="fw-semibold">{{ __('إدارة المحفظة الإلكترونية والرصيد') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.payments_wallet_title') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إدارة وشحن المحفظة الإلكترونية 👛
+                    {{ __('dashboard.wallet_charge_title') }} 👛
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    تابع أرصدتك الحالية والمتبقية، واشحن محفظتك بمرونة عبر وسائل الدفع الوطنية المتاحة لإكمال معاملتك فورًا.
+                    {{ __('dashboard.wallet_charge_desc') }}
                 </p>
             </div>
             <div class="col-lg-5 text-lg-end">
                 <button class="btn btn-warning text-dark fw-bold px-4 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2 fs-6"
                     data-bs-toggle="modal" data-bs-target="#selectPaymentMethodModal">
                     <i class="fa-solid fa-plus-circle"></i>
-                    <span>شحن الرصيد الآن</span>
+                    <span>{{ __('dashboard.charge_wallet_now') }}</span>
                 </button>
             </div>
         </div>
@@ -45,10 +45,10 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-wallet fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold">متاح لاستخدام</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold">{{ __('dashboard.available_for_use') }}</span>
                     </div>
-                    <h2 class="fw-bold mb-1 text-dark">{{ number_format($current_balance, 2, ',', '.') }} <span class="fs-6 text-muted">د.ج</span></h2>
-                    <p class="text-muted small mb-0 fw-semibold">الرصيد الحالي الجاهز للخصم</p>
+                    <h2 class="fw-bold mb-1 text-dark">{{ number_format($current_balance, 2, ',', '.') }} <span class="fs-6 text-muted">{{ __('dashboard.currency_dzd') }}</span></h2>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.current_balance_ready') }}</p>
                 </div>
             </div>
         </div>
@@ -61,10 +61,10 @@
                         <span class="avatar avatar-md rounded-3 bg-warning-subtle text-warning-emphasis fw-bold">
                             <i class="fa-solid fa-clock-rotate-left fs-5"></i>
                         </span>
-                        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1 fw-bold">قيد المعالجة</span>
+                        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1 fw-bold">{{ __('dashboard.processing') }}</span>
                     </div>
-                    <h2 class="fw-bold mb-1 text-dark">{{ number_format($pending_balance, 2, ',', '.') }} <span class="fs-6 text-muted">د.ج</span></h2>
-                    <p class="text-muted small mb-0 fw-semibold">الرصيد المعلق قيد مراجعة الإدارة</p>
+                    <h2 class="fw-bold mb-1 text-dark">{{ number_format($pending_balance, 2, ',', '.') }} <span class="fs-6 text-muted">{{ __('dashboard.currency_dzd') }}</span></h2>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.pending_balance') }}</p>
                 </div>
             </div>
         </div>
@@ -77,10 +77,10 @@
                         <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold">
                             <i class="fa-solid fa-receipt fs-5"></i>
                         </span>
-                        <span class="badge bg-plum-subtle text-plum rounded-pill px-3 py-1 fw-bold">إجمالي العمليات</span>
+                        <span class="badge bg-plum-subtle text-plum rounded-pill px-3 py-1 fw-bold">{{ __('dashboard.total_transactions') }}</span>
                     </div>
-                    <h2 class="fw-bold mb-1 text-dark">{{ $additions->count() }} <span class="fs-6 text-muted">عملیة</span></h2>
-                    <p class="text-muted small mb-0 fw-semibold">إجمالي طلبات الشحن المسجلة</p>
+                    <h2 class="fw-bold mb-1 text-dark">{{ $additions->count() }} <span class="fs-6 text-muted">{{ __('dashboard.transaction_number') }}</span></h2>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_charge_orders_recorded') }}</p>
                 </div>
             </div>
         </div>
@@ -94,12 +94,12 @@
                     style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     <i class="fa-solid fa-list-check fs-6"></i>
                 </span>
-                <h5 class="fw-bold mb-0 text-dark fs-6">سجل عمليات شحن المحفظة</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.charge_history_log') }}</h5>
             </div>
             <button class="btn btn-seller-primary rounded-3 px-3.5 py-2 fs-6 fw-bold shadow-sm d-inline-flex align-items-center gap-2"
                 data-bs-toggle="modal" data-bs-target="#selectPaymentMethodModal">
                 <i class="fa-solid fa-plus-circle"></i>
-                <span>شحن الرصيد</span>
+                <span>{{ __('dashboard.charge_balance_title') }}</span>
             </button>
         </div>
         <div class="card-body p-0 p-md-3">
@@ -108,13 +108,13 @@
                     <thead class="bg-light-subtle text-secondary small text-uppercase fw-bold border-bottom">
                         <tr>
                             <th width="60" class="ps-4 text-nowrap">#</th>
-                            <th width="120" class="text-nowrap">التاريخ</th>
-                            <th class="text-nowrap">المبلغ</th>
-                            <th class="text-nowrap">طريقة الدفع</th>
-                            <th class="text-nowrap">تفاصيل</th>
-                            <th class="text-center text-nowrap">الإثبات</th>
-                            <th width="120" class="text-center text-nowrap">الحالة</th>
-                            <th width="140" class="text-center pe-4 text-nowrap">الإجراء</th>
+                            <th width="120" class="text-nowrap">{{ __('dashboard.date') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.amount') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.payment_method') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.details') }}</th>
+                            <th class="text-center text-nowrap">{{ __('dashboard.proof') }}</th>
+                            <th width="120" class="text-center text-nowrap">{{ __('dashboard.status') }}</th>
+                            <th width="140" class="text-center pe-4 text-nowrap">{{ __('dashboard.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -123,23 +123,23 @@
                                 <td scope="row" data-label="#" class="ps-md-4 fw-bold text-secondary">
                                     {{ $index + 1 }}
                                 </td>
-                                <td data-label="التاريخ" class="text-nowrap">
+                                <td data-label="{{ __('dashboard.date') }}" class="text-nowrap">
                                     <span class="fw-semibold text-dark small">{{ $addition->created_at->format('Y-m-d') }}</span>
                                 </td>
-                                <td data-label="المبلغ">
+                                <td data-label="{{ __('dashboard.amount') }}">
                                     <span class="fw-bold text-success fs-6">
-                                        {{ number_format($addition->amount, 2, ',', '.') }} د.ج
+                                        {{ number_format($addition->amount, 2, ',', '.') }} {{ __('dashboard.currency_dzd') }}
                                     </span>
                                 </td>
-                                <td data-label="طريقة الدفع">
+                                <td data-label="{{ __('dashboard.payment_method') }}">
                                     <span class="badge bg-light text-dark border px-2.5 py-1.5 fw-semibold">
                                         <i class="fa-solid fa-credit-card me-1 text-plum"></i> {{ $addition->payment_method }}
                                     </span>
                                 </td>
-                                <td data-label="تفاصيل">
+                                <td data-label="{{ __('dashboard.details') }}">
                                     <span class="text-secondary small">{{ $addition->description ?? '—' }}</span>
                                 </td>
-                                <td data-label="الإثبات" class="text-center">
+                                <td data-label="{{ __('dashboard.proof') }}" class="text-center">
                                     @php
                                      $mediaService = app(\App\Services\Seller\SellerMediaService::class);   
                                     @endphp
@@ -148,33 +148,33 @@
                                             <a href="{{ asset('storage/app/public/seller/' . $addition->payment_proof) }}" target="_blank"
                                                 class="btn btn-sm btn-outline-plum rounded-3 px-2.5 py-1 small d-inline-flex align-items-center gap-1">
                                                 <i class="fa-solid fa-file-arrow-down"></i>
-                                                <span>عرض الإثبات</span>
+                                                <span>{{ __('dashboard.view_proof') }}</span>
                                             </a>
                                     @else
                                         <a href="{{ $addition->payment_proof }}" target="_blank"
                                             class="btn btn-sm btn-outline-plum rounded-3 px-2.5 py-1 small d-inline-flex align-items-center gap-1">
                                             <i class="fa-solid fa-file-arrow-down"></i>
-                                            <span>عرض الإثبات</span>
+                                            <span>{{ __('dashboard.view_proof') }}</span>
                                         </a>
                                     @endif
                                     @else
                                         <span class="text-muted small">—</span>
                                     @endif
                                 </td>
-                                <td data-label="الحالة" class="text-center">
+                                <td data-label="{{ __('dashboard.status') }}" class="text-center">
                                     @php
                                         switch ($addition->status) {
                                             case 'pending':
                                                 $statusClass = 'bg-warning-subtle text-warning-emphasis border border-warning';
-                                                $statusLabel = 'في الانتظار';
+                                                $statusLabel = __('dashboard.pending');
                                                 break;
                                             case 'approved':
                                                 $statusClass = 'bg-success-subtle text-success border border-success';
-                                                $statusLabel = 'مقبول';
+                                                $statusLabel = __('dashboard.approved');
                                                 break;
                                             default:
                                                 $statusClass = 'bg-danger-subtle text-danger border border-danger';
-                                                $statusLabel = 'مرفوض';
+                                                $statusLabel = __('dashboard.rejected');
                                                 break;
                                         }
                                     @endphp
@@ -182,13 +182,13 @@
                                         {{ $statusLabel }}
                                     </span>
                                 </td>
-                                <td data-label="الإجراء" class="text-center pe-md-4">
+                                <td data-label="{{ __('dashboard.action') }}" class="text-center pe-md-4">
                                     <button class="btn btn-light btn-sm text-dark rounded-3 px-3 py-1.5 border d-inline-flex align-items-center gap-1"
                                         data-bs-toggle="modal"
                                         data-bs-target="#invoiceDetailsModal"
                                         onclick="loadAdditionDetails({{ $addition->id }})">
                                         <i class="fa-solid fa-eye text-plum"></i>
-                                        <span>التفاصيل</span>
+                                        <span>{{ __('dashboard.details') }}</span>
                                     </button>
                                 </td>
                             </tr>
@@ -211,15 +211,15 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-file-invoice"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="invoiceDetailsModalLabel">تفاصيل عملية الشحن</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="invoiceDetailsModalLabel">{{ __('dashboard.charge_details') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <div id="invoice-details-content">
                     <div class="text-center py-4 text-muted">
                         <div class="spinner-border spinner-border-sm text-plum me-2" role="status"></div>
-                        <span>جاري تحميل تفاصيل الشحن...</span>
+                        <span>{{ __('dashboard.loading_charge_details') }}</span>
                     </div>
                 </div>
             </div>
@@ -238,19 +238,19 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-wallet"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="selectPaymentMethodModalLabel">اختر طريقة شحن الرصيد</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="selectPaymentMethodModalLabel">{{ __('dashboard.select_recharge_method') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white text-center">
-                <p class="mb-4 text-muted small">اختر وسيلة الدفع التي تناسبك لشحن حسابك الإلكتروني بسهولة:</p>
+                <p class="mb-4 text-muted small">{{ __('dashboard.recharge_select_methods_hint') }}</p>
 
                 <!-- طريقة 1: Chargily -->
                 <button class="btn btn-outline-plum w-100 py-3 mb-3 rounded-3 fw-bold d-flex align-items-center justify-content-between px-3"
                     data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#chargeBalanceModal">
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-credit-card fs-5 text-plum"></i>
-                        <span>الدفع عبر Chargily (البطاقة الذهبية / CIB)</span>
+                        <span>{{ __('dashboard.pay_via_chargily_badge') }}</span>
                     </div>
                     <i class="fa-solid fa-chevron-left text-muted"></i>
                 </button>
@@ -260,7 +260,7 @@
                     data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#baridiMobModal">
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-mobile-screen-button fs-5 text-success"></i>
-                        <span>الدفع عبر تطبيق بريدي موب BaridiMob</span>
+                        <span>{{ __('dashboard.pay_via_baridimob_badge') }}</span>
                     </div>
                     <i class="fa-solid fa-chevron-left text-muted"></i>
                 </button>
@@ -270,7 +270,7 @@
                     data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#ccpModal">
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-building-columns fs-5 text-warning"></i>
-                        <span>الدفع عبر CCP / بريد الجزائر</span>
+                        <span>{{ __('dashboard.pay_via_ccp_badge') }}</span>
                     </div>
                     <i class="fa-solid fa-chevron-left text-muted"></i>
                 </button>
@@ -284,7 +284,7 @@
                     data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#bankTransferModal">
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-landmark fs-5 text-primary"></i>
-                        <span>الدفع عبر البنوك الوطنية ({{ $activeCommercialBanks->pluck('bank_name')->take(2)->join(', ') }})</span>
+                        <span>{{ __('dashboard.pay_via_national_banks_badge') }} ({{ $activeCommercialBanks->pluck('bank_name')->take(2)->join(', ') }})</span>
                     </div>
                     <i class="fa-solid fa-chevron-left text-muted"></i>
                 </button>
@@ -294,9 +294,9 @@
                 <button class="btn btn-outline-secondary w-100 py-3 mb-0 rounded-3 fw-bold d-flex align-items-center justify-content-between px-3 opacity-50 cursor-not-allowed" disabled>
                     <div class="d-flex align-items-center gap-2">
                         <i class="fab fa-paypal fs-5"></i>
-                        <span>الدفع عبر PayPal (قريبًا)</span>
+                        <span>{{ __('dashboard.pay_via_paypal_soon') }}</span>
                     </div>
-                    <span class="badge bg-secondary">قريبًا</span>
+                    <span class="badge bg-secondary">{{ __('dashboard.soon') }}</span>
                 </button>
             </div>
         </div>
@@ -314,9 +314,9 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-credit-card"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="chargeBalanceModalLabel">شحن الرصيد عبر ChargilyPay</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="chargeBalanceModalLabel">{{ __('dashboard.charge_via_chargily_title') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <form id="chargilyForm" method="POST" action="{{ route('seller.chargilypay.redirect') }}">
@@ -325,19 +325,19 @@
                     <input type="hidden" name="reference_id" value="{{ auth()->user()->id }}">
 
                     <div class="mb-3.5 text-start">
-                        <label for="amount" class="form-label fw-bold text-dark small">أدخل المبلغ المطلوب شحنه (د.ج) <span class="text-danger">*</span></label>
+                        <label for="amount" class="form-label fw-bold text-dark small">{{ __('dashboard.enter_amount_to_charge') }} <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i class="fa-solid fa-coins"></i></span>
                             <input type="number" min="50" step="10" class="form-control rounded-end-3 shadow-none border-start-0 text-center fw-bold fs-5"
-                                name="amount" id="amount" placeholder="مثال: 1000" required>
+                                name="amount" id="amount" placeholder="{{ __('dashboard.amount_example_placeholder') }}" required>
                         </div>
-                        <small class="text-muted d-block mt-2 fs-7"><i class="fa-solid fa-circle-info text-plum me-1"></i> الحد الأدنى للشحن هو 50 د.ج</small>
+                        <small class="text-muted d-block mt-2 fs-7"><i class="fa-solid fa-circle-info text-plum me-1"></i> {{ __('dashboard.min_recharge_hint') }}</small>
                     </div>
 
                     <button type="submit"
                         class="btn btn-seller-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-lock"></i>
-                        <span>المتابعة والدفع الآمن</span>
+                        <span>{{ __('dashboard.proceed_payment') }}</span>
                     </button>
                 </form>
             </div>
@@ -356,9 +356,9 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-mobile-screen-button"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="baridiMobModalLabel">شحن الرصيد عبر تطبيق بريدي موب</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="baridiMobModalLabel">{{ __('dashboard.charge_via_baridimob_title') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white text-start">
                 <!-- بطاقة الحساب البنكي المعتمد للأدمن -->
@@ -367,24 +367,24 @@
                 <form action="{{ route('seller.wallet.recharge.baridimob') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-3.5">
-                        <label for="amount_baridi" class="form-label fw-bold text-dark small">المبلغ المطلوب شحنه (د.ج) <span class="text-danger">*</span></label>
+                        <label for="amount_baridi" class="form-label fw-bold text-dark small">{{ __('dashboard.enter_amount_to_charge') }} <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i class="fa-solid fa-coins"></i></span>
                             <input type="number" name="amount" id="amount_baridi" class="form-control rounded-end-3 shadow-none border-start-0 text-center fw-bold fs-5"
-                                min="50" step="10" placeholder="مثال: 1000" required>
+                                min="50" step="10" placeholder="{{ __('dashboard.amount_example_placeholder') }}" required>
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label for="proof_baridi" class="form-label fw-bold text-dark small">إرفاق إثبات التحويل <span class="text-danger">*</span></label>
+                        <label for="proof_baridi" class="form-label fw-bold text-dark small">{{ __('dashboard.attach_transfer_proof') }} <span class="text-danger">*</span></label>
                         <input type="file" name="payment_proof" id="proof_baridi" class="form-control rounded-3 shadow-none" accept="image/*,application/pdf" required>
-                        <small class="text-muted d-block mt-1 fs-7">الصيغ المقبولة: صورة (JPG, PNG) أو ملف PDF</small>
+                        <small class="text-muted d-block mt-1 fs-7">{{ __('dashboard.accepted_formats_image_pdf') }}</small>
                     </div>
 
                     <button type="submit"
                         class="btn btn-success w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-paper-plane"></i>
-                        <span>إرسال طلب الشحن</span>
+                        <span>{{ __('dashboard.send_charge_request') }}</span>
                     </button>
                 </form>
             </div>
@@ -403,9 +403,9 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-building-columns"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="ccpModalLabel">شحن الرصيد عبر CCP / بريد الجزائر</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="ccpModalLabel">{{ __('dashboard.charge_via_ccp_title') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white text-start">
                 <!-- بطاقة الحساب البريدي المعتمد للأدمن -->
@@ -414,24 +414,24 @@
                 <form action="{{ route('seller.wallet.recharge.ccp') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="mb-3.5">
-                        <label for="amount_ccp" class="form-label fw-bold text-dark small">المبلغ المطلوب شحنه (د.ج) <span class="text-danger">*</span></label>
+                        <label for="amount_ccp" class="form-label fw-bold text-dark small">{{ __('dashboard.enter_amount_to_charge') }} <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i class="fa-solid fa-coins"></i></span>
                             <input type="number" name="amount" id="amount_ccp" class="form-control rounded-end-3 shadow-none border-start-0 text-center fw-bold fs-5"
-                                min="50" step="10" placeholder="مثال: 1000" required>
+                                min="50" step="10" placeholder="{{ __('dashboard.amount_example_placeholder') }}" required>
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label for="proof_ccp" class="form-label fw-bold text-dark small">إرفاق إثبات الحوالة <span class="text-danger">*</span></label>
+                        <label for="proof_ccp" class="form-label fw-bold text-dark small">{{ __('dashboard.attach_ccp_transfer_proof') }} <span class="text-danger">*</span></label>
                         <input type="file" name="payment_proof" id="proof_ccp" class="form-control rounded-3 shadow-none" accept="image/*,application/pdf" required>
-                        <small class="text-muted d-block mt-1 fs-7">الصيغ المقبولة: صورة (JPG, PNG) أو ملف PDF</small>
+                        <small class="text-muted d-block mt-1 fs-7">{{ __('dashboard.accepted_formats_image_pdf') }}</small>
                     </div>
 
                     <button type="submit"
                         class="btn btn-warning text-dark w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-paper-plane"></i>
-                        <span>إرسال طلب الشحن</span>
+                        <span>{{ __('dashboard.send_charge_request') }}</span>
                     </button>
                 </form>
             </div>
@@ -450,12 +450,12 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-landmark"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="bankTransferModalLabel">شحن الرصيد عبر التحويل البنكي (البنوك الوطنية)</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="bankTransferModalLabel">{{ __('dashboard.bank_recharge_modal_title') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white text-start">
-                <p class="text-muted small mb-3">يرجى تحويل المبلغ المطلوب إلى أحد حساباتنا البنكية التالية ثم رفع إشعار التحويل البنكي أدناه:</p>
+                <p class="text-muted small mb-3">{{ __('dashboard.bank_recharge_modal_desc') }}</p>
 
                 <!-- قائمة الحسابات البنكية المعتمدة للأدمن -->
                 @php
@@ -469,27 +469,27 @@
 
                 <form action="{{ route('seller.wallet.recharge.ccp') }}" method="POST" enctype="multipart/form-data" class="mt-3 pt-3 border-top">
                     @csrf
-                    <input type="hidden" name="description" value="شحن عبر التحويل البنكي الوطني">
+                    <input type="hidden" name="description" value="{{ __('dashboard.bank_charge_description_value') }}">
 
                     <div class="mb-3.5">
-                        <label for="amount_bank" class="form-label fw-bold text-dark small">المبلغ المطلوب شحنه (د.ج) <span class="text-danger">*</span></label>
+                        <label for="amount_bank" class="form-label fw-bold text-dark small">{{ __('dashboard.enter_amount_to_charge') }} <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i class="fa-solid fa-coins"></i></span>
                             <input type="number" name="amount" id="amount_bank" class="form-control rounded-end-3 shadow-none border-start-0 text-center fw-bold fs-5"
-                                min="50" step="10" placeholder="مثال: 5000" required>
+                                min="50" step="10" placeholder="{{ __('dashboard.example_amount_5000') }}" required>
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label for="proof_bank" class="form-label fw-bold text-dark small">إرفاق وصل / إشعار التحويل البنكي <span class="text-danger">*</span></label>
+                        <label for="proof_bank" class="form-label fw-bold text-dark small">{{ __('dashboard.attach_bank_transfer_notice') }} <span class="text-danger">*</span></label>
                         <input type="file" name="payment_proof" id="proof_bank" class="form-control rounded-3 shadow-none" accept="image/*,application/pdf" required>
-                        <small class="text-muted d-block mt-1 fs-7">الصيغ المقبولة: صورة (JPG, PNG) أو ملف PDF</small>
+                        <small class="text-muted d-block mt-1 fs-7">{{ __('dashboard.accepted_formats_image_pdf') }}</small>
                     </div>
 
                     <button type="submit"
                         class="btn btn-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-paper-plane"></i>
-                        <span>إرسال طلب الشحن البنكي</span>
+                        <span>{{ __('dashboard.send_bank_charge_request') }}</span>
                     </button>
                 </form>
             </div>
@@ -502,9 +502,9 @@
 <script>
     Swal.fire({
         icon: 'error',
-        title: 'خطأ',
+        title: '{{ __('dashboard.error_exclamation') }}',
         text: '{{ session('error') }}',
-        confirmButtonText: 'حسناً',
+        confirmButtonText: '{{ __('dashboard.ok_btn') }}',
         timer: 3000
     });
 </script>
@@ -514,9 +514,9 @@
 <script>
     Swal.fire({
         icon: 'success',
-        title: 'تم شحن الرصيد بنجاح',
+        title: '{{ __('dashboard.recharge_completed_success') }}',
         text: '{{ session('success') }}',
-        confirmButtonText: 'حسناً',
+        confirmButtonText: '{{ __('dashboard.ok_btn') }}',
         timer: 3000
     });
 </script>
@@ -526,9 +526,9 @@
 <script>
     Swal.fire({
         icon: 'success',
-        title: 'تم إرسال طلب شحن الرصيد بنجاح',
+        title: '{{ __('dashboard.recharge_request_submitted_success') }}',
         text: '{{ session('order') }}',
-        confirmButtonText: 'حسناً'
+        confirmButtonText: '{{ __('dashboard.ok') }}'
     });
 </script>
 @endif
@@ -616,7 +616,7 @@
             padding-bottom: 0.5rem !important;
         }
 
-        .wallet-table-responsive table.wallet-table tbody td[data-label="الإجراء"] {
+        .wallet-table-responsive table.wallet-table tbody td[data-label="الإجراء"], .wallet-table-responsive table.wallet-table tbody td[data-label="{{ __('dashboard.action') }}"] {
             grid-column: 1 / -1;
             border-bottom: none !important;
             padding-top: 0.5rem !important;

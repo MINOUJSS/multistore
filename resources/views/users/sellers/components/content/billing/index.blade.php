@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-file-invoice text-warning"></i>
-                    <span class="fw-semibold">{{ __('إدارة الفواتير والمدفوعات الإلكترونية') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.manage_invoices_electronic_payments') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إدارة الفواتير والمدفوعات 📄
+                    {{ __('dashboard.invoices_and_payments_header') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    استعرض جميع الفواتير الصادرة، تتبع حالة السداد، وقم بتحرير فواتير جديدة بسهولة لتنظيم أعمال متجرك.
+                    {{ __('dashboard.invoices_page_desc') }}
                 </p>
             </div>
             <div class="col-lg-5 text-lg-end">
                 <a href="{{ route('seller.billing.invoice.create') }}"
                     class="btn btn-warning text-dark fw-bold px-4 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2 fs-6">
                     <i class="fa-solid fa-plus-circle"></i>
-                    <span>تحرير فاتورة جديدة</span>
+                    <span>{{ __('dashboard.create_new_invoice') }}</span>
                 </a>
             </div>
         </div>
@@ -45,10 +45,10 @@
                         <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold">
                             <i class="fa-solid fa-receipt fs-5"></i>
                         </span>
-                        <span class="badge bg-plum-subtle text-plum rounded-pill px-3 py-1 fw-bold">إجمالي الفواتير</span>
+                        <span class="badge bg-plum-subtle text-plum rounded-pill px-3 py-1 fw-bold">{{ __('dashboard.total_invoices') }}</span>
                     </div>
-                    <h2 class="fw-bold mb-1 text-dark">{{ $invoices->count() }} <span class="fs-6 text-muted">فاتورة</span></h2>
-                    <p class="text-muted small mb-0 fw-semibold">مجموع الفواتير الصادرة للمتجر</p>
+                    <h2 class="fw-bold mb-1 text-dark">{{ $invoices->count() }} <span class="fs-6 text-muted">{{ __('dashboard.invoice_unit') }}</span></h2>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_invoices_issued_store') }}</p>
                 </div>
             </div>
         </div>
@@ -61,10 +61,10 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-circle-check fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold">مدفوعة</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold">{{ __('dashboard.paid') }}</span>
                     </div>
-                    <h2 class="fw-bold mb-1 text-dark">{{ $invoices->where('status', 'paid')->count() }} <span class="fs-6 text-muted">فاتورة</span></h2>
-                    <p class="text-muted small mb-0 fw-semibold">الفواتير المسددة بنجاح</p>
+                    <h2 class="fw-bold mb-1 text-dark">{{ $invoices->where('status', 'paid')->count() }} <span class="fs-6 text-muted">{{ __('dashboard.invoice_unit') }}</span></h2>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.invoices_paid_successfully') }}</p>
                 </div>
             </div>
         </div>
@@ -77,10 +77,10 @@
                         <span class="avatar avatar-md rounded-3 bg-warning-subtle text-warning-emphasis fw-bold">
                             <i class="fa-solid fa-clock fs-5"></i>
                         </span>
-                        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1 fw-bold">في الانتظار</span>
+                        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1 fw-bold">{{ __('dashboard.pending') }}</span>
                     </div>
-                    <h2 class="fw-bold mb-1 text-dark">{{ $invoices->where('status', '!=', 'paid')->count() }} <span class="fs-6 text-muted">فاتورة</span></h2>
-                    <p class="text-muted small mb-0 fw-semibold">الفواتير بانتظار التسديد والتحقق</p>
+                    <h2 class="fw-bold mb-1 text-dark">{{ $invoices->where('status', '!=', 'paid')->count() }} <span class="fs-6 text-muted">{{ __('dashboard.invoice_unit') }}</span></h2>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.invoices_awaiting_payment') }}</p>
                 </div>
             </div>
         </div>
@@ -94,12 +94,12 @@
                     style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     <i class="fa-solid fa-list-ul fs-6"></i>
                 </span>
-                <h5 class="fw-bold mb-0 text-dark fs-6">سجل الفواتير الصادرة</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.issued_invoices_log') }}</h5>
             </div>
             <a href="{{ route('seller.billing.invoice.create') }}"
                 class="btn btn-seller-primary rounded-3 px-3.5 py-2 fs-6 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
                 <i class="fa-solid fa-plus-circle"></i>
-                <span>تحرير فاتورة جديدة</span>
+                <span>{{ __('dashboard.create_new_invoice') }}</span>
             </a>
         </div>
         <div class="card-body p-0 p-md-3">
@@ -108,12 +108,12 @@
                     <thead class="bg-light-subtle text-secondary small text-uppercase fw-bold border-bottom">
                         <tr>
                             <th width="60" class="ps-4 text-nowrap">#</th>
-                            <th class="text-nowrap">رقم الفاتورة</th>
-                            <th width="120" class="text-nowrap">التاريخ</th>
-                            <th class="text-nowrap">المبلغ الإجمالي</th>
-                            <th class="text-nowrap">طريقة الدفع</th>
-                            <th width="120" class="text-center text-nowrap">الحالة</th>
-                            <th width="200" class="text-center pe-4 text-nowrap">الإجراء</th>
+                            <th class="text-nowrap">{{ __('dashboard.invoice_number') }}</th>
+                            <th width="120" class="text-nowrap">{{ __('dashboard.date') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.total_amount') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.payment_method') }}</th>
+                            <th width="120" class="text-center text-nowrap">{{ __('dashboard.status') }}</th>
+                            <th width="200" class="text-center pe-4 text-nowrap">{{ __('dashboard.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -122,51 +122,51 @@
                                 <td scope="row" data-label="#" class="ps-md-4 fw-bold text-secondary">
                                     {{ $index + 1 }}
                                 </td>
-                                <td data-label="رقم الفاتورة" class="text-nowrap">
+                                <td data-label="{{ __('dashboard.invoice_number') }}" class="text-nowrap">
                                     <span class="fw-bold text-dark font-monospace fs-6">{{ $invoice->invoice_number }}</span>
                                 </td>
-                                <td data-label="التاريخ" class="text-nowrap">
+                                <td data-label="{{ __('dashboard.date') }}" class="text-nowrap">
                                     <span class="fw-semibold text-dark small">{{ $invoice->created_at->format('Y-m-d') }}</span>
                                 </td>
-                                <td data-label="المبلغ الإجمالي">
+                                <td data-label="{{ __('dashboard.total_amount') }}">
                                     <span class="fw-bold text-success fs-6">
-                                        {{ number_format($invoice->amount, 2, ',', '.') }} د.ج
+                                        {{ number_format($invoice->amount, 2, ',', '.') }} {{ __('dashboard.currency_dzd') }}
                                     </span>
                                 </td>
-                                <td data-label="طريقة الدفع">
+                                <td data-label="{{ __('dashboard.payment_method') }}">
                                     <span class="badge bg-light text-dark border px-2.5 py-1.5 fw-semibold">
                                         <i class="fa-solid fa-credit-card me-1 text-plum"></i> {{ $invoice->payment_method }}
                                     </span>
                                 </td>
-                                <td data-label="الحالة" class="text-center">
+                                <td data-label="{{ __('dashboard.status') }}" class="text-center">
                                     @if($invoice->status == 'paid')
                                         <span class="badge bg-success-subtle text-success border border-success rounded-pill px-3 py-1.5 fw-semibold">
-                                            <i class="fa-solid fa-circle-check me-1"></i> مدفوعة
+                                            <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.paid') }}
                                         </span>
                                     @else
                                         <span class="badge bg-warning-subtle text-warning-emphasis border border-warning rounded-pill px-3 py-1.5 fw-semibold">
-                                            <i class="fa-solid fa-clock me-1"></i> غير مدفوعة
+                                            <i class="fa-solid fa-clock me-1"></i> {{ __('dashboard.unpaid') }}
                                         </span>
                                     @endif
                                 </td>
-                                <td data-label="الإجراء" class="text-center pe-md-4">
+                                <td data-label="{{ __('dashboard.action') }}" class="text-center pe-md-4">
                                     <div class="d-inline-flex flex-wrap align-items-center justify-content-center gap-1.5">
                                         <button class="btn btn-light btn-sm text-dark rounded-3 px-3 py-1.5 border d-inline-flex align-items-center gap-1"
                                             data-bs-toggle="modal"
                                             data-bs-target="#invoiceDetailsModal"
                                             onclick="loadInvoiceDetails({{ $invoice->id }})">
                                             <i class="fa-solid fa-eye text-plum"></i>
-                                            <span>التفاصيل</span>
+                                            <span>{{ __('dashboard.details') }}</span>
                                         </button>
 
                                         @if($invoice->payment_proof && $invoice->status != 'paid')
                                             <form action="{{ route('seller.billing.invoice.deleteProof', $invoice->id) }}" method="POST"
-                                                class="d-inline" onsubmit="return confirm('هل أنت متأكد من حذف إثبات الدفع؟');">
+                                                class="d-inline" onsubmit="return confirm('{{ __('dashboard.confirm_delete_payment_proof') }}');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-outline-danger btn-sm rounded-3 px-2.5 py-1.5 d-inline-flex align-items-center gap-1">
                                                     <i class="fa-solid fa-trash-can"></i>
-                                                    <span>حذف الإثبات</span>
+                                                    <span>{{ __('dashboard.delete_proof') }}</span>
                                                 </button>
                                             </form>
                                         @endif
@@ -192,15 +192,15 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-file-invoice"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="invoiceDetailsModalLabel">تفاصيل الفاتورة</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="invoiceDetailsModalLabel">{{ __('dashboard.invoice_details') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <div id="invoice-details-content">
                     <div class="text-center py-4 text-muted">
                         <div class="spinner-border spinner-border-sm text-plum me-2" role="status"></div>
-                        <span>جاري تحميل تفاصيل الفاتورة...</span>
+                        <span>{{ __('dashboard.loading_invoice_details') }}</span>
                     </div>
                 </div>
             </div>
@@ -219,19 +219,19 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-wallet"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="selectPaymentMethodModalLabel">اختر طريقة شحن الرصيد</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="selectPaymentMethodModalLabel">{{ __('dashboard.select_recharge_method') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white text-center">
-                <p class="mb-4 text-muted small">اختر وسيلة الدفع المناسبة للعملية:</p>
+                <p class="mb-4 text-muted small">{{ __('dashboard.select_payment_method_desc') }}</p>
 
                 <!-- طريقة 1: Chargily -->
                 <button class="btn btn-outline-plum w-100 py-3 mb-3 rounded-3 fw-bold d-flex align-items-center justify-content-between px-3"
                     data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#chargeBalanceModal">
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-mobile-screen-button fs-5 text-plum"></i>
-                        <span>الدفع عبر تطبيق Chargily</span>
+                        <span>{{ __('dashboard.pay_via_chargily_app') }}</span>
                     </div>
                     <i class="fa-solid fa-chevron-left text-muted"></i>
                 </button>
@@ -240,27 +240,27 @@
                 <button class="btn btn-outline-secondary w-100 py-3 mb-3 rounded-3 fw-bold d-flex align-items-center justify-content-between px-3 opacity-50 cursor-not-allowed" disabled>
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-credit-card fs-5"></i>
-                        <span>الدفع عبر بطاقة CIB (قريبًا)</span>
+                        <span>{{ __('dashboard.pay_via_cib_soon') }}</span>
                     </div>
-                    <span class="badge bg-secondary">قريبًا</span>
+                    <span class="badge bg-secondary">{{ __('dashboard.soon') }}</span>
                 </button>
 
                 <!-- طريقة 3: CCP -->
                 <button class="btn btn-outline-secondary w-100 py-3 mb-3 rounded-3 fw-bold d-flex align-items-center justify-content-between px-3 opacity-50 cursor-not-allowed" disabled>
                     <div class="d-flex align-items-center gap-2">
                         <i class="fa-solid fa-building-columns fs-5"></i>
-                        <span>الدفع عبر CCP / بريد الجزائر (قريبًا)</span>
+                        <span>{{ __('dashboard.pay_via_ccp_soon') }}</span>
                     </div>
-                    <span class="badge bg-secondary">قريبًا</span>
+                    <span class="badge bg-secondary">{{ __('dashboard.soon') }}</span>
                 </button>
 
                 <!-- طريقة 4: PayPal -->
                 <button class="btn btn-outline-secondary w-100 py-3 mb-0 rounded-3 fw-bold d-flex align-items-center justify-content-between px-3 opacity-50 cursor-not-allowed" disabled>
                     <div class="d-flex align-items-center gap-2">
                         <i class="fab fa-paypal fs-5"></i>
-                        <span>الدفع عبر PayPal (قريبًا)</span>
+                        <span>{{ __('dashboard.pay_via_paypal_soon') }}</span>
                     </div>
-                    <span class="badge bg-secondary">قريبًا</span>
+                    <span class="badge bg-secondary">{{ __('dashboard.soon') }}</span>
                 </button>
             </div>
         </div>
@@ -278,9 +278,9 @@
                         style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
                         <i class="fa-solid fa-credit-card"></i>
                     </span>
-                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="chargeBalanceModalLabel">شحن الرصيد عبر Chargily</h5>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="chargeBalanceModalLabel">{{ __('dashboard.recharge_balance_chargily') }}</h5>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="{{ __('dashboard.close') }}"></button>
             </div>
             <div class="modal-body p-4 bg-white">
                 <form id="chargilyForm" method="POST" action="{{ route('seller.chargilypay.redirect') }}">
@@ -289,19 +289,19 @@
                     <input type="hidden" name="reference_id" value="{{ auth()->user()->id }}">
 
                     <div class="mb-3.5 text-start">
-                        <label for="amount" class="form-label fw-bold text-dark small">أدخل المبلغ (د.ج) <span class="text-danger">*</span></label>
+                        <label for="amount" class="form-label fw-bold text-dark small">{{ __('dashboard.enter_amount_dzd') }} <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i class="fa-solid fa-coins"></i></span>
                             <input type="number" min="50" step="10" class="form-control rounded-end-3 shadow-none border-start-0 text-center fw-bold fs-5"
-                                name="amount" id="amount" placeholder="مثال: 1000" required>
+                                name="amount" id="amount" placeholder="{{ __('dashboard.amount_example_placeholder') }}" required>
                         </div>
-                        <small class="text-muted d-block mt-2 fs-7"><i class="fa-solid fa-circle-info text-plum me-1"></i> الحد الأدنى للشحن هو 50 د.ج</small>
+                        <small class="text-muted d-block mt-2 fs-7"><i class="fa-solid fa-circle-info text-plum me-1"></i> {{ __('dashboard.min_recharge_hint') }}</small>
                     </div>
 
                     <button type="submit"
                         class="btn btn-seller-primary w-100 rounded-3 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
                         <i class="fa-solid fa-lock"></i>
-                        <span>متابعة الدفع</span>
+                        <span>{{ __('dashboard.proceed_payment') }}</span>
                     </button>
                 </form>
             </div>
@@ -314,9 +314,9 @@
 <script>
     Swal.fire({
         icon: 'success',
-        title: 'تم تحرير الفاتورة بنجاح',
+        title: '{{ __('dashboard.invoice_issued_successfully') }}',
         text: '{{ session('success') }}',
-        confirmButtonText: 'حسناً',
+        confirmButtonText: '{{ __('dashboard.ok_btn') }}',
         timer: 3000
     });
 </script>
@@ -326,9 +326,9 @@
 <script>
     Swal.fire({
         icon: 'error',
-        title: 'خطأ',
+        title: '{{ __('dashboard.error_exclamation') }}',
         text: '{{ session('error') }}',
-        confirmButtonText: 'حسناً',
+        confirmButtonText: '{{ __('dashboard.ok_btn') }}',
         timer: 3000
     });
 </script>
@@ -338,9 +338,9 @@
 <script>
     Swal.fire({
         icon: 'success',
-        title: 'تم الدفع بنجاح',
+        title: '{{ __('dashboard.payment_completed_successfully') }}',
         text: '{{ session('success') }}',
-        confirmButtonText: 'حسناً',
+        confirmButtonText: '{{ __('dashboard.ok_btn') }}',
         timer: 3000
     });
 </script>
@@ -429,7 +429,7 @@
             padding-bottom: 0.5rem !important;
         }
 
-        .invoice-table-responsive table.invoice-table tbody td[data-label="الإجراء"] {
+        .invoice-table-responsive table.invoice-table tbody td[data-label="الإجراء"], .invoice-table-responsive table.invoice-table tbody td[data-label="{{ __('dashboard.action') }}"] {
             grid-column: 1 / -1;
             border-bottom: none !important;
             padding-top: 0.5rem !important;

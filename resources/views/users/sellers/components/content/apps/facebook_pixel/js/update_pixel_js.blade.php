@@ -5,7 +5,7 @@
     
             // جلب بيانات الإعدادات من الجدول
             let pixelID = document.querySelector(`#row-${id} td:nth-child(2)`).textContent;
-            let status = document.querySelector(`#row-${id} td:nth-child(3) span`).textContent.trim() === "مفعل";
+            let status = ["مفعل", @json(__('dashboard.enabled'))].includes(document.querySelector(`#row-${id} td:nth-child(3) span`).textContent.trim());
     
             // إدراج البيانات في النموذج
             document.getElementById("edit_id").value = id; // ✅ حفظ id في input hidden
@@ -39,12 +39,12 @@
                 document.querySelector(`#row-${id} td:nth-child(2)`).textContent = JSON.parse(data.data.data).pixel_id;
                 
                 let statusBadge = document.querySelector(`#row-${id} td:nth-child(3) span`);
-                statusBadge.textContent = data.data.status === "active" ? "مفعل" : "غير مفعل";
+                statusBadge.textContent = data.data.status === "active" ? "{{ __('dashboard.active') }}" : "{{ __('dashboard.disabled') }}";
                 statusBadge.className = data.data.status === "active" ? "badge bg-success" : "badge bg-secondary";
     
                 Swal.fire({
                     icon: "success",
-                    title: "تم التعديل!",
+                    title: "{{ __('dashboard.saved_successfully') }}",
                     text: data.message,
                     timer: 2000,
                     showConfirmButton: false
@@ -54,7 +54,7 @@
             }
         })
         .catch(error => {
-            console.error("خطأ أثناء التعديل:", error);
+            console.error("Error during update:", error);
         });
     });
     </script>

@@ -4,36 +4,36 @@
         <td>{{ $coupon->description }}</td>
         <td>
             @if ($coupon->type == 'percent')
-                <span class="badge bg-info">نسبة مئوية</span>
+                <span class="badge bg-info">{{ __('dashboard.percentage') }}</span>
             @else
-                <span class="badge bg-primary">مبلغ ثابت</span>
+                <span class="badge bg-primary">{{ __('dashboard.fixed_amount') }}</span>
             @endif
         </td>
         <td>
             @if ($coupon->type == 'percent')
                 {{ $coupon->value }}%
             @else
-                {{ number_format($coupon->value, 2) }} د.ج
+                {{ number_format($coupon->value, 2) }} {{ __('dashboard.dzd_currency') }}
             @endif
         </td>
         <td>{{ \Carbon\Carbon::parse($coupon->start_date)->format('Y-m-d') }}</td>
         <td>{{ \Carbon\Carbon::parse($coupon->end_date)->format('Y-m-d') }}</td>
-        <td>{{ number_format($coupon->min_order_amount, 2) }} د.ج</td>
+        <td>{{ number_format($coupon->min_order_amount, 2) }} {{ __('dashboard.dzd_currency') }}</td>
         <td>{{ $coupon->usage_per_user }} / {{ $coupon->usage_limit ?? '∞' }}</td>
         <td>
             @if ($coupon->isExpired())
-                <span class="badge bg-danger">منتهي</span>
+                <span class="badge bg-danger">{{ __('dashboard.expired') }}</span>
             @elseif($coupon->isScheduled())
-                <span class="badge bg-warning text-dark">مجدول</span>
+                <span class="badge bg-warning text-dark">{{ __('dashboard.scheduled') }}</span>
             @else
-                <span class="badge bg-success">نشط</span>
+                <span class="badge bg-success">{{ __('dashboard.active') }}</span>
             @endif
         </td>
         <td>
             @if ($coupon->isActive())
-                <span class="badge bg-success">مفعل</span>
+                <span class="badge bg-success">{{ __('dashboard.enabled') }}</span>
             @else
-                <span class="badge bg-danger">غير مفعل</span>
+                <span class="badge bg-danger">{{ __('dashboard.inactive') }}</span>
             @endif
         </td>
         <td>

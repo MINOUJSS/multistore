@@ -3,34 +3,34 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title">إضافة قسم عام جديد</h5>
+                <h5 class="modal-title">{{ __('dashboard.add_new_global_category') }}</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="addGlobalCategoryForm">
                 @csrf
                 <div class="modal-body">
                     <div class="form-group mb-3">
-                        <label for="name">اسم القسم</label>
+                        <label for="name">{{ __('dashboard.category_name') }}</label>
                         <input type="text" class="form-control" id="name" name="name" required>
                         <div class="invalid-feedback error-name"></div>
                     </div>
 
                     {{-- <div class="form-group mb-3">
-                        <label for="slug">الرابط (Slug)</label>
+                        <label for="slug">{{ __('dashboard.slug_link') }}</label>
                         <input type="text" class="form-control" id="slug" name="slug" required>
                         <div class="invalid-feedback error-slug"></div>
                     </div> --}}
 
                     <div class="form-group mb-3">
-                        <label for="description">الوصف</label>
+                        <label for="description">{{ __('dashboard.description') }}</label>
                         <textarea class="form-control" id="description" name="description" rows="3"></textarea>
                         <div class="invalid-feedback error-description"></div>
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="parent_id">القسم الأب</label>
+                        <label for="parent_id">{{ __('dashboard.parent_category') }}</label>
                         <select class="form-control" id="parent_id" name="parent_id">
-                            <option value="">اختر قسم أب</option>
+                            <option value="">{{ __('dashboard.select_parent_category') }}</option>
                             @foreach($globalCategories as $category)
                                 <option value="{{ $category->id }}">{{ $category->name }}</option>
                             @endforeach
@@ -39,8 +39,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('dashboard.cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ __('dashboard.save') }}</button>
                 </div>
             </form>
         </div>
@@ -52,7 +52,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title">تعديل القسم العام</h5>
+                <h5 class="modal-title">{{ __('dashboard.edit_global_category') }}</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="editGlobalCategoryForm">
@@ -61,27 +61,27 @@
                 <input type="hidden" id="edit_global_category_id" name="id">
                 <div class="modal-body">
                     <div class="form-group mb-3">
-                        <label for="edit_global_name">اسم القسم</label>
+                        <label for="edit_global_name">{{ __('dashboard.category_name') }}</label>
                         <input type="text" class="form-control" id="edit_global_name" name="name" required>
                         <div class="invalid-feedback error-name"></div>
                     </div>
 
                     {{-- <div class="form-group mb-3">
-                        <label for="edit_global_slug">الرابط (Slug)</label>
+                        <label for="edit_global_slug">{{ __('dashboard.slug_link') }}</label>
                         <input type="text" class="form-control" id="edit_global_slug" name="slug" required>
                         <div class="invalid-feedback error-slug"></div>
                     </div> --}}
 
                     <div class="form-group mb-3">
-                        <label for="edit_global_description">الوصف</label>
+                        <label for="edit_global_description">{{ __('dashboard.description') }}</label>
                         <textarea class="form-control" id="edit_global_description" name="description" rows="3"></textarea>
                         <div class="invalid-feedback error-description"></div>
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="edit_global_parent_id">القسم الأب</label>
+                        <label for="edit_global_parent_id">{{ __('dashboard.parent_category') }}</label>
                         <select class="form-control" id="edit_global_parent_id" name="parent_id">
-                            <option value="">اختر قسم أب</option>
+                            <option value="">{{ __('dashboard.select_parent_category') }}</option>
                             @foreach($globalCategories as $category)
                                 <option value="{{ $category->id }}">{{ $category->name }}</option>
                             @endforeach
@@ -90,8 +90,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-                    <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('dashboard.cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ __('dashboard.save_changes') }}</button>
                 </div>
             </form>
         </div>

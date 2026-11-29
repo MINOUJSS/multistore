@@ -28,7 +28,7 @@
 @endsection
 
 @section('title')
-  تسعير الشحن
+  {{ __('dashboard.shipping_pricing_title') }}
 @endsection
 
 @section('navbar')

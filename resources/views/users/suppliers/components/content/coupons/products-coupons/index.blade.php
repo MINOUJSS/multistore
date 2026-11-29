@@ -7,22 +7,22 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-link text-warning"></i>
-                    <span class="fw-semibold">{{ __('إدارة عروض التوريد والجملة') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.wholesale_offers_and_discounts_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    ربط كوبونات التوريد بالمنتجات 🔗
+                    {{ __('dashboard.link_wholesale_coupons_products_title') }} 🔗
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    تخصيص وتحديد كوبونات التوريد لمنتجات معينة، متابعة التخفيضات المخصصة وإدارة العلاقات بسهولة وسرعة.
+                    {{ __('dashboard.manage_wholesale_coupons_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                     <a href="#linkFormSection" class="btn btn-warning text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-plus"></i>
-                        <span>ربط جديد</span>
+                        <span>{{ __('dashboard.new_link_badge') }}</span>
                     </a>
                 </div>
             </div>
@@ -46,10 +46,10 @@
                         <span class="avatar avatar-md rounded-3 bg-navy-subtle text-navy fw-bold">
                             <i class="fa-solid fa-link fs-5"></i>
                         </span>
-                        <span class="badge bg-light text-secondary rounded-pill small">الروابط</span>
+                        <span class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.links_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $relations->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">إجمالي الكوبونات المرتبطة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_linked_coupons') }}</p>
                 </div>
             </div>
         </div>
@@ -62,10 +62,10 @@
                         <span class="avatar avatar-md rounded-3 bg-info-subtle text-info fw-bold">
                             <i class="fa-solid fa-ticket fs-5"></i>
                         </span>
-                        <span class="badge bg-info-subtle text-info rounded-pill small">المتاحة</span>
+                        <span class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.available_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ count($coupons) }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">كوبونات التوريد المتاحة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.available_wholesale_coupons') }}</p>
                 </div>
             </div>
         </div>
@@ -78,10 +78,10 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-boxes-packing fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill small">المنتجات</span>
+                        <span class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.products_badge') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ count($products) }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">منتجات التوريد المتاحة</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.available_wholesale_products') }}</p>
                 </div>
             </div>
         </div>
@@ -93,7 +93,7 @@
             <span class="avatar avatar-md rounded-3 bg-navy-subtle text-navy fw-bold me-1" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                 <i class="fa-solid fa-plus-minus fs-6"></i>
             </span>
-            <h5 class="fw-bold mb-0 text-dark fs-6">تخصيص وربط كوبون بمنتجات التوريد</h5>
+            <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.assign_wholesale_coupons_products_title') }}</h5>
         </div>
         <div class="card-body p-3.5 p-md-4">
             <form id="couponProductForm" action="{{ route('supplier.products-coupons.store') }}" method="POST">
@@ -101,10 +101,10 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold text-secondary small">
-                            <i class="fa-solid fa-ticket me-1 text-navy"></i> اختر الكوبون
+                            <i class="fa-solid fa-ticket me-1 text-navy"></i> {{ __('dashboard.select_coupon') }}
                         </label>
                         <select name="coupon_id" id="coupon_id" class="form-select rounded-3 border-light-subtle shadow-none" required>
-                            <option value="">-- اختر الكوبون --</option>
+                            <option value="">{{ __('dashboard.select_coupon_option') }}</option>
                             @foreach($coupons as $coupon)
                                 <option value="{{ $coupon->id }}">{{ $coupon->code }} - {{ $coupon->description }}</option>
                             @endforeach
@@ -113,20 +113,20 @@
 
                     <div class="col-md-6">
                         <label class="form-label fw-semibold text-secondary small">
-                            <i class="fa-solid fa-boxes-packing me-1 text-navy"></i> اختر المنتجات
+                            <i class="fa-solid fa-boxes-packing me-1 text-navy"></i> {{ __('dashboard.select_products') }}
                         </label>
                         <select name="product_ids[]" id="product_ids" class="form-select select2 rounded-3 border-light-subtle shadow-none" multiple required>
                             @foreach($products as $product)
                                 <option value="{{ $product->id }}">{{ $product->name }}</option>
                             @endforeach
                         </select>
-                        <small class="text-muted d-block mt-1"><i class="fa-solid fa-circle-info me-1"></i>يمكنك اختيار أكثر من منتج في نفس الوقت.</small>
+                        <small class="text-muted d-block mt-1"><i class="fa-solid fa-circle-info me-1"></i>{{ __('dashboard.select_products_multiple_hint') }}</small>
                     </div>
 
                     <div class="col-12 mt-4 text-end">
                         <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
                             <i class="fa fa-link"></i>
-                            <span>ربط الكوبون بالمنتجات المحددة</span>
+                            <span>{{ __('dashboard.link_coupon_to_products_btn') }}</span>
                         </button>
                     </div>
                 </div>
@@ -141,10 +141,10 @@
                 <span class="avatar avatar-md rounded-3 bg-navy-subtle text-navy fw-bold me-1" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;">
                     <i class="fa-solid fa-table-list fs-6"></i>
                 </span>
-                <h5 class="fw-bold mb-0 text-dark fs-6">جدول العلاقات المخصصة الحالية للتوريد</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.current_wholesale_relations_table') }}</h5>
             </div>
             <span class="badge bg-light text-dark border px-3 py-1.5 rounded-pill small fw-semibold">
-                <i class="fa-solid fa-layer-group me-1 text-navy"></i> إجمالي الروابط: {{ $relations->count() }}
+                <i class="fa-solid fa-layer-group me-1 text-navy"></i> {{ __('dashboard.total_links') }}: {{ $relations->count() }}
             </span>
         </div>
         <div class="card-body p-0 p-md-3">
@@ -152,40 +152,40 @@
                 <table class="table table-hover align-middle mb-0 relations-table">
                     <thead class="bg-light-subtle text-secondary small text-uppercase fw-bold border-bottom">
                         <tr>
-                            <th class="ps-4 text-nowrap">الكوبون</th>
-                            <th class="text-nowrap">المنتج</th>
-                            <th class="text-nowrap">الخصم</th>
-                            <th class="text-nowrap">تاريخ الإنشاء</th>
-                            <th class="pe-4 text-end text-nowrap">إجراء</th>
+                            <th class="ps-4 text-nowrap">{{ __('dashboard.coupon') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.product') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.discount') }}</th>
+                            <th class="text-nowrap">{{ __('dashboard.created_at') }}</th>
+                            <th class="pe-4 text-end text-nowrap">{{ __('dashboard.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($relations as $relation)
                             <tr>
-                                <td data-label="الكوبون" class="ps-md-4">
+                                <td data-label="{{ __('dashboard.coupon') }}" class="ps-md-4">
                                     <span class="badge bg-navy-subtle text-navy fw-bold font-monospace px-3 py-1.5 fs-6 rounded-3 border border-navy-subtle">
                                         <i class="fa-solid fa-ticket me-1"></i>{{ $relation->coupon->code }}
                                     </span>
                                 </td>
-                                <td data-label="المنتج">
+                                <td data-label="{{ __('dashboard.product') }}">
                                     <span class="fw-bold text-dark fs-6">{{ $relation->product->name }}</span>
                                 </td>
-                                <td data-label="الخصم">
+                                <td data-label="{{ __('dashboard.discount') }}">
                                     @if($relation->coupon->type == 'fixed')
-                                        <span class="badge bg-primary-subtle text-primary border border-primary px-2.5 py-1.5 rounded-3 fw-semibold"><i class="fa-solid fa-money-bill me-1"></i>{{ number_format($relation->coupon->value, 2) }} دج</span>
+                                        <span class="badge bg-primary-subtle text-primary border border-primary px-2.5 py-1.5 rounded-3 fw-semibold"><i class="fa-solid fa-money-bill me-1"></i>{{ number_format($relation->coupon->value, 2) }} {{ __('dashboard.dzd_currency') }}</span>
                                     @else
                                         <span class="badge bg-info-subtle text-info border border-info px-2.5 py-1.5 rounded-3 fw-semibold"><i class="fa-solid fa-percent me-1"></i>{{ $relation->coupon->value }}%</span>
                                     @endif
                                 </td>
-                                <td data-label="تاريخ الإنشاء">
+                                <td data-label="{{ __('dashboard.created_at') }}">
                                     <span class="text-secondary small fw-medium"><i class="fa-regular fa-clock me-1 text-muted"></i>{{ $relation->created_at->format('Y-m-d H:i') }}</span>
                                 </td>
-                                <td data-label="إجراء" class="pe-md-4 text-end">
+                                <td data-label="{{ __('dashboard.action') }}" class="pe-md-4 text-end">
                                     <form action="{{ route('supplier.products-coupons.destroy', $relation->id) }}" method="POST" class="d-inline delete-form">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-outline-danger rounded-3 px-3 py-1 shadow-2xs fw-semibold">
-                                            <i class="fa fa-trash me-1"></i> حذف
+                                            <i class="fa fa-trash me-1"></i> {{ __('dashboard.delete') }}
                                         </button>
                                     </form>
                                 </td>
@@ -194,7 +194,7 @@
                             <tr>
                                 <td colspan="5" class="text-center text-muted py-5 fw-semibold">
                                     <i class="fa-solid fa-circle-exclamation text-secondary fs-4 d-block mb-2"></i>
-                                    لا توجد علاقات ربط مخصصة حالياً
+                                    {{ __('dashboard.no_relations_yet') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -280,13 +280,13 @@
             border-bottom: 1px dashed #f1f5f9 !important;
         }
 
-        .relations-table-responsive table.relations-table tbody td[data-label="الكوبون"] {
+        .relations-table-responsive table.relations-table tbody td[data-label="الكوبون"], .relations-table-responsive table.relations-table tbody td[data-label="{{ __('dashboard.coupon') }}"] {
             grid-column: 1 / -1;
             border-bottom: 1px solid #e2e8f0 !important;
             padding-bottom: 0.5rem !important;
         }
 
-        .relations-table-responsive table.relations-table tbody td[data-label="إجراء"] {
+        .relations-table-responsive table.relations-table tbody td[data-label="إجراء"], .relations-table-responsive table.relations-table tbody td[data-label="{{ __('dashboard.action') }}"] {
             grid-column: 1 / -1;
             border-bottom: none !important;
             justify-content: flex-end !important;
@@ -407,12 +407,12 @@ $(document).ready(function () {
         let form = this;
         if (typeof Swal !== 'undefined') {
             Swal.fire({
-                title: 'هل أنت متأكد؟',
-                text: "سيتم حذف هذا الربط نهائيًا.",
+                title: "{{ __('dashboard.are_you_sure') }}",
+                text: "{{ __('dashboard.relation_will_be_deleted') }}",
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonText: 'نعم، احذف',
-                cancelButtonText: 'إلغاء',
+                confirmButtonText: "{{ __('dashboard.yes_delete_link') }}",
+                cancelButtonText: "{{ __('dashboard.cancel') }}",
                 confirmButtonColor: '#dc3545',
                 cancelButtonColor: '#6c757d'
             }).then((result) => {
@@ -421,7 +421,7 @@ $(document).ready(function () {
                 }
             });
         } else {
-            if (confirm('هل أنت متأكد من حذف هذا الربط؟')) {
+            if (confirm('{{ __('dashboard.confirm_delete_relation') }}')) {
                 form.submit();
             }
         }

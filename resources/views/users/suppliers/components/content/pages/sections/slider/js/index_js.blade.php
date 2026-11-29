@@ -41,15 +41,15 @@ $(document).ready(function() {
                 editSliderModal.show();
             },
             error: function(xhr) {
-                let errorMsg = 'فشل في تحميل بيانات السلايدر';
+                let errorMsg = '{{ __('dashboard.failed_load_slide_data') }}';
                 if(xhr.responseJSON && xhr.responseJSON.message) {
                     errorMsg = xhr.responseJSON.message;
                 }
                 Swal.fire({
                     icon: 'error',
-                    title: 'خطأ!',
+                    title: '{{ __('dashboard.error_exclamation') }}',
                     text: errorMsg,
-                    confirmButtonText: 'حسناً'
+                    confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                 });
             }
         });
@@ -72,14 +72,14 @@ $(document).ready(function() {
         const sliderId = $(this).data('id');
         
         Swal.fire({
-            title: 'هل أنت متأكد؟',
-            text: "لن تتمكن من استعادة هذا السلايدر!",
+            title: '{{ __('dashboard.confirm_delete_title') }}',
+            text: "{{ __('dashboard.cannot_revert_slide') }}",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: 'نعم، احذفه!',
-            cancelButtonText: 'إلغاء'
+            confirmButtonText: '{{ __('dashboard.confirm_delete_btn') }}',
+            cancelButtonText: '{{ __('dashboard.cancel') }}'
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -92,23 +92,23 @@ $(document).ready(function() {
                     success: function(response) {
                         Swal.fire({
                             icon: 'success',
-                            title: 'تم الحذف!',
+                            title: '{{ __('dashboard.deleted_success') }}',
                             text: response.message,
-                            confirmButtonText: 'حسناً'
+                            confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                         }).then(() => {
                             window.location.reload();
                         });
                     },
                     error: function(xhr) {
-                        let errorMsg = 'حدث خطأ أثناء حذف السلايدر';
+                        let errorMsg = '{{ __('dashboard.error_deleting_slide') }}';
                         if(xhr.responseJSON && xhr.responseJSON.message) {
                             errorMsg = xhr.responseJSON.message;
                         }
                         Swal.fire({
                             icon: 'error',
-                            title: 'خطأ!',
+                            title: '{{ __('dashboard.error_exclamation') }}',
                             text: errorMsg,
-                            confirmButtonText: 'حسناً'
+                            confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                         });
                     }
                 });
@@ -142,9 +142,9 @@ $(document).ready(function() {
                 
                 Swal.fire({
                     icon: 'success',
-                    title: 'نجاح!',
+                    title: '{{ __('dashboard.success_exclamation') }}',
                     text: response.message,
-                    confirmButtonText: 'حسناً'
+                    confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                 }).then(() => {
                     window.location.reload();
                 });
@@ -158,15 +158,15 @@ $(document).ready(function() {
                         input.next('.invalid-feedback').text(value[0]);
                     });
                 } else {
-                    let errorMsg = 'حدث خطأ غير متوقع';
+                    let errorMsg = '{{ __('dashboard.unexpected_error_occurred') }}';
                     if(xhr.responseJSON && xhr.responseJSON.message) {
                         errorMsg = xhr.responseJSON.message;
                     }
                     Swal.fire({
                         icon: 'error',
-                        title: 'خطأ!',
+                        title: '{{ __('dashboard.error_exclamation') }}',
                         text: errorMsg,
-                        confirmButtonText: 'حسناً'
+                        confirmButtonText: '{{ __('dashboard.ok_btn') }}'
                     });
                 }
             }

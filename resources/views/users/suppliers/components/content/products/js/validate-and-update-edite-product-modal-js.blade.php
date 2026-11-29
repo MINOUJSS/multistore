@@ -16,7 +16,7 @@
             $(".variation-required").each(function () {
                 if (!$(this).val()) {
                     isValid = false;
-                    $(this).next(".text-danger").text("هذا الحقل مطلوب.");
+                    $(this).next(".text-danger").text(@json(__("dashboard.field_required")));
                 }
             });
 
@@ -24,23 +24,23 @@
             $(".discount-required").each(function () {
                 if (!$(this).val()) {
                     isValid = false;
-                    $(this).next(".text-danger").text("هذا الحقل مطلوب.");
+                    $(this).next(".text-danger").text(@json(__("dashboard.field_required")));
                 }
             });
             // Get form data
             var product_id=document.getElementById('product_id').value;
             //get form data
-            var formData = new FormData($('#editForm')[0]); // يشمل الحقول والملفات
+            var formData = new FormData($('#editForm')[0]); 
             // Show loader and disable save button
-        $('#save').prop('disabled', true).text('جاري الحفظ...');
+        $('#save').prop('disabled', true).text(@json(__("dashboard.saving")));
             // Send AJAX request
             // if (isValid) {
             $.ajax({
                 url: '/supplier-panel/product/update/'+product_id,
                 type: 'POST',
                 data: formData,
-                processData: false, // تعطيل معالجة البيانات
-                contentType: false, // تعطيل تعيين Content-Type للسماح برفع الملفات
+                processData: false, 
+                contentType: false, 
                 success: function (response) {
                     console.log(response);
                     $('#editModal').modal('hide');
@@ -49,17 +49,17 @@
                     //alert success message
                     Swal.fire({
                             icon: 'success', // Type of alert (success, error, info, warning)
-                            title: 'تم التعديل بنجاح !', // Title of the alert
+                            title: @json(__('dashboard.product_edited_success')), // Title of the alert
                             // text: 'تم تعديل المنتج بنجاح، يمكنك الآن العودة إلى الصفحة الرئيسية.', // Text under the title
                             showConfirmButton: true, // Whether to show the confirm button
-                            confirmButtonText: 'حسناً', // Text of the confirm button
+                            confirmButtonText: @json(__('dashboard.ok')), // Text of the confirm button
                             confirmButtonColor: '#a40c72', // Color of the confirm button
                         });
 
                     //end alert success
                 },
                 error: function (xhr) {
-                    $('#save').prop('disabled', false).text('حفظ');
+                    $('#save').prop('disabled', false).text(@json(__('dashboard.save')));
                     console.log(xhr.responseText);
                     // var errorsDiv = document.getElementById('editFormErrors');
                     if (xhr.status === 422) {
@@ -78,11 +78,11 @@
 
                         Swal.fire({
                             icon: 'error',
-                            title: 'يرجى تصحيح الأخطاء التالية',
+                            title: @json(__('dashboard.fix_errors_alert_title')),
                             html: '<div class="text-start" style="max-height: 250px; overflow-y: auto; padding: 12px 16px; background: #fff5f5; border-radius: 8px; border: 1px solid #fed7d7; direction: rtl;">' +
                                   '<ul style="margin: 0; padding-right: 20px; color: #c53030; font-size: 0.95rem; line-height: 1.6;">' + errorList + '</ul>' +
                                   '</div>',
-                            confirmButtonText: 'حسناً',
+                            confirmButtonText: @json(__('dashboard.ok')),
                             confirmButtonColor: '#a40c72',
                             customClass: {
                                 popup: 'rounded-4 shadow-lg'
@@ -93,10 +93,10 @@
                             $('#editModal').modal('hide');
                             Swal.fire({
                                     icon: 'error', // Type of alert (error, success, warning, info)
-                                    title: 'حدث خطأ !', // Title of the alert
-                                    text: 'تعذر تعديل المنتج، يرجى المحاولة مرة أخرى.', // Additional text
+                                    title: @json(__('dashboard.error_occurred')), // Title of the alert
+                                    text: @json(__('dashboard.cannot_update_product_try_again')), // Additional text
                                     showConfirmButton: true, // Whether to show the confirm button
-                                    confirmButtonText: 'موافق', // Text of the confirm button
+                                    confirmButtonText: @json(__('dashboard.ok')), // Text of the confirm button
                                     confirmButtonColor: '#a40c72', // Color of the confirm button
                                 });
                                 //refresh page

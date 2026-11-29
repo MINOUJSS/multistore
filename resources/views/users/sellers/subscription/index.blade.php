@@ -28,7 +28,7 @@
 @endsection
 
 @section('title')
-    الإشتراك
+    {{ __('dashboard.subscription') }}
 @endsection
 
 @section('style')

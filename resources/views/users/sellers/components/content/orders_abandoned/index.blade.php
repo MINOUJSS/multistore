@@ -7,15 +7,15 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-cart-arrow-down text-warning"></i>
-                    <span class="fw-semibold">{{ __('إدارة الطلبات المتروكة') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.badge_abandoned_orders_management') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    إدارة واسترجاع السلات المتروكة 🛒
+                    {{ __('dashboard.abandoned_orders_hero_title') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
-                    متابعة وتأكيد طلبات العملاء غير المكتملة، وإعادة التواصل لاسترجاع المبيعات بطريقة عصرية وسلسة.
+                    {{ __('dashboard.abandoned_orders_hero_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -24,7 +24,7 @@
                         class="btn btn-warning text-dark fw-bold px-3 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
                         onclick="location.reload();">
                         <i class="fa-solid fa-rotate-right"></i>
-                        <span>تحديث البيانات</span>
+                        <span>{{ __('dashboard.refresh_data') }}</span>
                     </button>
                 </div>
             </div>
@@ -49,9 +49,9 @@
                             <i class="fa-solid fa-shopping-cart fa-lg"></i>
                         </span>
                         <span
-                            class="badge bg-plum-subtle text-plum px-2 py-1 rounded-pill fw-semibold small">الكل</span>
+                            class="badge bg-plum-subtle text-plum px-2 py-1 rounded-pill fw-semibold small">{{ __('dashboard.all') }}</span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">كل السلات المتروكة</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.all_abandoned_carts') }}</h6>
                     <h3 class="fw-bold mb-0 text-dark">{{ $orderStats['total'] ?? 0 }}</h3>
                 </div>
             </div>
@@ -66,9 +66,9 @@
                             <i class="fa-solid fa-calendar-day fa-lg"></i>
                         </span>
                         <span
-                            class="badge bg-warning-subtle text-warning px-2 py-1 rounded-pill fw-semibold small">اليوم</span>
+                            class="badge bg-warning-subtle text-warning px-2 py-1 rounded-pill fw-semibold small">{{ __('dashboard.today') }}</span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">متروكة اليوم</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.abandoned_today') }}</h6>
                     <h3 class="fw-bold mb-0 text-dark">{{ $orderStats['today'] ?? 0 }}</h3>
                 </div>
             </div>
@@ -83,9 +83,9 @@
                             <i class="fa-solid fa-calendar-week fa-lg"></i>
                         </span>
                         <span
-                            class="badge bg-info-subtle text-info px-2 py-1 rounded-pill fw-semibold small">الأسبوع</span>
+                            class="badge bg-info-subtle text-info px-2 py-1 rounded-pill fw-semibold small">{{ __('dashboard.week') }}</span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">متروكة هذا الأسبوع</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.abandoned_week') }}</h6>
                     <h3 class="fw-bold mb-0 text-dark">{{ $orderStats['this_week'] ?? 0 }}</h3>
                 </div>
             </div>
@@ -100,9 +100,9 @@
                             <i class="fa-solid fa-calendar-alt fa-lg"></i>
                         </span>
                         <span
-                            class="badge bg-indigo-subtle text-indigo px-2 py-1 rounded-pill fw-semibold small">الشهر</span>
+                            class="badge bg-indigo-subtle text-indigo px-2 py-1 rounded-pill fw-semibold small">{{ __('dashboard.month') }}</span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">متروكة هذا الشهر</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.abandoned_month') }}</h6>
                     <h3 class="fw-bold mb-0 text-dark">{{ $orderStats['this_month'] ?? 0 }}</h3>
                 </div>
             </div>
@@ -117,9 +117,9 @@
                             <i class="fa-solid fa-hourglass-half fa-lg"></i>
                         </span>
                         <span
-                            class="badge bg-amber-subtle text-amber px-2 py-1 rounded-pill fw-semibold small">تذكير</span>
+                            class="badge bg-amber-subtle text-amber px-2 py-1 rounded-pill fw-semibold small">{{ __('dashboard.reminder') }}</span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">قيد التذكير/المتابعة</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.under_reminder') }}</h6>
                     <h3 class="fw-bold mb-0 text-dark">{{ $orderStats['pending'] ?? 0 }}</h3>
                 </div>
             </div>
@@ -134,9 +134,9 @@
                             <i class="fa-solid fa-circle-check fa-lg"></i>
                         </span>
                         <span
-                            class="badge bg-emerald-subtle text-emerald px-2 py-1 rounded-pill fw-semibold small">مسترجعة</span>
+                            class="badge bg-emerald-subtle text-emerald px-2 py-1 rounded-pill fw-semibold small">{{ __('dashboard.recovered') }}</span>
                     </div>
-                    <h6 class="text-muted fw-semibold small mb-1">سلات تم استرجاعها</h6>
+                    <h6 class="text-muted fw-semibold small mb-1">{{ __('dashboard.recovered_carts') }}</h6>
                     <h3 class="fw-bold mb-0 text-dark">{{ $orderStats['delivered'] ?? 0 }}</h3>
                 </div>
             </div>
@@ -150,45 +150,45 @@
                 <div class="filter-icon-box bg-plum-subtle text-plum rounded-3 p-2">
                     <i class="fa-solid fa-filter fs-6"></i>
                 </div>
-                <h5 class="fw-bold mb-0 text-dark fs-6">تصفية وتخصيص البحث</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.filter_and_search') }}</h5>
             </div>
         </div>
         <div class="card-body p-4">
             <div class="row g-3">
                 <div class="col-md-3">
                     <label class="form-label fw-semibold text-secondary small">
-                        <i class="fa-solid fa-filter me-1 text-plum"></i> حالة المعالجة
+                        <i class="fa-solid fa-filter me-1 text-plum"></i> {{ __('dashboard.processing_status') }}
                     </label>
                     <select id="orderStatusFilter"
                         class="form-select rounded-3 border-light-subtle shadow-none custom-select-styled">
-                        <option value="all">جميع الحالات</option>
-                        <option value="pending">جديد</option>
-                        <option value="processing">قيد المعالجة</option>
-                        <option value="shipped">تم الشحن</option>
-                        <option value="delivered">مكتمل (مسترجع)</option>
-                        <option value="canceled">ملغي</option>
+                        <option value="all">{{ __('dashboard.all_statuses') }}</option>
+                        <option value="pending">{{ __('dashboard.status_pending') }}</option>
+                        <option value="processing">{{ __('dashboard.status_processing') }}</option>
+                        <option value="shipped">{{ __('dashboard.status_shipped') }}</option>
+                        <option value="delivered">{{ __('dashboard.delivered_recovered') }}</option>
+                        <option value="canceled">{{ __('dashboard.status_cancelled') }}</option>
                     </select>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label fw-semibold text-secondary small">
-                        <i class="fa-solid fa-calendar me-1 text-plum"></i> تاريخ الطلب المتروك
+                        <i class="fa-solid fa-calendar me-1 text-plum"></i> {{ __('dashboard.abandoned_date') }}
                     </label>
                     <input id="orderDateFilter" type="date"
                         class="form-control rounded-3 border-light-subtle shadow-none">
                 </div>
                 <div class="col-md-4">
                     <label class="form-label fw-semibold text-secondary small">
-                        <i class="fa-solid fa-magnifying-glass me-1 text-plum"></i> البحث المباشر
+                        <i class="fa-solid fa-magnifying-glass me-1 text-plum"></i> {{ __('dashboard.direct_search') }}
                     </label>
                     <input id="searchFilter" type="text"
                         class="form-control rounded-3 border-light-subtle shadow-none"
-                        placeholder="رقم الطلب، اسم العميل، الهاتف...">
+                        placeholder="{{ __('dashboard.search_orders_input_placeholder') }}">
                 </div>
                 <div class="col-md-2 d-flex align-items-end">
                     <button id="searchBtn"
                         class="btn btn-seller-primary w-100 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 py-2">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <span>بحث</span>
+                        <span>{{ __('dashboard.search_btn') }}</span>
                     </button>
                 </div>
             </div>
@@ -201,10 +201,10 @@
             class="card-header bg-white border-0 py-3.5 px-4 d-flex align-items-center justify-content-between border-bottom border-light">
             <div class="d-flex align-items-center gap-2">
                 <i class="fa-solid fa-cart-arrow-down text-plum fs-5"></i>
-                <h5 class="fw-bold mb-0 text-dark fs-6">قائمة السلات والطلبات المتروكة</h5>
+                <h5 class="fw-bold mb-0 text-dark fs-6">{{ __('dashboard.abandoned_carts_list') }}</h5>
             </div>
             <span class="badge bg-light text-dark border px-3 py-1.5 rounded-pill small fw-semibold">
-                إجمالي المعروض: {{ $orders->count() }} طلب
+                {{ __('dashboard.total_displayed', ['count' => $orders->count()]) }}
             </span>
         </div>
         <div class="card-body p-0">
@@ -212,14 +212,14 @@
                 <table class="table table-hover orders-table align-middle mb-0">
                     <thead class="bg-light-subtle text-secondary small text-uppercase fw-bold border-bottom">
                         <tr>
-                            <th class="py-3 px-4">رقم الطلب</th>
-                            <th class="py-3">العميل</th>
-                            <th class="py-3">رقم الهاتف</th>
-                            <th class="py-3">المنتجات</th>
-                            <th class="py-3">الإجمالي</th>
-                            <th class="py-3">تاريخ الطلب</th>
-                            <th class="py-3">الحالة</th>
-                            <th class="py-3 px-4 text-center">الإجراءات</th>
+                            <th class="py-3 px-4">{{ __('dashboard.order_number') }}</th>
+                            <th class="py-3">{{ __('dashboard.customer') }}</th>
+                            <th class="py-3">{{ __('dashboard.phone') }}</th>
+                            <th class="py-3">{{ __('dashboard.products') }}</th>
+                            <th class="py-3">{{ __('dashboard.total') }}</th>
+                            <th class="py-3">{{ __('dashboard.order_date') }}</th>
+                            <th class="py-3">{{ __('dashboard.status') }}</th>
+                            <th class="py-3 px-4 text-center">{{ __('dashboard.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -244,7 +244,7 @@
             <div class="modal-header bg-plum text-white px-4 py-3 border-0">
                 <h5 class="modal-title fw-bold fs-6 d-flex align-items-center gap-2">
                     <i class="fa-solid fa-receipt"></i>
-                    <span>تفاصيل السلة المتروكة</span>
+                    <span>{{ __('dashboard.abandoned_cart_details') }}</span>
                     <span id="order-number" class="badge bg-white text-plum rounded-pill px-2.5 py-1 ms-1"></span>
                 </h5>
                 <button type="button" class="btn-close btn-close-white opacity-100" data-bs-dismiss="modal"
@@ -255,33 +255,33 @@
                     <div class="col-md-6">
                         <div class="p-3 bg-light rounded-3 h-100 border border-light-subtle">
                             <h6 class="fw-bold text-plum mb-3 border-bottom pb-2">
-                                <i class="fa-solid fa-user me-1"></i> معلومات العميل
+                                <i class="fa-solid fa-user me-1"></i> {{ __('dashboard.customer_info') }}
                             </h6>
-                            <p class="mb-2 text-dark"><strong>الاسم:</strong> <span id="customer-name"
+                            <p class="mb-2 text-dark"><strong>{{ __('dashboard.name') }}:</strong> <span id="customer-name"
                                     class="text-secondary"></span></p>
-                            <p class="mb-2 text-dark"><strong>الهاتف:</strong> <span id="customer-phone"
+                            <p class="mb-2 text-dark"><strong>{{ __('dashboard.phone') }}:</strong> <span id="customer-phone"
                                     class="text-secondary"></span></p>
-                            <p class="mb-0 text-dark"><strong>البريد الإلكتروني:</strong> <span id="customer-email"
+                            <p class="mb-0 text-dark"><strong>{{ __('dashboard.email') }}:</strong> <span id="customer-email"
                                     class="text-secondary"></span></p>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="p-3 bg-light rounded-3 h-100 border border-light-subtle">
                             <h6 class="fw-bold text-plum mb-3 border-bottom pb-2">
-                                <i class="fa-solid fa-location-dot me-1"></i> معلومات الشحن
+                                <i class="fa-solid fa-location-dot me-1"></i> {{ __('dashboard.shipping_info') }}
                             </h6>
-                            <p class="mb-2 text-dark"><strong>العنوان:</strong> <span id="shipping-address"
+                            <p class="mb-2 text-dark"><strong>{{ __('dashboard.address') }}:</strong> <span id="shipping-address"
                                     class="text-secondary"></span></p>
-                            <p class="mb-2 text-dark"><strong>الولاية:</strong> <span id="shipping-city"
+                            <p class="mb-2 text-dark"><strong>{{ __('dashboard.state') }}:</strong> <span id="shipping-city"
                                     class="text-secondary"></span></p>
-                            <p class="mb-0 text-dark"><strong>الرمز البريدي:</strong> <span id="shipping-zipcode"
+                            <p class="mb-0 text-dark"><strong>{{ __('dashboard.zipcode') }}:</strong> <span id="shipping-zipcode"
                                     class="text-secondary"></span></p>
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="p-3 bg-light rounded-3 border border-light-subtle">
                             <h6 class="fw-bold text-plum mb-2">
-                                <i class="fa-solid fa-note-sticky me-1"></i> ملاحظة الزبون
+                                <i class="fa-solid fa-note-sticky me-1"></i> {{ __('dashboard.customer_note') }}
                             </h6>
                             <p class="mb-0 text-secondary" id="customer-note">-</p>
                         </div>
@@ -289,36 +289,36 @@
                 </div>
 
                 <h6 class="fw-bold text-dark mb-3 mt-4">
-                    <i class="fa-solid fa-cart-flatbed me-1 text-plum"></i> قائمة المنتجات
+                    <i class="fa-solid fa-cart-flatbed me-1 text-plum"></i> {{ __('dashboard.products_list') }}
                 </h6>
                 <div class="table-responsive rounded-3 border">
                     <table class="table table-bordered align-middle mb-0">
                         <thead class="table-light small">
                             <tr>
-                                <th>المنتج</th>
-                                <th>الكمية</th>
-                                <th>السعر</th>
-                                <th>الإجمالي</th>
+                                <th>{{ __('dashboard.product') }}</th>
+                                <th>{{ __('dashboard.quantity') }}</th>
+                                <th>{{ __('dashboard.price') }}</th>
+                                <th>{{ __('dashboard.total') }}</th>
                             </tr>
                         </thead>
                         <tbody id="order-items">
-                            <!-- سيتم ملء البيانات هنا عبر AJAX -->
+                            <!-- AJAX Filled -->
                         </tbody>
                         <tfoot class="table-light fw-bold">
                             <tr>
-                                <td colspan="3" class="text-start">المجموع</td>
+                                <td colspan="3" class="text-start">{{ __('dashboard.subtotal') }}</td>
                                 <td id="subtotal-price"></td>
                             </tr>
                             <tr>
-                                <td colspan="3" class="text-start">الشحن</td>
+                                <td colspan="3" class="text-start">{{ __('dashboard.shipping') }}</td>
                                 <td id="shipping-cost"></td>
                             </tr>
                             <tr>
-                                <td colspan="3" class="text-start">التخفيض</td>
+                                <td colspan="3" class="text-start">{{ __('dashboard.discount') }}</td>
                                 <td id="discount"></td>
                             </tr>
                             <tr>
-                                <td colspan="3" class="text-start text-plum">الإجمالي الكلي</td>
+                                <td colspan="3" class="text-start text-plum">{{ __('dashboard.grand_total') }}</td>
                                 <td><strong id="total-price" class="text-plum fs-6"></strong></td>
                             </tr>
                         </tfoot>
@@ -327,12 +327,12 @@
             </div>
             <div class="modal-footer bg-light px-4 py-3 border-top-0">
                 <button type="button" class="btn btn-secondary rounded-3 px-4 fw-semibold"
-                    data-bs-dismiss="modal">إغلاق</button>
+                    data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
                 <button type="button"
                     class="btn btn-seller-primary rounded-3 px-4 fw-bold shadow-sm d-flex align-items-center gap-2"
                     onclick="printInvoice()">
                     <i class="fa-solid fa-print"></i>
-                    <span>طباعة الفاتورة</span>
+                    <span>{{ __('dashboard.print_invoice') }}</span>
                 </button>
             </div>
         </div>
@@ -494,35 +494,35 @@
         }
 
         .orders-table td:nth-child(1)::before {
-            content: "رقم الطلب";
+            content: "{{ __('dashboard.order_number') }}";
         }
 
         .orders-table td:nth-child(2)::before {
-            content: "العميل";
+            content: "{{ __('dashboard.customer') }}";
         }
 
         .orders-table td:nth-child(3)::before {
-            content: "رقم الهاتف";
+            content: "{{ __('dashboard.phone') }}";
         }
 
         .orders-table td:nth-child(4)::before {
-            content: "المنتجات";
+            content: "{{ __('dashboard.products') }}";
         }
 
         .orders-table td:nth-child(5)::before {
-            content: "الإجمالي";
+            content: "{{ __('dashboard.total') }}";
         }
 
         .orders-table td:nth-child(6)::before {
-            content: "تاريخ الطلب";
+            content: "{{ __('dashboard.order_date') }}";
         }
 
         .orders-table td:nth-child(7)::before {
-            content: "الحالة";
+            content: "{{ __('dashboard.status') }}";
         }
 
         .orders-table td:nth-child(8)::before {
-            content: "الإجراءات";
+            content: "{{ __('dashboard.actions') }}";
         }
     }
 </style>

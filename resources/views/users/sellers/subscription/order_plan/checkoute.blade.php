@@ -28,7 +28,7 @@
 @endsection
 
 @section('title')
-    دفع الاشتراك
+    {{ __('dashboard.pay_subscription') }}
 @endsection
 
 @section('sidbar')

@@ -7,19 +7,19 @@
         var product_attribute = document.getElementById("product_attribute");
          var filesHtml = '<div class="attribute_container border position-relative p-3 mt-3 mb-3 row">'
                           +'<div class="col-6">'
-                          +'<label for="inputSku" class="form-label">إختر الخاصية</label>'
+                          +'<label for="inputSku" class="form-label">{{ __('dashboard.select_attribute') }}</label>'
                           +'<select class="form-select porduct_attribute" name="porduct_attribute[]" id="porduct_attribute"></select>'
                           +'</div>'
                           +'<div class="col-3">'
-                          +'<label for="inputColor" class="form-label">قيمة الخاصية</label>'
+                          +'<label for="inputColor" class="form-label">{{ __('dashboard.attribute_value') }}</label>'
                           +'<input class="form-control" type="text" name="attribute_value[]" id="attribute_value" required>'
                           +'</div>'
                           +'<div class="col-3">'
-                          +'<label for="inputSize" class="form-label">السعر الإضافي</label>'
+                          +'<label for="inputSize" class="form-label">{{ __('dashboard.additional_price') }}</label>'
                           +'<input class="form-control" type="number" class="form-control" min="0" name="atrribute_add_price[]" id="atrribute_add_price" value="0">'
                           +'</div>'
                           +'<div class="col-3">'
-                          +'<label for="inputAddPrice" class="form-label">الكمية  في المخزن</label>'
+                          +'<label for="inputAddPrice" class="form-label">{{ __('dashboard.stock_quantity') }}</label>'
                           +'<input type="number" class="form-control" min="0" name="attribute_stock_qty[]" id="attribute_stock_qty" value="0">'
                           +'</div>'
                           +'<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger p-2 remove_attribute" style="width:30px;cursor:pointer">X</span>'
@@ -58,28 +58,28 @@
             }
         });
     }
-    // حذف الخاصية من قاعدة البيانات
+    
     function remove_attribute_form_data(id) {
             if (!id) {
-                console.error("خطأ: لم يتم توفير معرف الخاصية.");
+                console.error("Error: Attribute ID not provided.");
                 return;
             }
 
-            // حذف العنصر من الصفحة
+            
             $("#attribute_container_"+id).remove();
             
-            // إرسال طلب Ajax لحذف الخاصية من قاعدة البيانات
+            
             $.ajax({
-                url: '/seller-panel/product/attributes/delete/' + id, // تعديل الرابط حسب مسارك الفعلي
+                url: '/seller-panel/product/attributes/delete/' + id, 
                 type: 'DELETE',
                 data: {
-                    _token: $('meta[name="csrf-token"]').attr('content') // إضافة CSRF Token
+                    _token: $('meta[name="csrf-token"]').attr('content') 
                 },
                 success: function(response) {
                     console.log(response.message);
                 },
                 error: function(xhr) {
-                    console.error("خطأ أثناء حذف الخاصية:", xhr.responseText);
+                    console.error("Error deleting attribute:", xhr.responseText);
                 }
             });
         }

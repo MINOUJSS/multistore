@@ -84,58 +84,14 @@ class SellerController extends Controller
         $dailyOrders = collect();
         for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
             $formatted = $date->format('Y-m-d'); // شكل التاريخ
-            $lables = $date->format('D');
-            switch ($lables) {
-                case $lables == 'Mon':
-                    $lables = 'الاثنين';
-                    break;
-                case $lables == 'Tue':
-                    $lables = 'الثلاثاء';
-                    break;
-                case $lables == 'Wed':
-                    $lables = 'الاربعاء';
-                    break;
-                case $lables == 'Thu':
-                    $lables = 'الخميس';
-                    break;
-                case $lables == 'Fri':
-                    $lables = 'الجمعة';
-                    break;
-                case $lables == 'Sat':
-                    $lables = 'السبت';
-                    break;
-                case $lables == 'Sun':
-                    $lables = 'الاحد';
-            }
+            $lables = mb_convert_case($date->translatedFormat('l'), MB_CASE_TITLE, 'UTF-8');
             $dailyOrders[$lables] = $dailyOrdersRaw[$formatted] ?? 0;
         }
         // $dailyVisitors = collect();
         $dailyVisitors = collect();
         for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
             $formatted = $date->format('Y-m-d'); // شكل التاريخ
-            $lables = $date->format('D');
-            switch ($lables) {
-                case $lables == 'Mon':
-                    $lables = 'الاثنين';
-                    break;
-                case $lables == 'Tue':
-                    $lables = 'الثلاثاء';
-                    break;
-                case $lables == 'Wed':
-                    $lables = 'الاربعاء';
-                    break;
-                case $lables == 'Thu':
-                    $lables = 'الخميس';
-                    break;
-                case $lables == 'Fri':
-                    $lables = 'الجمعة';
-                    break;
-                case $lables == 'Sat':
-                    $lables = 'السبت';
-                    break;
-                case $lables == 'Sun':
-                    $lables = 'الاحد';
-            }
+            $lables = mb_convert_case($date->translatedFormat('l'), MB_CASE_TITLE, 'UTF-8');
             $dailyVisitors[$lables] = $dailyVisitorsRaw[$formatted] ?? 0;
         }
         // dd($dailyOrders);
@@ -179,14 +135,14 @@ class SellerController extends Controller
         $weeklyOrders = collect();
         for ($date = $startOfRange->copy(); $date->lte($endOfRange); $date->addWeek()) {
             $yearweek = $date->format('oW'); // o=ISO year, W=ISO week number (مثلاً 202540)
-            $label = 'أسبوع '.$date->format('W'); // مثال: "أسبوع 40"
+            $label = __('dashboard.chart_week', ['number' => $date->format('W')]); // مثال: "أسبوع 40"
             $weeklyOrders[$label] = $weeklyOrdersRaw[$yearweek] ?? 0;
         }
 
         $weeklyVisitors = collect();
         for ($date = $startOfRange->copy(); $date->lte($endOfRange); $date->addWeek()) {
             $yearweek = $date->format('oW'); // o=ISO year, W=ISO week number (مثلاً 202540)
-            $label = 'أسبوع '.$date->format('W'); // مثال: "أسبوع 40"
+            $label = __('dashboard.chart_week', ['number' => $date->format('W')]); // مثال: "أسبوع 40"
             $weeklyVisitors[$label] = $weeklyVisitorsRaw[$yearweek] ?? 0;
         }
 
@@ -229,7 +185,7 @@ class SellerController extends Controller
         $current = $startMonth->copy();
         while ($current <= $endMonth) {
             $ym = $current->format('Y-m'); // مثال: 2025-01
-            $monthlyLabels[] = $current->translatedFormat('F Y'); // مثال: يناير 2025
+            $monthlyLabels[] = mb_convert_case($current->translatedFormat('F Y'), MB_CASE_TITLE, 'UTF-8'); // مثال: يناير 2025
             $monthlyData[] = $monthlyOrdersRaw[$ym] ?? 0;
             $current->addMonth();
         }
@@ -240,7 +196,7 @@ class SellerController extends Controller
         $current = $startMonth->copy();
         while ($current <= $endMonth) {
             $ym = $current->format('Y-m'); // مثال: 2025-01
-            $monthlyVisitorsLabels[] = $current->translatedFormat('F Y'); // مثال: يناير 2025
+            $monthlyVisitorsLabels[] = mb_convert_case($current->translatedFormat('F Y'), MB_CASE_TITLE, 'UTF-8'); // مثال: يناير 2025
             $monthlyVisitorsData[] = $monthlyVisitorsRaw[$ym] ?? 0;
             $current->addMonth();
         }
@@ -260,11 +216,11 @@ class SellerController extends Controller
             ->pluck('total', 'status');
         // ترجمة الحالات إلى العربية
         $statusTranslations = [
-            'pending' => 'قيد الانتظار',
-            'processing' => 'قيد المعالجة',
-            'shipped' => 'تم الشحن',
-            'delivered' => 'مكتمل',
-            'canceled' => 'ملغى',
+            'pending' => __('dashboard.status_pending'),
+            'processing' => __('dashboard.status_processing'),
+            'shipped' => __('dashboard.status_shipped'),
+            'delivered' => __('dashboard.status_completed'),
+            'canceled' => __('dashboard.status_cancelled'),
         ];
 
         // استبدال المفاتيح بالترجمة

@@ -174,15 +174,15 @@
                 <div
                     class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
                     <i class="fa-solid fa-truck-ramp-box text-warning"></i>
-                    <span class="fw-semibold">{{ __('تخصيص صفحات متجر التوريد') }}</span>
+                    <span class="fw-semibold">{{ __('dashboard.wholesale_page_customization_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                    ⚙️ إدارة وتخصيص قسم {{ $benefit->title }}
+                    ⚙️ {{ __('dashboard.manage_wholesale_benefits_hero_title') }} {{ $benefit->title }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6 text-start">
-                    إدارة وتخصيص مميزات وخدمات التوريد بالجملة المعروضة للتجار (الأسعار التنافسية، الشحن السريع للمستودعات، ضمان الجودة، وتسهيلات الدفع).
+                    {{ __('dashboard.manage_wholesale_benefits_hero_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
@@ -190,7 +190,7 @@
                     <a href="{{ route('supplier.dashboard') }}"
                         class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
                         <i class="fas fa-arrow-right"></i>
-                        <span>لوحة التحكم</span>
+                        <span>{{ __('dashboard.dashboard') }}</span>
                     </a>
                 </div>
             </div>
@@ -219,16 +219,16 @@
                                 <h4 class="fw-bold text-dark mb-0">{{ $benefit->title }}</h4>
                                 @if ($benefit->status == 'active')
                                     <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill small fw-bold">
-                                        <i class="fa-solid fa-circle-check me-1"></i> مفعل على متجر التوريد
+                                        <i class="fa-solid fa-circle-check me-1"></i> {{ __('dashboard.enabled_on_wholesale_store') }}
                                     </span>
                                 @else
                                     <span class="badge bg-secondary-subtle text-muted border border-secondary-subtle px-2.5 py-1 rounded-pill small fw-bold">
-                                        <i class="fa-solid fa-circle-xmark me-1"></i> معطل
+                                        <i class="fa-solid fa-circle-xmark me-1"></i> {{ __('dashboard.disabled') }}
                                     </span>
                                 @endif
                             </div>
                             <p class="text-muted small mb-0 lh-base">
-                                {{ $benefit->description ?? 'لا يوجد وصف مدخل لهذا القسم حالياً.' }}
+                                {{ $benefit->description ?? __('dashboard.no_description_for_section') }}
                             </p>
                         </div>
                     </div>
@@ -240,7 +240,7 @@
                         <button class="btn btn-outline-primary rounded-3 px-3 py-2 fw-semibold edit-benefit d-inline-flex align-items-center gap-1.5 shadow-none"
                             data-id="{{ $benefit->id }}">
                             <i class="fas fa-pen-to-square"></i>
-                            <span>تعديل تفاصيل القسم</span>
+                            <span>{{ __('dashboard.edit_section_details') }}</span>
                         </button>
 
                         <!-- Status Form -->
@@ -252,11 +252,11 @@
                                     style="width: 2.75rem; height: 1.4rem;"
                                     @if ($benefit->status == 'active') checked @endif>
                                 <label class="form-check-label fw-bold text-dark small cursor-pointer" for="sluster_status">
-                                    {{ $benefit->status == 'active' ? 'تفعيل القسم' : 'تعطيل القسم' }}
+                                    {{ $benefit->status == 'active' ? __('dashboard.enable_section') : __('dashboard.disable_section') }}
                                 </label>
                             </div>
                             <button type="submit" class="btn btn-supplier-primary btn-sm rounded-3 px-3 py-1.5 fw-bold shadow-sm">
-                                <i class="fa-solid fa-check me-1"></i> حفظ
+                                <i class="fa-solid fa-check me-1"></i> {{ __('dashboard.save') }}
                             </button>
                         </form>
                     </div>
@@ -270,14 +270,14 @@
         <div class="card-header bg-white py-3.5 px-4 border-bottom border-light-subtle d-flex align-items-center justify-content-between flex-wrap gap-2 card-header-actions">
             <div class="d-flex align-items-center gap-2.5">
                 <i class="fa-solid fa-list-check text-navy fs-5"></i>
-                <h5 class="fw-bold mb-0 text-dark">عناصر ومميزات قسم التوريد</h5>
+                <h5 class="fw-bold mb-0 text-dark">{{ __('dashboard.wholesale_section_elements_title') }}</h5>
                 <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2.5 py-1 small fw-bold">
-                    {{ count($benefits_elements) }} عنصر
+                    {{ count($benefits_elements) }} {{ __('dashboard.item_unit') }}
                 </span>
             </div>
             <button id="addElementBtn" class="btn btn-supplier-primary px-3.5 py-2 rounded-3 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
                 <i class="fas fa-plus"></i>
-                <span>إضافة عنصر جديد</span>
+                <span>{{ __('dashboard.add_new_item') }}</span>
             </button>
         </div>
 
@@ -287,11 +287,11 @@
                     <thead class="table-light text-muted small">
                         <tr>
                             <th class="ps-4" style="width: 60px;">#</th>
-                            <th style="width: 80px;" class="text-center">الأيقونة</th>
-                            <th>العنوان</th>
-                            <th>الوصف</th>
-                            <th style="width: 100px;" class="text-center">ترتيب العرض</th>
-                            <th style="width: 120px;" class="text-center pe-4">الإجراءات</th>
+                            <th style="width: 80px;" class="text-center">{{ __('dashboard.icon') }}</th>
+                            <th>{{ __('dashboard.title') }}</th>
+                            <th>{{ __('dashboard.description') }}</th>
+                            <th style="width: 100px;" class="text-center">{{ __('dashboard.display_order') }}</th>
+                            <th style="width: 120px;" class="text-center pe-4">{{ __('dashboard.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -300,34 +300,34 @@
                                 <td class="ps-4 text-muted fw-bold small" data-label="#">
                                     {{ $index + 1 }}
                                 </td>
-                                <td class="text-center" data-label="الأيقونة">
+                                <td class="text-center" data-label="{{ __('dashboard.icon') }}">
                                     <div class="icon-preview-box shadow-sm mx-auto">
                                         {!! $element->icon !!}
                                     </div>
                                 </td>
-                                <td data-label="العنوان">
+                                <td data-label="{{ __('dashboard.title') }}">
                                     <span class="fw-bold text-dark fs-7 d-block">
                                         {{ Str::limit($element->title, 40) }}
                                     </span>
                                 </td>
-                                <td data-label="الوصف">
+                                <td data-label="{{ __('dashboard.description') }}">
                                     <span class="text-muted small text-wrap d-block" style="max-width: 420px; line-height: 1.4;">
                                         {{ Str::limit($element->description, 70) }}
                                     </span>
                                 </td>
-                                <td class="text-center" data-label="ترتيب العرض">
+                                <td class="text-center" data-label="{{ __('dashboard.display_order') }}">
                                     <span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-pill font-monospace fw-bold">
                                         {{ $element->order }}
                                     </span>
                                 </td>
-                                <td class="text-center pe-4" data-label="الإجراءات">
+                                <td class="text-center pe-4" data-label="{{ __('dashboard.actions') }}">
                                     <div class="d-inline-flex align-items-center gap-1.5">
                                         <button class="btn btn-circle btn-primary edit-element text-white shadow-sm"
-                                            data-id="{{ $element->id }}" title="تعديل العنصر">
+                                            data-id="{{ $element->id }}" title="{{ __('dashboard.edit_item') }}">
                                             <i class="fas fa-edit"></i>
                                         </button>
                                         <button class="btn btn-circle btn-danger delete-element text-white shadow-sm"
-                                            data-id="{{ $element->id }}" title="حذف العنصر">
+                                            data-id="{{ $element->id }}" title="{{ __('dashboard.delete_item') }}">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </div>
@@ -341,8 +341,8 @@
                                             style="width: 70px; height: 70px;">
                                             <i class="fa-solid fa-box-open text-muted fs-2"></i>
                                         </div>
-                                        <h6 class="fw-bold text-dark mb-1">لا توجد عناصر مضافة في هذا القسم حالياً</h6>
-                                        <p class="text-muted small mb-3">ابدأ بإضافة مميزات متجر التوريد لتشجيع التجار على الطلب بالجملة.</p>
+                                        <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.no_benefits_yet') }}</h6>
+                                        <p class="text-muted small mb-3">{{ __('dashboard.no_wholesale_benefits_hint') }}</p>
                                     </div>
                                 </td>
                             </tr>
@@ -363,7 +363,7 @@
             <div class="modal-header bg-supplier-gradient text-white py-3 px-4">
                 <h5 class="modal-title fw-bold fs-6 d-flex align-items-center gap-2">
                     <i class="fa-solid fa-plus-circle"></i>
-                    <span>إضافة عنصر جديد</span>
+                    <span>{{ __('dashboard.add_new_item') }}</span>
                 </h5>
                 <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal"
                     aria-label="Close"></button>
@@ -372,14 +372,14 @@
                 @csrf
                 <div class="modal-body p-4">
                     <div class="form-group mb-3">
-                        <label for="title" class="form-label fw-bold text-dark small">العنوان <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control rounded-3 py-2" id="title" name="title" placeholder="مثال: أسعار جملة تنافسية" required>
+                        <label for="title" class="form-label fw-bold text-dark small">{{ __('dashboard.title') }} <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-3 py-2" id="title" name="title" placeholder="{{ __('dashboard.example_wholesale_pricing') }}" required>
                         <div class="invalid-feedback error-title"></div>
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="description" class="form-label fw-bold text-dark small">الوصف</label>
-                        <textarea class="form-control rounded-3" id="description" name="description" rows="3" placeholder="اكتب تفاصيل الميزة بإيجاز..."></textarea>
+                        <label for="description" class="form-label fw-bold text-dark small">{{ __('dashboard.description') }}</label>
+                        <textarea class="form-control rounded-3" id="description" name="description" rows="3" placeholder="{{ __('dashboard.write_brief_benefit_details') }}"></textarea>
                         <div class="invalid-feedback error-description"></div>
                     </div>
 
@@ -391,21 +391,21 @@
                                 <i class="fa-solid fa-circle-info fs-6"></i>
                             </div>
                             <div class="flex-grow-1">
-                                <h6 class="fw-bold text-dark mb-1 fs-7">طريقة اختيار ونسخ كود الأيقونة (Font Awesome):</h6>
+                                <h6 class="fw-bold text-dark mb-1 fs-7">{{ __('dashboard.icon_guide_title') }}</h6>
                                 <p class="text-muted small mb-2 lh-base">
-                                    يمكنك اختيار أيقونة مناسبة من مكتبة <strong>Font Awesome</strong> المجانية، ثم نسخ كود الـ HTML الخاص بها ولصقه في حقل الأيقونة أدناه (مثال: <code>&lt;i class="fa-solid fa-truck-fast"&gt;&lt;/i&gt;</code>).
+                                    {!! __('dashboard.icon_guide_desc') !!}
                                 </p>
                                 <a href="https://fontawesome.com/search?o=r&m=free" target="_blank" rel="noopener noreferrer" 
                                    class="btn btn-sm btn-outline-primary fw-bold rounded-pill px-3 py-1 d-inline-flex align-items-center gap-1.5 shadow-none">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <span>تصفح أيقونات Font Awesome المجانية</span>
+                                    <span>{{ __('dashboard.browse_free_icons') }}</span>
                                 </a>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="icon" class="form-label fw-bold text-dark small">كود الأيقونة (HTML Tag)</label>
+                        <label for="icon" class="form-label fw-bold text-dark small">{{ __('dashboard.icon_html_tag') }}</label>
                         <input type="text" class="form-control font-monospace rounded-3 py-2 text-start" id="icon" name="icon" placeholder='<i class="fa-solid fa-truck-fast"></i>' dir="ltr">
                         <div class="invalid-feedback error-icon"></div>
                     </div>
@@ -413,7 +413,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group mb-0">
-                                <label for="order" class="form-label fw-bold text-dark small">ترتيب العرض</label>
+                                <label for="order" class="form-label fw-bold text-dark small">{{ __('dashboard.display_order') }}</label>
                                 <input type="number" class="form-control rounded-3 py-2" id="order" name="order"
                                     value="0" min="0">
                             </div>
@@ -421,8 +421,8 @@
                     </div>
                 </div>
                 <div class="modal-footer bg-light border-top-0 py-3 px-4">
-                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4" data-bs-dismiss="modal">إلغاء</button>
-                    <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 fw-bold shadow-sm">حفظ العنصر</button>
+                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4" data-bs-dismiss="modal">{{ __('dashboard.cancel') }}</button>
+                    <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save_item') }}</button>
                 </div>
             </form>
         </div>
@@ -436,7 +436,7 @@
             <div class="modal-header bg-supplier-gradient text-white py-3 px-4">
                 <h5 class="modal-title fw-bold fs-6 d-flex align-items-center gap-2">
                     <i class="fa-solid fa-pen-to-square"></i>
-                    <span>تعديل العنصر</span>
+                    <span>{{ __('dashboard.edit_item') }}</span>
                 </h5>
                 <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal"
                     aria-label="Close"></button>
@@ -447,13 +447,13 @@
                 <input type="hidden" id="edit_element_id" name="id">
                 <div class="modal-body p-4">
                     <div class="form-group mb-3">
-                        <label for="edit_title" class="form-label fw-bold text-dark small">العنوان <span class="text-danger">*</span></label>
+                        <label for="edit_title" class="form-label fw-bold text-dark small">{{ __('dashboard.title') }} <span class="text-danger">*</span></label>
                         <input type="text" class="form-control rounded-3 py-2" id="edit_title" name="title" required>
                         <div class="invalid-feedback error-title"></div>
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="edit_description" class="form-label fw-bold text-dark small">الوصف</label>
+                        <label for="edit_description" class="form-label fw-bold text-dark small">{{ __('dashboard.description') }}</label>
                         <textarea class="form-control rounded-3" id="edit_description" name="description" rows="3"></textarea>
                         <div class="invalid-feedback error-description"></div>
                     </div>
@@ -466,21 +466,21 @@
                                 <i class="fa-solid fa-circle-info fs-6"></i>
                             </div>
                             <div class="flex-grow-1">
-                                <h6 class="fw-bold text-dark mb-1 fs-7">طريقة اختيار ونسخ كود الأيقونة (Font Awesome):</h6>
+                                <h6 class="fw-bold text-dark mb-1 fs-7">{{ __('dashboard.icon_guide_title') }}</h6>
                                 <p class="text-muted small mb-2 lh-base">
-                                    يمكنك اختيار أيقونة مناسبة من مكتبة <strong>Font Awesome</strong> المجانية، ثم نسخ كود الـ HTML الخاص بها ولصقه في حقل الأيقونة أدناه (مثال: <code>&lt;i class="fa-solid fa-truck-fast"&gt;&lt;/i&gt;</code>).
+                                    {!! __('dashboard.icon_guide_desc') !!}
                                 </p>
                                 <a href="https://fontawesome.com/search?o=r&m=free" target="_blank" rel="noopener noreferrer" 
                                    class="btn btn-sm btn-outline-primary fw-bold rounded-pill px-3 py-1 d-inline-flex align-items-center gap-1.5 shadow-none">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                    <span>تصفح أيقونات Font Awesome المجانية</span>
+                                    <span>{{ __('dashboard.browse_free_icons') }}</span>
                                 </a>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="edit_icon" class="form-label fw-bold text-dark small">كود الأيقونة (HTML Tag)</label>
+                        <label for="edit_icon" class="form-label fw-bold text-dark small">{{ __('dashboard.icon_html_tag') }}</label>
                         <input type="text" class="form-control font-monospace rounded-3 py-2 text-start" id="edit_icon" name="icon" dir="ltr">
                         <div class="invalid-feedback error-icon"></div>
                     </div>
@@ -488,7 +488,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group mb-0">
-                                <label for="edit_order" class="form-label fw-bold text-dark small">ترتيب العرض</label>
+                                <label for="edit_order" class="form-label fw-bold text-dark small">{{ __('dashboard.display_order') }}</label>
                                 <input type="number" class="form-control rounded-3 py-2" id="edit_order" name="order"
                                     min="0">
                             </div>
@@ -496,8 +496,8 @@
                     </div>
                 </div>
                 <div class="modal-footer bg-light border-top-0 py-3 px-4">
-                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4" data-bs-dismiss="modal">إلغاء</button>
-                    <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 fw-bold shadow-sm">حفظ التغييرات</button>
+                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4" data-bs-dismiss="modal">{{ __('dashboard.cancel') }}</button>
+                    <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save_changes') }}</button>
                 </div>
             </form>
         </div>
@@ -511,7 +511,7 @@
             <div class="modal-header bg-supplier-gradient text-white py-3 px-4">
                 <h5 class="modal-title fw-bold fs-6 d-flex align-items-center gap-2">
                     <i class="fa-solid fa-pen-to-square"></i>
-                    <span>تعديل تفاصيل القسم</span>
+                    <span>{{ __('dashboard.edit_section_details') }}</span>
                 </h5>
                 <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal"
                     aria-label="Close"></button>
@@ -522,19 +522,19 @@
                 <input type="hidden" id="edit_benefit_id" name="id">
                 <div class="modal-body p-4">
                     <div class="form-group mb-3">
-                        <label for="edit_benefit_title" class="form-label fw-bold text-dark small">عنوان القسم <span class="text-danger">*</span></label>
+                        <label for="edit_benefit_title" class="form-label fw-bold text-dark small">{{ __('dashboard.section_title_label') }} <span class="text-danger">*</span></label>
                         <input type="text" class="form-control rounded-3 py-2" id="edit_benefit_title" name="title" required>
                         <div class="invalid-feedback error-title"></div>
                     </div>
                     <div class="form-group mb-0">
-                        <label for="edit_benefit_description" class="form-label fw-bold text-dark small">وصف القسم <span class="text-danger">*</span></label>
+                        <label for="edit_benefit_description" class="form-label fw-bold text-dark small">{{ __('dashboard.section_desc_label') }} <span class="text-danger">*</span></label>
                         <textarea class="form-control rounded-3" id="edit_benefit_description" name="description" rows="3" required></textarea>
                         <div class="invalid-feedback error-description"></div>
                     </div>
                 </div>
                 <div class="modal-footer bg-light border-top-0 py-3 px-4">
-                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4" data-bs-dismiss="modal">إلغاء</button>
-                    <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 fw-bold shadow-sm">حفظ التغييرات</button>
+                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4" data-bs-dismiss="modal">{{ __('dashboard.cancel') }}</button>
+                    <button type="submit" class="btn btn-supplier-primary rounded-3 px-4 fw-bold shadow-sm">{{ __('dashboard.save_changes') }}</button>
                 </div>
             </form>
         </div>
@@ -544,10 +544,10 @@
 @if (session('success'))
     <script>
         Swal.fire({
-            title: 'نجاح!',
+            title: "{{ __('dashboard.success_title') }}",
             text: "{{ session('success') }}",
             icon: 'success',
-            confirmButtonText: 'حسنًا'
+            confirmButtonText: "{{ __('dashboard.ok_btn') }}"
         });
     </script>
 @endif

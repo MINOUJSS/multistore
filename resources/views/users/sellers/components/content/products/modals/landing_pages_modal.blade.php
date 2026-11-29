@@ -10,10 +10,10 @@
                     </div>
                     <div>
                         <h5 class="modal-title fw-bold text-dark mb-1" id="landingPagesModalLabel">
-                            صفحات الهبوط بالذكاء الاصطناعي
+                            {{ __('dashboard.ai_landing_pages_title') }}
                         </h5>
                         <p class="text-muted small mb-0" id="landingProductSubtitle">
-                            إدارة وتوليد صفحات هبوط احترافية من عدة زوايا تسويقية
+                            {{ __('dashboard.ai_landing_pages_desc') }}
                         </p>
                     </div>
                 </div>
@@ -31,18 +31,18 @@
                                 <i class="fa-solid fa-coins fs-5"></i>
                             </div>
                             <div>
-                                <span class="d-block text-muted small fw-bold">رصيدك الحالي من نقاط الذكاء الاصطناعي:</span>
+                                <span class="d-block text-muted small fw-bold">{{ __('dashboard.current_ai_credits') }}:</span>
                                 <h4 class="mb-0 fw-bold text-plum">
-                                    <span id="sellerAiCreditsBadge">0</span> <small class="fs-6 text-muted">نقطة</small>
+                                    <span id="sellerAiCreditsBadge">0</span> <small class="fs-6 text-muted">{{ __('dashboard.points') }}</small>
                                 </h4>
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge bg-white text-dark border px-3 py-2 rounded-pill fw-bold">
-                                <i class="fa-solid fa-bolt text-warning me-1"></i> تكلفة التوليد: <span id="generationCostBadge">10</span> نقاط / صفحة
+                                <i class="fa-solid fa-bolt text-warning me-1"></i> {{ __('dashboard.generation_cost', ['cost' => '<span id="generationCostBadge">10</span>']) }}
                             </span>
                             <a href="{{ route('seller.services.index') }}" class="btn btn-sm btn-plum rounded-pill px-3 py-1.5 fw-bold shadow-2xs">
-                                <i class="fa-solid fa-plus me-1"></i> شحن رصيد نقاط
+                                <i class="fa-solid fa-plus me-1"></i> {{ __('dashboard.recharge_credits') }}
                             </a>
                         </div>
                     </div>
@@ -54,7 +54,7 @@
                         data-bs-toggle="collapse" data-bs-target="#generateFormCollapse" aria-expanded="true">
                         <div class="d-flex align-items-center gap-2">
                             <i class="fa-solid fa-sparkles text-plum"></i>
-                            <h6 class="mb-0 fw-bold text-dark">توليد صفحة هبوط جديدة لهذا المنتج</h6>
+                            <h6 class="mb-0 fw-bold text-dark">{{ __('dashboard.generate_new_landing_page') }}</h6>
                         </div>
                         <span class="badge bg-light text-secondary rounded-pill"><i class="fa-solid fa-chevron-down"></i></span>
                     </div>
@@ -67,36 +67,36 @@
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <label class="form-label fw-bold small text-dark">
-                                            الزاوية التسويقية / الجمهور المستهدف <span class="text-danger">*</span>
+                                            {{ __('dashboard.marketing_angle_label') }} <span class="text-danger">*</span>
                                         </label>
                                         <select class="form-select rounded-3" name="marketing_angle" id="lpMarketingAngle" required>
-                                            <option value="pain_relief" selected>🎯 زاوية حل المشكلة / تخفيف الألم والراحة القصوى</option>
-                                            <option value="gift">🎁 زاوية الهدية المثالية لشخص عزيز</option>
-                                            <option value="luxury">✨ زاوية الفخامة والأناقة والمكانة الاجتماعية</option>
-                                            <option value="savings">💰 زاوية التوفير وأفضل قيمة مقابل السعر</option>
-                                            <option value="speed">⚡ زاوية توفير الوقت والسهولة والسرعة</option>
-                                            <option value="general">📢 زاوية التسويق الشامل وإبراز القيمة</option>
-                                            <option value="custom">✍️ زاوية مخصصة (كتابة تعليمات حرة)</option>
+                                            <option value="pain_relief" selected>{{ __('dashboard.angle_pain_relief') }}</option>
+                                            <option value="gift">{{ __('dashboard.angle_gift') }}</option>
+                                            <option value="luxury">{{ __('dashboard.angle_luxury') }}</option>
+                                            <option value="savings">{{ __('dashboard.angle_savings') }}</option>
+                                            <option value="speed">{{ __('dashboard.angle_speed') }}</option>
+                                            <option value="general">{{ __('dashboard.angle_general') }}</option>
+                                            <option value="custom">{{ __('dashboard.angle_custom') }}</option>
                                         </select>
                                         <div class="form-text small text-muted">
-                                            سيكتب الذكاء الاصطناعي محتوى الصفحة ليتناسب 100% مع هذه الزاوية والجمهور.
+                                            {{ __('dashboard.marketing_angle_hint') }}
                                         </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label class="form-label fw-bold small text-dark">
-                                            عنوان الحملة / الصفحة (اختياري)
+                                            {{ __('dashboard.campaign_title_optional') }}
                                         </label>
                                         <input type="text" class="form-control rounded-3" name="title" id="lpCustomTitle"
-                                            placeholder="اتركه فارغاً ليقوم الذكاء الاصطناعي باقتراح عنوان مميز...">
+                                            placeholder="{{ __('dashboard.campaign_title_placeholder') }}">
                                     </div>
 
                                     <div class="col-12" id="customPromptContainer" style="display: none;">
                                         <label class="form-label fw-bold small text-dark">
-                                            تعليمات أو نقاط إضافية تريد التركيز عليها
+                                            {{ __('dashboard.custom_instructions_label') }}
                                         </label>
                                         <textarea class="form-control rounded-3" name="custom_prompt" id="lpCustomPrompt" rows="2"
-                                            placeholder="مثال: ركّز على أن المنتج مناسب للرياضيين، أو قدم عرض اشتري 1 واحصل على الثاني بنصف السعر..."></textarea>
+                                            placeholder="{{ __('dashboard.custom_instructions_placeholder') }}"></textarea>
                                     </div>
 
                                     <div class="col-12">
@@ -104,14 +104,14 @@
                                             <input class="form-check-input ms-0 me-3" type="checkbox" name="generate_extra_images" id="lpExtraImages" value="1" checked style="width: 2.2em; height: 1.2em;">
                                             <label class="form-check-label fw-bold small text-dark cursor-pointer mb-0" for="lpExtraImages">
                                                 <i class="fa-solid fa-mobile-screen-button text-plum me-1"></i>
-                                                توليد صور إضافية وشريط إنفوجرافيك مطول مخصص لشاشات الهواتف الذكية (Mobile Infographic)
+                                                {{ __('dashboard.mobile_infographic_toggle') }}
                                             </label>
                                         </div>
                                     </div>
 
                                     <div class="col-12 text-end pt-2">
                                         <button type="submit" class="btn btn-plum px-4 py-2 rounded-3 fw-bold shadow-sm" id="btnSubmitGenerateLp">
-                                            <i class="fa-solid fa-wand-magic-sparkles me-1"></i> توليد صفحة الهبوط الآن (خصم 10 نقاط)
+                                            <i class="fa-solid fa-wand-magic-sparkles me-1"></i> {{ __('dashboard.generate_landing_page_btn', ['cost' => 10]) }}
                                         </button>
                                     </div>
                                 </div>
@@ -123,27 +123,27 @@
                 {{-- Existing Landing Pages Section --}}
                 <div class="d-flex align-items-center justify-content-between mb-3">
                     <h6 class="fw-bold text-dark mb-0">
-                        <i class="fa-solid fa-layer-group me-1 text-plum"></i> صفحات الهبوط المنشأة لهذا المنتج
+                        <i class="fa-solid fa-layer-group me-1 text-plum"></i> {{ __('dashboard.created_landing_pages') }}
                     </h6>
-                    <span class="badge bg-light text-dark border px-2.5 py-1 rounded-pill fw-bold" id="lpCountBadge">0 صفحة</span>
+                    <span class="badge bg-light text-dark border px-2.5 py-1 rounded-pill fw-bold" id="lpCountBadge">0 {{ __('dashboard.page_unit') }}</span>
                 </div>
 
                 <div class="table-responsive border rounded-4 bg-white shadow-2xs">
                     <table class="table align-middle table-hover mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th class="ps-3">عنوان الصفحة / الزاوية</th>
-                                <th>رابط صفحة الهبوط</th>
-                                <th class="text-center">الزيارات</th>
-                                <th class="text-center">الحالة</th>
-                                <th class="pe-3 text-end">الإجراءات</th>
+                                <th class="ps-3">{{ __('dashboard.landing_page_title_angle') }}</th>
+                                <th>{{ __('dashboard.landing_page_link') }}</th>
+                                <th class="text-center">{{ __('dashboard.visits') }}</th>
+                                <th class="text-center">{{ __('dashboard.status') }}</th>
+                                <th class="pe-3 text-end">{{ __('dashboard.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody id="landingPagesTableBody">
                             <tr>
                                 <td colspan="5" class="text-center py-4 text-muted">
                                     <div class="spinner-border spinner-border-sm text-plum me-2" role="status"></div>
-                                    جاري جلب صفحات الهبوط...
+                                    {{ __('dashboard.loading_landing_pages') }}
                                 </td>
                             </tr>
                         </tbody>
@@ -152,7 +152,7 @@
 
             </div>
             <div class="modal-footer border-0 pt-0 px-4 pb-4">
-                <button type="button" class="btn btn-light rounded-3 px-4 fw-bold" data-bs-dismiss="modal">إغلاق</button>
+                <button type="button" class="btn btn-light rounded-3 px-4 fw-bold" data-bs-dismiss="modal">{{ __('dashboard.close') }}</button>
             </div>
         </div>
     </div>
@@ -164,7 +164,7 @@
         <div class="modal-content border-0 shadow-lg rounded-4">
             <div class="modal-header border-0 pb-0 pt-4 px-4">
                 <h5 class="modal-title fw-bold text-dark" id="editLandingPageModalLabel">
-                    <i class="fa-solid fa-pen-to-square me-1 text-plum"></i> تعديل محتوى صفحة الهبوط
+                    <i class="fa-solid fa-pen-to-square me-1 text-plum"></i> {{ __('dashboard.edit_landing_page_title') }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -173,33 +173,33 @@
                     <input type="hidden" id="editLpId" name="id">
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold small text-dark">عنوان صفحة الهبوط (لتمييزها في لوحة التحكم) <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold small text-dark">{{ __('dashboard.landing_page_internal_title') }} <span class="text-danger">*</span></label>
                         <input type="text" class="form-control rounded-3" id="editLpTitle" name="title" required>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold small text-dark">العنوان الرئيسي الإعلاني (Hero Headline) <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold small text-dark">{{ __('dashboard.hero_headline') }} <span class="text-danger">*</span></label>
                         <input type="text" class="form-control rounded-3" id="editLpHeroHeadline" name="hero_headline" required>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold small text-dark">العنوان الفرعي الإقناعي (Hero Subheadline)</label>
+                        <label class="form-label fw-bold small text-dark">{{ __('dashboard.hero_subheadline') }}</label>
                         <textarea class="form-control rounded-3" id="editLpHeroSubheadline" name="hero_subheadline" rows="3"></textarea>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold small text-dark">حالة النشر <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold small text-dark">{{ __('dashboard.publishing_status') }} <span class="text-danger">*</span></label>
                         <select class="form-select rounded-3" id="editLpStatus" name="status" required>
-                            <option value="published">منشورة ونشطة (متاحة للزبائن)</option>
-                            <option value="paused">معطلة مؤقتاً</option>
-                            <option value="draft">مسودة</option>
+                            <option value="published">{{ __('dashboard.status_published') }}</option>
+                            <option value="paused">{{ __('dashboard.status_paused') }}</option>
+                            <option value="draft">{{ __('dashboard.status_draft') }}</option>
                         </select>
                     </div>
                 </div>
                 <div class="modal-footer border-0 pt-0 px-4 pb-4">
-                    <button type="button" class="btn btn-light rounded-3 px-4 fw-bold" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-light rounded-3 px-4 fw-bold" data-bs-dismiss="modal">{{ __('dashboard.cancel') }}</button>
                     <button type="submit" class="btn btn-plum rounded-3 px-4 fw-bold" id="btnSaveEditLp">
-                        <i class="fa-solid fa-floppy-disk me-1"></i> حفظ التعديلات
+                        <i class="fa-solid fa-floppy-disk me-1"></i> {{ __('dashboard.save_changes') }}
                     </button>
                 </div>
             </form>

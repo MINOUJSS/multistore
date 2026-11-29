@@ -22,28 +22,28 @@
                             // تحديث الشارة بناءً على الحالة الجديدة
                             let badge = checkbox.closest(".integration-card").find(".status-badge");
                             if (status === "active") {
-                                badge.text("مفعل").removeClass("bg-danger").addClass("bg-success");
+                                badge.text("{{ __('dashboard.enabled') }}").removeClass("bg-danger").addClass("bg-success");
                             } else {
-                                badge.text("غير مفعل").removeClass("bg-success").addClass("bg-danger");
+                                badge.text("{{ __('dashboard.disabled') }}").removeClass("bg-success").addClass("bg-danger");
                             }
 
                             Swal.fire({
                                 icon: "success",
-                                title: "تم التحديث!",
-                                text: "تم تحديث حالة شركة الشحن بنجاح.",
+                                title: "{{ __('dashboard.updated_title') }}",
+                                text: "{{ __('dashboard.shipping_company_status_updated') }}",
                                 timer: 2000,
                                 showConfirmButton: false
                             });
                         } else {
-                            throw new Error("فشل التحديث");
+                            throw new Error("Update failed");
                         }
                     },
                     error: function (xhr) {
-                        console.error("خطأ:", xhr.responseText);
+                        console.error("Error:", xhr.responseText);
                         Swal.fire({
                             icon: "error",
-                            title: "خطأ!",
-                            text: "حدث خطأ أثناء تحديث الحالة. حاول مرة أخرى.",
+                            title: "{{ __('dashboard.error_title') }}",
+                            text: "{{ __('dashboard.shipping_company_status_failed') }}",
                             timer: 2000,
                             showConfirmButton: false
                         });
@@ -83,8 +83,8 @@
                 if (response.success) {
                     Swal.fire({
                         icon: "success",
-                        title: "تم الحفظ!",
-                        text: "تم ربط الشركة بنجاح.",
+                        title: "{{ __('dashboard.saved_title') }}",
+                        text: "{{ __('dashboard.company_connected_success') }}",
                         timer: 2000,
                         showConfirmButton: false
                     }).then(() => {
@@ -111,8 +111,8 @@
                 } else {
                     Swal.fire({
                         icon: "error",
-                        title: "خطأ!",
-                        text: "حدث خطأ غير متوقع، حاول مرة أخرى.",
+                        title: "{{ __('dashboard.error_title') }}",
+                        text: "{{ __('dashboard.unexpected_error_try_again') }}",
                     });
                 }
             }
@@ -131,16 +131,16 @@
                     if (response) {
                         Swal.fire({
                             icon: "success",
-                            title: "تم التحقق!",
-                            text: "تم التحقق من الاتصال بنجاح.",
+                            title: "{{ __('dashboard.verified_title') }}",
+                            text: "{{ __('dashboard.connection_verified_success') }}",
                             timer: 2000,
                             showConfirmButton: false
                         });
                     }else{
                         Swal.fire({
                             icon: "error",
-                            title: "خطاء!",
-                            text: "انت لست متصل بالشركة,تحقق من المعلومات المدخلة.!",
+                            title: "{{ __('dashboard.error_title') }}",
+                            text: "{{ __('dashboard.connection_failed_check_info') }}",
                         });
                     }
                 },
@@ -163,8 +163,8 @@
                     } else {
                         Swal.fire({
                             icon: "error",
-                            title: "خطأ!",
-                            text: "حدث خطأ غير متوقع، حاول مرة أخرى.",
+                            title: "{{ __('dashboard.error_title') }}",
+                            text: "{{ __('dashboard.unexpected_error_try_again') }}",
                         });
                     }
                 }

@@ -37,7 +37,7 @@
 @endsection
 
 @section('title')
-    الدفع الإشتراك عن طريق رصيدي في المنصة
+    {{ __('dashboard.pay_subscription_via_wallet_title') }}
 @endsection
 
 @section('sidbar')
