@@ -13,7 +13,7 @@
 @section('content')
 <div class="container-fluid py-3 px-3 px-md-4">
     <!-- Hero Welcome Banner -->
-    <div class="orders-hero p-4 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden"
+    <div class="orders-hero p-3.5 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden"
         style="background: linear-gradient(135deg, #5b073e 0%, #a40c72 50%, #be0681 100%); border-radius: 1.25rem;">
         <div class="row align-items-center position-relative z-1">
             <div class="col-lg-8 mb-3 mb-lg-0">
@@ -24,7 +24,7 @@
                     <span class="opacity-50">|</span>
                     <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l، j F Y') }}</span>
                 </div>
-                <h1 class="display-6 fw-bold mb-2 text-white text-start">
+                <h1 class="fs-3 fs-md-2 fw-bold mb-2 text-white text-start">
                     {{ __('dashboard.support_tickets_header') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
@@ -33,7 +33,7 @@
             </div>
             <div class="col-lg-4 text-lg-end">
                 <button type="button"
-                    class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
+                    class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center justify-content-center gap-2 w-100 w-lg-auto"
                     data-bs-toggle="modal" data-bs-target="#newTicketModal">
                     <i class="fa-solid fa-plus-circle text-plum"></i>
                     <span>{{ __('dashboard.create_new_ticket') }}</span>
@@ -52,7 +52,7 @@
     <!-- Statistics Cards Grid -->
     <div class="row g-3 mb-4">
         <div class="col-12 col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white transition-all hover-lift">
+            <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white transition-all hover-lift">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
                         <span class="text-muted small fw-bold d-block mb-1">{{ __('dashboard.total_registered_tickets') }}</span>
@@ -66,7 +66,7 @@
         </div>
 
         <div class="col-12 col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white transition-all hover-lift">
+            <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white transition-all hover-lift">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
                         <span class="text-muted small fw-bold d-block mb-1">{{ __('dashboard.tickets_under_processing') }}</span>
@@ -80,7 +80,7 @@
         </div>
 
         <div class="col-12 col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white transition-all hover-lift">
+            <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white transition-all hover-lift">
                 <div class="d-flex align-items-center justify-content-between">
                     <div>
                         <span class="text-muted small fw-bold d-block mb-1">{{ __('dashboard.tickets_answered_inquiry') }}</span>
@@ -96,12 +96,12 @@
 
     <!-- Filter & Table Card -->
     <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-4">
-        <div class="card-header bg-white py-3 px-4 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="card-header bg-white py-3 px-3 px-md-4 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2.5">
             <h5 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2">
                 <i class="fa-solid fa-list-check text-plum"></i>
                 <span>{{ __('dashboard.tickets_and_chats_log') }}</span>
             </h5>
-            <div class="d-flex align-items-center gap-1.5 flex-wrap">
+            <div class="d-flex align-items-center gap-1.5 flex-wrap w-100 w-sm-auto">
                 <a href="{{ route('seller.support_tickets.index') }}"
                     class="btn btn-sm rounded-pill px-3 py-1.5 fw-bold transition-all {{ !request()->filled('status') ? 'btn-seller-primary' : 'btn-light text-dark' }}">
                     {{ __('dashboard.all') }}
@@ -142,8 +142,10 @@
                                     <span class="fw-bold text-plum dir-ltr">#{{ $ticket->ticket_number }}</span>
                                 </td>
                                 <td data-label="{{ __('dashboard.ticket_subject_details') }}">
-                                    <div class="fw-bold text-dark mb-0.5">{{ Str::limit($ticket->subject, 35) }}</div>
-                                    <small class="text-muted leading-tight d-block">{{ Str::limit($ticket->message, 45) }}</small>
+                                    <div class="ticket-subject-cell text-start">
+                                        <div class="fw-bold text-dark mb-0.5">{{ Str::limit($ticket->subject, 35) }}</div>
+                                        <small class="text-muted leading-tight d-block">{{ Str::limit($ticket->message, 45) }}</small>
+                                    </div>
                                 </td>
                                 <td data-label="{{ __('dashboard.department') }}">
                                     <span class="badge bg-light text-dark border small rounded-2 px-2 py-1">
@@ -176,14 +178,14 @@
                                 </td>
                                 <td class="text-end pe-4" data-label="{{ __('dashboard.actions') }}">
                                     <a href="{{ route('seller.support_tickets.show', $ticket->id) }}"
-                                        class="btn btn-sm btn-outline-plum rounded-3 px-3 fw-semibold">
+                                        class="btn btn-sm btn-outline-plum rounded-3 px-3 fw-semibold w-100 w-lg-auto text-center justify-content-center d-inline-flex align-items-center">
                                         <i class="fa-solid fa-comments me-1"></i> {{ __('dashboard.open_chat') }}
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-5 text-muted">
+                                <td colspan="7" class="text-center py-5 text-muted empty-cell">
                                     <div class="mb-3 display-4 text-plum opacity-50">🎫</div>
                                     <h6 class="fw-bold text-dark mb-1">{{ __('dashboard.no_tickets_seller_title') }}</h6>
                                     <p class="small text-muted mb-3">{{ __('dashboard.no_tickets_seller_desc') }}</p>
@@ -209,7 +211,7 @@
 
 <!-- Modal Create Support Ticket -->
 <div class="modal fade" id="newTicketModal" tabindex="-1" aria-labelledby="newTicketModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header text-white border-0 py-3" style="background: linear-gradient(135deg, #be0681 0%, #a40c72 100%);">
                 <h5 class="modal-title fw-bold mb-0 text-white fs-6" id="newTicketModalLabel">
@@ -219,7 +221,7 @@
             </div>
             <form action="{{ route('seller.support_tickets.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                <div class="modal-body p-4 text-start">
+                <div class="modal-body p-3 p-md-4 text-start">
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label for="category" class="form-label fw-bold small text-dark">{{ __('dashboard.support_department_label') }} <span class="text-danger">*</span></label>
@@ -258,9 +260,9 @@
                     </div>
                 </div>
 
-                <div class="modal-footer bg-light-subtle border-top px-4 py-3">
-                    <button type="button" class="btn btn-light text-dark rounded-3 px-4 fw-bold" data-bs-dismiss="modal">{{ __('dashboard.cancel_btn') }}</button>
-                    <button type="submit" class="btn btn-seller-primary rounded-3 px-4 py-2 fw-bold">
+                <div class="modal-footer bg-light-subtle border-top px-3 px-md-4 py-3 d-flex flex-column-reverse flex-sm-row justify-content-end gap-2">
+                    <button type="button" class="btn btn-light text-dark rounded-3 px-4 fw-bold w-100 w-sm-auto" data-bs-dismiss="modal">{{ __('dashboard.cancel_btn') }}</button>
+                    <button type="submit" class="btn btn-seller-primary rounded-3 px-4 py-2 fw-bold w-100 w-sm-auto">
                         <i class="fa-solid fa-paper-plane me-1"></i> {{ __('dashboard.send_ticket_btn') }}
                     </button>
                 </div>
@@ -312,58 +314,117 @@
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
     }
 
-    /* 1024px Pure CSS Responsive Table */
-    @media (max-width: 1024.98px) {
-        .seller-tickets-table thead {
-            display: none;
-        }
+    /* ========================================================
+       RESPONSIVE TABLE & LAYOUT OVERFLOW CONTAINMENT (SKILL)
+       ======================================================== */
+    /* Step 1: Layout Flexbox Containment */
+    .content-side {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
 
+    /* Step 2: Table-Responsive Container Containment */
+    .card-body .table-responsive {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Step 3: Multi-Page Pagination Wrapping */
+    .pagination {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        margin-bottom: 0 !important;
+        gap: 4px;
+    }
+
+    .pagination .page-item .page-link {
+        font-size: 0.85rem;
+        padding: 0.35rem 0.65rem;
+        border-radius: 6px !important;
+    }
+
+    /* Step 4: Pure CSS Responsive Mobile & Tablet Table (Card Transformation <= 1024.98px) */
+    @media (max-width: 1024.98px) {
         .seller-tickets-table,
         .seller-tickets-table tbody,
         .seller-tickets-table tr,
         .seller-tickets-table td {
             display: block;
-            width: 100%;
+            width: 100% !important;
+            box-sizing: border-box;
         }
 
-        .seller-tickets-table tr {
-            margin-bottom: 1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 0.75rem;
-            padding: 0.75rem 1rem;
-            background-color: #ffffff;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        .seller-tickets-table thead {
+            display: none !important;
         }
 
-        .seller-tickets-table td {
+        .seller-tickets-table tbody tr {
+            background: #ffffff;
+            border: 1px solid #e9ecef !important;
+            border-radius: 14px;
+            margin-bottom: 1.25rem;
+            padding: 0.5rem 0.75rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+        }
+
+        .seller-tickets-table tbody td {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.5rem 0 !important;
-            border-bottom: 1px dashed #f1f5f9;
-            text-align: left !important;
+            padding: 0.65rem 0.75rem !important;
+            border: none !important;
+            border-bottom: 1px dashed #e9ecef !important;
+            white-space: normal !important;
+            text-align: start;
         }
 
-        .seller-tickets-table td:last-child {
-            border-bottom: none;
+        .seller-tickets-table tbody td:last-child {
+            border-bottom: none !important;
             padding-top: 0.75rem !important;
-            justify-content: flex-end;
+            justify-content: stretch;
         }
 
-        .seller-tickets-table td::before {
+        .seller-tickets-table tbody td:last-child .btn {
+            width: 100%;
+        }
+
+        .seller-tickets-table tbody td::before {
             content: attr(data-label);
             font-weight: 700;
+            color: #495057;
             font-size: 0.85rem;
-            color: #64748b;
-            margin-left: 1rem;
+            margin-inline-end: 1rem;
+            flex-shrink: 0;
+            text-align: start;
         }
 
-        .seller-tickets-table td.ps-4 {
-            padding-left: 0 !important;
+        .ticket-subject-cell {
+            max-width: 65%;
+            text-align: end;
         }
 
-        .seller-tickets-table td.pe-4 {
-            padding-right: 0 !important;
+        .seller-tickets-table tbody td.ps-4 {
+            padding-left: 0.75rem !important;
+        }
+
+        .seller-tickets-table tbody td.pe-4 {
+            padding-right: 0.75rem !important;
+        }
+
+        /* Empty state row on mobile */
+        .seller-tickets-table tbody td.empty-cell,
+        .seller-tickets-table tbody td[colspan] {
+            display: block !important;
+            text-align: center !important;
+            border: none !important;
+            padding: 2.5rem 1rem !important;
+        }
+
+        .seller-tickets-table tbody td.empty-cell::before,
+        .seller-tickets-table tbody td[colspan]::before {
+            display: none !important;
         }
     }
 </style>

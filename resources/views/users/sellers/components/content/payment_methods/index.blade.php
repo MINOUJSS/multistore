@@ -9,10 +9,10 @@
     $activeCount = ($isCashActive ? 1 : 0) + ($isChargilyActive ? 1 : 0) + ($isBankActive ? 1 : 0);
 @endphp
 
-<div class="container-fluid py-3 px-3 px-md-4" dir="rtl">
+<div class="container-fluid py-3 px-3 px-md-4">
 
     <!-- Hero Welcome Banner -->
-    <div class="p-4 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden rounded-4"
+    <div class="p-3.5 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden rounded-4"
         style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);">
         <div class="row align-items-center position-relative z-1">
             <div class="col-lg-8 mb-3 mb-lg-0">
@@ -22,7 +22,7 @@
                     <span class="opacity-50">|</span>
                     <span class="opacity-90">{{ $activeCount }} {{ __('dashboard.from_unit') }} 3 {{ __('dashboard.currently_active_methods') }}</span>
                 </div>
-                <h1 class="display-6 fw-bold mb-2 text-white text-start">
+                <h1 class="fs-3 fs-md-2 fw-bold mb-2 text-white text-start">
                     {{ __('dashboard.approved_payment_methods') }}
                 </h1>
                 <p class="text-white-50 mb-0 leading-relaxed fs-6">
@@ -30,8 +30,8 @@
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                    <a href="{{ route('seller.settings') }}" class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
+                <div class="d-flex flex-wrap gap-2 justify-content-start justify-content-lg-end">
+                    <a href="{{ route('seller.settings') }}" class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center justify-content-center gap-2 w-100 w-lg-auto">
                         <i class="fa-solid fa-gear"></i>
                         <span>{{ __('dashboard.general_store_settings') }}</span>
                     </a>
@@ -87,13 +87,13 @@
         ========================================== -->
         <div class="col-12 col-xl-6">
             <div class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden payment-card">
-                <div class="card-header bg-white border-bottom border-light p-4 d-flex align-items-center justify-content-between">
+                <div class="card-header bg-white border-bottom border-light p-3 p-md-4 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2.5">
                     <div class="d-flex align-items-center gap-3">
                         <div class="stat-icon-wrapper rounded-3 text-white shadow-sm" style="background: linear-gradient(135deg, #0088cc 0%, #005f9e 100%);">
                             <i class="fa-solid fa-credit-card fs-5"></i>
                         </div>
                         <div>
-                            <div class="d-flex align-items-center gap-2 mb-1">
+                            <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
                                 <h5 class="fw-bold text-dark mb-0">{{ __('dashboard.chargily_pay_title') }}</h5>
                                 @if($isChargilyActive)
                                     <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 small fw-bold">
@@ -108,7 +108,7 @@
                             <p class="text-muted small mb-0">{{ __('dashboard.chargily_pay_desc') }}</p>
                         </div>
                     </div>
-                    <div>
+                    <div class="align-self-start align-self-sm-center">
                         @if($chargilyAuthorized)
                             <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 small fw-semibold" title="{{ __('dashboard.available_in_plan_title') }}">
                                 <i class="fa-solid fa-award me-1"></i> {{ __('dashboard.available_in_plan') }}
@@ -121,7 +121,7 @@
                     </div>
                 </div>
 
-                <div class="card-body p-4">
+                <div class="card-body p-3 p-md-4">
                     <!-- Webhook Alert / Instruction -->
                     <div class="alert alert-light border shadow-2xs rounded-3 p-3 mb-4 bg-light">
                         <div class="d-flex align-items-start gap-2.5">
@@ -146,14 +146,14 @@
                         @csrf
                         
                         <!-- Toggle Switch -->
-                        <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-light mb-4">
+                        <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-light mb-4 gap-2">
                             <div>
                                 <label class="fw-bold text-dark mb-0 cursor-pointer" for="chargily_status_toggle">
                                     {{ __('dashboard.enable_chargily_in_store') }}
                                 </label>
                                 <div class="text-muted small" style="font-size: 0.8rem;">{{ __('dashboard.enable_chargily_in_store_desc') }}</div>
                             </div>
-                            <div class="form-check form-switch fs-5 m-0 p-0 d-flex align-items-center">
+                            <div class="form-check form-switch fs-5 m-0 p-0 d-flex align-items-center flex-shrink-0">
                                 <input class="form-check-input ms-0 me-2" type="checkbox" role="switch" id="chargily_status_toggle" name="chargily_status" value="active" {{ $isChargilyActive ? 'checked' : '' }}>
                             </div>
                         </div>
@@ -202,8 +202,8 @@
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary fw-bold px-4 py-2.5 rounded-3 d-inline-flex align-items-center gap-2 shadow-sm">
+                        <div class="d-flex justify-content-stretch justify-content-sm-end">
+                            <button type="submit" class="btn btn-primary fw-bold px-4 py-2.5 rounded-3 d-inline-flex align-items-center justify-content-center gap-2 shadow-sm w-100 w-sm-auto">
                                 <i class="fa-solid fa-floppy-disk"></i>
                                 <span>{{ __('dashboard.save_chargily_settings') }}</span>
                             </button>
@@ -218,13 +218,13 @@
         ========================================== -->
         <div class="col-12 col-xl-6">
             <div class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden payment-card">
-                <div class="card-header bg-white border-bottom border-light p-4 d-flex align-items-center justify-content-between">
+                <div class="card-header bg-white border-bottom border-light p-3 p-md-4 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2.5">
                     <div class="d-flex align-items-center gap-3">
                         <div class="stat-icon-wrapper rounded-3 text-white shadow-sm" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
                             <i class="fa-solid fa-building-columns fs-5"></i>
                         </div>
                         <div>
-                            <div class="d-flex align-items-center gap-2 mb-1">
+                            <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
                                 <h5 class="fw-bold text-dark mb-0">{{ __('dashboard.bank_transfer_title') }}</h5>
                                 @if($isBankActive)
                                     <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 small fw-bold">
@@ -239,7 +239,7 @@
                             <p class="text-muted small mb-0">{{ __('dashboard.bank_transfer_desc') }}</p>
                         </div>
                     </div>
-                    <div>
+                    <div class="align-self-start align-self-sm-center">
                         @if($bankAuthorized)
                             <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 small fw-semibold" title="{{ __('dashboard.available_in_plan_title') }}">
                                 <i class="fa-solid fa-award me-1"></i> {{ __('dashboard.available_in_plan') }}
@@ -252,7 +252,7 @@
                     </div>
                 </div>
 
-                <div class="card-body p-4">
+                <div class="card-body p-3 p-md-4">
                     <!-- Instruction Alert -->
                     <div class="alert alert-light border shadow-2xs rounded-3 p-3 mb-4 bg-light">
                         <div class="d-flex align-items-start gap-2.5">
@@ -271,14 +271,14 @@
                         @csrf
                         
                         <!-- Toggle Switch -->
-                        <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-light mb-4">
+                        <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border bg-light mb-4 gap-2">
                             <div>
                                 <label class="fw-bold text-dark mb-0 cursor-pointer" for="bank_status_toggle">
                                     {{ __('dashboard.enable_bank_transfer_in_store') }}
                                 </label>
                                 <div class="text-muted small" style="font-size: 0.8rem;">{{ __('dashboard.enable_bank_transfer_in_store_desc') }}</div>
                             </div>
-                            <div class="form-check form-switch fs-5 m-0 p-0 d-flex align-items-center">
+                            <div class="form-check form-switch fs-5 m-0 p-0 d-flex align-items-center flex-shrink-0">
                                 <input class="form-check-input ms-0 me-2" type="checkbox" role="switch" id="bank_status_toggle" name="bank_status" value="active" {{ $isBankActive ? 'checked' : '' }}>
                             </div>
                         </div>
@@ -307,8 +307,8 @@
                             <input type="text" class="form-control rounded-3 font-monospace small" id="account_number" name="account_number" value="{{ old('account_number', $bankSettings?->account_number) }}" placeholder="{{ __('dashboard.account_number_placeholder') }}" required>
                         </div>
 
-                        <div class="d-flex justify-content-end">
-                            <button type="submit" class="btn btn-success fw-bold px-4 py-2.5 rounded-3 d-inline-flex align-items-center gap-2 shadow-sm text-white">
+                        <div class="d-flex justify-content-stretch justify-content-sm-end">
+                            <button type="submit" class="btn btn-success fw-bold px-4 py-2.5 rounded-3 d-inline-flex align-items-center justify-content-center gap-2 shadow-sm text-white w-100 w-sm-auto">
                                 <i class="fa-solid fa-floppy-disk"></i>
                                 <span>{{ __('dashboard.save_bank_settings') }}</span>
                             </button>
@@ -323,15 +323,15 @@
         ========================================== -->
         <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden payment-card">
-                <div class="card-body p-4">
-                    <div class="row align-items-center">
-                        <div class="col-lg-8 mb-3 mb-lg-0">
+                <div class="card-body p-3 p-md-4">
+                    <div class="row align-items-center g-3">
+                        <div class="col-lg-8 mb-2 mb-lg-0">
                             <div class="d-flex align-items-center gap-3">
                                 <div class="stat-icon-wrapper rounded-3 text-white shadow-sm" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%);">
                                     <i class="fa-solid fa-money-bill-wave fs-5"></i>
                                 </div>
                                 <div>
-                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                    <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
                                         <h5 class="fw-bold text-dark mb-0">{{ __('dashboard.cash_on_delivery_title') }}</h5>
                                         @if($isCashActive)
                                             <span class="badge bg-success-subtle text-success rounded-pill px-2.5 py-1 small fw-bold">
@@ -351,18 +351,18 @@
                             </div>
                         </div>
                         <div class="col-lg-4 text-lg-end">
-                            <form action="{{ route('seller.payment_methods.toggle') }}" method="POST" class="d-inline-flex align-items-center gap-3">
+                            <form action="{{ route('seller.payment_methods.toggle') }}" method="POST" class="d-inline-flex align-items-center justify-content-start justify-content-lg-end gap-3 w-100">
                                 @csrf
                                 <input type="hidden" name="method" value="Cash">
                                 <input type="hidden" name="status" value="{{ $isCashActive ? 'inactive' : 'active' }}">
                                 
                                 @if($isCashActive)
-                                    <button type="submit" class="btn btn-outline-danger fw-bold px-3.5 py-2 rounded-3 d-inline-flex align-items-center gap-2" onclick="return confirm('{{ __('dashboard.confirm_disable_cod') }}')">
+                                    <button type="submit" class="btn btn-outline-danger fw-bold px-3.5 py-2 rounded-3 d-inline-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto" onclick="return confirm('{{ __('dashboard.confirm_disable_cod') }}')">
                                         <i class="fa-solid fa-power-off"></i>
                                         <span>{{ __('dashboard.disable_cod') }}</span>
                                     </button>
                                 @else
-                                    <button type="submit" class="btn btn-outline-success fw-bold px-3.5 py-2 rounded-3 d-inline-flex align-items-center gap-2">
+                                    <button type="submit" class="btn btn-outline-success fw-bold px-3.5 py-2 rounded-3 d-inline-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto">
                                         <i class="fa-solid fa-circle-check"></i>
                                         <span>{{ __('dashboard.enable_cod') }}</span>
                                     </button>

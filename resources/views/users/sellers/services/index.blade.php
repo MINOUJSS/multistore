@@ -156,6 +156,69 @@
         box-shadow: 0 4px 14px rgba(91, 7, 62, 0.25);
     }
 
+    /* Responsive adjustments for mobile & tablet */
+    @media (max-width: 991.98px) {
+        .services-hero-banner {
+            padding: 1.75rem 1.5rem;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .services-hero-banner {
+            padding: 1.35rem 1.15rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-pill {
+            width: 100%;
+            font-size: 0.82rem;
+            padding: 0.45rem 0.85rem;
+            justify-content: flex-start;
+        }
+        .wallet-highlight-card {
+            padding: 1rem 1.15rem;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        #categoryFilters {
+            width: 100%;
+            overflow-x: auto;
+            flex-wrap: nowrap !important;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 6px;
+        }
+        .service-filter-btn {
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.82rem;
+        }
+        .service-pricing-box {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 0.65rem;
+        }
+        .service-pricing-box .text-end {
+            text-align: start !important;
+            width: 100%;
+        }
+        .modal-purchase-service .modal-footer {
+            flex-direction: column-reverse;
+            gap: 0.5rem;
+        }
+        .modal-purchase-service .modal-footer > * {
+            width: 100%;
+            margin: 0 !important;
+        }
+        .modal-purchase-service .modal-footer form {
+            width: 100%;
+        }
+        .modal-purchase-service .modal-footer .btn {
+            width: 100%;
+        }
+    }
+
     /* Service Cards */
     .service-card {
         background: #ffffff;
@@ -350,7 +413,7 @@
                     <i class="fa-solid fa-wand-magic-sparkles text-warning"></i>
                     <span>{{ __('dashboard.pay_as_you_go_packages') }}</span>
                 </div>
-                <h2 class="fw-bold mb-2 text-white">{{ __('dashboard.flexible_packages_by_usage') }}</h2>
+                <h2 class="fw-bold mb-2 text-white fs-3 fs-md-2">{{ __('dashboard.flexible_packages_by_usage') }}</h2>
                 <p class="text-white-50 mb-3 fs-6" style="max-width: 580px;">
                     {{ __('dashboard.flexible_packages_desc') }}
                 </p>
@@ -377,7 +440,7 @@
                             <i class="fa-solid fa-wallet text-warning fs-6"></i> {{ __('dashboard.available_wallet_balance') }}
                         </span>
                         <a href="{{ route('seller.wallet') }}" class="btn btn-sm btn-light rounded-pill px-3 py-1 fw-bold text-dark d-flex align-items-center gap-1 shadow-sm">
-                            <i class="fa-solid fa-plus-circle text-primary"></i> {{ __('dashboard.wallet_recharge') }}
+                            <i class="fa-solid fa-plus-circle text-primary"></i> {{ __('dashboard.recharge_balance') }}
                         </a>
                     </div>
                     <div class="fs-2 fw-bolder mb-1 font-monospace">
@@ -506,7 +569,7 @@
 
             {{-- PURCHASE CONFIRMATION MODAL (WALLET ONLY) --}}
             <div class="modal fade modal-purchase-service" id="purchaseModal_{{ $service->id }}" tabindex="-1" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                     <div class="modal-content">
                         
                         <div class="modal-purchase-header d-flex align-items-center justify-content-between">
