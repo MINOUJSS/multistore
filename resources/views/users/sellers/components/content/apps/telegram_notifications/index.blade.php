@@ -74,7 +74,7 @@
                             {{ __('dashboard.quick_guide') }}</span>
                     </div>
                     <p class="text-muted small mb-0">{{ __('dashboard.telegram_guide_subtitle') }}
-</p>
+                    </p>
                 </div>
             </div>
 
@@ -209,7 +209,8 @@
                         <span class="avatar avatar-md rounded-3 bg-plum-subtle text-plum fw-bold">
                             <i class="fab fa-telegram-plane fs-5"></i>
                         </span>
-                        <span class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.all') }}</span>
+                        <span
+                            class="badge bg-light text-secondary rounded-pill small">{{ __('dashboard.all') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">{{ $telegramSettings->count() }}</h3>
                     <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.total_chat_ids_added') }}</p>
@@ -225,11 +226,14 @@
                         <span class="avatar avatar-md rounded-3 bg-success-subtle text-success fw-bold">
                             <i class="fa-solid fa-circle-check fs-5"></i>
                         </span>
-                        <span class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.active') }}</span>
+                        <span
+                            class="badge bg-success-subtle text-success rounded-pill small">{{ __('dashboard.active') }}</span>
                     </div>
-                    <h3 class="fw-bold mb-1 text-dark fs-4">{{ $telegramSettings->where('status', 'active')->count() }}
+                    <h3 class="fw-bold mb-1 text-dark fs-4">
+                        {{ $telegramSettings->where('status', 'active')->count() }}
                     </h3>
-                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.active_telegram_notifications') }}</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.active_telegram_notifications') }}
+                    </p>
                 </div>
             </div>
         </div>
@@ -242,11 +246,13 @@
                         <span class="avatar avatar-md rounded-3 bg-secondary-subtle text-secondary fw-bold">
                             <i class="fa-solid fa-circle-pause fs-5"></i>
                         </span>
-                        <span class="badge bg-secondary-subtle text-secondary rounded-pill small">{{ __('dashboard.disabled') }}</span>
+                        <span
+                            class="badge bg-secondary-subtle text-secondary rounded-pill small">{{ __('dashboard.disabled') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">
                         {{ $telegramSettings->where('status', '!=', 'active')->count() }}</h3>
-                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.disabled_telegram_notifications') }}</p>
+                    <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.disabled_telegram_notifications') }}
+                    </p>
                 </div>
             </div>
         </div>
@@ -259,7 +265,8 @@
                         <span class="avatar avatar-md rounded-3 bg-info-subtle text-info fw-bold">
                             <i class="fa-solid fa-layer-group fs-5"></i>
                         </span>
-                        <span class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.plan_limit') }}</span>
+                        <span
+                            class="badge bg-info-subtle text-info rounded-pill small">{{ __('dashboard.plan_limit') }}</span>
                     </div>
                     <h3 class="fw-bold mb-1 text-dark fs-4">1</h3>
                     <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.max_plan_limit') }}</p>
@@ -283,7 +290,7 @@
                 <a href="https://t.me/MinouDZShopbot?start=start" target="_blank"
                     class="btn btn-outline-info rounded-3 px-3 py-2 fs-6 fw-bold d-inline-flex align-items-center gap-2">
                     <i class="fab fa-telegram"></i>
-                    <span>{{ __('dashboard.connect_account') }}</span>
+                    <span>{{ __('dashboard.connect_telegram_account') }}</span>
                 </a>
                 <button
                     class="btn btn-seller-primary rounded-3 px-3 py-2 fs-6 fw-bold shadow-sm d-inline-flex align-items-center gap-2"
@@ -589,7 +596,8 @@
             padding-bottom: 0.5rem !important;
         }
 
-        .telegram-table-responsive table.telegram-table tbody td[data-label="الإجراء"], .telegram-table-responsive table.telegram-table tbody td[data-label="{{ __('dashboard.action') }}"] {
+        .telegram-table-responsive table.telegram-table tbody td[data-label="الإجراء"],
+        .telegram-table-responsive table.telegram-table tbody td[data-label="{{ __('dashboard.action') }}"] {
             grid-column: 1 / -1;
             border-bottom: none !important;
             padding-top: 0.5rem !important;
