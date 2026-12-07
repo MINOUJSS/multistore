@@ -585,19 +585,6 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Toggle password visibility
-        document.querySelectorAll('.toggle-password').forEach(button => {
-            button.addEventListener('click', function() {
-                const input = this.previousElementSibling;
-                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
-                input.setAttribute('type', type);
-                const icon = this.querySelector('i');
-                if (icon) {
-                    icon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
-                }
-            });
-        });
-
         // Check if we should activate specific tabs
         const shouldActivateSecurityTab = {{ session()->has('activate_security_tab') ? 'true' : 'false' }};
         const shouldActivateChargilyTab = {{ session()->has('activate_chargily_tab') ? 'true' : 'false' }};

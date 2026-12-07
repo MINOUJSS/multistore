@@ -1,13 +1,21 @@
 <script>
     $(document).ready(function() {
-        // Toggle password visibility
+        // Toggle password visibility (single guarded handler)
         document.querySelectorAll('.toggle-password').forEach(button => {
+            if (button.dataset.passwordToggleBound) return;
+            button.dataset.passwordToggleBound = '1';
+
             button.addEventListener('click', function() {
-                const input = this.previousElementSibling;
+                const input = this.closest('.input-group')?.querySelector('input');
+                if (!input) return;
+
                 const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
                 input.setAttribute('type', type);
-                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' :
-                    '<i class="fas fa-eye-slash"></i>';
+
+                const icon = this.querySelector('i');
+                if (icon) {
+                    icon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+                }
             });
         });
 
