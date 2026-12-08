@@ -23,39 +23,154 @@ Dashboards in Multi-Store AI are structured inside master layout templates (e.g.
 
 ## 2. Component Design Tokens & Standard Layouts
 
-### A. Dynamic Hero Welcome Banner
-Place a hero banner at the top of the dashboard content area (`index.blade.php`) to deliver an immediate premium impression:
+### A. Ideal Hero Header Pattern (Dual-Column Glassmorphic KPI Header — Certified Standard)
+For feature pages, service hubs, and modernized dashboard sections across Seller, Supplier, and Admin panels, use this **certified dual-column Hero Banner** (originating from `resources/views/users/sellers/services/index.blade.php`):
 
+- **Left/Start Column (`col-lg-7`)**: High-contrast pill badge (`bg-white text-dark`), responsive title (`fs-3 fs-md-2 fw-bold text-white`), concise muted subtitle (`text-white-50`, `max-width: 580px`), and wrapped glassmorphic metric pills (`.stat-pill`).
+- **Right/End Column (`col-lg-5`)**: Frosted glass KPI highlight card (`.hero-highlight-card`) with wrapping header (`d-flex flex-wrap align-items-center justify-content-between gap-2`), solid high-contrast CTA pill (`btn-light text-dark rounded-pill fw-bold`), bold monospaced KPI figure (`fs-2 fw-bolder font-monospace`), and short status footnote.
+
+#### Domain Gradient Tokens for Hero Banners:
+- **Seller**: `linear-gradient(135deg, #42042d 0%, #680847 48%, #8e0b62 100%)` (shadow: `0 10px 30px rgba(91, 7, 62, 0.22)`)
+- **Supplier**: `linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%)` (shadow: `0 10px 30px rgba(15, 23, 42, 0.22)`)
+- **Admin**: `linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #4338ca 100%)` (shadow: `0 10px 30px rgba(79, 70, 229, 0.22)`)
+
+#### Standard Blade Markup:
 ```blade
-<div class="dashboard-hero p-4 p-md-5 mb-4 shadow-sm" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 100%); border-radius: 1.25rem; color: #ffffff; position: relative; overflow: hidden;">
-    <div class="row align-items-center position-relative z-1">
-        <div class="col-lg-8 mb-3 mb-lg-0">
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-10">
-                <i class="fa-solid fa-store text-warning"></i>
-                <span>{{ __('لوحة التحكم') }}</span>
-                <span class="opacity-50">|</span>
-                <span>{{ now()->locale('ar')->translatedFormat('l، j F Y') }}</span>
+<div class="dashboard-hero-banner">
+    <div class="row align-items-center position-relative" style="z-index: 2;">
+        <div class="col-lg-7 mb-4 mb-lg-0">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white text-dark small fw-semibold mb-3">
+                <i class="fa-solid fa-wand-magic-sparkles text-warning"></i>
+                <span>{{ __('dashboard.section_badge') }}</span>
             </div>
-            <h1 class="display-6 fw-bold mb-2 text-white text-start">
-                مرحباً بك مجدداً، {{ auth()->user()->name }}! 👋
-            </h1>
-            <p class="text-white-50 mb-0 leading-relaxed">
-                إليك نظرة شاملة ومحدثة على أداء متجرك الإلكتروني، مبيعاتك اليومية، وتحليلات الزوار.
+            <h2 class="fw-bold mb-2 text-white fs-3 fs-md-2">{{ __('dashboard.section_title') }}</h2>
+            <p class="text-white-50 mb-3 fs-6" style="max-width: 580px;">
+                {{ __('dashboard.section_desc') }}
             </p>
+            <div class="d-flex flex-wrap gap-2 pt-1">
+                <span class="stat-pill text-white">
+                    <i class="fa-solid fa-bolt text-warning"></i>
+                    <span>{{ __('dashboard.metric_label') }} <strong>{{ number_format($count) }}</strong></span>
+                </span>
+            </div>
         </div>
-        <div class="col-lg-4 text-lg-end">
-            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                <a href="{{ route('seller.products') }}" class="btn btn-warning text-dark fw-bold px-3 py-2 rounded-3 border-0 shadow-sm">
-                    <i class="fa-solid fa-plus me-1"></i> إضافة منتج
-                </a>
-                <a href="{{ route('seller.profile') }}" class="btn btn-outline-light text-white fw-bold px-3 py-2 rounded-3 border-2 shadow-sm">
-                    <i class="fa-solid fa-gear me-1"></i> الإعدادات
-                </a>
+
+        <div class="col-lg-5">
+            <div class="hero-highlight-card text-white">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                    <span class="text-white-50 small d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-wallet text-warning fs-6"></i>
+                        {{ __('dashboard.highlight_label') }}
+                    </span>
+                    <a href="{{ route('domain.action') }}"
+                        class="btn btn-sm btn-light rounded-pill px-3 py-1 fw-bold text-dark d-flex align-items-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-plus-circle text-primary"></i> {{ __('dashboard.cta_label') }}
+                    </a>
+                </div>
+                <div class="fs-2 fw-bolder mb-1 font-monospace">
+                    {{ number_format($primaryValue, 2) }} <span class="fs-6 fw-normal">{{ __('dashboard.unit') }}</span>
+                </div>
+                <p class="small text-white-50 mb-0">
+                    <i class="fa-solid fa-circle-check text-success me-1"></i>
+                    {{ __('dashboard.highlight_note') }}
+                </p>
             </div>
         </div>
     </div>
 </div>
 ```
+
+#### Standard Hero Banner CSS (with Ambient Glow Orbs & Mobile/Tablet Breakpoints):
+```css
+.dashboard-hero-banner {
+    background: var(--domain-gradient); /* Use domain gradient token */
+    border-radius: 1.25rem;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+    padding: 2.25rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-hero-banner::before {
+    content: '';
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+    top: -120px;
+    left: -80px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.dashboard-hero-banner::after {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+    bottom: -90px;
+    right: -60px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-highlight-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hero-highlight-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.stat-pill {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50rem;
+    padding: 0.5rem 1.15rem;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+@media (max-width: 991.98px) {
+    .dashboard-hero-banner {
+        padding: 1.75rem 1.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .dashboard-hero-banner {
+        padding: 1.35rem 1.15rem;
+        border-radius: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-pill {
+        width: 100%;
+        font-size: 0.82rem;
+        padding: 0.45rem 0.85rem;
+        justify-content: flex-start;
+    }
+
+    .hero-highlight-card {
+        padding: 1rem 1.15rem;
+    }
+}
+```
+
+> **Note**: For simpler welcome banners without a right-side KPI card, a compact single-column hero with `btn-warning text-dark fw-bold` and `btn-outline-light text-white fw-bold border-2` action buttons may also be used.
 
 ### B. Modern Statistics Cards (Daily, Weekly, Monthly)
 Stat cards use `border-0`, `shadow-sm`, `rounded-4` (18px), soft HSL icon wrappers (`44px x 44px`), and subtle hover lift animations:
@@ -155,8 +270,9 @@ When upgrading domain sidebars:
 To ensure WCAG AAA compliance across dark and light dashboard backgrounds:
 
 1. **Dark Gradient Hero Banners**:
-   - Primary action buttons: `btn-warning text-dark fw-bold` (Yellow background, dark text).
-   - Secondary action buttons: `btn-outline-light text-white fw-bold border-2` (Solid white outline & clear white text).
+   - Primary action buttons: `btn-warning text-dark fw-bold` or `btn-light text-dark fw-bold` (solid light/yellow background with dark text).
+   - Secondary action buttons: `btn-outline-light text-white fw-bold border-2` (solid white outline & clear white text).
+   - Top pill badges: Use `bg-white text-dark` (or `bg-white bg-opacity-10 border border-white border-opacity-15 text-white`) — **NEVER** use undefined Bootstrap classes like `bg-opacity-20` paired with `text-white`, because Bootstrap 5 falls back to solid `#ffffff` and makes white text invisible.
    - **Prohibited**: Do NOT use translucent `btn-light bg-opacity-10 text-white` without solid borders, as it causes text contrast failure.
 2. **Light Background Cards**:
    - Use dark text (`#1e293b` or `text-dark`) with muted subtitles (`text-muted small`).
