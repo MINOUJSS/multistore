@@ -1,42 +1,33 @@
 <div class="container-fluid py-3 px-3 px-md-4 domain-management-container">
     <!-- Dynamic Hero Welcome Banner -->
-    <div class="domain-hero p-4 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden"
-        style="background: linear-gradient(135deg, #5b073e 0%, #a40c72 50%, #be0681 100%); border-radius: 1.25rem;">
-        <div class="row align-items-center position-relative z-1">
-            <div class="col-lg-8 mb-3 mb-lg-0">
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
-                    <i class="fa-solid fa-globe text-warning"></i>
-                    <span class="fw-semibold">{{ __('dashboard.domain_settings_badge') }}</span>
+    <div class="domain-hero-banner">
+        <div class="row align-items-center position-relative" style="z-index: 2;">
+            <div class="col-lg-7 mb-3 mb-lg-0">
+                <div class="d-inline-flex flex-wrap align-items-center gap-2 px-3 py-1 rounded-pill bg-white text-dark small fw-semibold mb-3 shadow-sm">
+                    <i class="fa-solid fa-globe text-plum"></i>
+                    <span>{{ __('dashboard.domain_settings_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
+                    <span class="text-muted fw-normal">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
-                <h1 class="display-6 fw-bold mb-2 text-white text-start">
+                <h1 class="fw-bold mb-2 text-white text-start fs-3 fs-md-2">
                     {{ __('dashboard.manage_domain_title') }}
                 </h1>
-                <p class="text-white-50 mb-0 leading-relaxed fs-6">
+                <p class="text-white-50 mb-0 fs-6" style="max-width: 580px; line-height: 1.6;">
                     {!! __('dashboard.manage_domain_desc') !!}
                 </p>
             </div>
-            <div class="col-lg-4 text-lg-end">
+            <div class="col-lg-5 text-lg-end">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                    <span class="badge bg-white bg-opacity-15 text-white px-3.5 py-2.5 rounded-3 border border-white border-opacity-20 d-inline-flex align-items-center gap-2 fs-6 fw-semibold">
+                    <span class="stat-pill text-white fw-semibold">
                         <i class="fa-solid fa-shield-halved text-success"></i>
                         <span>{{ __('dashboard.free_ssl_protection') }}</span>
                     </span>
-                    <span class="badge bg-white bg-opacity-15 text-white px-3.5 py-2.5 rounded-3 border border-white border-opacity-20 d-inline-flex align-items-center gap-2 fs-6 fw-semibold">
+                    <span class="stat-pill text-white fw-semibold">
                         <i class="fa-solid fa-server text-warning"></i>
                         <span>{{ __('dashboard.added_domains_count', ['count' => $customDomains->count()]) }}</span>
                     </span>
                 </div>
             </div>
-        </div>
-
-        <!-- Decorative Glow Background Effects -->
-        <div class="position-absolute rounded-circle bg-white opacity-10"
-            style="width: 260px; height: 260px; top: -60px; left: -60px; pointer-events: none; filter: blur(45px);">
-        </div>
-        <div class="position-absolute rounded-circle bg-warning opacity-10"
-            style="width: 190px; height: 190px; bottom: -40px; right: 10%; pointer-events: none; filter: blur(35px);">
         </div>
     </div>
 
@@ -529,6 +520,76 @@
     .domain-management-container {
         min-width: 0 !important;
         max-width: 100% !important;
+    }
+
+    .domain-hero-banner {
+        background: linear-gradient(135deg, #42042d 0%, #680847 48%, #8e0b62 100%);
+        border-radius: 1.25rem;
+        color: #ffffff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(91, 7, 62, 0.22);
+        padding: 2.25rem 2rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .domain-hero-banner::before {
+        content: '';
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+        top: -120px;
+        left: -80px;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .domain-hero-banner::after {
+        content: '';
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        background: radial-gradient(circle, rgba(255, 193, 7, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+        bottom: -90px;
+        right: -60px;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .domain-hero-banner .stat-pill {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 50rem;
+        padding: 0.55rem 1.15rem;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    @media (max-width: 991.98px) {
+        .domain-hero-banner {
+            padding: 1.75rem 1.5rem;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .domain-hero-banner {
+            padding: 1.35rem 1.15rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .domain-hero-banner .stat-pill {
+            width: 100%;
+            font-size: 0.85rem;
+            padding: 0.5rem 0.95rem;
+            justify-content: flex-start;
+        }
     }
 
     .bg-plum-subtle {

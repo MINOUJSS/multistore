@@ -17,43 +17,34 @@
     @endphp
 
     <!-- Hero Welcome Banner -->
-    <div class="orders-hero p-4 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden"
-        style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); border-radius: 1.25rem;">
-        <div class="row align-items-center position-relative z-1">
+    <div class="sub-hero-banner">
+        <div class="row align-items-center position-relative" style="z-index: 2;">
             <div class="col-lg-8 mb-3 mb-lg-0">
-                <div
-                    class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
-                    <i class="fa-solid fa-gem text-warning"></i>
-                    <span class="fw-semibold">{{ __('dashboard.wholesale_plans_and_pricing') }}</span>
+                <div class="d-inline-flex flex-wrap align-items-center gap-2 px-3 py-1 rounded-pill bg-white text-dark small fw-semibold mb-3 shadow-sm">
+                    <i class="fa-solid fa-gem text-navy"></i>
+                    <span>{{ __('dashboard.wholesale_plans_and_pricing') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
+                    <span class="text-muted fw-normal">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
-                <h1 class="display-6 fw-bold mb-2 text-white text-start">
+                <h1 class="fw-bold mb-2 text-white text-start fs-3 fs-md-2">
                     {{ __('dashboard.wholesale_plans_and_pricing') }} 💳
                 </h1>
-                <p class="text-white-50 mb-0 leading-relaxed fs-6">
+                <p class="text-white-50 mb-0 fs-6" style="max-width: 580px; line-height: 1.6;">
                     {{ __('dashboard.wholesale_plans_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 @if($currentPlan)
-                    <div class="d-inline-flex flex-column align-items-lg-end bg-white bg-opacity-10 p-3 rounded-4 border border-white border-opacity-15 backdrop-blur">
-                        <span class="text-white-50 small mb-1">{{ __('dashboard.current_store_plan') }}</span>
+                    <div class="hero-highlight-card d-flex d-lg-inline-flex flex-column align-items-start align-items-lg-end text-white">
+                        <span class="text-white-50 small mb-2">{{ __('dashboard.current_store_plan') }}</span>
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-warning text-dark fw-bold px-3 py-1.5 fs-6 rounded-pill">
+                            <span class="badge bg-warning text-dark fw-bold px-3 py-2 fs-6 rounded-pill shadow-sm">
                                 {{ $currentPlan->name }}
                             </span>
                         </div>
                     </div>
                 @endif
             </div>
-        </div>
-        <!-- Decorative Glow Background Effects -->
-        <div class="position-absolute rounded-circle bg-white opacity-10"
-            style="width: 250px; height: 250px; top: -60px; left: -60px; pointer-events: none; filter: blur(40px);">
-        </div>
-        <div class="position-absolute rounded-circle bg-primary opacity-10"
-            style="width: 180px; height: 180px; bottom: -40px; right: 10%; pointer-events: none; filter: blur(30px);">
         </div>
     </div>
 
@@ -188,6 +179,74 @@
 </div>
 
 <style>
+    .sub-hero-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%);
+        border-radius: 1.25rem;
+        color: #ffffff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+        padding: 2.25rem 2rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .sub-hero-banner::before {
+        content: '';
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+        top: -120px;
+        left: -80px;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .sub-hero-banner::after {
+        content: '';
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+        bottom: -90px;
+        right: -60px;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .sub-hero-banner .hero-highlight-card {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 1rem;
+        padding: 1.15rem 1.4rem;
+        transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .sub-hero-banner .hero-highlight-card:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 991.98px) {
+        .sub-hero-banner {
+            padding: 1.75rem 1.5rem;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .sub-hero-banner {
+            padding: 1.35rem 1.15rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sub-hero-banner .hero-highlight-card {
+            padding: 1rem 1.15rem;
+        }
+    }
+
     .bg-navy-subtle {
         background-color: rgba(15, 23, 42, 0.1);
     }

@@ -11,45 +11,36 @@
 
 <div class="container-fluid py-3 px-3 px-md-4">
     <!-- Hero Welcome Banner -->
-    <div class="orders-hero p-4 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden"
-        style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%); border-radius: 1.25rem;">
-        <div class="row align-items-center position-relative z-1">
-            <div class="col-lg-8 mb-3 mb-lg-0">
-                <div
-                    class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
-                    <i class="fa-solid fa-truck-fast text-warning"></i>
-                    <span class="fw-semibold">{{ __('dashboard.wholesale_shipping_company_integrations_badge') }}</span>
+    <div class="shipping-hero-banner">
+        <div class="row align-items-center position-relative" style="z-index: 2;">
+            <div class="col-lg-7 mb-3 mb-lg-0">
+                <div class="d-inline-flex flex-wrap align-items-center gap-2 px-3 py-1 rounded-pill bg-white text-dark small fw-semibold mb-3 shadow-sm">
+                    <i class="fa-solid fa-truck-fast text-navy"></i>
+                    <span>{{ __('dashboard.wholesale_shipping_company_integrations_badge') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
+                    <span class="text-muted fw-normal">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
-                <h1 class="display-6 fw-bold mb-2 text-white text-start">
+                <h1 class="fw-bold mb-2 text-white text-start fs-3 fs-md-2">
                     {{ __('dashboard.manage_shipping_companies_wholesale_title') }}
                 </h1>
-                <p class="text-white-50 mb-0 leading-relaxed fs-6">
+                <p class="text-white-50 mb-0 fs-6" style="max-width: 580px; line-height: 1.6;">
                     {{ __('dashboard.manage_shipping_companies_wholesale_desc') }}
                 </p>
             </div>
-            <div class="col-lg-4 text-lg-end">
+            <div class="col-lg-5 text-lg-end">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                    <button class="btn btn-warning text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
+                    <button type="button" class="btn btn-light text-dark fw-bold px-4 py-2 rounded-pill border-0 shadow-sm d-inline-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto"
                         data-bs-toggle="modal" data-bs-target="#ShippingCompaniesModal">
-                        <i class="fas fa-plus"></i>
+                        <i class="fas fa-plus text-navy"></i>
                         <span>{{ __('dashboard.add_shipping_company') }}</span>
                     </button>
-                    <a class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2"
+                    <a class="btn btn-outline-light text-white fw-bold px-3.5 py-2 rounded-pill border-2 shadow-sm d-inline-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto"
                         href="{{ route('supplier.shipping.edit') }}">
-                        <i class="fas fa-calculator me-1 text-navy"></i>
+                        <i class="fas fa-calculator me-1"></i>
                         <span>{{ __('dashboard.shipping_pricing') }}</span>
                     </a>
                 </div>
             </div>
-        </div>
-        <!-- Decorative Glow Background Effects -->
-        <div class="position-absolute rounded-circle bg-white opacity-10"
-            style="width: 250px; height: 250px; top: -60px; left: -60px; pointer-events: none; filter: blur(40px);">
-        </div>
-        <div class="position-absolute rounded-circle bg-primary opacity-10"
-            style="width: 180px; height: 180px; bottom: -40px; right: 10%; pointer-events: none; filter: blur(30px);">
         </div>
     </div>
 
@@ -808,6 +799,56 @@
 <!-- End DHD Modal -->
 
 <style>
+    /* Shipping Hero Banner (Certified Ideal Hero Pattern - Supplier) */
+    .shipping-hero-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2563eb 100%);
+        border-radius: 1.25rem;
+        color: #ffffff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+        padding: 2.25rem 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .shipping-hero-banner::before {
+        content: '';
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+        top: -120px;
+        left: -80px;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .shipping-hero-banner::after {
+        content: '';
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        background: radial-gradient(circle, rgba(255, 193, 7, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+        bottom: -90px;
+        right: -60px;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    @media (max-width: 991.98px) {
+        .shipping-hero-banner {
+            padding: 1.75rem 1.5rem;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .shipping-hero-banner {
+            padding: 1.35rem 1.15rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+    }
+
     .bg-navy-subtle {
         background-color: rgba(15, 23, 42, 0.1);
     }
