@@ -266,6 +266,7 @@
                         <th>معلومات وبيانات الربط</th>
                         <th>الحالة</th>
                         <th>تاريخ الإضافة</th>
+                        <th class="text-center pe-4">العمليات</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -310,7 +311,15 @@
                                                 @endif
                                             </div>
                                             <small class="text-muted d-block fs-8">
-                                                <i class="fa-solid fa-shop me-1 text-muted"></i>{{ $user->store_name ?? 'متجر بدون اسم' }}
+                                                <i class="fa-solid fa-shop me-1 text-muted"></i>
+                                                @if (!empty($item->resolved_store_url))
+                                                    <a href="{{ $item->resolved_store_url }}" target="_blank" rel="noopener noreferrer"
+                                                        class="text-decoration-none text-primary fw-semibold">
+                                                        {{ $item->resolved_store_name ?? 'متجر بدون اسم' }}
+                                                    </a>
+                                                @else
+                                                    {{ $item->resolved_store_name ?? 'متجر بدون اسم' }}
+                                                @endif
                                                 @if($user->email)
                                                     <span class="mx-1">|</span>{{ $user->email }}
                                                 @endif
@@ -389,10 +398,24 @@
                                 <span class="d-block small text-dark fw-semibold">{{ $item->created_at ? $item->created_at->format('Y-m-d') : '—' }}</span>
                                 <small class="text-muted fs-8">{{ $item->created_at ? $item->created_at->diffForHumans() : '' }}</small>
                             </td>
+
+                            <!-- Actions -->
+                            <td class="text-center pe-4">
+                                <form action="{{ route('admin.apps.destroy', $item->id) }}" method="POST"
+                                    class="d-inline delete-app-form">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                        class="btn btn-sm btn-outline-danger rounded-3 px-2.5 py-1 shadow-2xs"
+                                        title="حذف التطبيق">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center py-5">
+                            <td colspan="8" class="text-center py-5">
                                 <div class="d-flex flex-column align-items-center justify-content-center">
                                     <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
                                         <i class="fa-solid fa-cube text-muted fs-2"></i>
@@ -418,3 +441,27 @@
     </div>
 
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.delete-app-form').forEach(function (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                Swal.fire({
+                    title: 'هل أنت متأكد؟',
+                    text: 'سيتم حذف هذا التطبيق المربوط نهائياً!',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'نعم، احذف',
+                    cancelButtonText: 'إلغاء'
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    });
+</script>

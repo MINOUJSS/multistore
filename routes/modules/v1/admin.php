@@ -225,6 +225,7 @@ foreach (config('tenancy.central_domains') as $domain) {
 
                 // User Applications Statistics
                 Route::get('/ah-admin/apps', [AdminAppsController::class, 'index'])->name('apps.index');
+                Route::delete('/ah-admin/apps/{id}', [AdminAppsController::class, 'destroy'])->name('apps.destroy');
 
                 // AI Marketing Agent Routes
                 Route::prefix('/ah-admin/ai-marketing')->name('ai_marketing.')->group(function () {

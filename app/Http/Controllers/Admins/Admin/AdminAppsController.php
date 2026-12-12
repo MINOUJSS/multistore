@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admins\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\UserApps;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminAppsController extends Controller
 {
@@ -131,7 +132,7 @@ class AdminAppsController extends Controller
             'search' => $request->get('search'),
         ];
 
-        $query = UserApps::with('user')->latest('id');
+        $query = UserApps::with(['user.seller', 'user.supplier'])->latest('id');
 
         if (!empty($filters['type']) && $filters['type'] !== 'all') {
             $query->whereHas('user', function ($q) use ($filters) {
@@ -153,14 +154,20 @@ class AdminAppsController extends Controller
                 $sub->where('app_name', 'like', $searchTerm)
                     ->orWhereHas('user', function ($uq) use ($searchTerm) {
                         $uq->where('name', 'like', $searchTerm)
-                           ->orWhere('store_name', 'like', $searchTerm)
                            ->orWhere('email', 'like', $searchTerm)
-                           ->orWhere('phone', 'like', $searchTerm);
+                           ->orWhere('phone', 'like', $searchTerm)
+                           ->orWhereHas('seller', fn ($sq) => $sq->where('store_name', 'like', $searchTerm))
+                           ->orWhereHas('supplier', fn ($sq) => $sq->where('store_name', 'like', $searchTerm));
                     });
             });
         }
 
         $appsList = $query->paginate(15)->withQueryString();
+        $appsList->through(function (UserApps $item) {
+            [$item->resolved_store_name, $item->resolved_store_url] = $this->resolveUserStore($item->user);
+
+            return $item;
+        });
 
         return view('admins.admin.apps.index', [
             'summary' => $summary,
@@ -169,5 +176,44 @@ class AdminAppsController extends Controller
             'supportedApps' => $this->supportedApps,
             'filters' => $filters,
         ]);
+    }
+
+    /**
+     * Delete a linked user application record.
+     */
+    public function destroy($id)
+    {
+        $app = UserApps::findOrFail($id);
+        $app->delete();
+
+        Alert::success('نجاح', 'تم حذف التطبيق المربوط بنجاح.');
+
+        return redirect()->back();
+    }
+
+    /**
+     * Resolve the store name and storefront URL for a seller or supplier user.
+     */
+    private function resolveUserStore($user): array
+    {
+        if (!$user) {
+            return [null, null];
+        }
+
+        if ($user->type === 'seller') {
+            $storeName = $user->seller?->store_name ?: ($user->tenant_id ? get_seller_store_name($user->tenant_id) : null);
+            $storeUrl = $user->tenant_id ? seller_store_url($user->tenant_id) : null;
+
+            return [$storeName, $storeUrl];
+        }
+
+        if ($user->type === 'supplier') {
+            $storeName = $user->supplier?->store_name ?: ($user->tenant_id ? get_supplier_store_name($user->tenant_id) : null);
+            $storeUrl = $user->tenant_id ? supplier_store_url($user->tenant_id) : null;
+
+            return [$storeName, $storeUrl];
+        }
+
+        return [null, null];
     }
 }
