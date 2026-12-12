@@ -83,10 +83,52 @@
 }
 
 /* ================= RESPONSIVE ADJUSTMENTS ================= */
+.slider-hero-banner {
+    background: linear-gradient(135deg, #42042d 0%, #680847 48%, #8e0b62 100%);
+    border-radius: 1.25rem;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(91, 7, 62, 0.22);
+    padding: 2.25rem 2rem;
+    margin-bottom: 1.75rem;
+}
+
+.slider-hero-banner::before {
+    content: '';
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+    top: -120px;
+    left: -80px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.slider-hero-banner::after {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+    bottom: -90px;
+    right: -60px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+    .slider-hero-banner {
+        padding: 1.75rem 1.5rem;
+    }
+}
+
 @media (max-width: 767.98px) {
-    .dashboard-hero {
-        padding: 1.5rem !important;
-        border-radius: 1rem !important;
+    .slider-hero-banner {
+        padding: 1.35rem 1.15rem;
+        border-radius: 1rem;
+        margin-bottom: 1.5rem;
     }
     .card-header-actions {
         flex-direction: column;
@@ -166,40 +208,31 @@
 <div class="container-fluid px-3 px-md-4 py-3">
 
     <!-- Dynamic Hero Welcome Banner -->
-    <div class="dashboard-hero p-4 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden bg-seller-gradient"
-        style="border-radius: 1.25rem;">
-        <div class="row align-items-center position-relative z-1">
+    <div class="slider-hero-banner">
+        <div class="row align-items-center position-relative" style="z-index: 2;">
             <div class="col-lg-8 mb-3 mb-lg-0">
-                <div
-                    class="d-inline-flex align-items-center gap-2 px-3 py-1 bg-white bg-opacity-10 rounded-pill text-white small mb-3 border border-white border-opacity-15 backdrop-blur">
-                    <i class="fa-solid fa-images text-warning"></i>
-                    <span class="fw-semibold">{{ __('dashboard.slider_page_title') }}</span>
+                <div class="d-inline-flex flex-wrap align-items-center gap-2 px-3 py-1 rounded-pill bg-white text-dark small fw-semibold mb-3 shadow-sm">
+                    <i class="fa-solid fa-images text-plum"></i>
+                    <span>{{ __('dashboard.slider_page_title') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="opacity-90">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
+                    <span class="text-muted fw-normal">{{ now()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</span>
                 </div>
-                <h1 class="display-6 fw-bold mb-2 text-white text-start">
+                <h1 class="fw-bold mb-2 text-white text-start fs-3 fs-md-2">
                     🖼️ {{ __('dashboard.customize_slider_store') }} 🎠
                 </h1>
-                <p class="text-white-50 mb-0 leading-relaxed fs-6 text-start">
+                <p class="text-white-50 mb-0 fs-6 text-start" style="max-width: 580px; line-height: 1.6;">
                     {{ __('dashboard.manage_slider_desc') }}
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
                     <a href="{{ route('seller.dashboard') }}"
-                        class="btn btn-light text-dark fw-bold px-3.5 py-2.5 rounded-3 border-0 shadow-sm d-inline-flex align-items-center gap-2">
-                        <i class="fas fa-arrow-right"></i>
+                        class="btn btn-light text-dark fw-bold px-4 py-2 rounded-pill border-0 shadow-sm d-inline-flex align-items-center justify-content-center gap-2 w-100 w-lg-auto">
+                        <i class="fas fa-arrow-right text-plum"></i>
                         <span>{{ __('dashboard.dashboard') }}</span>
                     </a>
                 </div>
             </div>
-        </div>
-        <!-- Decorative Glow Effects -->
-        <div class="position-absolute rounded-circle bg-white opacity-10"
-            style="width: 250px; height: 250px; top: -60px; left: -60px; pointer-events: none; filter: blur(40px);">
-        </div>
-        <div class="position-absolute rounded-circle bg-warning opacity-10"
-            style="width: 180px; height: 180px; bottom: -40px; right: 10%; pointer-events: none; filter: blur(30px);">
         </div>
     </div>
 
