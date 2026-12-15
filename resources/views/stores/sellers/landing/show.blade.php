@@ -579,6 +579,10 @@
             ? ($is_digital_file_available && $has_digital_payment_methods)
             : $has_physical_payment_methods;
 
+        $hasActiveDiscount = !empty($activeDiscount) && !empty($discountEndsAtMs);
+        $effectiveUnitPrice = $hasActiveDiscount ? (float) $activeDiscount->discount_amount : (float) $product->price;
+        $originalDisplayPrice = $hasActiveDiscount ? (float) $product->price : (float) ($product->price * 1.35);
+
         $bundles = $content['bundles'] ?? (new \App\Services\AI\GeminiLandingPageService())->getDefaultBundles($product);
         $faqsList = !empty($content['faqs']) ? $content['faqs'] : (new \App\Services\AI\GeminiLandingPageService())->getDefaultFaqs($product);
     @endphp
@@ -623,40 +627,47 @@
                     </div>
 
                     <div class="mb-4">
-                        <div class="price-tag">
+                        <div class="price-tag flex-wrap">
                             <div>
                                 <span class="d-block small text-muted fw-bold">{{ __('store.special_promo_price') }}:</span>
-                                <span class="current-price">{{ number_format($product->price, 0) }} {{ __('store.currency') }}</span>
+                                <span class="current-price">{{ number_format($effectiveUnitPrice, 0) }} {{ __('store.currency') }}</span>
                             </div>
                             <div>
                                 <span class="d-block small text-muted fw-bold">{{ __('store.original_price') }}:</span>
-                                <span class="old-price">{{ number_format($product->price * 1.35, 0) }} {{ __('store.currency') }}</span>
+                                <span class="old-price">{{ number_format($originalDisplayPrice, 0) }} {{ __('store.currency') }}</span>
                             </div>
+                            @if ($hasActiveDiscount && (float) ($activeDiscount->discount_percentage ?? 0) > 0)
+                                <span class="badge bg-danger text-white rounded-pill px-2.5 py-1.5 fw-bold fs-6">
+                                    -{{ rtrim(rtrim(number_format((float) $activeDiscount->discount_percentage, 2), '0'), '.') }}%
+                                </span>
+                            @endif
                         </div>
                     </div>
 
-                    {{-- Urgency & Stock Counter Banner in Hero --}}
-                    <div class="urgency-banner mb-4">
-                        <div class="d-flex align-items-center justify-content-between mb-1.5 flex-wrap gap-2">
-                            <span class="small fw-bold text-danger">
-                                <i class="fa-solid fa-stopwatch me-1"></i> {{ __('store.promo_ends_in') }}:
-                            </span>
-                            <span class="countdown-digits" id="heroCountdown">02:44:18</span>
+                    {{-- Urgency & Stock Counter Banner in Hero (shown only when an active discount exists) --}}
+                    @if ($hasActiveDiscount)
+                        <div class="urgency-banner mb-4" data-discount-countdown="{{ $discountEndsAtMs }}">
+                            <div class="d-flex align-items-center justify-content-between mb-1.5 flex-wrap gap-2">
+                                <span class="small fw-bold text-danger">
+                                    <i class="fa-solid fa-stopwatch me-1"></i> {{ __('store.promo_ends_in') }}:
+                                </span>
+                                <span class="countdown-digits cd-compact" id="heroCountdown" dir="ltr">00:00:00</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between small text-muted mt-2">
+                                <span><i class="fa-solid fa-fire text-danger me-1"></i> 
+                                    @if ($is_digital)
+                                        {!! __('store.only_x_licenses_left', ['count' => '<strong>6</strong>']) !!}
+                                    @else
+                                        {!! __('store.only_x_pieces_left', ['count' => '<strong>6</strong>']) !!}
+                                    @endif
+                                </span>
+                                <span class="fw-bold text-dark">{{ __('store.percent_booked_today', ['percent' => 86]) }}</span>
+                            </div>
+                            <div class="stock-progress-bar">
+                                <div class="stock-progress-fill"></div>
+                            </div>
                         </div>
-                        <div class="d-flex align-items-center justify-content-between small text-muted mt-2">
-                            <span><i class="fa-solid fa-fire text-danger me-1"></i> 
-                                @if ($is_digital)
-                                    {!! __('store.only_x_licenses_left', ['count' => '<strong>6</strong>']) !!}
-                                @else
-                                    {!! __('store.only_x_pieces_left', ['count' => '<strong>6</strong>']) !!}
-                                @endif
-                            </span>
-                            <span class="fw-bold text-dark">{{ __('store.percent_booked_today', ['percent' => 86]) }}</span>
-                        </div>
-                        <div class="stock-progress-bar">
-                            <div class="stock-progress-fill"></div>
-                        </div>
-                    </div>
+                    @endif
 
                     <div class="d-flex flex-wrap gap-3">
                         <a href="#order-section" class="btn-order-now pulse-animation">
@@ -1065,7 +1076,7 @@
                                                 <strong class="text-dark">{{ $product->name }}</strong>
                                             </div>
                                             <div class="text-end">
-                                                <span class="fs-4 fw-bold text-plum" id="totalPriceDisplay">{{ number_format($product->price, 0) }} {{ __('store.currency') }}</span>
+                                                <span class="fs-4 fw-bold text-plum" id="totalPriceDisplay">{{ number_format($effectiveUnitPrice, 0) }} {{ __('store.currency') }}</span>
                                                 <span class="badge bg-success-subtle text-success d-block" style="font-size: 0.72rem;">{{ __('store.digital_delivery_immediate') }} ⚡</span>
                                             </div>
                                         </div>
@@ -1337,7 +1348,7 @@
         <div class="d-flex align-items-center justify-content-between gap-3">
             <div>
                 <span class="d-block small text-muted">{{ __('store.price_label') }}</span>
-                <span class="fw-bold text-plum fs-5" id="stickyMobilePrice">{{ number_format($is_digital ? $product->price : ($bundles[1]['total_price'] ?? $product->price), 0) }} {{ __('store.currency') }}</span>
+                <span class="fw-bold text-plum fs-5" id="stickyMobilePrice">{{ number_format($is_digital ? $effectiveUnitPrice : ($bundles[1]['total_price'] ?? $effectiveUnitPrice), 0) }} {{ __('store.currency') }}</span>
             </div>
             <a href="#order-section" class="btn text-white fw-bold px-4 py-2.5 rounded-pill shadow-sm"
                 style="background: var(--primary-color);">
@@ -1377,7 +1388,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const isDigital = {{ $is_digital ? 'true' : 'false' }};
-        const unitPrice = {{ (float) $product->price }};
+        const unitPrice = {{ (float) $effectiveUnitPrice }};
         const bundleList = @json($bundles);
 
         // Digital Payment Option Selector
@@ -1464,26 +1475,10 @@
             }
         }
 
-        // Dynamic Countdown Timer
-        let totalSeconds = 2 * 3600 + 44 * 60 + 18;
-        function updateCountdown() {
-            const hours = Math.floor(totalSeconds / 3600);
-            const minutes = Math.floor((totalSeconds % 3600) / 60);
-            const seconds = totalSeconds % 60;
-            const formatted = 
-                String(hours).padStart(2, '0') + ':' + 
-                String(minutes).padStart(2, '0') + ':' + 
-                String(seconds).padStart(2, '0');
-            
-            const timerEl = document.getElementById('heroCountdown');
-            if (timerEl) timerEl.innerText = formatted;
-
-            if (totalSeconds > 0) {
-                totalSeconds--;
-            }
-        }
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+        // Dynamic Countdown Timer (driven by seller_product_discounts active end_date when present)
+    </script>
+    @include('stores.sellers.components.content.products.js.discount-countdown-js')
+    <script>
 
         // Algerian Real Social Proof Popups Rotation
         const algerianBuyers = [

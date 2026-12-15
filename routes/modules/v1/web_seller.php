@@ -192,6 +192,9 @@ foreach (config('tenancy.central_domains') as $domain) {
                     Route::post('/seller-panel/order-abandoned/unlock-phone-number/{order_id}', [SellerOrderAbandonedController::class, 'unlock_phone_number'])->name('order-abandoned.unlock-phone-number');
                     // seller customer block list routes
                     Route::get('/seller-panel/customer-block-list', [SellerCustomerBlockListController::class, 'index'])->name('customer-block-list');
+                    Route::post('/seller-panel/customer-block-list/store', [SellerCustomerBlockListController::class, 'store'])->name('customer-block-list.store');
+                    Route::put('/seller-panel/customer-block-list/{id}', [SellerCustomerBlockListController::class, 'update'])->name('customer-block-list.update');
+                    Route::delete('/seller-panel/customer-block-list/{id}', [SellerCustomerBlockListController::class, 'destroy'])->name('customer-block-list.destroy');
                     Route::post('/seller-panel/customer-block-list/create/{order_id}', [SellerCustomerBlockListController::class, 'create'])->name('customer-block-list.create');
                     Route::post('/seller-panel/customer-block-list/is-blocked/{id}', [SellerCustomerBlockListController::class, 'is_blocked'])->name('customer-block-list.is-blocked');
                     // seller shipping routes

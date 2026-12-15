@@ -36,9 +36,13 @@
     <!--page style-->
     @yield('style')
     <style>
-        /* Multi-Store RTL/LTR Directional Fixes */
+        /* Multi-Store RTL/LTR Directional Fixes & Layout Flexbox Containment */
         .app-wraper {
-            overflow-x: hidden;
+            overflow-x: hidden !important;
+        }
+        .content-side {
+            min-width: 0 !important;
+            max-width: 100% !important;
         }
         html[dir="ltr"] .app-sidebar.side {
             margin-left: -250px !important;

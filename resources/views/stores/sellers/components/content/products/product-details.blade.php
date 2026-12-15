@@ -487,6 +487,7 @@
                     <span id="product_price">{{ $product->price }}</span> <sup>{{ __("store.currency") }}</sup>
                 @endif
             </h3>
+            @include('stores.sellers.components.content.products.partials.discount-countdown')
             <p class="">{{ $product->short_description }}</p>
             @php
                 $pmSetting =

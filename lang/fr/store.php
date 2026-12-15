@@ -290,4 +290,10 @@ return [
     'previous' => 'Précédent',
     'next' => 'Suivant',
     'unrecognized_specifications' => 'Spécifications non reconnues',
+    'discount_ends_in' => 'L\'offre se termine dans',
+    'countdown_days' => 'Jours',
+    'countdown_hours' => 'Heures',
+    'countdown_minutes' => 'Min',
+    'countdown_seconds' => 'Sec',
+    'limited_offer_badge' => 'Offre limitée',
 ];

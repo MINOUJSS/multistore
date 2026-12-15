@@ -441,8 +441,10 @@ class TenantsController extends Controller
                 \Illuminate\Support\Facades\Log::warning("Failed to record seller product visit for product #{$id}: " . $e->getMessage());
             }
 
+            [$activeDiscount, $discountEndsAtMs] = $this->resolveSellerDiscountData($product);
+
             // return idex view with user data
-            return view('stores.sellers.product-details', compact('product', 'order_form', 'wilayas', 'product_images', 'product_variations', 'product_attributes', 'store_settings','products_for_you','other_products'));
+            return view('stores.sellers.product-details', compact('product', 'order_form', 'wilayas', 'product_images', 'product_variations', 'product_attributes', 'store_settings', 'products_for_you', 'other_products', 'activeDiscount', 'discountEndsAtMs'));
         }
 
         return 'This is your multi-tenant application. The id of the current tenant is '.tenant('id');
@@ -2819,7 +2821,22 @@ class TenantsController extends Controller
         $wilayas = \App\Models\Wilaya::orderBy('id', 'asc')->get();
         $user = get_user_data(tenant('id'));
         $store_settings = $user ? UserStoreSetting::where('user_id', $user->id)->get() : collect();
+        [$activeDiscount, $discountEndsAtMs] = $this->resolveSellerDiscountData($product);
 
-        return view('stores.sellers.landing.show', compact('landingPage', 'product', 'content', 'wilayas', 'store_settings'));
+        return view('stores.sellers.landing.show', compact('landingPage', 'product', 'content', 'wilayas', 'store_settings', 'activeDiscount', 'discountEndsAtMs'));
+    }
+
+    /**
+     * Load active discount and compute end-of-day expiration timestamp (ms) for storefront countdowns.
+     */
+    private function resolveSellerDiscountData(SellerProducts $product): array
+    {
+        $product->loadMissing('activeDiscount');
+        $activeDiscount = $product->activeDiscount;
+        $discountEndsAtMs = $activeDiscount && $activeDiscount->end_date
+            ? \Carbon\Carbon::parse($activeDiscount->end_date)->endOfDay()->timestamp * 1000
+            : null;
+
+        return [$activeDiscount, $discountEndsAtMs];
     }
 }

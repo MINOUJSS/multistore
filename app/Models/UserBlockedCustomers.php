@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserBlockedCustomers extends Model
 {
@@ -17,4 +18,12 @@ class UserBlockedCustomers extends Model
         'reason',
         'status',
     ];
+
+    /**
+     * Get the seller/user who owns this block rule.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

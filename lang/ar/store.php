@@ -290,4 +290,10 @@ return [
     'previous' => 'السابق',
     'next' => 'التالي',
     'unrecognized_specifications' => 'لم يتم التعرف على المواصفات',
+    'discount_ends_in' => 'ينتهي العرض خلال',
+    'countdown_days' => 'يوم',
+    'countdown_hours' => 'ساعة',
+    'countdown_minutes' => 'دقيقة',
+    'countdown_seconds' => 'ثانية',
+    'limited_offer_badge' => 'عرض لفترة محدودة',
 ];

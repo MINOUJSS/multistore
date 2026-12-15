@@ -14,7 +14,7 @@
             <span>{{ __('dashboard.dashboard') }}</span></a>
     </div>
 
-    <div class="item {{ request()->routeIs('seller.orders*') ? 'active' : '' }}">
+    <div class="item {{ request()->routeIs('seller.orders*') || request()->routeIs('seller.customer-block-list*') ? 'active' : '' }}">
         <a class="sub-btn" href="#"><i class="fa-solid fa-cart-shopping"></i>
             <span>{{ __('dashboard.orders') }}</span> <i class="fa-solid fa-angle-left dropdown ms-auto"></i></a>
         <div class="sub-menu">
@@ -24,6 +24,9 @@
             <a class="sub-item {{ request()->routeIs('seller.orders-abandoned') ? 'fw-bold text-white' : '' }}"
                 href="{{ route('seller.orders-abandoned') }}"><i class="fa-solid fa-cart-arrow-down me-1"></i>
                 {{ __('dashboard.abandoned_orders') }}</a>
+            <a class="sub-item {{ request()->routeIs('seller.customer-block-list*') ? 'fw-bold text-white' : '' }}"
+                href="{{ route('seller.customer-block-list') }}"><i class="fa-solid fa-user-slash me-1"></i>
+                {{ __('dashboard.blocked_customers') }}</a>
         </div>
     </div>
 
