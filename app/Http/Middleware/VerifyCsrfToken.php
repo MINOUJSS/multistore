@@ -16,6 +16,7 @@ class VerifyCsrfToken extends Middleware
         'supplier/chargilypay/webhook',
         'chargilypay/webhook',
         'slickpay/webhook',
+        'slickpay/webhook/*',
         'test/api/webhook',
     ];
 }

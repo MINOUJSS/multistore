@@ -53,8 +53,8 @@ foreach (config('tenancy.central_domains') as $domain) {
 
         // slick pay routes
         Route::post('slickpay/redirect', [SlickPayController::class, 'redirect'])->name('slickpay.redirect');
-        Route::get('slickpay/back', [SlickPayController::class, 'back'])->name('slickpay.back');
-        Route::post('slickpay/webhook', [SlickPayController::class, 'webhook'])->name('slickpay.webhook_endpoint');
+        Route::get('slickpay/back/{scope?}/{payment_id?}', [SlickPayController::class, 'back'])->name('slickpay.back');
+        Route::post('slickpay/webhook/{scope?}/{payment_id?}', [SlickPayController::class, 'webhook'])->name('slickpay.webhook_endpoint');
         // lang route
         Route::get('setlang/{lang}', function ($lang) {
             session()->put('locale', $lang);

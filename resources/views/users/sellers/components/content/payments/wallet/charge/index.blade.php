@@ -44,7 +44,8 @@
                         <span
                             class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold">{{ __('dashboard.available_for_use') }}</span>
                     </div>
-                    <h2 class="fs-4 fs-md-3 fw-bold mb-1 text-dark text-break">{{ number_format($current_balance, 2, ',', '.') }} <span
+                    <h2 class="fs-4 fs-md-3 fw-bold mb-1 text-dark text-break">
+                        {{ number_format($current_balance, 2, ',', '.') }} <span
                             class="fs-6 text-muted">{{ __('dashboard.currency_dzd') }}</span></h2>
                     <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.current_balance_ready') }}</p>
                 </div>
@@ -56,13 +57,15 @@
             <div class="card border-0 shadow-sm rounded-4 h-100 bg-white hover-lift transition-all">
                 <div class="card-body p-3 p-md-4">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                        <span class="avatar avatar-md rounded-3 bg-warning-subtle text-warning-emphasis fw-bold flex-shrink-0">
+                        <span
+                            class="avatar avatar-md rounded-3 bg-warning-subtle text-warning-emphasis fw-bold flex-shrink-0">
                             <i class="fa-solid fa-clock-rotate-left fs-5"></i>
                         </span>
                         <span
                             class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1 fw-bold">{{ __('dashboard.processing') }}</span>
                     </div>
-                    <h2 class="fs-4 fs-md-3 fw-bold mb-1 text-dark text-break">{{ number_format($pending_balance, 2, ',', '.') }} <span
+                    <h2 class="fs-4 fs-md-3 fw-bold mb-1 text-dark text-break">
+                        {{ number_format($pending_balance, 2, ',', '.') }} <span
                             class="fs-6 text-muted">{{ __('dashboard.currency_dzd') }}</span></h2>
                     <p class="text-muted small mb-0 fw-semibold">{{ __('dashboard.pending_balance') }}</p>
                 </div>
@@ -178,6 +181,10 @@
                                                 $statusLabel = __('dashboard.pending');
                                                 break;
                                             case 'approved':
+                                                $statusClass = 'bg-success-subtle text-success border border-success';
+                                                $statusLabel = __('dashboard.approved');
+                                                break;
+                                            case 'completed':
                                                 $statusClass = 'bg-success-subtle text-success border border-success';
                                                 $statusLabel = __('dashboard.approved');
                                                 break;
@@ -731,8 +738,9 @@
     }
 
     @media (max-width: 575.98px) {
-        .admin-bank-card-container .card-body > .d-flex,
-        .admin-bank-card-container .p-2\.5 > .d-flex,
+
+        .admin-bank-card-container .card-body>.d-flex,
+        .admin-bank-card-container .p-2\.5>.d-flex,
         .admin-bank-card-container .py-2\.5 {
             flex-wrap: wrap !important;
             gap: 0.45rem !important;

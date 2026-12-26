@@ -78,10 +78,19 @@ class SlickPayService
         $endpoint = $this->resolveBaseUrl($sandbox).'/users/invoices/'.urlencode($invoiceId);
         $timeout = (int) config('slickpay.timeout', 20);
 
-        $response = Http::timeout($timeout)
-            ->acceptJson()
-            ->withToken($token)
-            ->get($endpoint);
+        try {
+            $response = Http::timeout($timeout)
+                ->acceptJson()
+                ->withToken($token)
+                ->get($endpoint);
+        } catch (\Throwable $e) {
+            Log::warning('SlickPay getInvoice exception', [
+                'invoice_id' => $invoiceId,
+                'message' => $e->getMessage(),
+            ]);
+
+            return [];
+        }
 
         if ($response->failed()) {
             Log::warning('SlickPay getInvoice failed', [
@@ -96,18 +105,38 @@ class SlickPayService
     }
 
     /**
+     * Extract normalized invoice data from Slick Pay API payloads (data/invoice/root).
+     */
+    private function extractInvoiceData(array $response): array
+    {
+        if (is_array($response['data'] ?? null)) {
+            return $response['data'];
+        }
+
+        if (is_array($response['invoice'] ?? null)) {
+            return $response['invoice'];
+        }
+
+        return $response;
+    }
+
+    /**
      * Determine whether an invoice payload indicates a settled/paid payment.
      */
     public function isInvoicePaid(array $response): bool
     {
-        $data = is_array($response['data'] ?? null) ? $response['data'] : $response;
-        $status = strtolower((string) ($data['status'] ?? ''));
-        $completed = $data['completed'] ?? null;
+        $data = $this->extractInvoiceData($response);
+        $status = mb_strtolower(trim((string) ($data['status'] ?? '')));
+        $completed = $data['completed'] ?? ($response['completed'] ?? null);
         $paidFlag = $data['paid'] ?? null;
+        $payStatus = $data['pay_status'] ?? null;
+        $txStatus = mb_strtolower(trim((string) ($data['transaction']['status'] ?? '')));
 
-        return in_array($status, ['paid', 'completed', 'success', 'succeeded'], true)
+        return in_array($status, ['paid', 'completed', 'success', 'succeeded', 'accomplie', 'accompli', 'paye', 'payé', 'payee', 'payée'], true)
+            || in_array($txStatus, ['completed', 'paid', 'success', 'succeeded'], true)
             || $completed === true || $completed === 1 || $completed === '1'
-            || $paidFlag === true || $paidFlag === 1 || $paidFlag === '1';
+            || $paidFlag === true || $paidFlag === 1 || $paidFlag === '1'
+            || $payStatus === true || $payStatus === 1 || $payStatus === '1';
     }
 
     /**
@@ -115,9 +144,18 @@ class SlickPayService
      */
     public function isInvoiceFailed(array $response): bool
     {
-        $data = is_array($response['data'] ?? null) ? $response['data'] : $response;
-        $status = strtolower((string) ($data['status'] ?? ''));
+        $data = $this->extractInvoiceData($response);
+        $status = mb_strtolower(trim((string) ($data['status'] ?? '')));
+        $payStatus = $data['pay_status'] ?? null;
+        $txStatus = mb_strtolower(trim((string) ($data['transaction']['status'] ?? '')));
 
-        return in_array($status, ['failed', 'canceled', 'cancelled', 'expired', 'rejected'], true);
+        return in_array($status, [
+            'failed', 'canceled', 'cancelled', 'expired', 'rejected',
+            'echoue', 'échoué', 'echouee', 'échouée', 'annule', 'annulé', 'annulee', 'annulée',
+            'expire', 'expiré', 'expiree', 'expirée', 'rejete', 'rejeté', 'rejetee', 'rejetée',
+            'refuse', 'refusé', 'refusee', 'refusée', 'erreur', 'error',
+        ], true)
+            || in_array($txStatus, ['failed', 'canceled', 'cancelled', 'rejected', 'declined', 'error'], true)
+            || $payStatus === -1 || $payStatus === '-1';
     }
 }

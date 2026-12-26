@@ -61,15 +61,15 @@ class SlickPayController extends Controller
     /**
      * Handle user return URL after Slick Pay checkout.
      */
-    public function back(Request $request)
+    public function back(Request $request, ?string $scope = null, ?string $paymentId = null)
     {
-        $scope = $request->query('scope', 'platform');
-        $paymentId = $request->query('payment_id');
+        $scope = $scope ?: ($request->query('scope') ?? $request->query('amp;scope') ?? 'platform');
+        $paymentId = $paymentId ?: ($request->query('payment_id') ?? $request->query('amp;payment_id'));
 
         if ($scope === 'tenant') {
             $payment = $paymentId ? SlickPayPaymentForTenants::find($paymentId) : null;
             if (!$payment) {
-                return redirect()->route('tenant.products')->with('error', 'لم يتم العثور على سجل عملية الدفع.');
+                return redirect()->route('tenant.products')->with('payment_error', 'تعذر العثور على بيانات عملية الدفع أو تم إلغاؤها.');
             }
 
             $settings = SlickPaySettingForTenants::where('user_id', $payment->user_id)->first();
@@ -80,36 +80,37 @@ class SlickPayController extends Controller
             );
 
             if ($isPaid) {
-                return redirect()->route('tenant.thanks')->with('success', 'تمت عملية الدفع عبر Slick Pay بنجاح!');
+                return redirect()->route('tenant.thanks')->with([
+                    'success' => 'تمت عملية الدفع بنجاح',
+                    'order_id' => $payment->payment_reference_id,
+                ]);
             }
 
-            return redirect()->route('tenant.repayment')->with('error', 'لم يكتمل الدفع عبر Slick Pay أو تم إلغاؤه.');
+            return redirect()->route('tenant.repayment')->with([
+                'payment_error' => 'فشل في عملية الدفع يرجى إعادة المحاولة',
+                'order_id' => $payment->payment_reference_id,
+            ]);
         }
 
         $payment = $paymentId ? SlickPayPayment::find($paymentId) : null;
         if (!$payment) {
-            return redirect('/')->with('error', 'لم يتم العثور على سجل الدفع.');
+            return redirect()->route('site.index')->with('error', 'تعذر العثور على بيانات عملية الدفع أو تم إلغاؤها.');
         }
 
         $isPaid = $this->syncPlatformPaymentStatus($payment);
         $user = User::find($payment->user_id);
-        $targetRoute = $this->resolvePlatformReturnRoute($payment->payment_type, $user?->type);
 
-        if ($isPaid) {
-            return redirect()->route($targetRoute)->with('success', 'تمت عملية الدفع عبر Slick Pay بنجاح!');
-        }
-
-        return redirect()->route($targetRoute)->with('error', 'لم يتم تأكيد الدفع عبر Slick Pay بعد أو تم إلغاء العملية.');
+        return $this->redirectPlatformAfterBack($payment, $user, $isPaid);
     }
 
     /**
      * Handle Slick Pay server-to-server webhook callback.
      */
-    public function webhook(Request $request)
+    public function webhook(Request $request, ?string $scope = null, ?string $paymentId = null)
     {
-        $scope = $request->query('scope', 'platform');
-        $paymentId = $request->query('payment_id');
-        $invoiceId = $request->input('id') ?? $request->input('data.id');
+        $scope = $scope ?: ($request->query('scope') ?? $request->query('amp;scope') ?? 'platform');
+        $paymentId = $paymentId ?: ($request->query('payment_id') ?? $request->query('amp;payment_id'));
+        $invoiceId = $request->input('id') ?? $request->input('data.id') ?? $request->input('invoice.id');
 
         Log::info('SlickPay webhook received', [
             'scope' => $scope,
@@ -182,7 +183,7 @@ class SlickPayController extends Controller
 
         $backRoute = $user->type === 'supplier' ? 'supplier.slickpay.back' : 'seller.slickpay.back';
         $returnUrl = route($backRoute, ['scope' => 'platform', 'payment_id' => $payment->id]);
-        $webhookUrl = rtrim((string) config('app.url'), '/').'/slickpay/webhook?scope=platform&payment_id='.$payment->id;
+        $webhookUrl = rtrim((string) config('app.url'), '/').'/slickpay/webhook/platform/'.$payment->id;
         $profile = $user->type === 'supplier' ? $user->supplier : $user->seller;
         $contactPayload = $this->buildContactPayload(
             fullName: $profile?->full_name ?: $user->name,
@@ -259,7 +260,7 @@ class SlickPayController extends Controller
         }
 
         $returnUrl = route('tenant.slickpay.back', ['scope' => 'tenant', 'payment_id' => $payment->id]);
-        $webhookUrl = rtrim((string) config('app.url'), '/').'/slickpay/webhook?scope=tenant&payment_id='.$payment->id;
+        $webhookUrl = rtrim((string) config('app.url'), '/').'/slickpay/webhook/tenant/'.$payment->id;
         $contactPayload = $this->buildContactPayload(
             fullName: $order->customer_name,
             firstName: null,
@@ -683,17 +684,25 @@ class SlickPayController extends Controller
     }
 
     /**
-     * Resolve post-payment dashboard return route by payment type and user role.
+     * Redirect platform users back to the exact Chargily-equivalent dashboard page.
      */
-    private function resolvePlatformReturnRoute(?string $paymentType, ?string $userType): string
+    private function redirectPlatformAfterBack(SlickPayPayment $payment, ?User $user, bool $isPaid)
     {
-        $prefix = $userType === 'supplier' ? 'supplier' : 'seller';
+        $prefix = $user?->type === 'supplier' ? 'supplier' : 'seller';
+        $flashKey = $isPaid ? 'success' : 'error';
+        $flashMessage = $isPaid
+            ? 'تمت عملية الدفع بنجاح'
+            : 'فشل في عملية الدفع أو تم إلغاؤها';
 
-        return match ($paymentType) {
-            'wallet_topup' => "{$prefix}.wallet",
-            'user_invoice' => "{$prefix}.billing",
-            default => "{$prefix}.subscription",
-        };
+        if ($payment->payment_type === 'wallet_topup') {
+            return redirect()->route("{$prefix}.wallet")->with($flashKey, $flashMessage);
+        }
+
+        if ($payment->payment_type === 'user_invoice') {
+            return redirect()->route("{$prefix}.billing.invoice.show", $payment->payment_reference_id)->with($flashKey, $flashMessage);
+        }
+
+        return redirect()->route("{$prefix}.dashboard")->with($flashKey, $flashMessage);
     }
 
     /**

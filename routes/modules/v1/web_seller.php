@@ -355,7 +355,7 @@ foreach (config('tenancy.central_domains') as $domain) {
             Route::get('seller-panel/chargilypay/back', [ChargilyPayController::class, 'back'])->name('chargilypay.back');
             // slick pay routes
             Route::post('seller-panel/slickpay/redirect', [SlickPayController::class, 'redirect'])->name('slickpay.redirect');
-            Route::get('seller-panel/slickpay/back', [SlickPayController::class, 'back'])->name('slickpay.back');
+            Route::get('seller-panel/slickpay/back/{scope?}/{payment_id?}', [SlickPayController::class, 'back'])->name('slickpay.back');
             // authentication routes here
             Route::middleware('guest')->group(function () {
                 Route::get('/seller-panel/register', [RegistredSellerController::class, 'create'])->name('register');

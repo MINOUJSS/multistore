@@ -72,7 +72,7 @@ Route::middleware([
         Route::get('/chargilypay/back', [ChargilyPayController::class, 'back'])->name('chargilypay.back');
         // slick pay routes
         Route::post('/slickpay/redirect', [SlickPayController::class, 'redirect'])->name('slickpay.redirect');
-        Route::get('/slickpay/back', [SlickPayController::class, 'back'])->name('slickpay.back');
+        Route::get('/slickpay/back/{scope?}/{payment_id?}', [SlickPayController::class, 'back'])->name('slickpay.back');
             // order
             Route::post('/order', [TenantsController::class, 'order'])->name('order')->middleware('BlockFakeOrder');
             // order abandoned
