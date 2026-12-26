@@ -875,6 +875,7 @@ class ChargilyPayController extends Controller
                                                 'transaction_type' => 'addition',
                                                 'amount' => $checkout->getAmount(),
                                                 'description' => 'شحن الرصيد بواسطة '.($checkout->getPaymentMethod() ?? 'Chargily Pay').' - معرف العملية #'.$payment->id.' رابط العملية: <a href="'.$checkout->getUrl().'" target="_blank">إضغط هنا</a>',
+                                                'payment_method'=> 'chargily_pay',
                                                 'status' => 'completed',
                                             ]);
 
