@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ChargilyPayController;
+use App\Http\Controllers\SlickPayController;
 use App\Http\Controllers\TempUploadController;
 use App\Http\Controllers\Users\CourierdzController;
 use App\Http\Controllers\Users\Sellers\Auth\AuthenticatedSessionController;
@@ -93,6 +94,7 @@ foreach (config('tenancy.central_domains') as $domain) {
                     // seller payment methods routes
                     Route::get('/seller-panel/payment-methods', [SellerSettingController::class, 'payment_methods'])->name('payment_methods');
                     Route::post('/seller-panel/payment-methods/chargily/update', [SellerSettingController::class, 'update_chargily_payment_method'])->name('payment_methods.chargily.update');
+                    Route::post('/seller-panel/payment-methods/slick-pay/update', [SellerSettingController::class, 'update_slick_pay_payment_method'])->name('payment_methods.slick_pay.update');
                     Route::post('/seller-panel/payment-methods/bank/update', [SellerSettingController::class, 'update_bank_payment_method'])->name('payment_methods.bank.update');
                     Route::post('/seller-panel/payment-methods/toggle', [SellerSettingController::class, 'toggle_payment_method'])->name('payment_methods.toggle');
 
@@ -343,6 +345,7 @@ foreach (config('tenancy.central_domains') as $domain) {
                 Route::get('/seller-panel/payment/algerian_credit_card', [SellerPaymentController::class, 'algerian_credit_card'])->name('payment.algerian_credit_card');
                 Route::get('/seller-panel/payment/baridimob', [SellerPaymentController::class, 'baridimob'])->name('payment.baridimob');
                 Route::get('/seller-panel/payment/ccp', [SellerPaymentController::class, 'ccp'])->name('payment.ccp');
+                Route::get('/seller-panel/payment/slick-pay', [SellerPaymentController::class, 'slick_pay'])->name('payment.slick_pay');
                 // //chargily routes
                 // Route::post('seller-panel/chargilypay/redirect', [ChargilyPayController::class, 'redirect'])->name('chargilypay.redirect');
                 // Route::get('seller-panel/chargilypay/back', [ChargilyPayController::class, 'back'])->name('chargilypay.back');
@@ -350,6 +353,9 @@ foreach (config('tenancy.central_domains') as $domain) {
             // chargily routes
             Route::post('seller-panel/chargilypay/redirect', [ChargilyPayController::class, 'redirect'])->name('chargilypay.redirect');
             Route::get('seller-panel/chargilypay/back', [ChargilyPayController::class, 'back'])->name('chargilypay.back');
+            // slick pay routes
+            Route::post('seller-panel/slickpay/redirect', [SlickPayController::class, 'redirect'])->name('slickpay.redirect');
+            Route::get('seller-panel/slickpay/back', [SlickPayController::class, 'back'])->name('slickpay.back');
             // authentication routes here
             Route::middleware('guest')->group(function () {
                 Route::get('/seller-panel/register', [RegistredSellerController::class, 'create'])->name('register');

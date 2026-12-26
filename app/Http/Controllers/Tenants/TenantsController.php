@@ -546,7 +546,7 @@ class TenantsController extends Controller
                 // 'price' => 'required|numeric|min:0',
                 // 'form_total_amount' => 'required|numeric|min:0',
                 // 'shipping_cost' => 'required|numeric|min:0',
-                'payment_method' => 'required|in:cod,chargily,verments',
+                'payment_method' => 'required|in:cod,chargily,slick_pay,verments',
             ]);
 
             try {
@@ -785,6 +785,9 @@ class TenantsController extends Controller
                     // return view('stores.suppliers.checkout.chargily.index');
                     return redirect()->route('tenant.payments.show_chargily_pay', $supplierOrder->id);
                 }
+                if ($request->payment_method == 'slick_pay') {
+                    return redirect()->route('tenant.payments.show_slick_pay', $supplierOrder->id);
+                }
                 if ($request->payment_method == 'verments') {
                     // return view('stores.suppliers.checkout.verments.index');
                     return redirect()->route('tenant.payments.show_verments_pay', $supplierOrder->id);
@@ -817,7 +820,7 @@ class TenantsController extends Controller
                     'shipping_and_point' => 'required|in:home,descktop',
 
                     // الدفع عند الاستلام مسموح فقط للمنتج المادي
-                    'payment_method' => 'required|in:cod,chargily,verments',
+                    'payment_method' => 'required|in:cod,chargily,slick_pay,verments',
                 ]);
             }
 
@@ -839,7 +842,7 @@ class TenantsController extends Controller
                     // لا يوجد شحن
                     'shipping_and_point' => 'nullable',
                     // ❌ منع الدفع عند الاستلام
-                    'payment_method' => 'required|in:chargily,verments',
+                    'payment_method' => 'required|in:chargily,slick_pay,verments',
                 ]);
             }
 
@@ -1125,6 +1128,9 @@ class TenantsController extends Controller
                     // return view('stores.sellers.checkout.chargily.index');
                     return redirect()->route('tenant.payments.show_chargily_pay', $sellerOrder->id);
                 }
+                if ($request->payment_method == 'slick_pay') {
+                    return redirect()->route('tenant.payments.show_slick_pay', $sellerOrder->id);
+                }
                 if ($request->payment_method == 'verments') {
                     // return view('stores.sellers.checkout.verments.index');
                     return redirect()->route('tenant.payments.show_verments_pay', $sellerOrder->id);
@@ -1369,7 +1375,7 @@ class TenantsController extends Controller
                 // 'price' => 'required|numeric|min:0',
                 // 'form_total_amount' => 'required|numeric|min:0',
                 // 'shipping_cost' => 'required|numeric|min:0',
-                'payment_method' => 'required|in:cod,chargily,verments',
+                'payment_method' => 'required|in:cod,chargily,slick_pay,verments',
             ]);
 
             try {
@@ -1711,6 +1717,9 @@ class TenantsController extends Controller
                     // return view('stores.suppliers.checkout.chargily.index');
                     return redirect()->route('tenant.payments.show_chargily_pay', $supplierOrder->id);
                 }
+                if ($request->payment_method == 'slick_pay') {
+                    return redirect()->route('tenant.payments.show_slick_pay', $supplierOrder->id);
+                }
                 if ($request->payment_method == 'verments') {
                     // return view('stores.suppliers.checkout.verments.index');
                     return redirect()->route('tenant.payments.show_verments_pay', $supplierOrder->id);
@@ -1745,7 +1754,7 @@ class TenantsController extends Controller
                 // 'price' => 'required|numeric|min:0',
                 // 'form_total_amount' => 'required|numeric|min:0',
                 // 'shipping_cost' => 'required|numeric|min:0',
-                'payment_method' => 'required|in:cod,chargily,verments',
+                'payment_method' => 'required|in:cod,chargily,slick_pay,verments',
             ]);
 
             try {
@@ -2070,6 +2079,9 @@ class TenantsController extends Controller
                     // return view('stores.sellers.checkout.chargily.index');
                     return redirect()->route('tenant.payments.show_chargily_pay', $sellerOrder->id);
                 }
+                if ($request->payment_method == 'slick_pay') {
+                    return redirect()->route('tenant.payments.show_slick_pay', $sellerOrder->id);
+                }
                 if ($request->payment_method == 'verments') {
                     // return view('stores.sellers.checkout.verments.index');
                     return redirect()->route('tenant.payments.show_verments_pay', $sellerOrder->id);
@@ -2203,6 +2215,27 @@ class TenantsController extends Controller
             // dd('order: '.$order->items.'items: '.$items);
             // return idex view with user data
             return view('stores.sellers.payments.chargily.index', compact('order', 'wilayas'));
+        }
+
+        return 'This is your multi-tenant application. The id of the current tenant is '.tenant('id');
+    }
+
+    // slick pay
+    public function show_slick_pay($order_id)
+    {
+        $tenantId = tenant('id');
+        $tenantUser = $tenantId ? get_user_data($tenantId) : null;
+
+        if ($tenantUser && $tenantUser->type === 'supplier') {
+            $order = SupplierOrders::findOrFail($order_id);
+            $wilayas = Wilaya::get();
+
+            return view('stores.suppliers.payments.slick_pay.index', compact('order', 'wilayas'));
+        } elseif ($tenantUser && $tenantUser->type === 'seller') {
+            $order = SellerOrders::findOrFail($order_id);
+            $wilayas = Wilaya::get();
+
+            return view('stores.sellers.payments.slick_pay.index', compact('order', 'wilayas'));
         }
 
         return 'This is your multi-tenant application. The id of the current tenant is '.tenant('id');

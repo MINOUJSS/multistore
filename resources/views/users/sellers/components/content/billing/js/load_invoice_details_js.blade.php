@@ -42,6 +42,7 @@
                                 <option value="">{{ __('dashboard.select_method_option') }}</option>
                                 <option value="wallet">{{ __('dashboard.my_platform_balance') }}</option>
                                 <option value="credit-card">{{ __('dashboard.credit_card') }}</option>
+                                <option value="slick-pay">{{ __('dashboard.pay_via_slick_pay_title') }}</option>
                                 <option value="baridi-mob">{{ __('dashboard.baridi_mob') }}</option>
                                 <option value="ccp">{{ __('dashboard.algerie_poste_ccp') }}</option>
                             </select>

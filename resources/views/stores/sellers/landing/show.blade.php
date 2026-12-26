@@ -24,7 +24,7 @@
         }
 
         body {
-            font-family: {{ app()->getLocale() == 'ar' ? \"'Cairo', sans-serif\" : \"'Plus Jakarta Sans', sans-serif\" }};
+            font-family: {!! app()->getLocale() == 'ar' ? "'Cairo', sans-serif" : "'Plus Jakarta Sans', sans-serif" !!};
             background-color: #fbfbfd;
             color: #2d3748;
             overflow-x: hidden;
@@ -564,16 +564,18 @@
         $pmObj = $pmVal ? json_decode($pmVal) : null;
         $cash_status = $pmObj?->Cash?->status ?? 'inactive';
         $chargily_status = $pmObj?->Chargily_Pay?->status ?? 'inactive';
+        $slick_pay_status = $pmObj?->Slick_Pay?->status ?? 'inactive';
         $ccp_status = $pmObj?->Ccp?->status ?? 'inactive';
         $baridimob_status = $pmObj?->BaridiMob?->status ?? 'inactive';
         $is_digital_file_available = is_digital_product_file_available($product);
 
         $is_chargily_ready = is_seller_aproved(tenant('id')) && is_chargily_settings_exists(tenant('id')) && $chargily_status == 'active' && is_seller_chargily_authorized(tenant('id'));
+        $is_slick_pay_ready = is_seller_aproved(tenant('id')) && is_slick_pay_settings_exists(tenant('id')) && $slick_pay_status == 'active' && is_seller_slick_pay_authorized(tenant('id'));
         $is_bank_transfer_ready = is_seller_aproved(tenant('id')) && is_seller_bank_account_exists(tenant('id')) && ($ccp_status == 'active' || $baridimob_status == 'active') && is_seller_bank_transfer_authorized(tenant('id'));
-        $has_digital_payment_methods = $is_chargily_ready || $is_bank_transfer_ready;
+        $has_digital_payment_methods = $is_chargily_ready || $is_slick_pay_ready || $is_bank_transfer_ready;
 
         $is_cod_ready = ($cash_status == 'active');
-        $has_physical_payment_methods = $is_cod_ready || $is_chargily_ready || $is_bank_transfer_ready;
+        $has_physical_payment_methods = $is_cod_ready || $is_chargily_ready || $is_slick_pay_ready || $is_bank_transfer_ready;
 
         $is_order_possible = $is_digital
             ? ($is_digital_file_available && $has_digital_payment_methods)
@@ -1127,12 +1129,29 @@
                                                     </div>
                                                 @endif
 
+                                                @if ($is_slick_pay_ready)
+                                                    <div class="col-md-6">
+                                                        <label class="digital-payment-card d-block h-100 {{ !$is_chargily_ready ? 'selected' : '' }}" id="slickPayLabel" for="paySlickPay">
+                                                            <div class="d-flex align-items-center gap-3">
+                                                                <input type="radio" name="payment_method" id="paySlickPay" value="slick_pay"
+                                                                    class="form-check-input mt-0" {{ !$is_chargily_ready ? 'checked' : '' }} onchange="togglePaymentSelection('slick_pay')">
+                                                                <div>
+                                                                    <div class="fw-bold text-dark">
+                                                                        <i class="fa-solid fa-bolt text-warning me-1"></i> Slick Pay
+                                                                    </div>
+                                                                    <small class="text-muted d-block" style="font-size: 0.78rem;">{{ __('store.slick_pay') }}</small>
+                                                                </div>
+                                                            </div>
+                                                        </label>
+                                                    </div>
+                                                @endif
+
                                                 @if ($is_bank_transfer_ready)
                                                     <div class="col-md-6">
-                                                        <label class="digital-payment-card d-block h-100 {{ !$is_chargily_ready ? 'selected' : '' }}" id="vermentsLabel" for="payVerments">
+                                                        <label class="digital-payment-card d-block h-100 {{ (!$is_chargily_ready && !$is_slick_pay_ready) ? 'selected' : '' }}" id="vermentsLabel" for="payVerments">
                                                             <div class="d-flex align-items-center gap-3">
                                                                 <input type="radio" name="payment_method" id="payVerments" value="verments"
-                                                                    class="form-check-input mt-0" {{ !$is_chargily_ready ? 'checked' : '' }} onchange="togglePaymentSelection('verments')">
+                                                                    class="form-check-input mt-0" {{ (!$is_chargily_ready && !$is_slick_pay_ready) ? 'checked' : '' }} onchange="togglePaymentSelection('verments')">
                                                                 <div>
                                                                     <div class="fw-bold text-dark">
                                                                         <i class="fa-solid fa-building-columns text-primary me-1"></i> {{ __('store.bank_transfer_baridimob') }}
@@ -1394,8 +1413,10 @@
         // Digital Payment Option Selector
         function togglePaymentSelection(method) {
             const chargilyCard = document.getElementById('chargilyLabel');
+            const slickPayCard = document.getElementById('slickPayLabel');
             const vermentsCard = document.getElementById('vermentsLabel');
             if (chargilyCard) chargilyCard.classList.toggle('selected', method === 'chargily');
+            if (slickPayCard) slickPayCard.classList.toggle('selected', method === 'slick_pay');
             if (vermentsCard) vermentsCard.classList.toggle('selected', method === 'verments');
         }
 

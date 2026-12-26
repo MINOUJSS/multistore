@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\ChargilyPayController;
+use App\Http\Controllers\SlickPayController;
 use App\Http\Controllers\Users\CourierdzController;
 use App\Http\Controllers\Users\Suppliers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Users\Suppliers\Auth\NewPasswordController;
@@ -96,6 +97,7 @@ Route::middleware([
                 // supplier payment methods routes
                 Route::get('/supplier-panel/payment-methods', [SupplierSettingController::class, 'payment_methods'])->name('payment_methods');
                 Route::post('/supplier-panel/payment-methods/chargily/update', [SupplierSettingController::class, 'update_chargily_payment_method'])->name('payment_methods.chargily.update');
+                Route::post('/supplier-panel/payment-methods/slick-pay/update', [SupplierSettingController::class, 'update_slick_pay_payment_method'])->name('payment_methods.slick_pay.update');
                 Route::post('/supplier-panel/payment-methods/bank/update', [SupplierSettingController::class, 'update_bank_payment_method'])->name('payment_methods.bank.update');
                 Route::post('/supplier-panel/payment-methods/toggle', [SupplierSettingController::class, 'toggle_payment_method'])->name('payment_methods.toggle');
                 Route::get('/supplier-panel/clear-tab-flag', function () {
@@ -315,6 +317,7 @@ Route::middleware([
             Route::get('/supplier-panel/payment/algerian_credit_card', [SupplierPaymentController::class, 'algerian_credit_card'])->name('payment.algerian_credit_card');
             Route::get('/supplier-panel/payment/baridimob', [SupplierPaymentController::class, 'baridimob'])->name('payment.baridimob');
             Route::get('/supplier-panel/payment/ccp', [SupplierPaymentController::class, 'ccp'])->name('payment.ccp');
+            Route::get('/supplier-panel/payment/slick-pay', [SupplierPaymentController::class, 'slick_pay'])->name('payment.slick_pay');
             // //chargily routes
             // Route::post('supplier-panel/chargilypay/redirect', [ChargilyPayController::class, 'redirect'])->name('chargilypay.redirect');
             // Route::get('supplier-panel/chargilypay/back', [ChargilyPayController::class, 'back'])->name('chargilypay.back');
@@ -322,6 +325,8 @@ Route::middleware([
         // chargily routes
         Route::post('supplier-panel/chargilypay/redirect', [ChargilyPayController::class, 'redirect'])->name('chargilypay.redirect');
         Route::get('supplier-panel/chargilypay/back', [ChargilyPayController::class, 'back'])->name('chargilypay.back');
+        Route::post('supplier-panel/slickpay/redirect', [SlickPayController::class, 'redirect'])->name('slickpay.redirect');
+        Route::get('supplier-panel/slickpay/back', [SlickPayController::class, 'back'])->name('slickpay.back');
         // authentication routes here
         Route::middleware('guest')->group(function () {
             Route::get('/supplier-panel/register', [RegistredSupplierController::class, 'create'])->name('register');

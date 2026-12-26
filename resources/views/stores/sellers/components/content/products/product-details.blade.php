@@ -500,16 +500,18 @@
                 $pmObj = $pmVal ? json_decode($pmVal) : null;
                 $cash_status = $pmObj?->Cash?->status ?? 'inactive';
                 $chargily_status = $pmObj?->Chargily_Pay?->status ?? 'inactive';
+                $slick_pay_status = $pmObj?->Slick_Pay?->status ?? 'inactive';
                 $ccp_status = $pmObj?->Ccp?->status ?? 'inactive';
                 $baridimob_status = $pmObj?->BaridiMob?->status ?? 'inactive';
                 $is_digital_file_available = is_digital_product_file_available($product);
 
                 $is_chargily_ready = is_seller_aproved(tenant('id')) && is_chargily_settings_exists(tenant('id')) && $chargily_status == 'active' && is_seller_chargily_authorized(tenant('id'));
+                $is_slick_pay_ready = is_seller_aproved(tenant('id')) && is_slick_pay_settings_exists(tenant('id')) && $slick_pay_status == 'active' && is_seller_slick_pay_authorized(tenant('id'));
                 $is_bank_transfer_ready = is_seller_aproved(tenant('id')) && is_seller_bank_account_exists(tenant('id')) && ($ccp_status == 'active' || $baridimob_status == 'active') && is_seller_bank_transfer_authorized(tenant('id'));
-                $has_digital_payment_methods = $is_chargily_ready || $is_bank_transfer_ready;
+                $has_digital_payment_methods = $is_chargily_ready || $is_slick_pay_ready || $is_bank_transfer_ready;
 
                 $is_cod_ready = ($cash_status == 'active');
-                $has_physical_payment_methods = $is_cod_ready || $is_chargily_ready || $is_bank_transfer_ready;
+                $has_physical_payment_methods = $is_cod_ready || $is_chargily_ready || $is_slick_pay_ready || $is_bank_transfer_ready;
 
                 $is_order_possible = ($product->product_type === 'digital')
                     ? ($is_digital_file_available && $has_digital_payment_methods)
@@ -616,12 +618,34 @@
                                         </div>
                                     @endif
 
+                                    @if ($is_slick_pay_ready)
+                                        <!-- Slick Pay -->
+                                        <div class="payment-option">
+                                            <label for="slick_pay" class="payment-option-card w-100">
+                                                <input type="radio" name="payment_method" id="slick_pay" value="slick_pay"
+                                                    class="payment-radio" {{ !$is_chargily_ready ? 'checked' : '' }}>
+                                                <div class="payment-card-body">
+                                                    <div class="payment-icon-wrapper payment-icon-chargily">
+                                                        <i class="fas fa-bolt"></i>
+                                                    </div>
+                                                    <div class="payment-info text-start">
+                                                        <div class="fw-bold text-dark fs-6">Slick Pay</div>
+                                                        <small class="text-muted d-block" style="font-size: 0.78rem;">
+                                                            {{ __("store.slick_pay") }}
+                                                        </small>
+                                                    </div>
+                                                    <div class="payment-radio-indicator"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    @endif
+
                                     @if ($is_bank_transfer_ready)
                                         <!-- التحويل البنكي -->
                                         <div class="payment-option">
                                             <label for="bank_transfer" class="payment-option-card w-100">
                                                 <input type="radio" name="payment_method" id="bank_transfer"
-                                                    value="verments" class="payment-radio" {{ !$is_chargily_ready ? 'checked' : '' }}>
+                                                    value="verments" class="payment-radio" {{ (!$is_chargily_ready && !$is_slick_pay_ready) ? 'checked' : '' }}>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-bank">
                                                         <i class="fas fa-university"></i>
@@ -917,12 +941,34 @@
                                         </div>
                                     @endif
 
+                                    @if ($is_slick_pay_ready)
+                                        <!-- Slick Pay -->
+                                        <div class="payment-option">
+                                            <label for="slick_pay_physical" class="payment-option-card w-100">
+                                                <input type="radio" name="payment_method" id="slick_pay_physical" value="slick_pay"
+                                                    class="payment-radio" {{ (!$is_cod_ready && !$is_chargily_ready) ? 'checked' : '' }}>
+                                                <div class="payment-card-body">
+                                                    <div class="payment-icon-wrapper payment-icon-chargily">
+                                                        <i class="fas fa-bolt"></i>
+                                                    </div>
+                                                    <div class="payment-info text-start">
+                                                        <div class="fw-bold text-dark fs-6">Slick Pay</div>
+                                                        <small class="text-muted d-block" style="font-size: 0.78rem;">
+                                                            {{ __("store.slick_pay") }}
+                                                        </small>
+                                                    </div>
+                                                    <div class="payment-radio-indicator"></div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    @endif
+
                                     @if ($is_bank_transfer_ready)
                                         <!-- التحويل البنكي -->
                                         <div class="payment-option">
                                             <label for="bank_transfer" class="payment-option-card w-100">
                                                 <input type="radio" name="payment_method" id="bank_transfer"
-                                                    value="verments" class="payment-radio" {{ (!$is_cod_ready && !$is_chargily_ready) ? 'checked' : '' }}>
+                                                    value="verments" class="payment-radio" {{ (!$is_cod_ready && !$is_chargily_ready && !$is_slick_pay_ready) ? 'checked' : '' }}>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-bank">
                                                         <i class="fas fa-university"></i>

@@ -71,6 +71,7 @@ class Kernel extends HttpKernel
         'StoreVisibility' => Middleware\StoreVisibility::class,
         'VermentPayOk' => Middleware\VermentPayOk::class,
         'ChargilyPayOk' => Middleware\ChargilyPayOk::class,
+        'SlickPayOk' => Middleware\SlickPayOk::class,
         'BlockFakeOrder' => Middleware\BlockFakeOrder::class,
         'SuppliersRedirectSubscriber' => Middleware\SuppliersRedirectSubscriber::class,
         'SellersRedirectSubscriber' => Middleware\SellersRedirectSubscriber::class,

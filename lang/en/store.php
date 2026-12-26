@@ -296,4 +296,5 @@ return [
     'countdown_minutes' => 'Min',
     'countdown_seconds' => 'Sec',
     'limited_offer_badge' => 'Limited Time Offer',
+    'slick_pay' => 'Pay via Slick Pay (EDAHABIA / CIB)',
 ];

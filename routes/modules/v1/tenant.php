@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\ChargilyPayController;
+use App\Http\Controllers\SlickPayController;
 use App\Http\Controllers\Tenants\TenantsController;
 use App\Services\Users\Suppliers\GoogleSheetService;
 use Illuminate\Support\Facades\Route;
@@ -63,11 +64,15 @@ Route::middleware([
             // store payments
             Route::get('/payments/chargily_pay/{order_id}', [TenantsController::class, 'show_chargily_pay'])->name('payments.show_chargily_pay')->middleware('ChargilyPayOk');
             Route::post('/payments/chargily_pay/pay', [TenantsController::class, 'chargily_pay'])->name('payments.chargily_pay');
+            Route::get('/payments/slick_pay/{order_id}', [TenantsController::class, 'show_slick_pay'])->name('payments.show_slick_pay')->middleware('SlickPayOk');
             Route::get('/payments/verments_pay/{order_id}', [TenantsController::class, 'show_verments_pay'])->name('payments.show_verments_pay')->middleware('VermentPayOk');
             Route::post('/payments/verments_pay/pay', [TenantsController::class, 'verments_pay'])->name('payments.verments_pay');
             // chargily routes
         Route::post('/chargilypay/redirect', [ChargilyPayController::class, 'redirect'])->name('chargilypay.redirect');
         Route::get('/chargilypay/back', [ChargilyPayController::class, 'back'])->name('chargilypay.back');
+        // slick pay routes
+        Route::post('/slickpay/redirect', [SlickPayController::class, 'redirect'])->name('slickpay.redirect');
+        Route::get('/slickpay/back', [SlickPayController::class, 'back'])->name('slickpay.back');
             // order
             Route::post('/order', [TenantsController::class, 'order'])->name('order')->middleware('BlockFakeOrder');
             // order abandoned

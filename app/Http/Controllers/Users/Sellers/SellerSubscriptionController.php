@@ -192,7 +192,8 @@ class SellerSubscriptionController extends Controller
         $viewBase = 'users.sellers.payments';
 
         return match ($request->paymentMethod) {
-            'Chargily' => view("$viewBase.cib.subscribtion.index", compact('order', 'old_subscription', 'rest_days', 'sub_plan_id')),
+            'Chargily' => view("$viewBase.chargily_pay.subscribtion.index", compact('order', 'old_subscription', 'rest_days', 'sub_plan_id')),
+            'SlickPay' => view("$viewBase.slick_pay.subscribtion.index", compact('order', 'old_subscription', 'rest_days', 'sub_plan_id')),
             'baridimob' => view("$viewBase.baridimob.subscribtion.index", compact('order', 'old_subscription', 'rest_days')),
             'wallet' => view("$viewBase.wallet.subscribtion.index", compact('order', 'old_subscription', 'rest_days')),
             default => view("$viewBase.ccp.subscribtion.index", compact('order', 'old_subscription', 'rest_days')),

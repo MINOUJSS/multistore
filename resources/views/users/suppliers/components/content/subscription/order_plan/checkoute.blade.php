@@ -162,6 +162,7 @@
                                     <select class="form-select rounded-end-3 shadow-none border-start-0 py-2.5" id="paymentMethod" name="paymentMethod" required>
                                         <option value="">-- {{ __('dashboard.choose_preferred_payment_method') }} --</option>
                                         <option value="Chargily">💳 Chargily (EDAHABIA / CIB)</option>
+                                        <option value="SlickPay">⚡ Slick Pay (EDAHABIA / CIB)</option>
                                         <option value="baridimob">📱 {{ __('dashboard.baridi_mob') }} BaridiMob</option>
                                         <option value="ccp">🏦 {{ __('dashboard.algerie_poste_ccp') }}</option>
                                         <option value="wallet">👛 {{ __('dashboard.wallet') }}</option>

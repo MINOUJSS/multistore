@@ -738,6 +738,22 @@ function is_seller_bank_account_exists($tenant_id)
         return false;
     }
 }
+
+if (!function_exists('is_slick_pay_settings_exists')) {
+    function is_slick_pay_settings_exists($tenant_id): bool
+    {
+        $user = App\Models\User::where('tenant_id', $tenant_id)->first();
+
+        return (bool) ($user && $user->slickPaySettings && !empty($user->slickPaySettings->public_key));
+    }
+}
+
+if (!function_exists('is_seller_slick_pay_authorized')) {
+    function is_seller_slick_pay_authorized($tenant_id): bool
+    {
+        return is_seller_chargily_authorized($tenant_id);
+    }
+}
 // is seller has avatar
 function is_seller_has_avatar($tenant_id)
 {

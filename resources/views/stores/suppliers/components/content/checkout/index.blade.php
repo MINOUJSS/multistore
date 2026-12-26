@@ -350,6 +350,12 @@
                                 </label>
                             </div>
 
+                            @php
+                                $checkoutPmSetting = get_user_store_setting(tenant('id'), 'store_payment_methods');
+                                $checkoutPmObj = $checkoutPmSetting ? json_decode($checkoutPmSetting->value) : null;
+                                $checkoutSlickPayStatus = $checkoutPmObj?->Slick_Pay?->status ?? 'inactive';
+                            @endphp
+
                             @if (is_supplier_aproved(tenant('id')) && is_chargily_settings_exists(tenant('id')))
                                 <div class="form-check mb-2 p-3 border rounded">
                                     <input class="form-check-input" type="radio" name="payment_method"
@@ -359,6 +365,20 @@
                                         <div>
                                             <div>chargily</div>
                                             <small class="text-muted">Cib,El Dahabia </small>
+                                        </div>
+                                    </label>
+                                </div>
+                            @endif
+
+                            @if (is_supplier_aproved(tenant('id')) && is_slick_pay_settings_exists(tenant('id')) && $checkoutSlickPayStatus === 'active')
+                                <div class="form-check mb-2 p-3 border rounded">
+                                    <input class="form-check-input" type="radio" name="payment_method"
+                                        id="slickPayOption" value="slick_pay">
+                                    <label class="form-check-label d-flex align-items-center" for="slickPayOption">
+                                        <i class="fas fa-bolt me-2 fs-5 text-warning"></i>
+                                        <div>
+                                            <div>Slick Pay</div>
+                                            <small class="text-muted">{{ __('store.slick_pay') }}</small>
                                         </div>
                                     </label>
                                 </div>

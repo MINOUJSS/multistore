@@ -473,6 +473,7 @@
              $pmObj = $pmVal ? json_decode($pmVal) : null;
              $cash_status = $pmObj?->Cash?->status ?? 'inactive';
              $chargily_status = $pmObj?->Chargily_Pay?->status ?? 'inactive';
+             $slick_pay_status = $pmObj?->Slick_Pay?->status ?? 'inactive';
              $ccp_status = $pmObj?->Ccp?->status ?? 'inactive';
              $baridimob_status = $pmObj?->BaridiMob?->status ?? 'inactive'; 
             @endphp
@@ -685,8 +686,9 @@
                 @php
                     $is_cod_active = ($cash_status == 'active');
                     $is_chargily_active = (is_supplier_aproved(tenant('id')) && is_chargily_settings_exists(tenant('id')) && $chargily_status == 'active');
+                    $is_slick_pay_active = (is_supplier_aproved(tenant('id')) && is_slick_pay_settings_exists(tenant('id')) && $slick_pay_status == 'active');
                     $is_bank_active = (is_supplier_aproved(tenant('id')) && is_supplier_bank_account_exists(tenant('id')) && ($ccp_status == 'active' || $baridimob_status == 'active'));
-                    $has_any_payment_method = $is_cod_active || $is_chargily_active || $is_bank_active;
+                    $has_any_payment_method = $is_cod_active || $is_chargily_active || $is_slick_pay_active || $is_bank_active;
                 @endphp
                 <div class="row mb-4 mt-4">
                     <div class="col-md-12">
@@ -739,12 +741,34 @@
                                     </div>
                                 @endif
 
+                                @if ($is_slick_pay_active)
+                                    <!-- Slick Pay -->
+                                    <div class="payment-option">
+                                        <label for="slick_pay" class="payment-option-card w-100">
+                                            <input type="radio" name="payment_method" id="slick_pay" value="slick_pay"
+                                                class="payment-radio" {{ (!$is_cod_active && !$is_chargily_active) ? 'checked' : '' }}>
+                                            <div class="payment-card-body">
+                                                <div class="payment-icon-wrapper payment-icon-chargily">
+                                                    <i class="fas fa-bolt"></i>
+                                                </div>
+                                                <div class="payment-info text-start">
+                                                    <div class="fw-bold text-dark fs-6">Slick Pay</div>
+                                                    <small class="text-muted d-block" style="font-size: 0.78rem;">
+                                                        {{ __("store.slick_pay") }}
+                                                    </small>
+                                                </div>
+                                                <div class="payment-radio-indicator"></div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                @endif
+
                                 @if ($is_bank_active)
                                     <!-- التحويل البنكي -->
                                     <div class="payment-option">
                                         <label for="bank_transfer" class="payment-option-card w-100">
                                             <input type="radio" name="payment_method" id="bank_transfer" value="verments"
-                                                class="payment-radio" {{ (!$is_cod_active && !$is_chargily_active) ? 'checked' : '' }}>
+                                                class="payment-radio" {{ (!$is_cod_active && !$is_chargily_active && !$is_slick_pay_active) ? 'checked' : '' }}>
                                             <div class="payment-card-body">
                                                 <div class="payment-icon-wrapper payment-icon-bank">
                                                     <i class="fas fa-university"></i>

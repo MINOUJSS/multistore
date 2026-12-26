@@ -15,6 +15,7 @@ class VerifyCsrfToken extends Middleware
         'https://supplier.saouradelivery.com/supplier/chargilypay/webhook',
         'supplier/chargilypay/webhook',
         'chargilypay/webhook',
+        'slickpay/webhook',
         'test/api/webhook',
     ];
 }

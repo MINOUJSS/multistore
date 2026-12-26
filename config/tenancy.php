@@ -19,8 +19,8 @@ return [
     'central_domains' => [
         // '127.0.0.1',
         // 'localhost',
-        // 'multistore.test',
-        'dzora.net',
+        'multistore.test',
+        // 'dzora.net',
         // 'https://dc23-154-121-106-90.ngrok-free.app',
     ],
 

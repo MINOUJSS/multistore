@@ -4,9 +4,10 @@
 
     $isCashActive = ($paymentMethods['Cash']['status'] ?? 'inactive') === 'active';
     $isChargilyActive = ($paymentMethods['Chargily_Pay']['status'] ?? 'inactive') === 'active';
+    $isSlickPayActive = ($paymentMethods['Slick_Pay']['status'] ?? 'inactive') === 'active';
     $isBankActive = (($paymentMethods['Ccp']['status'] ?? 'inactive') === 'active') || (($paymentMethods['BaridiMob']['status'] ?? 'inactive') === 'active');
     
-    $activeCount = ($isCashActive ? 1 : 0) + ($isChargilyActive ? 1 : 0) + ($isBankActive ? 1 : 0);
+    $activeCount = ($isCashActive ? 1 : 0) + ($isChargilyActive ? 1 : 0) + ($isSlickPayActive ? 1 : 0) + ($isBankActive ? 1 : 0);
 @endphp
 
 <div class="container-fluid py-3 px-3 px-md-4">
@@ -19,7 +20,7 @@
                     <i class="fa-solid fa-credit-card text-navy"></i>
                     <span>{{ __('dashboard.electronic_payment_gateways_wholesale') }}</span>
                     <span class="opacity-50">|</span>
-                    <span class="text-muted fw-normal">{{ $activeCount }} {{ __('dashboard.from_unit') }} 3 {{ __('dashboard.currently_active_methods') }}</span>
+                    <span class="text-muted fw-normal">{{ $activeCount }} {{ __('dashboard.from_unit') }} 4 {{ __('dashboard.currently_active_methods') }}</span>
                 </div>
                 <h1 class="fs-3 fs-md-2 fw-bold mb-2 text-white text-start">
                     {{ __('dashboard.approved_payment_methods_wholesale') }}
@@ -205,6 +206,11 @@
                 </div>
             </div>
         </div>
+
+        <!-- ==========================================
+             1B. SLICK PAY GATEWAY (CIB / EDAHABIA)
+        ========================================== -->
+        @include('users.components.payments.slick_pay_settings_card', ['role' => 'supplier'])
 
         <!-- ==========================================
              2. BANK TRANSFER / CCP / BARIDIMOB

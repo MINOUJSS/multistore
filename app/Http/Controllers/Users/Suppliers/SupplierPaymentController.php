@@ -54,7 +54,9 @@ class SupplierPaymentController extends Controller
                 // return redirect()->route('supplier.payment.algerian_credit_card')->with('payment_data',$payment_data);
                 // return app()->call('App\Http\Controllers\ChargilyPayController@redirect', ['request' => new Request($request->all())]);
 
-                return view('users.suppliers.payments.cib.new_subscribtion.index', compact('request', 'plan', 'sub_plan_id', 'duration', 'price'));
+                return view('users.suppliers.payments.chargily_pay.new_subscribtion.index', compact('request', 'plan', 'sub_plan_id', 'duration', 'price'));
+            } elseif ($request->pay_method == 'slick_pay') {
+                return view('users.suppliers.payments.slick_pay.new_subscribtion.index', compact('request', 'plan', 'sub_plan_id', 'duration', 'price'));
             } elseif ($request->pay_method == 'baridimob') {
                 // redirect to baridimob payment page
                 return view('users.suppliers.payments.baridimob.new_subscribtion.index', compact('request', 'plan', 'sub_plan_id', 'duration', 'price'));
@@ -68,7 +70,7 @@ class SupplierPaymentController extends Controller
     // algerian credit card payment page
     public function algerian_credit_card()
     {
-        return view('users.suppliers.payments.cib.index');
+        return view('users.suppliers.payments.chargily_pay.index');
     }
 
     // baridimob payment page
@@ -81,5 +83,11 @@ class SupplierPaymentController extends Controller
     public function ccp()
     {
         return view('users.suppliers.payments.ccp.index');
+    }
+
+    // slick pay payment page
+    public function slick_pay()
+    {
+        return view('users.suppliers.payments.slick_pay.index');
     }
 }

@@ -145,7 +145,11 @@ class SupplierBillingController extends Controller
         }
         // if payment method is credit-card
         elseif ($request->payment_method == 'credit-card') {
-            return view('users.suppliers.payments.cib.invoice.index', compact('invoice'));
+            return view('users.suppliers.payments.chargily_pay.invoice.index', compact('invoice'));
+        }
+        // if payment method is slick-pay
+        elseif ($request->payment_method == 'slick-pay') {
+            return view('users.suppliers.payments.slick_pay.invoice.index', compact('invoice'));
         }
         // if payment method is baridi-mob
         elseif ($request->payment_method == 'baridi-mob') {

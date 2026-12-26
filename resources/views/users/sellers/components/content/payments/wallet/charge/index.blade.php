@@ -271,6 +271,17 @@
                     <i class="fa-solid fa-chevron-left text-muted flex-shrink-0"></i>
                 </button>
 
+                <!-- طريقة 1ب: Slick Pay -->
+                <button
+                    class="btn btn-outline-primary w-100 py-3 mb-3 rounded-3 fw-bold d-flex align-items-center justify-content-between gap-2 px-3 text-start"
+                    data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#slickPayBalanceModal">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-bolt-lightning fs-5 text-primary flex-shrink-0"></i>
+                        <span class="text-break">{{ __('dashboard.pay_via_slick_pay_badge') }}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left text-muted flex-shrink-0"></i>
+                </button>
+
                 <!-- طريقة 2: بريدي موب -->
                 <button
                     class="btn btn-outline-success w-100 py-3 mb-3 rounded-3 fw-bold d-flex align-items-center justify-content-between gap-2 px-3 text-start"
@@ -359,6 +370,58 @@
                             <input type="number" min="50" step="10"
                                 class="form-control rounded-end-3 shadow-none border-start-0 text-center fw-bold fs-5"
                                 name="amount" id="amount"
+                                placeholder="{{ __('dashboard.amount_example_placeholder') }}" required>
+                        </div>
+                        <small class="text-muted d-block mt-2 small"><i
+                                class="fa-solid fa-circle-info text-plum me-1"></i>
+                            {{ __('dashboard.min_recharge_hint') }}</small>
+                    </div>
+
+                    <button type="submit"
+                        class="btn btn-seller-primary w-100 rounded-3 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>{{ __('dashboard.proceed_payment') }}</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: شحن الرصيد عبر Slick Pay -->
+<div class="modal fade" id="slickPayBalanceModal" tabindex="-1" aria-labelledby="slickPayBalanceModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header text-white py-3 px-3 px-sm-4"
+                style="background: linear-gradient(135deg, #5b073e 0%, #a40c72 100%);">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="avatar avatar-sm rounded-3 bg-white bg-opacity-25 text-white flex-shrink-0"
+                        style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </span>
+                    <h5 class="modal-title fw-bold mb-0 fs-6 text-white" id="slickPayBalanceModalLabel">
+                        {{ __('dashboard.charge_via_slick_pay_title') }}</h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="{{ __('dashboard.close') }}"></button>
+            </div>
+            <div class="modal-body p-3 p-sm-4 bg-white">
+                <form method="POST" action="{{ route('seller.slickpay.redirect') }}">
+                    @csrf
+                    <input type="hidden" name="payment_type" value="wallet_topup">
+                    <input type="hidden" name="reference_id" value="{{ auth()->user()->id }}">
+
+                    <div class="mb-3 text-start">
+                        <label for="slickpay_amount"
+                            class="form-label fw-bold text-dark small">{{ __('dashboard.enter_amount_to_charge') }}
+                            <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted"><i
+                                    class="fa-solid fa-coins"></i></span>
+                            <input type="number" min="50" step="10"
+                                class="form-control rounded-end-3 shadow-none border-start-0 text-center fw-bold fs-5"
+                                name="amount" id="slickpay_amount"
                                 placeholder="{{ __('dashboard.amount_example_placeholder') }}" required>
                         </div>
                         <small class="text-muted d-block mt-2 small"><i

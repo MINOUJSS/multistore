@@ -296,4 +296,5 @@ return [
     'countdown_minutes' => 'دقيقة',
     'countdown_seconds' => 'ثانية',
     'limited_offer_badge' => 'عرض لفترة محدودة',
+    'slick_pay' => 'الدفع عبر Slick Pay (البطاقة الذهبية / CIB)',
 ];

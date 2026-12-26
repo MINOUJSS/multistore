@@ -2,6 +2,7 @@
 
 // use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ChargilyPayController;
+use App\Http\Controllers\SlickPayController;
 use App\Http\Controllers\Site\ContactMessageController;
 use App\Http\Controllers\Site\MarketplaceController;
 use App\Http\Controllers\Site\NewsletterSubscriberController;
@@ -49,6 +50,11 @@ foreach (config('tenancy.central_domains') as $domain) {
         Route::post('chargilypay/redirect', [ChargilyPayController::class, 'redirect'])->name('chargilypay.redirect');
         Route::get('chargilypay/back', [ChargilyPayController::class, 'back'])->name('chargilypay.back');
         Route::post('chargilypay/webhook', [ChargilyPayController::class, 'webhook'])->name('chargilypay.webhook_endpoint');
+
+        // slick pay routes
+        Route::post('slickpay/redirect', [SlickPayController::class, 'redirect'])->name('slickpay.redirect');
+        Route::get('slickpay/back', [SlickPayController::class, 'back'])->name('slickpay.back');
+        Route::post('slickpay/webhook', [SlickPayController::class, 'webhook'])->name('slickpay.webhook_endpoint');
         // lang route
         Route::get('setlang/{lang}', function ($lang) {
             session()->put('locale', $lang);

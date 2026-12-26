@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Users\Sellers;
 use App\Http\Controllers\Controller;
 use App\Models\ChargilySettingForTenants;
 use App\Models\Seller\SellerPage;
+use App\Models\SlickPaySettingForTenants;
 use App\Models\User;
 use App\Models\UserBanckAccounts;
 use App\Models\UserBenefitSection;
@@ -214,6 +215,7 @@ class SellerSettingController extends Controller
         $defaultPaymentMethods = [
             'Cash' => ['name' => 'Cash', 'status' => 'active'],
             'Chargily_Pay' => ['name' => 'ChargilyPay', 'status' => 'inactive'],
+            'Slick_Pay' => ['name' => 'SlickPay', 'status' => 'inactive'],
             'Ccp' => ['name' => 'Ccp', 'status' => 'inactive'],
             'BaridiMob' => ['name' => 'BaridiMob', 'status' => 'inactive'],
         ];
@@ -225,19 +227,23 @@ class SellerSettingController extends Controller
             $paymentMethods = $defaultPaymentMethods;
         }
 
-        // Fetch Chargily & Bank Account records
+        // Fetch Chargily, Slick Pay & Bank Account records
         $chargilySettings = $user->chargilySettings ?? ChargilySettingForTenants::where('user_id', $user->id)->first();
+        $slickPaySettings = $user->slickPaySettings ?? SlickPaySettingForTenants::where('user_id', $user->id)->first();
         $bankSettings = $user->bank_settings ?? UserBanckAccounts::where('user_id', $user->id)->first();
 
         // Check plan authorization
         $chargilyAuthorized = is_seller_chargily_authorized($tenantId);
+        $slickPayAuthorized = is_seller_slick_pay_authorized($tenantId);
         $bankAuthorized = is_seller_bank_transfer_authorized($tenantId);
 
         return view('users.sellers.payment_methods.index', compact(
             'paymentMethods',
             'chargilySettings',
+            'slickPaySettings',
             'bankSettings',
             'chargilyAuthorized',
+            'slickPayAuthorized',
             'bankAuthorized',
             'seller',
             'user'
@@ -274,6 +280,31 @@ class SellerSettingController extends Controller
         $this->updatePaymentMethodStatusInSettings($user->id, 'Chargily_Pay', $chargilyStatus);
 
         return redirect()->back()->with('success', 'تم حفظ وتحديث إعدادات بوابة شارجيلي بنجاح!');
+    }
+
+    /**
+     * Update Slick Pay settings and toggle its status in user_store_settings.
+     */
+    public function update_slick_pay_payment_method(Request $request)
+    {
+        $user = Auth::user();
+
+        $request->validate([
+            'public_key' => 'required|string|max:500',
+            'mode' => 'nullable|in:sandbox,live',
+        ], [
+            'public_key.required' => 'يرجى إدخال المفتاح العام (Public Key)',
+        ]);
+
+        $slickPay = SlickPaySettingForTenants::firstOrNew(['user_id' => $user->id]);
+        $slickPay->public_key = trim($request->public_key);
+        $slickPay->mode = $request->mode === 'live' ? 'live' : 'sandbox';
+        $slickPay->save();
+
+        $slickPayStatus = $request->has('slick_pay_status') ? 'active' : 'inactive';
+        $this->updatePaymentMethodStatusInSettings($user->id, 'Slick_Pay', $slickPayStatus);
+
+        return redirect()->back()->with('success', 'تم حفظ وتحديث إعدادات بوابة Slick Pay بنجاح!');
     }
 
     /**
@@ -347,6 +378,7 @@ class SellerSettingController extends Controller
         $defaultPaymentMethods = [
             'Cash' => ['name' => 'Cash', 'status' => 'active'],
             'Chargily_Pay' => ['name' => 'ChargilyPay', 'status' => 'inactive'],
+            'Slick_Pay' => ['name' => 'SlickPay', 'status' => 'inactive'],
             'Ccp' => ['name' => 'Ccp', 'status' => 'inactive'],
             'BaridiMob' => ['name' => 'BaridiMob', 'status' => 'inactive'],
         ];

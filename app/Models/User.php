@@ -193,6 +193,11 @@ class User extends Authenticatable
         return $this->hasOne(ChargilySettingForTenants::class, 'user_id');
     }
 
+    public function slickPaySettings(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(SlickPaySettingForTenants::class, 'user_id');
+    }
+
     public function bank_settings()
     {
         return $this->hasOne(UserBanckAccounts::class, 'user_id');

@@ -738,6 +738,15 @@ function is_supplier_bank_account_exists($tenant_id)
         return false;
     }
 }
+
+if (!function_exists('is_slick_pay_settings_exists')) {
+    function is_slick_pay_settings_exists($tenant_id): bool
+    {
+        $user = App\Models\User::where('tenant_id', $tenant_id)->first();
+
+        return (bool) ($user && $user->slickPaySettings && !empty($user->slickPaySettings->public_key));
+    }
+}
 // is supplier has avatar
 function is_supplier_has_avatar($tenant_id)
 {

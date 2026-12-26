@@ -70,7 +70,7 @@
                                                 <span class="text-plum fw-bold fs-5">
                                                     {{ number_format($plan->price, 2) }} <sup>{{ __('dashboard.currency_dzd') }}</sup>
                                                 </span>
-                                                <span class="text-muted small"> / {{ $plan->price == 0 ? '{{ __('dashboard.lifetime') }}' : '30 {{ __('dashboard.days') }}' }}</span>
+                                                <span class="text-muted small"> / {{ $plan->price == 0 ? __('dashboard.lifetime') : '30 ' . __('dashboard.days') }}</span>
                                             </label>
                                         </div>
                                     </div>
@@ -158,6 +158,19 @@
                                         <label class="form-check-label w-100 cursor-pointer text-start" for="pay_method_cib">
                                             <span class="fw-bold text-dark d-block">{{ __('dashboard.pay_via_cib_title') }}</span>
                                             <span class="text-muted small">{{ __('dashboard.instant_payment_chargily_desc') }}</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="option-card p-3.5 rounded-3 border bg-light-subtle transition-all">
+                                    <div class="form-check d-flex align-items-center gap-3">
+                                        <input class="form-check-input flex-shrink-0 fs-5 mt-0" type="radio" name="pay_method" id="pay_method_slick_pay"
+                                            value="slick_pay" onclick="print_payment_method();">
+                                        <label class="form-check-label w-100 cursor-pointer text-start" for="pay_method_slick_pay">
+                                            <span class="fw-bold text-dark d-block">{{ __('dashboard.pay_via_slick_pay_title') }} (EDAHABIA / CIB)</span>
+                                            <span class="text-muted small">{{ __('dashboard.instant_payment_slick_pay_desc') }}</span>
                                         </label>
                                     </div>
                                 </div>
