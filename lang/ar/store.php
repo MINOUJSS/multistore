@@ -297,4 +297,9 @@ return [
     'countdown_seconds' => 'ثانية',
     'limited_offer_badge' => 'عرض لفترة محدودة',
     'slick_pay' => 'الدفع عبر Slick Pay (البطاقة الذهبية / CIB)',
+    'available_quantity_offers' => 'عروض الكميات والهدايا المتاحة',
+    'regular_quantity_option' => 'الشراء بالكمية العادية',
+    'total_pieces' => 'إجمالي القطع',
+    'free_piece_badge' => 'مجاناً',
+    'gift_included' => 'هدية مرفقة',
 ];

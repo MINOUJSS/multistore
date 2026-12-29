@@ -35,6 +35,7 @@
                 $('#add_free_shipping').closest('.col-md-3').hide();
                 $('#add_inputCost').closest('.col-md-6').hide();
                 $('#add_attribute_color_section').hide();
+                $('#add_offers_section').hide();
                 $('#add_inputCondition').closest('.col-md-6').hide();
 
                 // إخفاء حقل الحالة (اختياري)
@@ -60,6 +61,7 @@
                 $('#add_inputCost').closest('.col-md-6').show();
                 $('#add_free_shipping').closest('.col-md-3').show();
                 $('#add_attribute_color_section').show();
+                $('#add_offers_section').show();
                 $('#add_inputCondition').closest('.col-md-6').show();
 
                 //

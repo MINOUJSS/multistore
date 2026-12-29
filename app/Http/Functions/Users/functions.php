@@ -113,17 +113,54 @@ function display_facebook_pixel()
     return $html;
 }
 
+/**
+ * Determine whether the given seller/supplier store tenant is on the free plan (plan_id == 1).
+ */
+function is_store_on_free_plan($tenant_id = null): bool
+{
+    $tenantId = $tenant_id ?? tenant('id');
+    if (!$tenantId) {
+        return true;
+    }
+
+    if (is_seller($tenantId)) {
+        $seller = get_seller_data($tenantId);
+        $planId = $seller?->plan_subscription?->plan_id ?? 1;
+
+        return (int) $planId === 1;
+    }
+
+    if (is_supplier($tenantId)) {
+        $supplier = get_supplier_data($tenantId);
+        $planId = $supplier?->plan_subscription?->plan_id ?? 1;
+
+        return (int) $planId === 1;
+    }
+
+    return true;
+}
+
 // display Google analytics
 function display_google_analytics()
 {
-    // get supplier google analytics
-    $apps = App\Models\UserApps::where('user_id', get_user_data(tenant('id'))->id)->where('app_name', 'google_analytics')->get();
+    $tenantId = tenant('id');
+    if (!$tenantId || is_store_on_free_plan($tenantId)) {
+        return '';
+    }
+
+    $user = get_user_data($tenantId);
+    if (!$user) {
+        return '';
+    }
+
+    // get store google analytics
+    $apps = App\Models\UserApps::where('user_id', $user->id)->where('app_name', 'google_analytics')->get();
     $html = '';
     foreach ($apps as $app) {
         // معرف التتبع العام (يمكن تغييره وفقًا للمستخدم)
-        $measurement_id = json_decode($app->data)->tracking_id;
+        $measurement_id = json_decode($app->data)->tracking_id ?? null;
         // كود Google Analytics
-        if ($app->status == 'active') {
+        if ($app->status == 'active' && !empty($measurement_id)) {
             $html .= <<<HTML
     <script async src="https://www.googletagmanager.com/gtag/js?id=$measurement_id"></script>
     <script>

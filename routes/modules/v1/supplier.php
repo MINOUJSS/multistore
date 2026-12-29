@@ -118,6 +118,7 @@ Route::middleware([
                 Route::delete('/supplier-panel/product/video/delete/{id}', [SupplierProductController::class, 'delete_product_video'])->name('product.delete_product_video');
                 Route::delete('/supplier-panel/product/variant/delete/{id}', [SupplierProductController::class, 'delete_product_variation'])->name('product.delete_product_variation');
                 Route::delete('/supplier-panel/product/discount/delete/{id}', [SupplierProductController::class, 'delete_product_discount'])->name('product.delete_product_discount');
+                Route::delete('/supplier-panel/product/offer/delete/{id}', [SupplierProductController::class, 'delete_product_offer'])->name('product.delete_product_offer');
                 Route::delete('/supplier-panel/product/attributes/delete/{id}', [SupplierProductController::class, 'delete_product_attribute'])->name('product.delete_product_attribute');
                 Route::get('/supplier-panel/product/get-json-data/{id}', [SupplierProductController::class, 'get_json_data'])->name('product.get_json_data');
                 Route::get('/supplier-panel/filter-products', [SupplierProductController::class, 'filterProducts'])->name('product.filterProducts');

@@ -351,7 +351,7 @@
                             </div>
 
                             @php
-                                $checkoutPmSetting = get_user_store_setting(tenant('id'), 'store_payment_methods');
+                                $checkoutPmSetting = get_user_store_settings(tenant('id'), 'store_payment_methods');
                                 $checkoutPmObj = $checkoutPmSetting ? json_decode($checkoutPmSetting->value) : null;
                                 $checkoutSlickPayStatus = $checkoutPmObj?->Slick_Pay?->status ?? 'inactive';
                             @endphp

@@ -21,6 +21,16 @@
                                 <h6 class="mb-1"><a
                                         href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
                                 </h6>
+                                @if (!empty($item['offer_title']))
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle cart-offer-badge d-inline-block mb-1">
+                                        <i class="fas fa-gift me-1"></i>{{ $item['offer_title'] }}
+                                    </span>
+                                @endif
+                                @if (!empty($item['offer_gift_name']))
+                                    <span class="badge bg-info-subtle text-info border border-info-subtle cart-offer-badge d-inline-block mb-1">
+                                        + {{ $item['offer_gift_name'] }}
+                                    </span>
+                                @endif
                                 <small class="text-muted">
                                     {{-- normal --}}
 
@@ -49,7 +59,7 @@
 
                     <td class="item-total" data-product-id="{{ $item['id'] }}" data-variation-id="0"
                             data-attribute-id="0" data-item-price="{{ $item['price'] }}">
-                            {{ number_format($item['price'] * $item['qty'], 2) }} {{ __('store.currency') }}    
+                            {{ !empty($item['offer_id']) && isset($item['offer_subtotal']) ? number_format($item['offer_subtotal'], 2) : number_format($item['price'] * $item['qty'], 2) }} {{ __('store.currency') }}    
                     </td>
 
 
@@ -71,6 +81,16 @@
                                         <h6 class="mb-1"><a
                                                 href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
                                         </h6>
+                                        @if (!empty($item['offer_title']))
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle cart-offer-badge d-inline-block mb-1">
+                                                <i class="fas fa-gift me-1"></i>{{ $item['offer_title'] }}
+                                            </span>
+                                        @endif
+                                        @if (!empty($item['offer_gift_name']))
+                                            <span class="badge bg-info-subtle text-info border border-info-subtle cart-offer-badge d-inline-block mb-1">
+                                                + {{ $item['offer_gift_name'] }}
+                                            </span>
+                                        @endif
                                         <small class="text-muted">
                                             {{-- color only --}}
                                             {{ __('store.color') }}: <span class="color-swatch"
@@ -101,7 +121,7 @@
                             <td class="item-total" data-product-id="{{ $item['id'] }}" data-variation-id="{{ $variation['id'] }}"
                                 data-attribute-id="0" data-item-price="{{ $item['price'] }}">
 
-                                {{ number_format($item['price'] * $variation['qty'],2) }} {{ __('store.currency') }}
+                                {{ !empty($item['offer_id']) && isset($item['offer_subtotal']) ? number_format($item['offer_subtotal'], 2) : number_format($item['price'] * $variation['qty'],2) }} {{ __('store.currency') }}
 
                             </td>
 
@@ -177,6 +197,16 @@
                                         <h6 class="mb-1"><a
                                                 href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
                                         </h6>
+                                        @if (!empty($item['offer_title']))
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle cart-offer-badge d-inline-block mb-1">
+                                                <i class="fas fa-gift me-1"></i>{{ $item['offer_title'] }}
+                                            </span>
+                                        @endif
+                                        @if (!empty($item['offer_gift_name']))
+                                            <span class="badge bg-info-subtle text-info border border-info-subtle cart-offer-badge d-inline-block mb-1">
+                                                + {{ $item['offer_gift_name'] }}
+                                            </span>
+                                        @endif
                                         <small class="text-muted">
                                             {{-- attribute only --}}
                                             {{get_supplier_attribute_data($attribute['attribute']['attribute_id'])->name}} :
@@ -209,7 +239,7 @@
                                 data-attribute-id="{{ $attribute['attribute']['id'] }}"
                                 data-item-price="{{ $item['price'] + $attribute['attribute']['additional_price'] }}">
 
-                                {{ number_format(($item['price'] + $attribute['attribute']['additional_price']) * $attribute['qty'],2) }} {{ __('store.currency') }}
+                                {{ !empty($item['offer_id']) && isset($item['offer_subtotal']) ? number_format($item['offer_subtotal'], 2) : number_format(($item['price'] + $attribute['attribute']['additional_price']) * $attribute['qty'],2) }} {{ __('store.currency') }}
 
                             </td>
 
@@ -288,6 +318,16 @@
                                         <h6 class="mb-1"><a
                                                 href="{{ route('tenant.product', $item['id']) }}">{{ $item['title'] }}</a>
                                         </h6>
+                                        @if (!empty($item['offer_title']))
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle cart-offer-badge d-inline-block mb-1">
+                                                <i class="fas fa-gift me-1"></i>{{ $item['offer_title'] }}
+                                            </span>
+                                        @endif
+                                        @if (!empty($item['offer_gift_name']))
+                                            <span class="badge bg-info-subtle text-info border border-info-subtle cart-offer-badge d-inline-block mb-1">
+                                                + {{ $item['offer_gift_name'] }}
+                                            </span>
+                                        @endif
                                         <small class="text-muted">
 
 
@@ -338,7 +378,9 @@
                                 data-variation-id="{{ $variation_ids[$i] ?? 0 }}"
                                 data-attribute-id="{{ $attribute['attribute']['id'] ?? 0 }}"
                                 data-item-price="{{ $item['price'] + ($attribute['attribute']['additional_price'] ?? 0) }}">
-                                @if (!empty($attribute['attribute']['additional_price']))
+                                @if (!empty($item['offer_id']) && isset($item['offer_subtotal']))
+                                    {{ number_format($item['offer_subtotal'], 2) }} {{ __('store.currency') }}
+                                @elseif (!empty($attribute['attribute']['additional_price']))
                                     {{ number_format(($item['price'] + $attribute['attribute']['additional_price']) * $attribute['qty'],2) }}
 
                                     {{ __('store.currency') }}

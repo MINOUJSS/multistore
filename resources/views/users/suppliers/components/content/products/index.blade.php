@@ -767,6 +767,18 @@
                             </div>
                         </div>
 
+                        <section id="add_offers_section">
+                            <div class="col-12 bg-supplier-header rounded p-2 text-center">{{ __('dashboard.product_quantity_offers') }}</div>
+                            <div class="container mb-5">
+                                <div class="d-flex justify-content-center m-3">
+                                    <button type="button" class="btn btn-supplier-primary" id="btn_add_product_offer" onclick="addProductOfferRow('add')">
+                                        <i class="fa fa-add me-1"></i> {{ __('dashboard.add_quantity_offer') }}
+                                    </button>
+                                </div>
+                                <div class="container" id="add_product_offers_container"></div>
+                            </div>
+                        </section>
+
                         <div class="col-12 bg-supplier-header rounded p-2 text-center">{{ __('dashboard.product_description_section') }}</div>
                         <div class="col-12">
                             <label for="add_inputShortDescription" class="form-label">{{ __('dashboard.short_description') }}</label>
@@ -977,6 +989,18 @@
                                 --}}
                             </div>
                         </div>
+
+                        <section id="edit_offers_section">
+                            <div class="col-12 bg-supplier-header rounded p-2 text-center">{{ __('dashboard.product_quantity_offers') }}</div>
+                            <div class="container mb-5">
+                                <div class="d-flex justify-content-center m-3">
+                                    <button type="button" class="btn btn-supplier-primary" id="btn_edit_product_offer" onclick="addProductOfferRow('edit')">
+                                        <i class="fa fa-add me-1"></i> {{ __('dashboard.add_quantity_offer') }}
+                                    </button>
+                                </div>
+                                <div class="container" id="edit_product_offers_container"></div>
+                            </div>
+                        </section>
 
                         <div class="col-12 bg-supplier-header rounded p-2 text-center">{{ __('dashboard.product_description_section') }}</div>
                         <div class="col-12">

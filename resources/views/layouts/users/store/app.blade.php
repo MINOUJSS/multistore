@@ -50,8 +50,10 @@
     @yield('header_js')
     <!-- fcb pixles -->
     {!! display_facebook_pixel() !!}
-    <!-- google analytics -->
-    {!! display_google_analytics() !!}
+    @if (!is_store_on_free_plan(tenant('id')))
+        <!-- google analytics -->
+        {!! display_google_analytics() !!}
+    @endif
     <!-- tiktok pixel -->
     {!! display_tiktok_pixel() !!}
     <!--microsoft_clarity-->

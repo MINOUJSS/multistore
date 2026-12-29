@@ -22,10 +22,23 @@
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1"><a href="{{ route('tenant.product', $item['id']) }}"
                                             class="text-decoration-none text-dark">{{ $item['title'] }}</a></h6>
+                                    @if (!empty($item['offer_title']))
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle mb-1 d-inline-block">
+                                            <i class="fas fa-gift me-1"></i>{{ $item['offer_title'] }}
+                                        </span>
+                                    @endif
+                                    @if (!empty($item['offer_gift_name']))
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle mb-1 d-inline-block">
+                                            + {{ $item['offer_gift_name'] }}
+                                        </span>
+                                    @endif
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="small text-muted">{{ __("store.quantity") }}:
                                             <strong>{{ $item['qty'] }}</strong></span>
-                                        <span class="text-primary fw-bold">{{ $item['price'] }} {{ __("store.currency") }}</span>
+                                        <span class="text-primary fw-bold">
+                                            {{ !empty($item['offer_id']) && isset($item['offer_subtotal']) ? number_format($item['offer_subtotal'], 2) : number_format($item['price'] * $item['qty'], 2) }}
+                                            {{ __("store.currency") }}
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="d-flex flex-column gap-1">

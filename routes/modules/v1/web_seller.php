@@ -124,6 +124,7 @@ foreach (config('tenancy.central_domains') as $domain) {
                     Route::delete('/seller-panel/product/video/delete/{id}', [SellerProductController::class, 'delete_product_video'])->name('product.delete_product_video');
                     Route::delete('/seller-panel/product/variant/delete/{id}', [SellerProductController::class, 'delete_product_variation'])->name('product.delete_product_variation');
                     Route::delete('/seller-panel/product/discount/delete/{id}', [SellerProductController::class, 'delete_product_discount'])->name('product.delete_product_discount');
+                    Route::delete('/seller-panel/product/offer/delete/{id}', [SellerProductController::class, 'delete_product_offer'])->name('product.delete_product_offer');
                     Route::delete('/seller-panel/product/attributes/delete/{id}', [SellerProductController::class, 'delete_product_attribute'])->name('product.delete_product_attribute');
                     Route::get('/seller-panel/product/get-json-data/{id}', [SellerProductController::class, 'get_json_data'])->name('product.get_json_data');
                     Route::get('/seller-panel/filter-products', [SellerProductController::class, 'filterProducts'])->name('product.filterProducts');

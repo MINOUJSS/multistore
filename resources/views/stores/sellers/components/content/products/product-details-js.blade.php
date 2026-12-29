@@ -82,8 +82,16 @@ function fetchBaladia(dayra_id)
                 });
     
 }
-function increment_qty(max_qty)  
+window.activeProductOffer = null;
+window.productBaseEffectiveUnitPrice = {{ (float) (seller_product_has_discount($product->id) ? $product->activeDiscount->discount_amount : $product->price) }};
+window.currentAttributeAdditionalPrice = 0;
+window.lastWilayaShippingCost = 0;
+
+function increment_qty(max_qty)
 {
+    if (window.activeProductOffer) {
+        clearSelectedProductOffer(false);
+    }
     var unit_price = parseFloat(document.getElementById('unit_price').innerHTML);
    var qty = parseInt (document.getElementById('livewier_qty').innerHTML);
    if (qty < max_qty)
@@ -92,10 +100,13 @@ function increment_qty(max_qty)
    }
    document.getElementById('livewier_qty').innerHTML=qty;
    document.getElementById('cart_qty').value=qty;
-   document.getElementById('sub_total').innerHTML=qty*unit_price;
+   document.getElementById('sub_total').innerHTML=(qty*unit_price).toFixed(2);
 }
-function decrement_qty(min_qty)  
+function decrement_qty(min_qty)
 {
+    if (window.activeProductOffer) {
+        clearSelectedProductOffer(false);
+    }
      var unit_price = parseFloat(document.getElementById('unit_price').innerHTML);
    var qty = parseInt (document.getElementById('livewier_qty').innerHTML);
    if (qty > min_qty)
@@ -104,33 +115,213 @@ function decrement_qty(min_qty)
    }
    document.getElementById('livewier_qty').innerHTML=qty;
    document.getElementById('cart_qty').value=qty;
-   document.getElementById('sub_total').innerHTML=qty*unit_price;
+   document.getElementById('sub_total').innerHTML=(qty*unit_price).toFixed(2);
 }
+
+function computeActiveOfferSubtotal(offer, additionalPrice) {
+    const baseUnit = window.productBaseEffectiveUnitPrice;
+    const unitWithAttr = Math.max(0, baseUnit + additionalPrice);
+    const buyQty = Math.max(1, parseInt(offer.buyQty || 1));
+    const freeQty = Math.max(0, parseInt(offer.freeQty || 0));
+    let subtotal = unitWithAttr * buyQty;
+    let savings = 0;
+
+    if (offer.offerType === 'buy_x_get_y') {
+        subtotal = unitWithAttr * buyQty;
+        savings = unitWithAttr * freeQty;
+    } else if (offer.offerType === 'fixed_bundle') {
+        const bundleBase = offer.bundlePrice !== '' && !isNaN(parseFloat(offer.bundlePrice))
+            ? parseFloat(offer.bundlePrice)
+            : (baseUnit * buyQty);
+        subtotal = Math.max(0, bundleBase + (additionalPrice * buyQty));
+        savings = Math.max(0, (unitWithAttr * buyQty) - subtotal);
+    } else if (offer.offerType === 'percentage') {
+        const pct = Math.max(0, Math.min(100, parseFloat(offer.discountValue || 0)));
+        const raw = unitWithAttr * buyQty;
+        savings = raw * (pct / 100);
+        subtotal = Math.max(0, raw - savings);
+    } else if (offer.offerType === 'fixed') {
+        const raw = unitWithAttr * buyQty;
+        savings = Math.min(raw, Math.max(0, parseFloat(offer.discountValue || 0)));
+        subtotal = Math.max(0, raw - savings);
+    }
+
+    return { subtotal, savings };
+}
+
+function refreshOfferCardPrices(additionalPrice) {
+    document.querySelectorAll('.product-offer-card').forEach(function(card) {
+        const offerId = card.getAttribute('data-offer-id');
+        const label = card.querySelector('.offer-card-total-label');
+        if (!label) return;
+
+        if (!offerId) {
+            const minQty = parseInt(card.getAttribute('data-buy-qty') || 1);
+            const total = (window.productBaseEffectiveUnitPrice + additionalPrice) * minQty;
+            label.textContent = total.toFixed(2) + ' ' + @json(__('store.currency'));
+        } else {
+            const calc = computeActiveOfferSubtotal({
+                offerType: card.getAttribute('data-offer-type'),
+                buyQty: card.getAttribute('data-buy-qty'),
+                freeQty: card.getAttribute('data-free-qty'),
+                bundlePrice: card.getAttribute('data-bundle-price'),
+                discountValue: card.getAttribute('data-discount-value')
+            }, additionalPrice);
+            label.textContent = calc.subtotal.toFixed(2) + ' ' + @json(__('store.currency'));
+        }
+    });
+}
+
+function clearSelectedProductOffer(resetQty = true) {
+    window.activeProductOffer = null;
+    const selectedOfferInput = document.getElementById('selected_offer_id');
+    const cartOfferInput = document.getElementById('cart_offer_id');
+    if (selectedOfferInput) selectedOfferInput.value = '';
+    if (cartOfferInput) cartOfferInput.value = '';
+
+    document.querySelectorAll('.product-offer-card').forEach(function(card) {
+        const isDefault = !card.getAttribute('data-offer-id');
+        card.classList.toggle('active-offer', isDefault);
+        card.classList.toggle('border-primary', isDefault);
+        card.classList.toggle('shadow-sm', isDefault);
+        const icon = card.querySelector('.offer-check-icon');
+        if (icon) {
+            icon.className = isDefault
+                ? 'fas fa-check-circle text-primary offer-check-icon'
+                : 'far fa-circle text-muted offer-check-icon';
+        }
+    });
+
+    const summaryRow = document.getElementById('offer_summary_row');
+    const summaryHr = document.getElementById('offer_summary_hr');
+    if (summaryRow) summaryRow.classList.add('d-none');
+    if (summaryHr) summaryHr.classList.add('d-none');
+
+    if (resetQty) {
+        const defaultCard = document.querySelector('.product-offer-card[data-offer-id=""]');
+        const minQty = defaultCard ? parseInt(defaultCard.getAttribute('data-buy-qty') || 1) : 1;
+        document.getElementById('livewier_qty').innerHTML = minQty;
+        document.getElementById('hidden_qty').value = minQty;
+        document.getElementById('cart_qty').value = minQty;
+        document.getElementById('qty').innerHTML = minQty;
+    }
+
+    const isProductFreeShipping = {{ $product->free_shipping === 'yes' ? 'true' : 'false' }};
+    if (!isProductFreeShipping && window.lastWilayaShippingCost > 0) {
+        const spEl = document.getElementById('shipping_price');
+        if (spEl) spEl.innerHTML = window.lastWilayaShippingCost.toFixed(2);
+    }
+}
+
+function selectProductOffer(cardEl) {
+    const offerId = cardEl.getAttribute('data-offer-id');
+    if (!offerId) {
+        clearSelectedProductOffer(true);
+        countTotalPrice();
+        if (typeof $('#coupon').val === 'function' && $('#coupon').val() && $('#coupon').val().trim() !== '') {
+            $('#coupon').trigger('keyup');
+        }
+        return;
+    }
+
+    document.querySelectorAll('.product-offer-card').forEach(function(card) {
+        card.classList.remove('active-offer', 'border-primary', 'shadow-sm');
+        const icon = card.querySelector('.offer-check-icon');
+        if (icon) icon.className = 'far fa-circle text-muted offer-check-icon';
+    });
+
+    cardEl.classList.add('active-offer', 'border-primary', 'shadow-sm');
+    const activeIcon = cardEl.querySelector('.offer-check-icon');
+    if (activeIcon) activeIcon.className = 'fas fa-check-circle text-primary offer-check-icon';
+
+    const offer = {
+        id: offerId,
+        offerType: cardEl.getAttribute('data-offer-type'),
+        buyQty: parseInt(cardEl.getAttribute('data-buy-qty') || 1),
+        freeQty: parseInt(cardEl.getAttribute('data-free-qty') || 0),
+        deliveredQty: parseInt(cardEl.getAttribute('data-delivered-qty') || 1),
+        bundlePrice: cardEl.getAttribute('data-bundle-price'),
+        discountValue: cardEl.getAttribute('data-discount-value'),
+        freeShipping: cardEl.getAttribute('data-free-shipping') === '1',
+        title: cardEl.getAttribute('data-offer-title') || '',
+        giftName: cardEl.getAttribute('data-gift-name') || ''
+    };
+    window.activeProductOffer = offer;
+
+    const selectedOfferInput = document.getElementById('selected_offer_id');
+    const cartOfferInput = document.getElementById('cart_offer_id');
+    if (selectedOfferInput) selectedOfferInput.value = offer.id;
+    if (cartOfferInput) cartOfferInput.value = offer.id;
+
+    document.getElementById('livewier_qty').innerHTML = offer.deliveredQty;
+    document.getElementById('hidden_qty').value = offer.deliveredQty;
+    document.getElementById('cart_qty').value = offer.deliveredQty;
+    document.getElementById('qty').innerHTML = offer.deliveredQty;
+
+    const spEl = document.getElementById('shipping_price');
+    const showSpEl = document.getElementById('show_shipping_price');
+    if (offer.freeShipping) {
+        if (spEl) spEl.innerHTML = '0.00';
+        if (showSpEl) showSpEl.innerHTML = @json(__('store.free_shipping'));
+    } else if (window.lastWilayaShippingCost > 0) {
+        if (spEl) spEl.innerHTML = window.lastWilayaShippingCost.toFixed(2);
+    }
+
+    countTotalPrice();
+    if (typeof $('#coupon').val === 'function' && $('#coupon').val() && $('#coupon').val().trim() !== '') {
+        $('#coupon').trigger('keyup');
+    }
+}
+
 function countTotalPrice()
 {
-    //get variables data
-    var totalPriceVlue =0;
-    var totalPrice =document.getElementById('total_price');
-    // var formtotalamount=document.getElementById('form_total_amount');
-    var b_qty =document.getElementById('qty');
-    var hidden_qty=document.getElementById('hidden_qty');
-    //var qty=parseFloat(document.getElementById('hidden_qty').value);
-    var sub_total=document.getElementById('sub_total');
-    qty=parseInt(document.getElementById('livewier_qty').innerHTML);
-    b_qty.innerHTML=qty;
-    hidden_qty.value=qty;
-    var product_price=parseFloat(document.getElementById('product_price').innerHTML).toFixed(2);
-    var shipping=parseFloat(document.getElementById('shipping_price').innerHTML).toFixed(2);
-    var discount=parseFloat(document.getElementById('discount').innerHTML).toFixed(2);
-    // console.log(parseFloat((qty * parseFloat(product_price)) + parseFloat(shipping)).toFixed(2));
-    // alert(shipping);
-    //calculate total price
-    sub_total.innerHTML=parseFloat(qty * parseFloat(product_price)).toFixed(2);
-    totalPriceVlue =parseFloat(((qty * parseFloat(product_price)) + parseFloat(shipping))-parseFloat(discount)).toFixed(2);
-    //print total price
+    var totalPriceVlue = 0;
+    var totalPrice = document.getElementById('total_price');
+    var b_qty = document.getElementById('qty');
+    var hidden_qty = document.getElementById('hidden_qty');
+    var sub_total = document.getElementById('sub_total');
+    qty = parseInt(document.getElementById('livewier_qty').innerHTML);
+    b_qty.innerHTML = qty;
+    hidden_qty.value = qty;
+
+    var product_price = parseFloat(document.getElementById('product_price').innerHTML) || 0;
+    var shipping = parseFloat(document.getElementById('shipping_price').innerHTML) || 0;
+    var discount = parseFloat(document.getElementById('discount').innerHTML) || 0;
+    var computedSubtotal = qty * product_price;
+
+    if (window.activeProductOffer) {
+        const calc = computeActiveOfferSubtotal(window.activeProductOffer, window.currentAttributeAdditionalPrice);
+        computedSubtotal = calc.subtotal;
+        if (window.activeProductOffer.freeShipping) {
+            shipping = 0;
+            document.getElementById('shipping_price').innerHTML = '0.00';
+        }
+
+        const summaryRow = document.getElementById('offer_summary_row');
+        const summaryHr = document.getElementById('offer_summary_hr');
+        const summaryTitle = document.getElementById('offer_summary_title');
+        const summaryGift = document.getElementById('offer_summary_gift');
+        const summarySavings = document.getElementById('offer_summary_savings');
+        if (summaryRow && summaryTitle && summarySavings) {
+            summaryRow.classList.remove('d-none');
+            if (summaryHr) summaryHr.classList.remove('d-none');
+            summaryTitle.textContent = window.activeProductOffer.title;
+            summarySavings.textContent = calc.savings > 0 ? '-' + calc.savings.toFixed(2) : '0.00';
+            if (summaryGift) {
+                if (window.activeProductOffer.giftName) {
+                    summaryGift.textContent = @json(__('store.gift_included')) + ': ' + window.activeProductOffer.giftName;
+                    summaryGift.classList.remove('d-none');
+                } else {
+                    summaryGift.classList.add('d-none');
+                }
+            }
+        }
+    }
+
+    sub_total.innerHTML = computedSubtotal.toFixed(2);
+    totalPriceVlue = Math.max(0, (computedSubtotal + shipping) - discount).toFixed(2);
     totalPrice.innerHTML = totalPriceVlue + ' <sup>{{ __("store.currency") }}</sup>';
     totalPrice.setAttribute('data-totalprice', totalPriceVlue);
-    // formtotalamount.value = totalPriceVlue;
 }
 //
 function selectOption(option) {
@@ -170,8 +361,11 @@ function selectOption(option) {
 
 
         // تحديث أسعار التوصيل
-        $('#to_home_price, #shipping_price').html(`${to_home_price} `);
-        $('#show_shipping_price').html(`${to_home_price} <sup>{{ __("store.currency") }}</sup>`)
+        window.lastWilayaShippingCost = parseFloat(to_home_price) || 0;
+        if (!window.activeProductOffer || !window.activeProductOffer.freeShipping) {
+            $('#to_home_price, #shipping_price').html(`${to_home_price} `);
+            $('#show_shipping_price').html(`${to_home_price} <sup>{{ __("store.currency") }}</sup>`)
+        }
         $('#to_desck_price').html(`${stop_desck_price} `);
 
         // تحديث السعر الإجمالي
@@ -528,20 +722,21 @@ function get_attribute_id($element)
 function add_additional_price_to_product_price(element) {
     // Get additional price (parse as float for arithmetic)
     var additionalPrice = parseFloat(element.getAttribute('data-aditional-price')) || 0;
+    window.currentAttributeAdditionalPrice = additionalPrice;
     //get unit price
     var unit_price = parseFloat(element.getAttribute('data-unit-price')) || 0;
     
     // Get current product price (parse as float)
     var productPriceElement = document.getElementById('product_price');
     var bottomProductPriceElement = document.getElementById('unit_price');
-    // var productPrice = parseFloat(productPriceElement.textContent) || 0;
 
     // Calculate new price (addition)
-    var newPrice = unit_price + additionalPrice;
+    var newPrice = window.productBaseEffectiveUnitPrice + additionalPrice;
 
     // Update the displayed price (format if needed)
     productPriceElement.textContent = newPrice.toFixed(2); // Shows 2 decimal places
     bottomProductPriceElement.textContent = newPrice.toFixed(2);
+    refreshOfferCardPrices(additionalPrice);
     //
     countTotalPrice()
 }

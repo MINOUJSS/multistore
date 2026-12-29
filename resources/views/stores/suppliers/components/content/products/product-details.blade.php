@@ -816,6 +816,107 @@
                 @endif
 
                 <!--/payment method-->
+                @if (isset($quantityOffers) && $quantityOffers->isNotEmpty())
+                    <div class="col-12 mt-3 mb-2" id="product_quantity_offers_box">
+                        <h5 class="fw-bold text-dark sub-title mb-2 d-flex align-items-center gap-2">
+                            <i class="fas fa-gift opacity-75 text-primary"></i> {{ __('store.available_quantity_offers') }}
+                        </h5>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="card p-2.5 border border-2 border-primary shadow-sm product-offer-card active-offer"
+                                style="cursor: pointer; border-radius: 12px;"
+                                data-offer-id=""
+                                data-offer-type=""
+                                data-buy-qty="{{ $product->minimum_order_qty }}"
+                                data-free-qty="0"
+                                data-delivered-qty="{{ $product->minimum_order_qty }}"
+                                data-bundle-price=""
+                                data-discount-value="0"
+                                data-free-shipping="{{ $product->free_shipping === 'yes' ? 1 : 0 }}"
+                                data-offer-title=""
+                                data-gift-name=""
+                                onclick="selectProductOffer(this)">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="fas fa-check-circle text-primary offer-check-icon"></i>
+                                        <span class="fw-bold text-dark">{{ __('store.regular_quantity_option') }}</span>
+                                    </div>
+                                    <span class="fw-bold text-primary offer-card-total-label">
+                                        {{ number_format((supplier_product_has_discount($product->id) ? $product->activeDiscount->discount_amount : $product->price) * $product->minimum_order_qty, 2) }}
+                                        {{ __('store.currency') }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            @foreach ($quantityOffers as $qOffer)
+                                @php
+                                    $op = $qOffer->computed_pricing;
+                                    $canPickOffer = (bool) ($qOffer->is_stock_available ?? true);
+                                @endphp
+                                <div class="card p-3 border border-2 product-offer-card {{ !$canPickOffer ? 'opacity-50 bg-light' : '' }}"
+                                    style="cursor: {{ $canPickOffer ? 'pointer' : 'not-allowed' }}; border-radius: 12px;"
+                                    data-offer-id="{{ $qOffer->id }}"
+                                    data-offer-type="{{ $qOffer->offer_type }}"
+                                    data-buy-qty="{{ $qOffer->buy_qty }}"
+                                    data-free-qty="{{ $op['free_qty'] }}"
+                                    data-delivered-qty="{{ $op['delivered_qty'] }}"
+                                    data-bundle-price="{{ $qOffer->bundle_price ?? '' }}"
+                                    data-discount-value="{{ $qOffer->discount_value ?? 0 }}"
+                                    data-free-shipping="{{ $op['free_shipping'] ? 1 : 0 }}"
+                                    data-offer-title="{{ $qOffer->title }}"
+                                    data-gift-name="{{ $op['gift_name'] ?? '' }}"
+                                    @if ($canPickOffer) onclick="selectProductOffer(this)" @endif>
+                                    <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+                                        <div>
+                                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                <i class="far fa-circle text-muted offer-check-icon"></i>
+                                                <span class="fw-bold text-dark">{{ $qOffer->title }}</span>
+                                                @if (!empty($qOffer->badge))
+                                                    <span class="badge bg-warning text-dark rounded-pill">{{ $qOffer->badge }}</span>
+                                                @endif
+                                            </div>
+                                            <div class="d-flex flex-wrap gap-1 mt-1.5 small">
+                                                <span class="badge bg-light text-dark border">
+                                                    {{ __('store.total_pieces') }}: {{ $op['delivered_qty'] }}
+                                                </span>
+                                                @if ($op['free_qty'] > 0)
+                                                    <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                                        +{{ $op['free_qty'] }} {{ __('store.free_piece_badge') }}
+                                                    </span>
+                                                @endif
+                                                @if (!empty($op['gift_name']))
+                                                    <span class="badge bg-info-subtle text-info border border-info-subtle">
+                                                        <i class="fas fa-gift me-1"></i>{{ __('store.gift_included') }}: {{ $op['gift_name'] }}
+                                                    </span>
+                                                @endif
+                                                @if ($op['free_shipping'])
+                                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                                                        <i class="fas fa-truck me-1"></i>{{ __('store.free_shipping') }}
+                                                    </span>
+                                                @endif
+                                                @if (!$canPickOffer)
+                                                    <span class="badge bg-danger-subtle text-danger">
+                                                        {{ __('store.out_of_stock') }}
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="fw-bold fs-6 text-primary d-block offer-card-total-label">
+                                                {{ number_format($op['subtotal'], 2) }} {{ __('store.currency') }}
+                                            </span>
+                                            @if ($op['offer_savings'] > 0)
+                                                <small class="text-success fw-semibold">
+                                                    {{ __('store.you_saved') }} {{ number_format($op['offer_savings'], 2) }} {{ __('store.currency') }}
+                                                </small>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
                 <div class="row mb-3 mt-3">
                     <div class="col-md-4">
                         {{-- @livewire('supplier-item-qty-controller') --}}
@@ -839,6 +940,7 @@
                         {{-- <input type="hidden" name="supplier_id" value="{{$product->supplier_id}}" /> --}}
                         {{-- <input type="hidden" name="user_id" value="{{(auth()->user())? auth()->user()->id : 'null' }}"/> --}}
                         <input type="hidden" name="product_id" value="{{ $product->id }}" />
+                        <input type="hidden" name="offer_id" id="selected_offer_id" value="" />
                         {{-- <input type="hidden" name="product_name" value="{{$product->name}}"/>
                   @if (supplier_product_has_discount($product->id))
                   <input type="hidden" name="price" value="{{$product->activeDiscount->discount_amount}}" />
@@ -927,6 +1029,16 @@
                                         </div>
                                     </div>
                                     <hr>
+                                    <div class="row d-none text-success" id="offer_summary_row">
+                                        <div class="col-8" id="offer_summary_title_wrap">
+                                            <i class="fas fa-gift"></i> <span id="offer_summary_title"></span>
+                                            <small class="d-block text-info fw-semibold d-none" id="offer_summary_gift"></small>
+                                        </div>
+                                        <div class="col-4 text-end">
+                                            <span id="offer_summary_savings" class="fw-bold">0.00</span><sup> {{ __('store.currency') }}</sup>
+                                        </div>
+                                    </div>
+                                    <hr id="offer_summary_hr" class="d-none">
                                     <div class="row">
                                         <div class="sum-text" style="width: 80%;">
                                             <b><i class="fa fa-calculator"></i> {{ __("store.total") }} </b>
@@ -988,6 +1100,7 @@
                     {{-- <input id="attribute_id" type="hidden" name="attribute_id"
                         value="@if (isset($product->attributes[0]->id)) {{ $product->attributes[0]->id }} @endif" /> --}}
                     <input id="attribute_id" type="hidden" name="attribute_id" value="0" />
+                    <input type="hidden" name="offer_id" id="cart_offer_id" value="">
                     @if ($product->qty > 0 && !is_cart_has_this_product($product->id))
                         <button type="submit" class="btn btn-primary btn-sm add-to-cart-btn form-control p-2">
                             <i class="fas fa-cart-plus"></i> {{ __("store.add_to_cart") }}

@@ -27,17 +27,36 @@ class Seller_Cart
         }
     }
 
-    public function add($product, $variation_id = 0, $attribute_id = 0)
+    public function add($product, $variation_id = 0, $attribute_id = 0, $offer_id = null)
     {
+        $offerService = app(SellerProductOfferService::class);
+        $validOffer = $offer_id ? $offerService->findValidOfferForProduct($product, (int) $offer_id) : null;
+
+        if ($validOffer && array_key_exists($product->id, $this->items)) {
+            $this->remove($product->id);
+        }
+
         $price = get_seller_product_price($product->id);
         // get free shipping
-        if (is_free_shipping_seller($product->id)) {
+        if (is_free_shipping_seller($product->id) || ($validOffer && $validOffer->free_shipping)) {
             $free_shipping = 'yes';
         } else {
             $free_shipping = 'no';
         }
 
-        $qty = request()->quantity;
+        $additionalUnitPrice = 0.0;
+        if ($attribute_id != 0) {
+            $attribute = SellerProductAttributes::find($attribute_id);
+            if ($attribute) {
+                $additionalUnitPrice = (float) $attribute->additional_price;
+            }
+        }
+
+        $pricing = $validOffer
+            ? $offerService->calculateOfferPricing($product, $validOffer, (int) $validOffer->buy_qty, $additionalUnitPrice)
+            : null;
+
+        $qty = $pricing ? (int) $pricing['delivered_qty'] : (int) (request()->quantity ?: 1);
 
         $item = [
             'id' => $product->id,
@@ -48,33 +67,28 @@ class Seller_Cart
             'free_shipping' => $free_shipping,
             'qty' => 0,
             'image' => $product->image,
+            'offer_id' => $pricing['offer_id'] ?? null,
+            'offer_title' => $pricing['offer_title'] ?? null,
+            'offer_type' => $pricing['offer_type'] ?? null,
+            'offer_free_qty' => $pricing['free_qty'] ?? 0,
+            'offer_gift_name' => $pricing['gift_name'] ?? null,
+            'offer_free_shipping' => ($pricing && $pricing['free_shipping']) ? 'yes' : 'no',
+            'offer_savings' => $pricing['offer_savings'] ?? 0.0,
+            'offer_subtotal' => $pricing['subtotal'] ?? null,
         ];
-        // $item = [
-        //     'id' => $product->id,
-        //     'title' => $product->name,
-        //     'price' => $price,
-        //     'variation_ids' => [],
-        //     'attribute_ids' => [],
-        //     'free_shipping' => $free_shipping,
-        //     'qty' => 0,
-        //     'image' => $product->image,
-        // ];
 
         // get additional price
-        $aditional_price = 0;
-        if ($attribute_id != 0) {
-            $attribute = SellerProductAttributes::find($attribute_id);
-            if ($attribute) {
-                $aditional_price = $attribute->additional_price * $qty;
-            }
-        }
+        $aditional_price = $additionalUnitPrice * $qty;
 
         // إذا كان هذا المنتج غير موجود بالسلة
         if (!array_key_exists($product->id, $this->items)) {
             // أضف المنتج للسلة
             $this->items[$product->id] = $item;
             // عدل على الكمية و السعر الإجمالي
-            if ($qty) {
+            if ($pricing) {
+                $this->totalQty += $qty;
+                $this->totalPrice += (float) $pricing['subtotal'];
+            } elseif ($qty) {
                 $this->totalQty += $qty;
                 $this->totalPrice += ($price * $qty) + $aditional_price;
             } else {
@@ -275,14 +289,24 @@ class Seller_Cart
     public function remove($id)
     {
         if (array_key_exists($id, $this->items)) {
-            // get additional price
-            foreach ($this->items[$id]['variation_ids'] as $variation) {
-                if (!empty($variation['variation'])) {
-                    $this->totalPrice -= $variation['qty'] * $variation['variation']['additional_price'];
+            if (!empty($this->items[$id]['offer_id']) && isset($this->items[$id]['offer_subtotal'])) {
+                $this->totalQty -= $this->items[$id]['qty'];
+                $this->totalPrice = max(0, $this->totalPrice - (float) $this->items[$id]['offer_subtotal']);
+            } else {
+                // get additional price
+                foreach ($this->items[$id]['variation_ids'] as $variation) {
+                    if (!empty($variation['variation']) && isset($variation['variation']['additional_price'])) {
+                        $this->totalPrice -= $variation['qty'] * $variation['variation']['additional_price'];
+                    }
                 }
+                foreach ($this->items[$id]['attribute_ids'] as $attribute) {
+                    if (!empty($attribute['attribute']) && isset($attribute['attribute']['additional_price'])) {
+                        $this->totalPrice -= $attribute['qty'] * $attribute['attribute']['additional_price'];
+                    }
+                }
+                $this->totalQty -= $this->items[$id]['qty'];
+                $this->totalPrice = max(0, $this->totalPrice - ($this->items[$id]['qty'] * $this->items[$id]['price']));
             }
-            $this->totalQty -= $this->items[$id]['qty'];
-            $this->totalPrice -= $this->items[$id]['qty'] * $this->items[$id]['price'];
             unset($this->items[$id]);
             // inistialize free shipping
             $this->free_shipping = 'yes';
@@ -325,6 +349,11 @@ class Seller_Cart
 
     public function remove_variation($id, $variation_id, $attribute_id)
     {
+        if (!empty($this->items[$id]['offer_id'])) {
+            $this->remove($id);
+            return true;
+        }
+
         // التحقق من وجود المنتج والتنويعات والخصائص في السلة
         if (!array_key_exists($id, $this->items)
             || !array_key_exists($variation_id, $this->items[$id]['variation_ids'])
@@ -538,9 +567,10 @@ class Seller_Cart
         $oldQty = $product['qty'];
         $oldvaritionQty = $product['variation_ids'][$variation_id]['qty'];
         $oldattributeQty = $product['attribute_ids'][$attribute_id]['qty'];
+        $hadOffer = !empty($product['offer_id']) && isset($product['offer_subtotal']);
+        $oldOfferSubtotal = $hadOffer ? (float) $product['offer_subtotal'] : null;
 
         // Handle variation additional price if exists
-        // if ($variation_id!=0 && isset($product['variation_ids'][$variation_id])) {
         $attribute = $product['attribute_ids'][$attribute_id];
         if (!empty($attribute['attribute']['additional_price'])) {
             $price += $attribute['attribute']['additional_price'];
@@ -550,7 +580,6 @@ class Seller_Cart
         $QtyDiff = $newQty - $oldQty;
         $variationQtyDiff = $newQty - $oldvaritionQty;
         $attributeQtyDiff = $newQty - $oldattributeQty;
-        // if($variation_id==0 || $attribute_id==0)
 
         // normal
         if ($variation_id == 0 && $attribute_id == 0) {
@@ -571,21 +600,33 @@ class Seller_Cart
             $this->items[$id]['attribute_ids'][$attribute_id]['qty'] += $QtyDiff;
         }
 
-        // //the original code below
-        // $this->items[$id]['variation_ids'][$variation_id]['qty'] += $QtyDiff;
-        // $this->items[$id]['attribute_ids'][$attribute_id]['qty'] += $QtyDiff;
-
-        // }
-
-        // Update main quantities
-        // $qtyDiff = $newQty - $oldQty;
-        // $this->items[$id]['qty'] = $newQty;
-        // $this->items[$id]['qty'] = $this->items[$id]['variation_ids'][$variation_id]['qty'] + $this->items[$id]['attribute_ids'][$attribute_id]['qty'];
         $this->items[$id]['qty'] += $QtyDiff;
-        // $this->totalQty += $qtyDiff;
         $this->totalQty += $QtyDiff;
-        // $this->totalPrice += $price * $qtyDiff;
-        $this->totalPrice += $price * $QtyDiff;
+
+        if ($hadOffer) {
+            // Quantity changed manually away from fixed offer bundle -> revert item to standard unit pricing
+            $this->items[$id]['offer_id'] = null;
+            $this->items[$id]['offer_title'] = null;
+            $this->items[$id]['offer_type'] = null;
+            $this->items[$id]['offer_free_qty'] = 0;
+            $this->items[$id]['offer_gift_name'] = null;
+            $this->items[$id]['offer_free_shipping'] = 'no';
+            $this->items[$id]['offer_savings'] = 0.0;
+            $this->items[$id]['offer_subtotal'] = null;
+            $this->items[$id]['free_shipping'] = is_free_shipping_seller($id) ? 'yes' : 'no';
+
+            $this->free_shipping = 'yes';
+            foreach ($this->items as $cartItem) {
+                if (($cartItem['free_shipping'] ?? 'yes') === 'no') {
+                    $this->free_shipping = 'no';
+                }
+            }
+
+            $newLineSubtotal = $price * $this->items[$id]['qty'];
+            $this->totalPrice = max(0, $this->totalPrice - $oldOfferSubtotal + $newLineSubtotal);
+        } else {
+            $this->totalPrice = max(0, $this->totalPrice + ($price * $QtyDiff));
+        }
 
         return true;
     }

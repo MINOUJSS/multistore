@@ -35,7 +35,20 @@ class SellerProducts extends Model implements HasMedia
 
     public function offers()
     {
-        return $this->belongsToMany(SellerOffers::class, 'seller_offer_products');
+        return $this->belongsToMany(SellerOffers::class, 'seller_offer_products', 'product_id', 'offer_id')
+            ->orderBy('seller_offers.sort_order')
+            ->orderBy('seller_offers.id');
+    }
+
+    /**
+     * Get currently active quantity/gift offers attached to this physical product.
+     */
+    public function activeOffers()
+    {
+        return $this->belongsToMany(SellerOffers::class, 'seller_offer_products', 'product_id', 'offer_id')
+            ->active()
+            ->orderBy('seller_offers.sort_order')
+            ->orderBy('seller_offers.id');
     }
 
     // العلاقة مع المورد

@@ -79,6 +79,12 @@
                             if (itemTotalEl) {
                                 const itemPrice = parseFloat(itemTotalEl.dataset.itemPrice);
                                 itemTotalEl.textContent = (itemPrice * newQuantity).toFixed(2) + ' ' + @json(__('store.currency'));
+                                if (data.offer_cleared) {
+                                    const row = itemTotalEl.closest('tr');
+                                    if (row) {
+                                        row.querySelectorAll('.cart-offer-badge').forEach(b => b.remove());
+                                    }
+                                }
                             }
                             // Update cart total in nav bar
                             const navCartQty= document.querySelector('.nav-cart-qty');

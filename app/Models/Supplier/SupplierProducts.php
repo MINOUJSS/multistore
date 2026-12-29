@@ -32,7 +32,20 @@ class SupplierProducts extends Model
 
     public function offers()
     {
-        return $this->belongsToMany(SupplierOffers::class, 'supplier_offer_products');
+        return $this->belongsToMany(SupplierOffers::class, 'supplier_offer_products', 'product_id', 'offer_id')
+            ->orderBy('supplier_offers.sort_order')
+            ->orderBy('supplier_offers.id');
+    }
+
+    /**
+     * Get currently active quantity/gift offers attached to this product.
+     */
+    public function activeOffers()
+    {
+        return $this->belongsToMany(SupplierOffers::class, 'supplier_offer_products', 'product_id', 'offer_id')
+            ->active()
+            ->orderBy('supplier_offers.sort_order')
+            ->orderBy('supplier_offers.id');
     }
       // العلاقة مع المورد
       public function supplier()

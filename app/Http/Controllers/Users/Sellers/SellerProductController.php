@@ -7,6 +7,7 @@ use App\Jobs\Users\Sellers\SellerAttachProductMedia;
 use App\Jobs\Users\Sellers\SellerReplaceProductDigitalFile;
 use App\Models\Category;
 use App\Models\Seller\SellerAttribute;
+use App\Models\Seller\SellerOffers;
 use App\Models\Seller\SellerProductAttributes;
 use App\Models\Seller\SellerProductDiscounts;
 use App\Models\Seller\SellerProductImages;
@@ -15,6 +16,7 @@ use App\Models\Seller\SellerProducts;
 use App\Models\Seller\SellerProductVariations;
 use App\Models\Seller\SellerProductVideos;
 use App\Models\UserStoreCategory;
+use App\Services\Users\Sellers\SellerProductOfferService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -99,6 +101,16 @@ class SellerProductController extends Controller
             'add_discount_percentage' => 'nullable|numeric|min:0|max:100',
             'add_discount_start_date' => 'nullable|date',
             'add_discount_end_date' => 'nullable|date|after_or_equal:add_discount_start_date',
+
+            'add_offers' => 'nullable|array',
+            'add_offers.*.title' => 'nullable|string|max:255',
+            'add_offers.*.offer_type' => 'nullable|in:buy_x_get_y,gift,fixed_bundle,percentage,fixed',
+            'add_offers.*.buy_qty' => 'nullable|integer|min:1',
+            'add_offers.*.free_qty' => 'nullable|integer|min:0',
+            'add_offers.*.gift_name' => 'nullable|string|max:255',
+            'add_offers.*.bundle_price' => 'nullable|numeric|min:0',
+            'add_offers.*.discount_value' => 'nullable|numeric|min:0',
+            'add_offers.*.badge' => 'nullable|string|max:100',
 
             'add_attribute_value.*' => 'required|string',
 
@@ -291,6 +303,11 @@ class SellerProductController extends Controller
                 );
             }
 
+            // إضافة عروض الكميات والهدايا للمنتجات المادية
+            if ($request->has('add_offers') && is_array($request->add_offers)) {
+                app(SellerProductOfferService::class)->syncProductOffers($product, $request->add_offers);
+            }
+
             // ✅ حفظ فيديوهات المنتج
             if ($request->has('videos')) {
                 $videos = $request->videos;
@@ -458,6 +475,7 @@ class SellerProductController extends Controller
         $product_variations = SellerProductVariations::where('product_id', $product_id)->get();
         $product_discount = SellerProductDiscounts::where('product_id', $product_id)->first();
         $product_attributes = SellerProductAttributes::where('product_id', $product_id)->get();
+        $product_offers = $product->offers()->orderBy('sort_order')->orderBy('seller_offers.id')->get();
         $product_review = SellerProductReviews::where('product_id', $product_id)->first();
         $seller_attributes = SellerAttribute::all();
 
@@ -469,6 +487,7 @@ class SellerProductController extends Controller
             'product_variations' => $product_variations,
             'product_discount' => $product_discount,
             'product_attributes' => $product_attributes,
+            'product_offers' => $product_offers,
             'seller_attributes' => $seller_attributes,
             'product_review' => $product_review,
             'product_videos' => $product->videos,
@@ -526,6 +545,16 @@ class SellerProductController extends Controller
             'discount_percentage' => 'nullable|numeric|min:0|max:100',
             'discount_start_date' => 'nullable|date',
             'discount_end_date' => 'nullable|date|after_or_equal:add_discount_start_date',
+
+            'offers' => 'nullable|array',
+            'offers.*.title' => 'nullable|string|max:255',
+            'offers.*.offer_type' => 'nullable|in:buy_x_get_y,gift,fixed_bundle,percentage,fixed',
+            'offers.*.buy_qty' => 'nullable|integer|min:1',
+            'offers.*.free_qty' => 'nullable|integer|min:0',
+            'offers.*.gift_name' => 'nullable|string|max:255',
+            'offers.*.bundle_price' => 'nullable|numeric|min:0',
+            'offers.*.discount_value' => 'nullable|numeric|min:0',
+            'offers.*.badge' => 'nullable|string|max:100',
 
             'attribute_value.*' => 'required|string',
 
@@ -882,6 +911,13 @@ class SellerProductController extends Controller
                 // حذف الخصم إذا لم يتم تقديم بيانات الخصم
                 SellerProductDiscounts::where('product_id', $product->id)->delete();
             }
+
+            // مزامنة عروض الكميات والهدايا للمنتج المادي
+            $offersPayload = ($request->product_type === 'physical' && is_array($request->offers))
+                ? $request->offers
+                : [];
+            app(SellerProductOfferService::class)->syncProductOffers($product, $offersPayload);
+
             // end test
 
             $product->save();
@@ -964,7 +1000,10 @@ class SellerProductController extends Controller
                 $mediaService->deleteDirectory($folderPath);
             }
 
-            // 6. Delete variations, discounts, attributes, reviews
+            // 6. Delete variations, discounts, attributes, reviews, offers
+            $linkedOfferIds = $product->offers()->pluck('seller_offers.id')->all();
+            $product->offers()->detach();
+            app(SellerProductOfferService::class)->deleteOrphanedOffers($linkedOfferIds, (int) $product->seller_id);
             SellerProductVariations::where('product_id', $product->id)->delete();
             SellerProductDiscounts::where('product_id', $product->id)->delete();
             SellerProductAttributes::where('product_id', $product->id)->delete();
@@ -1034,6 +1073,9 @@ class SellerProductController extends Controller
             }
 
             // Delete relations
+            $linkedOfferIds = $product->offers()->pluck('seller_offers.id')->all();
+            $product->offers()->detach();
+            app(SellerProductOfferService::class)->deleteOrphanedOffers($linkedOfferIds, (int) $product->seller_id);
             SellerProductVariations::where('product_id', $product->id)->delete();
             SellerProductDiscounts::where('product_id', $product->id)->delete();
             SellerProductAttributes::where('product_id', $product->id)->delete();
@@ -1122,6 +1164,20 @@ class SellerProductController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'discount deleted successfully',
+        ]);
+    }
+
+    // function delete_product_offer
+    public function delete_product_offer($id)
+    {
+        $seller_id = get_seller_data(auth()->user()->tenant_id)->id;
+        $offer = SellerOffers::where('id', $id)->where('seller_id', $seller_id)->firstOrFail();
+        $offer->products()->detach();
+        $offer->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'offer deleted successfully',
         ]);
     }
 

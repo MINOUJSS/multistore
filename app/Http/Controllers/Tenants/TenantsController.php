@@ -395,8 +395,10 @@ class TenantsController extends Controller
                 \Illuminate\Support\Facades\Log::warning("Failed to record supplier product visit for product #{$id}: " . $e->getMessage());
             }
 
+            $quantityOffers = app(\App\Services\Users\Suppliers\SupplierProductOfferService::class)->getActiveOffersForProduct($product);
+
             // return idex view with user data
-            return view('stores.suppliers.product-details', compact('product', 'order_form', 'wilayas', 'product_images', 'product_variations', 'product_attributes', 'store_settings','products_for_you','other_products'));
+            return view('stores.suppliers.product-details', compact('product', 'order_form', 'wilayas', 'product_images', 'product_variations', 'product_attributes', 'store_settings','products_for_you','other_products', 'quantityOffers'));
         } elseif (get_user_data(tenant('id')) != null && get_user_data(tenant('id'))->type == 'seller') {
             // insert this visit to supplier product visit table
 
@@ -442,9 +444,10 @@ class TenantsController extends Controller
             }
 
             [$activeDiscount, $discountEndsAtMs] = $this->resolveSellerDiscountData($product);
+            $quantityOffers = app(\App\Services\Users\Sellers\SellerProductOfferService::class)->getActiveOffersForProduct($product);
 
             // return idex view with user data
-            return view('stores.sellers.product-details', compact('product', 'order_form', 'wilayas', 'product_images', 'product_variations', 'product_attributes', 'store_settings', 'products_for_you', 'other_products', 'activeDiscount', 'discountEndsAtMs'));
+            return view('stores.sellers.product-details', compact('product', 'order_form', 'wilayas', 'product_images', 'product_variations', 'product_attributes', 'store_settings', 'products_for_you', 'other_products', 'activeDiscount', 'discountEndsAtMs', 'quantityOffers'));
         }
 
         return 'This is your multi-tenant application. The id of the current tenant is '.tenant('id');
@@ -639,21 +642,33 @@ class TenantsController extends Controller
                 // dd($planId, $request->name);
                 $phoneVisibility = plan_phone_visibilty_autorization($planId, $request->name);
 
+                $offerService = app(\App\Services\Users\Suppliers\SupplierProductOfferService::class);
+                $selectedOffer = $request->filled('offer_id')
+                    ? $offerService->findValidOfferForProduct($product, (int) $request->input('offer_id'))
+                    : null;
+                $offerPricing = $selectedOffer
+                    ? $offerService->calculateOfferPricing($product, $selectedOffer, (int) ($request->qty ?? 1), (float) $additional_price)
+                    : null;
+
                 // get total price
-                if ($product->free_shipping == 'yes') {
+                if ($product->free_shipping == 'yes' || ($offerPricing && $offerPricing['free_shipping'])) {
                     $shipping_cost = 0;
                 } else {
                     $shipping_cost = get_shipping_cost($request->shipping_and_point, $request->wilaya, $request->dayra, $request->baladia);
                 }
 
-                if (supplier_product_has_discount($product->id)) {
+                $coupon_discount = get_coupon_discount($request->product_id, $request->coupon, get_user_data(tenant('id'))->type);
+                $orderQty = $offerPricing ? (int) $offerPricing['delivered_qty'] : (int) $request->qty;
+
+                if ($offerPricing) {
+                    $unit_price = $offerPricing['effective_unit_price'];
+                    $total_price = max(0, ($offerPricing['subtotal'] + $shipping_cost) - $coupon_discount);
+                } elseif (supplier_product_has_discount($product->id)) {
                     $unit_price = $product->activeDiscount->discount_amount + $additional_price;
-                    $coupon_discount = get_coupon_discount($request->product_id, $request->coupon, get_user_data(tenant('id'))->type);
-                    $total_price = ((($product->activeDiscount->discount_amount + $additional_price) * $request->qty) + $shipping_cost) - $coupon_discount;
+                    $total_price = ((($product->activeDiscount->discount_amount + $additional_price) * $orderQty) + $shipping_cost) - $coupon_discount;
                 } else {
                     $unit_price = $product->price + $additional_price;
-                    $coupon_discount = get_coupon_discount($request->product_id, $request->coupon, get_user_data(tenant('id'))->type);
-                    $total_price = ((($product->price + $additional_price) * $request->qty) + $shipping_cost) - $coupon_discount;
+                    $total_price = ((($product->price + $additional_price) * $orderQty) + $shipping_cost) - $coupon_discount;
                 }
 
                 // get product discount
@@ -663,7 +678,7 @@ class TenantsController extends Controller
                     $product_discount = 0;
                 }
 
-                $DiscountAmount = $coupon_discount + $product_discount;
+                $DiscountAmount = $coupon_discount + $product_discount + ($offerPricing['offer_savings'] ?? 0);
                 // wile testing
                 if (strcasecmp($request->name, 'test') === 0) {
                     $customer_phone = '0660000000';
@@ -710,7 +725,11 @@ class TenantsController extends Controller
                     'product_id' => $request->product_id,
                     'variation_id' => $request->product_varition,
                     'attribute_id' => $request->product_attribute,
-                    'quantity' => $request->qty,
+                    'offer_id' => $offerPricing['offer_id'] ?? null,
+                    'offer_title' => $offerPricing['offer_title'] ?? null,
+                    'free_qty' => $offerPricing['free_qty'] ?? 0,
+                    'gift_name' => $offerPricing['gift_name'] ?? null,
+                    'quantity' => $orderQty,
                     'unit_price' => $unit_price,
                     'total_price' => $total_price,
                 ]);
@@ -971,26 +990,33 @@ class TenantsController extends Controller
                 // dd($planId, $request->name);
                 $phoneVisibility = plan_phone_visibilty_autorization($planId, $request->name);
 
+                $offerService = app(\App\Services\Users\Sellers\SellerProductOfferService::class);
+                $selectedOffer = $request->filled('offer_id')
+                    ? $offerService->findValidOfferForProduct($product, (int) $request->input('offer_id'))
+                    : null;
+                $offerPricing = $selectedOffer
+                    ? $offerService->calculateOfferPricing($product, $selectedOffer, (int) ($request->qty ?? 1), (float) $additional_price)
+                    : null;
+
                 // get total price
-                if ($product->free_shipping == 'yes') {
+                if ($product->free_shipping == 'yes' || ($offerPricing && $offerPricing['free_shipping'])) {
                     $shipping_cost = 0;
                 } else {
                     $shipping_cost = get_shipping_cost($request->shipping_and_point, $request->wilaya, $request->dayra, $request->baladia);
                 }
 
-                if (seller_product_has_discount($product->id)) {
+                $coupon_discount = get_coupon_discount($request->product_id, $request->coupon, get_user_data(tenant('id'))->type);
+                $orderQty = $offerPricing ? (int) $offerPricing['delivered_qty'] : ($product->product_type == 'digital' ? 1 : (int) $request->qty);
+
+                if ($offerPricing) {
+                    $unit_price = $offerPricing['effective_unit_price'];
+                    $total_price = max(0, ($offerPricing['subtotal'] + $shipping_cost) - $coupon_discount);
+                } elseif (seller_product_has_discount($product->id)) {
                     $unit_price = $product->activeDiscount->discount_amount + $additional_price;
-                    $coupon_discount = get_coupon_discount($request->product_id, $request->coupon, get_user_data(tenant('id'))->type);
-                    $total_price = ((($product->activeDiscount->discount_amount + $additional_price) * $request->qty) + $shipping_cost) - $coupon_discount;
+                    $total_price = ((($product->activeDiscount->discount_amount + $additional_price) * $orderQty) + $shipping_cost) - $coupon_discount;
                 } else {
                     $unit_price = $product->price + $additional_price;
-                    $coupon_discount = get_coupon_discount($request->product_id, $request->coupon, get_user_data(tenant('id'))->type);
-                    if ($product->product_type == 'digital') {
-                        $requst_qty = 1;
-                    } else {
-                        $requst_qty = $request->qty;
-                    }
-                    $total_price = ((($product->price + $additional_price) * $requst_qty) + $shipping_cost) - $coupon_discount;
+                    $total_price = ((($product->price + $additional_price) * $orderQty) + $shipping_cost) - $coupon_discount;
                 }
 
                 // get product discount
@@ -1000,7 +1026,7 @@ class TenantsController extends Controller
                     $product_discount = 0;
                 }
 
-                $DiscountAmount = $coupon_discount + $product_discount;
+                $DiscountAmount = $coupon_discount + $product_discount + ($offerPricing['offer_savings'] ?? 0);
                 // wile testing
                 if (strcasecmp($request->name, 'test') === 0) {
                     $customer_phone = '0660000000';
@@ -1049,7 +1075,11 @@ class TenantsController extends Controller
                         'product_id' => $request->product_id,
                         'variation_id' => $request->product_varition,
                         'attribute_id' => $request->product_attribute,
-                        'quantity' => $request->qty,
+                        'offer_id' => $offerPricing['offer_id'] ?? null,
+                        'offer_title' => $offerPricing['offer_title'] ?? null,
+                        'free_qty' => $offerPricing['free_qty'] ?? 0,
+                        'gift_name' => $offerPricing['gift_name'] ?? null,
+                        'quantity' => $orderQty,
                         'unit_price' => $unit_price,
                         'total_price' => $total_price,
                     ]);
@@ -1193,18 +1223,30 @@ class TenantsController extends Controller
                 } else {
                     $shipping_type = 'to_descktop';
                 }
+                $offerService = app(\App\Services\Users\Suppliers\SupplierProductOfferService::class);
+                $abandonedOffer = $request->filled('offer_id')
+                    ? $offerService->findValidOfferForProduct($product, (int) $request->input('offer_id'))
+                    : null;
+                $abandonedPricing = $abandonedOffer
+                    ? $offerService->calculateOfferPricing($product, $abandonedOffer, (int) ($request->qty ?? 1), 0.0)
+                    : null;
+
                 // get total price
-                if ($product->free_shipping == 'yes') {
+                if ($product->free_shipping == 'yes' || ($abandonedPricing && $abandonedPricing['free_shipping'])) {
                     $shipping_cost = 0;
                 } else {
                     $shipping_cost = get_shipping_cost($request->shipping_and_point, $request->wilaya, $request->dayra, $request->baladia);
                 }
-                if (supplier_product_has_discount($product->id)) {
+                $abandonedQty = $abandonedPricing ? (int) $abandonedPricing['delivered_qty'] : (int) ($request->qty ?? 1);
+                if ($abandonedPricing) {
+                    $unit_price = $abandonedPricing['effective_unit_price'];
+                    $total_price = $abandonedPricing['subtotal'] + $shipping_cost;
+                } elseif (supplier_product_has_discount($product->id)) {
                     $unit_price = $product->activeDiscount->discount_amount;
-                    $total_price = ($product->activeDiscount->discount_amount * $request->qty) + $shipping_cost;
+                    $total_price = ($product->activeDiscount->discount_amount * $abandonedQty) + $shipping_cost;
                 } else {
                     $unit_price = $product->price;
-                    $total_price = ($product->price * $request->qty) + $shipping_cost;
+                    $total_price = ($product->price * $abandonedQty) + $shipping_cost;
                 }
                 // $total_price=($product->price * $request->qty) + get_shipping_cost($request->shipping_and_point,$request->wilaya,$request->dayra,$request->baladia);
                 // get shipping cost
@@ -1233,7 +1275,11 @@ class TenantsController extends Controller
                     'product_id' => $request->product_id,
                     'variation_id' => $request->product_varition,
                     'attribute_id' => $request->product_attribute,
-                    'quantity' => $request->qty,
+                    'offer_id' => $abandonedPricing['offer_id'] ?? null,
+                    'offer_title' => $abandonedPricing['offer_title'] ?? null,
+                    'free_qty' => $abandonedPricing['free_qty'] ?? 0,
+                    'gift_name' => $abandonedPricing['gift_name'] ?? null,
+                    'quantity' => $abandonedQty,
                     'unit_price' => $unit_price,
                     'total_price' => $total_price,
                 ]);
@@ -1292,18 +1338,30 @@ class TenantsController extends Controller
                 } else {
                     $shipping_type = 'to_descktop';
                 }
+                $offerService = app(\App\Services\Users\Sellers\SellerProductOfferService::class);
+                $abandonedOffer = $request->filled('offer_id')
+                    ? $offerService->findValidOfferForProduct($product, (int) $request->input('offer_id'))
+                    : null;
+                $abandonedPricing = $abandonedOffer
+                    ? $offerService->calculateOfferPricing($product, $abandonedOffer, (int) ($request->qty ?? 1), 0.0)
+                    : null;
+
                 // get total price
-                if ($product->free_shipping == 'yes') {
+                if ($product->free_shipping == 'yes' || ($abandonedPricing && $abandonedPricing['free_shipping'])) {
                     $shipping_cost = 0;
                 } else {
                     $shipping_cost = get_shipping_cost($request->shipping_and_point, $request->wilaya, $request->dayra, $request->baladia);
                 }
-                if (seller_product_has_discount($product->id)) {
+                $abandonedQty = $abandonedPricing ? (int) $abandonedPricing['delivered_qty'] : (int) ($request->qty ?? 1);
+                if ($abandonedPricing) {
+                    $unit_price = $abandonedPricing['effective_unit_price'];
+                    $total_price = $abandonedPricing['subtotal'] + $shipping_cost;
+                } elseif (seller_product_has_discount($product->id)) {
                     $unit_price = $product->activeDiscount->discount_amount;
-                    $total_price = ($product->activeDiscount->discount_amount * $request->qty) + $shipping_cost;
+                    $total_price = ($product->activeDiscount->discount_amount * $abandonedQty) + $shipping_cost;
                 } else {
                     $unit_price = $product->price;
-                    $total_price = ($product->price * $request->qty) + $shipping_cost;
+                    $total_price = ($product->price * $abandonedQty) + $shipping_cost;
                 }
                 // $total_price=($product->price * $request->qty) + get_shipping_cost($request->shipping_and_point,$request->wilaya,$request->dayra,$request->baladia);
                 // get shipping cost
@@ -1334,7 +1392,11 @@ class TenantsController extends Controller
                         'product_id' => $request->product_id,
                         'variation_id' => $request->product_varition,
                         'attribute_id' => $request->product_attribute,
-                        'quantity' => $request->qty,
+                        'offer_id' => $abandonedPricing['offer_id'] ?? null,
+                        'offer_title' => $abandonedPricing['offer_title'] ?? null,
+                        'free_qty' => $abandonedPricing['free_qty'] ?? 0,
+                        'gift_name' => $abandonedPricing['gift_name'] ?? null,
+                        'quantity' => $abandonedQty,
                         'unit_price' => $unit_price,
                         'total_price' => $total_price,
                     ]);
@@ -1518,7 +1580,8 @@ class TenantsController extends Controller
                 // get total price
                 $free_shipping = true;
                 foreach (session('cart')->items as $item) {
-                    if ($item['free_shipping'] === 'no') {
+                    $itemFreeShipping = ($item['free_shipping'] ?? 'no') === 'yes' || ($item['offer_free_shipping'] ?? 'no') === 'yes';
+                    if (!$itemFreeShipping) {
                         $free_shipping = false;
                     }
                 }
@@ -1541,28 +1604,21 @@ class TenantsController extends Controller
                 $unit_price = 0;
                 $additional_price = 0;
                 $products_discounts = 0;
+                $offer_discounts_total = 0;
                 foreach (session('cart')->items as $item) {
+                    if (!empty($item['offer_id'])) {
+                        $offer_discounts_total += (float) ($item['offer_savings'] ?? 0);
+                        continue;
+                    }
                     if (supplier_product_has_discount($item['id'])) {
                         $product = SupplierProducts::findOrFail($item['id']);
                         $products_discounts += ($product->price - $product->discount->discount_amount) * $item['qty'];
                     }
-                    // get additional price
-                    // foreach ($item['attribute_ids'] as $attribute)
-                    // {
-                    //         //dd($attribute);
-                    //     if(!empty($attribute['attribute']))
-                    //     {
-                    //          $additional_price+=$attribute['attribute']['additional_price']*$attribute['qty'];
-                    //     }else
-                    //     {
-                    //      $additional_price+=0;
-                    //     }
-
-                    // }
                 }
 
                 // $total_price+=$shipping_cost+$additional_price;
-                $total_price = (session('cart')->totalPrice + $shipping_cost) - ($couponAmount + $products_discounts);
+                $total_price = max(0, (session('cart')->totalPrice + $shipping_cost) - ($couponAmount + $products_discounts));
+                $loggedDiscount = $couponAmount + $products_discounts + $offer_discounts_total;
                 //  dd($total_price);
                 // wile testing
                 if (strcasecmp($request->name, 'test') === 0) {
@@ -1589,7 +1645,7 @@ class TenantsController extends Controller
                     'phone_visiblity' => $phoneVisibility,
                     'status' => 'pending',
                     'total_price' => $total_price,
-                    'discount' => $couponAmount + $products_discounts,
+                    'discount' => $loggedDiscount,
                     'shipping_cost' => $shipping_cost,
                     'shipping_type' => $shipping_type,
                     'free_shipping' => $get_free_shipping,
@@ -1663,14 +1719,25 @@ class TenantsController extends Controller
                     //     // dd($variation_id, $attribute_id, $item_price, $item_qty);
                     // }
 
+                    $lineTotal = (!empty($item['offer_id']) && isset($item['offer_subtotal']))
+                        ? (float) $item['offer_subtotal']
+                        : ($item_price * $item_qty);
+                    $effectiveUnit = (!empty($item['offer_id']) && $item_qty > 0 && isset($item['offer_subtotal']))
+                        ? round((float) $item['offer_subtotal'] / $item_qty, 2)
+                        : $item_price;
+
                     $order_item = SupplierOrderItems::create([
                         'order_id' => $supplierOrder->id,
                         'product_id' => $item['id'],
                         'variation_id' => $variation_id,
                         'attribute_id' => $attribute_id,
+                        'offer_id' => $item['offer_id'] ?? null,
+                        'offer_title' => $item['offer_title'] ?? null,
+                        'free_qty' => $item['offer_free_qty'] ?? 0,
+                        'gift_name' => $item['offer_gift_name'] ?? null,
                         'quantity' => $item_qty,
-                        'unit_price' => $item_price,
-                        'total_price' => $item_price * $item_qty,
+                        'unit_price' => $effectiveUnit,
+                        'total_price' => $lineTotal,
                     ]);
                     // إدارة المخزون
                     $this->decreaseStock($order_item);
@@ -1904,7 +1971,8 @@ class TenantsController extends Controller
                 // get total price
                 $free_shipping = true;
                 foreach (session('cart')->items as $item) {
-                    if ($item['free_shipping'] === 'no') {
+                    $itemFreeShipping = ($item['free_shipping'] ?? 'no') === 'yes' || ($item['offer_free_shipping'] ?? 'no') === 'yes';
+                    if (!$itemFreeShipping) {
                         $free_shipping = false;
                     }
                 }
@@ -1927,28 +1995,20 @@ class TenantsController extends Controller
                 $unit_price = 0;
                 $additional_price = 0;
                 $products_discounts = 0;
+                $offer_discounts_total = 0;
                 foreach (session('cart')->items as $item) {
+                    if (!empty($item['offer_id'])) {
+                        $offer_discounts_total += (float) ($item['offer_savings'] ?? 0);
+                        continue;
+                    }
                     if (seller_product_has_discount($item['id'])) {
                         $product = SellerProducts::findOrFail($item['id']);
                         $products_discounts += ($product->price - $product->discount->discount_amount) * $item['qty'];
                     }
-                    // get additional price
-                    // foreach ($item['attribute_ids'] as $attribute)
-                    // {
-                    //         //dd($attribute);
-                    //     if(!empty($attribute['attribute']))
-                    //     {
-                    //          $additional_price+=$attribute['attribute']['additional_price']*$attribute['qty'];
-                    //     }else
-                    //     {
-                    //      $additional_price+=0;
-                    //     }
-
-                    // }
                 }
 
-                // $total_price+=$shipping_cost+$additional_price;
-                $total_price = (session('cart')->totalPrice + $shipping_cost) - ($couponAmount + $products_discounts);
+                $total_price = max(0, (session('cart')->totalPrice + $shipping_cost) - ($couponAmount + $products_discounts));
+                $loggedDiscount = $couponAmount + $products_discounts + $offer_discounts_total;
                 //  dd($total_price);
                 // wile testing
                 if (strcasecmp($request->name, 'test') === 0) {
@@ -1975,7 +2035,7 @@ class TenantsController extends Controller
                     'phone_visiblity' => $phoneVisibility,
                     'status' => 'pending',
                     'total_price' => $total_price,
-                    'discount' => $couponAmount + $products_discounts,
+                    'discount' => $loggedDiscount,
                     'shipping_cost' => $shipping_cost,
                     'shipping_type' => $shipping_type,
                     'free_shipping' => $get_free_shipping,
@@ -2049,14 +2109,25 @@ class TenantsController extends Controller
                     //     // dd($variation_id, $attribute_id, $item_price, $item_qty);
                     // }
 
+                    $lineTotal = (!empty($item['offer_id']) && isset($item['offer_subtotal']))
+                        ? (float) $item['offer_subtotal']
+                        : ($item_price * $item_qty);
+                    $effectiveUnit = (!empty($item['offer_id']) && $item_qty > 0 && isset($item['offer_subtotal']))
+                        ? round((float) $item['offer_subtotal'] / $item_qty, 2)
+                        : $item_price;
+
                     $order_item = SellerOrderItems::create([
                         'order_id' => $sellerOrder->id,
                         'product_id' => $item['id'],
                         'variation_id' => $variation_id,
                         'attribute_id' => $attribute_id,
+                        'offer_id' => $item['offer_id'] ?? null,
+                        'offer_title' => $item['offer_title'] ?? null,
+                        'free_qty' => $item['offer_free_qty'] ?? 0,
+                        'gift_name' => $item['offer_gift_name'] ?? null,
                         'quantity' => $item_qty,
-                        'unit_price' => $item_price,
-                        'total_price' => $item_price * $item_qty,
+                        'unit_price' => $effectiveUnit,
+                        'total_price' => $lineTotal,
                     ]);
                     // إدارة المخزون
                     $this->decreaseStock($order_item);
@@ -2469,12 +2540,13 @@ class TenantsController extends Controller
             $product = SupplierProducts::findOrfail($request->product_id);
             $variation_id = $request->variation_id;
             $attribute_id = $request->attribute_id;
+            $offer_id = $request->input('offer_id');
             if (session()->has('cart')) {
                 $cart = new Cart(session('cart'));
             } else {
                 $cart = new Cart();
             }
-            $cart->add($product, $variation_id, $attribute_id);
+            $cart->add($product, $variation_id, $attribute_id, $offer_id);
             session()->put('cart', $cart);
 
             // return response()->json([
@@ -2485,12 +2557,13 @@ class TenantsController extends Controller
             $product = SellerProducts::findOrfail($request->product_id);
             $variation_id = $request->variation_id;
             $attribute_id = $request->attribute_id;
+            $offer_id = $request->input('offer_id');
             if (session()->has('cart')) {
                 $cart = new Seller_Cart(session('cart'));
             } else {
                 $cart = new Seller_Cart();
             }
-            $cart->add($product, $variation_id, $attribute_id);
+            $cart->add($product, $variation_id, $attribute_id, $offer_id);
             session()->put('cart', $cart);
 
             // return response()->json([
@@ -2664,6 +2737,7 @@ class TenantsController extends Controller
 
             if ($success) {
                 session()->put('cart', $cart);
+                $updatedItem = $cart->items[$productId] ?? null;
 
                 return response()->json([
                     'success' => true,
@@ -2672,6 +2746,7 @@ class TenantsController extends Controller
                         'totalQty' => $cart->totalQty,
                         'totalPrice' => $cart->totalPrice,
                     ],
+                    'offer_cleared' => ($updatedItem && empty($updatedItem['offer_id'])),
                 ]);
             }
         }

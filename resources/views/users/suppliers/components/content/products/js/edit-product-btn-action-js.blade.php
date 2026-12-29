@@ -291,6 +291,10 @@
                     $(product_discount).html('');
                     $("#add_discount").show();
                 }
+
+                if (typeof renderEditProductOffers === 'function') {
+                    renderEditProductOffers(response.product_offers || []);
+                }
                 //define action route to submit the edit form
                 var newRoute = '/supplier-panel/product/update/' + p_id; // Define your new route
                 $('#editForm').attr('action', newRoute);

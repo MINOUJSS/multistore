@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Users\Suppliers;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Supplier\SupplierAttribute;
+use App\Models\Supplier\SupplierOffers;
 use App\Models\Supplier\SupplierProductAttributes;
 use App\Models\Supplier\SupplierProductDiscounts;
 use App\Models\Supplier\SupplierProductImages;
@@ -13,6 +14,7 @@ use App\Models\Supplier\SupplierProductsReviews;
 use App\Models\Supplier\SupplierProductVariations;
 use App\Models\Supplier\SupplierProductVideos;
 use App\Models\UserStoreCategory;
+use App\Services\Users\Suppliers\SupplierProductOfferService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -96,6 +98,15 @@ class SupplierProductController extends Controller
             'add_discount_percentage' => 'nullable|numeric|min:0|max:100',
             'add_discount_start_date' => 'nullable|date',
             'add_discount_end_date' => 'nullable|date|after_or_equal:add_discount_start_date',
+            'add_offers' => 'nullable|array',
+            'add_offers.*.title' => 'nullable|string|max:255',
+            'add_offers.*.offer_type' => 'nullable|in:buy_x_get_y,gift,fixed_bundle,percentage,fixed',
+            'add_offers.*.buy_qty' => 'nullable|integer|min:1',
+            'add_offers.*.free_qty' => 'nullable|integer|min:0',
+            'add_offers.*.gift_name' => 'nullable|string|max:255',
+            'add_offers.*.bundle_price' => 'nullable|numeric|min:0',
+            'add_offers.*.discount_value' => 'nullable|numeric|min:0',
+            'add_offers.*.badge' => 'nullable|string|max:100',
             'add_attribute_value.*' => 'required|string',
             // ✅ التحقق من الفيديوهات
             'video_url' => 'nullable|array',
@@ -223,6 +234,11 @@ class SupplierProductController extends Controller
                 );
             }
 
+            // إضافة عروض الكميات والهدايا (Quantity & Gift Offers)
+            if ($request->has('add_offers') && is_array($request->add_offers)) {
+                app(SupplierProductOfferService::class)->syncProductOffers($product, $request->add_offers);
+            }
+
             // ✅ حفظ فيديوهات المنتج
             if ($request->has('videos')) {
                 $videos = $request->videos;
@@ -312,6 +328,7 @@ class SupplierProductController extends Controller
         $product_discount = SupplierProductDiscounts::where('product_id', $product_id)->first();
         $product_attributes = SupplierProductAttributes::where('product_id', $product_id)->get();
         $product_review = SupplierProductsReviews::where('product_id', $product_id)->first();
+        $product_offers = $product ? $product->offers()->orderBy('sort_order')->orderBy('supplier_offers.id')->get() : collect();
         $supplier_attributes = SupplierAttribute::all();
 
         return response()->json([
@@ -320,6 +337,7 @@ class SupplierProductController extends Controller
             'product_images' => $product_images,
             'product_variations' => $product_variations,
             'product_discount' => $product_discount,
+            'product_offers' => $product_offers,
             'product_attributes' => $product_attributes,
             'supplier_attributes' => $supplier_attributes,
             'product_review' => $product_review,
@@ -352,6 +370,15 @@ class SupplierProductController extends Controller
             'discount_percentage' => 'nullable|numeric|min:0|max:100',
             'discount_start_date' => 'nullable|date',
             'discount_end_date' => 'nullable|date|after_or_equal:discount_start_date',
+            'offers' => 'nullable|array',
+            'offers.*.title' => 'nullable|string|max:255',
+            'offers.*.offer_type' => 'nullable|in:buy_x_get_y,gift,fixed_bundle,percentage,fixed',
+            'offers.*.buy_qty' => 'nullable|integer|min:1',
+            'offers.*.free_qty' => 'nullable|integer|min:0',
+            'offers.*.gift_name' => 'nullable|string|max:255',
+            'offers.*.bundle_price' => 'nullable|numeric|min:0',
+            'offers.*.discount_value' => 'nullable|numeric|min:0',
+            'offers.*.badge' => 'nullable|string|max:100',
         ]);
 
         if ($validator->fails()) {
@@ -640,6 +667,10 @@ class SupplierProductController extends Controller
                 // حذف الخصم إذا لم يتم تقديم بيانات الخصم
                 SupplierProductDiscounts::where('product_id', $product->id)->delete();
             }
+
+            // معالجة عروض الكميات والهدايا (Quantity & Gift Offers)
+            $offersPayload = is_array($request->offers) ? $request->offers : [];
+            app(SupplierProductOfferService::class)->syncProductOffers($product, $offersPayload);
             // end test
 
             $product->save();
@@ -717,11 +748,14 @@ class SupplierProductController extends Controller
                 $mediaService->deleteDirectory($folderPath);
             }
 
-            // 5. Delete variations, discounts, attributes, reviews
+            // 5. Delete variations, discounts, attributes, reviews, offers
             SupplierProductVariations::where('product_id', $product->id)->delete();
             SupplierProductDiscounts::where('product_id', $product->id)->delete();
             SupplierProductAttributes::where('product_id', $product->id)->delete();
             SupplierProductsReviews::where('product_id', $product->id)->delete();
+            $linkedOfferIds = $product->offers()->pluck('supplier_offers.id')->all();
+            $product->offers()->detach();
+            app(SupplierProductOfferService::class)->deleteOrphanedOffers($linkedOfferIds, (int) $product->supplier_id);
 
             // 6. Delete product from database
             $product->delete();
@@ -786,6 +820,9 @@ class SupplierProductController extends Controller
             SupplierProductDiscounts::where('product_id', $product->id)->delete();
             SupplierProductAttributes::where('product_id', $product->id)->delete();
             SupplierProductsReviews::where('product_id', $product->id)->delete();
+            $linkedOfferIds = $product->offers()->pluck('supplier_offers.id')->all();
+            $product->offers()->detach();
+            app(SupplierProductOfferService::class)->deleteOrphanedOffers($linkedOfferIds, (int) $product->supplier_id);
 
             $product->delete();
         }
@@ -870,6 +907,20 @@ class SupplierProductController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'discount deleted successfully',
+        ]);
+    }
+
+    // function delete_product_offer
+    public function delete_product_offer($id)
+    {
+        $supplierId = get_supplier_data(auth()->user()->tenant_id)->id;
+        $offer = SupplierOffers::where('id', $id)->where('supplier_id', $supplierId)->firstOrFail();
+        $offer->products()->detach();
+        $offer->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'offer deleted successfully',
         ]);
     }
 

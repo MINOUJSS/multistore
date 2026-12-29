@@ -29,6 +29,7 @@
                 $('#edit_free_shipping').closest('.col-md-3').hide();
                 $('#edit_inputCost').closest('.col-md-6').hide();
                 $('#edit_attribute_color_section').hide();
+                $('#edit_offers_section').hide();
                 $('#edit_inputCondition').closest('.col-md-6').hide();
 
                 // إخفاء حقل الحالة (اختياري)
@@ -46,6 +47,7 @@
                 $('#edit_inputCost').closest('.col-md-6').show();
                 $('#edit_free_shipping').closest('.col-md-3').show();
                 $('#edit_attribute_color_section').show();
+                $('#edit_offers_section').show();
                 $('#edit_inputCondition').closest('.col-md-6').show();
 
                 //
@@ -438,6 +440,11 @@
                     $(product_discount).html('');
                     $("#add_discount").show();
                 }
+
+                if (typeof window.renderEditProductOffers === 'function') {
+                    window.renderEditProductOffers(response.product_offers || []);
+                }
+
                 //define action route to submit the edit form
                 var newRoute = '/seller-panel/product/update/' + p_id; // Define your new route
                 $('#editForm').attr('action', newRoute);

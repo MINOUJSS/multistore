@@ -297,4 +297,9 @@ return [
     'countdown_seconds' => 'Sec',
     'limited_offer_badge' => 'Limited Time Offer',
     'slick_pay' => 'Pay via Slick Pay (EDAHABIA / CIB)',
+    'available_quantity_offers' => 'Available Bundle & Gift Offers',
+    'regular_quantity_option' => 'Buy with Regular Quantity',
+    'total_pieces' => 'Total Pieces',
+    'free_piece_badge' => 'Free',
+    'gift_included' => 'Free Gift',
 ];
