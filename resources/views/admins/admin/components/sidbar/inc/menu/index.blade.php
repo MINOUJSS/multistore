@@ -5,6 +5,7 @@
         $newPaymentProofDisputesCount = Dispute::where('status', 'open')->count();
         $unread_message_count=Contactmessage::where('is_read',0)->count();
         $openSupportTicketsCount = SupportTicket::where('status', 'open')->count();
+        $activeBlockedCustomersCount = \App\Models\UserBlockedCustomers::where('status', 'active')->count();
         $DisputesCount = $newPaymentProofDisputesCount;
     @endphp
     <div class="menu">
@@ -119,5 +120,6 @@
         </div>
         <div class="item {{ request()->routeIs('admin.products.*') ? 'active' : '' }}"><a href="{{ route('admin.products.index') }}"><i class="fa-solid fa-box-open"></i> المنتجات</a></div>
         <div class="item {{ request()->routeIs('admin.apps.*') ? 'active' : '' }}"><a href="{{ route('admin.apps.index') }}"><i class="fa-solid fa-shapes"></i> التطبيقات</a></div>
+        <div class="item {{ request()->routeIs('admin.blocked_customers.*') ? 'active' : '' }}"><a href="{{ route('admin.blocked_customers.index') }}"><i class="fa-solid fa-user-shield"></i> الزبائن المحظورين @if ($activeBlockedCustomersCount > 0)<span class="badge bg-danger ms-2">{{ $activeBlockedCustomersCount }}</span>@endif</a></div>
         <div class="item"><a href="{{ route('admin.settings') }}"><i class="fa-solid fa-gear"></i> الإعدادت</a></div>
     </div>

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admins\Admin\AdminSupportTicketController;
 use App\Http\Controllers\Admins\Admin\ArchivesDisputesController;
 use App\Http\Controllers\Admins\Admin\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Admins\Admin\BackupController;
+use App\Http\Controllers\Admins\Admin\BlockedCustomersController;
 use App\Http\Controllers\Admins\Admin\ContactUsMessageController;
 use App\Http\Controllers\Admins\Admin\EmailCampaignController;
 use App\Http\Controllers\Admins\Admin\FinancialDashboardController;
@@ -226,6 +227,15 @@ foreach (config('tenancy.central_domains') as $domain) {
                 // User Applications Statistics
                 Route::get('/ah-admin/apps', [AdminAppsController::class, 'index'])->name('apps.index');
                 Route::delete('/ah-admin/apps/{id}', [AdminAppsController::class, 'destroy'])->name('apps.destroy');
+
+                // User Blocked Customers Management
+                Route::prefix('/ah-admin/blocked-customers')->name('blocked_customers.')->group(function () {
+                    Route::get('/', [BlockedCustomersController::class, 'index'])->name('index');
+                    Route::post('/', [BlockedCustomersController::class, 'store'])->name('store');
+                    Route::put('/{id}', [BlockedCustomersController::class, 'update'])->name('update');
+                    Route::patch('/{id}/toggle-status', [BlockedCustomersController::class, 'toggleStatus'])->name('toggle_status');
+                    Route::delete('/{id}', [BlockedCustomersController::class, 'destroy'])->name('destroy');
+                });
 
                 // AI Marketing Agent Routes
                 Route::prefix('/ah-admin/ai-marketing')->name('ai_marketing.')->group(function () {

@@ -9,6 +9,8 @@ use App\Models\Seller\SellerPlanSubscription;
 use App\Models\Supplier\SupplierPlanOrder;
 use App\Models\Supplier\SupplierPlanSubscription;
 use App\Models\User;
+use App\Notifications\Users\Sellers\SubscriptionExpiredNotification as SellerSubscriptionExpiredNotification;
+use App\Notifications\Users\Suppliers\SubscriptionExpiredNotification as SupplierSubscriptionExpiredNotification;
 use App\Services\Users\Suppliers\TelegramService;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -178,7 +180,7 @@ class Kernel extends ConsoleKernel
                 // $user = User::find($supplierId); // يفترض أن supplier_id = user_id
                 $user = get_user_data_from_supplier_id($supplierId);
                 if ($user) {
-                    Notification::send($user, new App\Notifications\Users\Suppliers\SubscriptionExpiredNotification());
+                    Notification::send($user, new SupplierSubscriptionExpiredNotification());
                 }
             }
         })->daily();
@@ -213,7 +215,7 @@ class Kernel extends ConsoleKernel
                 // $user = User::find($sellerId); // يفترض أن seller_id = user_id
                 $user = get_user_data_from_seller_id($sellerId);
                 if ($user) {
-                    Notification::send($user, new App\Notifications\Users\Sellers\SubscriptionExpiredNotification());
+                    Notification::send($user, new SellerSubscriptionExpiredNotification());
                 }
             }
         })->daily();

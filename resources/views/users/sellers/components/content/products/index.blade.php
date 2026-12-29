@@ -868,17 +868,17 @@
                                 </div>
                             </div>
 
-                            <div class="col-12 bg-seller-header rounded p-2 text-center">{{ __('dashboard.product_discounts') }}</div>
-                            <div class="container mb-5">
-                                <div class="d-flex justify-content-center m-3"><a class="btn btn-seller-primary"
-                                        id="add_add_discount" onclick="add_add_discount();"><i
-                                            class="fa fa-add"></i></a>
-                                </div>
-                                <div class="container" id="add_product_discount">
-                                </div>
-                            </div>
-
                         </section>
+
+                        <div class="col-12 bg-seller-header rounded p-2 text-center">{{ __('dashboard.product_discounts') }}</div>
+                        <div class="container mb-5">
+                            <div class="d-flex justify-content-center m-3"><a class="btn btn-seller-primary"
+                                    id="add_add_discount" onclick="add_add_discount();"><i
+                                        class="fa fa-add"></i></a>
+                            </div>
+                            <div class="container" id="add_product_discount">
+                            </div>
+                        </div>
 
                         <div class="col-12 bg-seller-header rounded p-2 text-center">{{ __('dashboard.product_description_section') }}</div>
                         <div class="col-12">
@@ -915,6 +915,12 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <div id="editModalLoader" class="d-none text-center py-5">
+                        <div class="spinner-border mb-3" role="status" style="width: 2.75rem; height: 2.75rem; color: #a40c72;">
+                            <span class="visually-hidden">{{ __('dashboard.loading_data') }}</span>
+                        </div>
+                        <p class="text-muted fw-semibold mb-0">{{ __('dashboard.loading_data') }}</p>
+                    </div>
                     <div id="editFormErrors"></div>
                     <form id="editForm" method="POST" enctype="application/x-www-form-urlencoded" class="row g-3">
                         @csrf
@@ -1166,30 +1172,32 @@
                             </div>
                         </div>
 
-                        <div class="col-12 bg-seller-header rounded p-2 text-center">{{ __('dashboard.product_attributes') }}</div>
-                        <div class="container mb-5">
-                            <div class="d-flex justify-content-center m-3"><a class="btn btn-seller-primary"
-                                    data-bs-toggle="modal" data-bs-target="#addProductAttributModal"
-                                    onclick="returnToForm('editForm')"><i class="fa fa-add"></i>{{ __('dashboard.add_new_attribute') }}</a>
-                            </div>
-                            <div class="d-flex justify-content-center m-3"><a class="btn btn-seller-primary"
-                                    id="add_attribute"><i class="fa fa-add"></i></a></div>
-                            <div class="container" id="product_attribute">
-                                <!---->
+                        <section id="edit_attribute_color_section">
+                            <div class="col-12 bg-seller-header rounded p-2 text-center">{{ __('dashboard.product_attributes') }}</div>
+                            <div class="container mb-5">
+                                <div class="d-flex justify-content-center m-3"><a class="btn btn-seller-primary"
+                                        data-bs-toggle="modal" data-bs-target="#addProductAttributModal"
+                                        onclick="returnToForm('editForm')"><i class="fa fa-add"></i>{{ __('dashboard.add_new_attribute') }}</a>
+                                </div>
+                                <div class="d-flex justify-content-center m-3"><a class="btn btn-seller-primary"
+                                        id="add_attribute"><i class="fa fa-add"></i></a></div>
+                                <div class="container" id="product_attribute">
+                                    <!---->
 
-                                <!---->
+                                    <!---->
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-12 bg-seller-header rounded p-2 text-center">{{ __('dashboard.product_colors') }}</div>
-                        <div class="container mb-5">
-                            <div class="d-flex justify-content-center m-3"><a class="btn btn-seller-primary"
-                                    id="add_variation"><i class="fa fa-add"></i></a></div>
-                            <div class="container" id="product_variation">
-                                {{--
-                                
-                                --}}
+                            <div class="col-12 bg-seller-header rounded p-2 text-center">{{ __('dashboard.product_colors') }}</div>
+                            <div class="container mb-5">
+                                <div class="d-flex justify-content-center m-3"><a class="btn btn-seller-primary"
+                                        id="add_variation"><i class="fa fa-add"></i></a></div>
+                                <div class="container" id="product_variation">
+                                    {{--
+                                    
+                                    --}}
+                                </div>
                             </div>
-                        </div>
+                        </section>
 
                         <div class="col-12 bg-seller-header rounded p-2 text-center">{{ __('dashboard.product_discounts') }}</div>
                         <div class="container mb-5">

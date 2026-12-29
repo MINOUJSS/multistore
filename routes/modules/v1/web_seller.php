@@ -133,6 +133,10 @@ foreach (config('tenancy.central_domains') as $domain) {
                     Route::get('/seller-panel/landing-pages/{id}/edit', [SellerLandingPageController::class, 'edit'])->name('landing_pages.edit');
                     Route::post('/seller-panel/landing-pages/{id}/update', [SellerLandingPageController::class, 'update'])->name('landing_pages.update');
                     Route::post('/seller-panel/landing-pages/{id}/toggle-status', [SellerLandingPageController::class, 'toggleStatus'])->name('landing_pages.toggle_status');
+                    Route::post('/seller-panel/landing-pages/{id}/ab-variant', [SellerLandingPageController::class, 'createAbVariant'])->name('landing_pages.ab_variant');
+                    Route::post('/seller-panel/landing-pages/{id}/toggle-ab', [SellerLandingPageController::class, 'toggleAbTest'])->name('landing_pages.toggle_ab');
+                    Route::post('/seller-panel/landing-pages/{id}/promote-winner', [SellerLandingPageController::class, 'promoteWinner'])->name('landing_pages.promote_winner');
+                    Route::post('/seller-panel/landing-pages/{id}/sync-product', [SellerLandingPageController::class, 'syncFromProduct'])->name('landing_pages.sync_product');
                     Route::delete('/seller-panel/landing-pages/{id}/delete', [SellerLandingPageController::class, 'destroy'])->name('landing_pages.delete');
                     // upload and delete digital product to temp folder
                     Route::post('/seller-panel/upload-temp', [TempUploadController::class, 'store'])

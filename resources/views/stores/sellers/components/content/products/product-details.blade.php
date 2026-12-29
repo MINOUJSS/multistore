@@ -1,26 +1,19 @@
 <style>
-    /* Add this to your CSS file */
+    /* Product Carousel Container */
     #carouselExampleIndicators {
-        position: sticky;
-        top: 20px;
-        /* Adjust this value based on your header height */
-        z-index: 100;
-        background: white;
-        /* Optional: adds background so content behind isn't visible */
+        position: static;
+        background: #ffffff;
         padding: 10px;
-        /* Optional: adds some spacing */
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        /* Optional: adds subtle shadow */
-        max-height: 80vh;
-        /* Prevents the carousel from being too tall */
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
         overflow: hidden;
-        /* Keeps everything contained */
+        transition: box-shadow 0.25s ease;
     }
 
-    /* Optional: Make the carousel controls more visible when sticky */
+    /* Carousel controls */
     #carouselExampleIndicators .carousel-control-prev,
     #carouselExampleIndicators .carousel-control-next {
-        background-color: rgba(0, 0, 0, 0.2);
+        background-color: rgba(0, 0, 0, 0.25);
         width: 40px;
         height: 40px;
         border-radius: 50%;
@@ -28,33 +21,40 @@
         transform: translateY(-50%);
     }
 
-    /* For mobile responsiveness */
-    @media (max-width: 767.98px) {
+    .product-gallery-sticky-col {
+        position: static;
+        margin-bottom: 20px;
+    }
+
+    /* Sticky carousel on Desktop/PC only (>= 992px) */
+    @media (min-width: 992px) {
+        section.main,
+        section.main > .container-fluid,
+        section.main > .container-fluid > .row,
+        .product-details-sticky-row {
+            overflow: visible !important;
+        }
+
+        .product-gallery-sticky-col {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 24px;
+            align-self: flex-start;
+            height: auto;
+            z-index: 10;
+            margin-bottom: 10px;
+        }
+
         #carouselExampleIndicators {
-            position: static;
-            /* Disable sticky on mobile if desired */
-            margin-bottom: 20px;
-        }
-
-        /* Make the entire left column sticky */
-        .col-md-6:first-child {
-            position: relative !important;
-            top: 0px;
-        }
-
-        /*bay-now-btn*/
-
-        .bay-now-btn {
-            margin-top: 20px;
+            max-height: calc(100vh - 48px);
         }
     }
 
-    /* Make the entire left column sticky */
-    .col-md-6:first-child {
-        position: sticky;
-        margin-bottom: 10px;
-        align-self: flex-start;
-        height: fit-content;
+    /* For mobile responsiveness */
+    @media (max-width: 767.98px) {
+        .bay-now-btn {
+            margin-top: 20px;
+        }
     }
 
     /* test  */
@@ -205,7 +205,7 @@
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
     }
 
-    .payment-option-card .payment-radio:checked + .payment-card-body {
+    .payment-option-card .payment-radio:checked+.payment-card-body {
         border-color: var(--store-primary-color, #a40c72) !important;
         background: rgba(164, 12, 114, 0.04);
         box-shadow: 0 6px 18px rgba(164, 12, 114, 0.12);
@@ -261,11 +261,11 @@
         transition: transform 0.2s ease;
     }
 
-    .payment-option-card .payment-radio:checked + .payment-card-body .payment-radio-indicator {
+    .payment-option-card .payment-radio:checked+.payment-card-body .payment-radio-indicator {
         border-color: var(--store-primary-color, #a40c72);
     }
 
-    .payment-option-card .payment-radio:checked + .payment-card-body .payment-radio-indicator::after {
+    .payment-option-card .payment-radio:checked+.payment-card-body .payment-radio-indicator::after {
         transform: scale(1);
     }
 
@@ -312,7 +312,7 @@
         box-shadow: 0 0 0 1px #94a3b8, 0 4px 10px rgba(0, 0, 0, 0.18);
     }
 
-    .color-swatch-radio:checked + .color-swatch-circle {
+    .color-swatch-radio:checked+.color-swatch-circle {
         transform: scale(1.1);
         box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--store-primary-color, #a40c72), 0 4px 10px rgba(0, 0, 0, 0.2);
     }
@@ -326,7 +326,7 @@
         filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
     }
 
-    .color-swatch-radio:checked + .color-swatch-circle .color-check-icon {
+    .color-swatch-radio:checked+.color-swatch-circle .color-check-icon {
         opacity: 1;
         transform: scale(1);
     }
@@ -377,7 +377,7 @@
         box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
     }
 
-    .attribute-pill-radio:checked + .attribute-pill-btn {
+    .attribute-pill-radio:checked+.attribute-pill-btn {
         border-color: var(--store-primary-color, #a40c72) !important;
         background: rgba(164, 12, 114, 0.05);
         color: var(--store-primary-color, #a40c72);
@@ -395,14 +395,14 @@
         transition: all 0.2s ease;
     }
 
-    .attribute-pill-radio:checked + .attribute-pill-btn .attribute-price-badge {
+    .attribute-pill-radio:checked+.attribute-pill-btn .attribute-price-badge {
         background: var(--store-primary-color, #a40c72);
         color: #ffffff;
     }
 </style>
 <div class="container">
-    <div class="row mt-5 mb-5">
-        <div class="col-md-6">
+    <div class="row mt-5 mb-5 product-details-sticky-row">
+        <div class="col-md-6 product-gallery-sticky-col">
             <div id="carouselExampleIndicators" class="carousel slide border rounded" data-bs-ride="carousel">
                 <div class="carousel-indicators">
                     <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
@@ -480,11 +480,12 @@
             </div>
             <h3>
                 @if (seller_product_has_discount($product->id))
-                    <span id="product_price">{{ $product->activeDiscount->discount_amount }}</span> <sup>{{ __("store.currency") }}</sup> <span
-                        class="text-decoration-line-through text-danger">{{ $product->price }}<sup>{{ __("store.currency") }}</sup></span><sup><span
+                    <span id="product_price">{{ $product->activeDiscount->discount_amount }}</span>
+                    <sup>{{ __('store.currency') }}</sup> <span
+                        class="text-decoration-line-through text-danger">{{ $product->price }}<sup>{{ __('store.currency') }}</sup></span><sup><span
                             class="text-success"> (-{{ $product->activeDiscount->discount_percentage }}%)</span></sup>
                 @else
-                    <span id="product_price">{{ $product->price }}</span> <sup>{{ __("store.currency") }}</sup>
+                    <span id="product_price">{{ $product->price }}</span> <sup>{{ __('store.currency') }}</sup>
                 @endif
             </h3>
             @include('stores.sellers.components.content.products.partials.discount-countdown')
@@ -505,17 +506,31 @@
                 $baridimob_status = $pmObj?->BaridiMob?->status ?? 'inactive';
                 $is_digital_file_available = is_digital_product_file_available($product);
 
-                $is_chargily_ready = is_seller_aproved(tenant('id')) && is_chargily_settings_exists(tenant('id')) && $chargily_status == 'active' && is_seller_chargily_authorized(tenant('id'));
-                $is_slick_pay_ready = is_seller_aproved(tenant('id')) && is_slick_pay_settings_exists(tenant('id')) && $slick_pay_status == 'active' && is_seller_slick_pay_authorized(tenant('id'));
-                $is_bank_transfer_ready = is_seller_aproved(tenant('id')) && is_seller_bank_account_exists(tenant('id')) && ($ccp_status == 'active' || $baridimob_status == 'active') && is_seller_bank_transfer_authorized(tenant('id'));
+                $is_chargily_ready =
+                    is_seller_aproved(tenant('id')) &&
+                    is_chargily_settings_exists(tenant('id')) &&
+                    $chargily_status == 'active' &&
+                    is_seller_chargily_authorized(tenant('id'));
+                $is_slick_pay_ready =
+                    is_seller_aproved(tenant('id')) &&
+                    is_slick_pay_settings_exists(tenant('id')) &&
+                    $slick_pay_status == 'active' &&
+                    is_seller_slick_pay_authorized(tenant('id'));
+                $is_bank_transfer_ready =
+                    is_seller_aproved(tenant('id')) &&
+                    is_seller_bank_account_exists(tenant('id')) &&
+                    ($ccp_status == 'active' || $baridimob_status == 'active') &&
+                    is_seller_bank_transfer_authorized(tenant('id'));
                 $has_digital_payment_methods = $is_chargily_ready || $is_slick_pay_ready || $is_bank_transfer_ready;
 
-                $is_cod_ready = ($cash_status == 'active');
-                $has_physical_payment_methods = $is_cod_ready || $is_chargily_ready || $is_slick_pay_ready || $is_bank_transfer_ready;
+                $is_cod_ready = $cash_status == 'active';
+                $has_physical_payment_methods =
+                    $is_cod_ready || $is_chargily_ready || $is_slick_pay_ready || $is_bank_transfer_ready;
 
-                $is_order_possible = ($product->product_type === 'digital')
-                    ? ($is_digital_file_available && $has_digital_payment_methods)
-                    : $has_physical_payment_methods;
+                $is_order_possible =
+                    $product->product_type === 'digital'
+                        ? $is_digital_file_available && $has_digital_payment_methods
+                        : $has_physical_payment_methods;
             @endphp
             {{-- order form  --}}
             @if ($product->product_type === 'digital')
@@ -572,25 +587,29 @@
                     </div>
                     <div class="row mb-4 mt-4">
                         <div class="col-md-12">
-                            <h5 class="mb-3 fw-bold text-dark sub-title">{{ __("store.payment_method") }}</h5>
+                            <h5 class="mb-3 fw-bold text-dark sub-title">{{ __('store.payment_method') }}</h5>
                             @if (!$is_digital_file_available)
-                                <div class="alert alert-warning border border-warning-subtle shadow-sm rounded-3 p-3 text-center mb-0">
+                                <div
+                                    class="alert alert-warning border border-warning-subtle shadow-sm rounded-3 p-3 text-center mb-0">
                                     <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
                                         <i class="fas fa-exclamation-triangle text-warning fs-5"></i>
-                                        <strong class="text-dark">{{ __("store.digital_product_not_available") }}</strong>
+                                        <strong
+                                            class="text-dark">{{ __('store.digital_product_not_available') }}</strong>
                                     </div>
                                     <p class="small text-muted mb-0">
-                                        {{ __("store.digital_file_preparing") }}
+                                        {{ __('store.digital_file_preparing') }}
                                     </p>
                                 </div>
                             @elseif (!$has_digital_payment_methods)
-                                <div class="alert alert-warning border border-warning-subtle shadow-sm rounded-3 p-3 text-center mb-0">
+                                <div
+                                    class="alert alert-warning border border-warning-subtle shadow-sm rounded-3 p-3 text-center mb-0">
                                     <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
                                         <i class="fas fa-credit-card text-warning fs-4"></i>
-                                        <h6 class="fw-bold text-dark mb-0">{{ __("store.payment_methods_not_available") }}</h6>
+                                        <h6 class="fw-bold text-dark mb-0">
+                                            {{ __('store.payment_methods_not_available') }}</h6>
                                     </div>
                                     <p class="small text-muted mb-0" style="line-height: 1.6;">
-                                        {{ __("store.payment_methods_not_available_desc") }}
+                                        {{ __('store.payment_methods_not_available_desc') }}
                                     </p>
                                 </div>
                             @else
@@ -600,8 +619,8 @@
                                         <!-- Chargily Pay -->
                                         <div class="payment-option">
                                             <label for="chargily" class="payment-option-card w-100">
-                                                <input type="radio" name="payment_method" id="chargily" value="chargily"
-                                                    class="payment-radio" checked>
+                                                <input type="radio" name="payment_method" id="chargily"
+                                                    value="chargily" class="payment-radio" checked>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-chargily">
                                                         <i class="fas fa-credit-card"></i>
@@ -609,7 +628,7 @@
                                                     <div class="payment-info text-start">
                                                         <div class="fw-bold text-dark fs-6">Chargily Pay</div>
                                                         <small class="text-muted d-block" style="font-size: 0.78rem;">
-                                                            {{ __("store.chargily_pay") }}
+                                                            {{ __('store.chargily_pay') }}
                                                         </small>
                                                     </div>
                                                     <div class="payment-radio-indicator"></div>
@@ -622,8 +641,9 @@
                                         <!-- Slick Pay -->
                                         <div class="payment-option">
                                             <label for="slick_pay" class="payment-option-card w-100">
-                                                <input type="radio" name="payment_method" id="slick_pay" value="slick_pay"
-                                                    class="payment-radio" {{ !$is_chargily_ready ? 'checked' : '' }}>
+                                                <input type="radio" name="payment_method" id="slick_pay"
+                                                    value="slick_pay" class="payment-radio"
+                                                    {{ !$is_chargily_ready ? 'checked' : '' }}>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-chargily">
                                                         <i class="fas fa-bolt"></i>
@@ -631,7 +651,7 @@
                                                     <div class="payment-info text-start">
                                                         <div class="fw-bold text-dark fs-6">Slick Pay</div>
                                                         <small class="text-muted d-block" style="font-size: 0.78rem;">
-                                                            {{ __("store.slick_pay") }}
+                                                            {{ __('store.slick_pay') }}
                                                         </small>
                                                     </div>
                                                     <div class="payment-radio-indicator"></div>
@@ -645,13 +665,15 @@
                                         <div class="payment-option">
                                             <label for="bank_transfer" class="payment-option-card w-100">
                                                 <input type="radio" name="payment_method" id="bank_transfer"
-                                                    value="verments" class="payment-radio" {{ (!$is_chargily_ready && !$is_slick_pay_ready) ? 'checked' : '' }}>
+                                                    value="verments" class="payment-radio"
+                                                    {{ !$is_chargily_ready && !$is_slick_pay_ready ? 'checked' : '' }}>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-bank">
                                                         <i class="fas fa-university"></i>
                                                     </div>
                                                     <div class="payment-info text-start">
-                                                        <div class="fw-bold text-dark fs-6">{{ __("store.bank_transfer") }}</div>
+                                                        <div class="fw-bold text-dark fs-6">
+                                                            {{ __('store.bank_transfer') }}</div>
                                                         <small class="text-muted d-block" style="font-size: 0.78rem;">
                                                             CCP / BaridiMob
                                                         </small>
@@ -673,8 +695,9 @@
                                     class="fas fa-shopping-cart"></i>{{ $order_form->form_submit_button }}</button>
                         @else
                             <button id="buyNowButton" type="button" disabled
-                                class="form-control btn btn-secondary bay-now-btn opacity-50" style="cursor: not-allowed;">
-                                <i class="fas fa-lock me-1"></i> {{ __("store.purchase_not_available") }}
+                                class="form-control btn btn-secondary bay-now-btn opacity-50"
+                                style="cursor: not-allowed;">
+                                <i class="fas fa-lock me-1"></i> {{ __('store.purchase_not_available') }}
                             </button>
                         @endif
                     </div>
@@ -748,11 +771,11 @@
                         @enderror
                     </div>
                     <div class="col-md-4">
-                        <label for="inputWilaya" class="form-label">{{ __("store.wilaya") }}</label>
+                        <label for="inputWilaya" class="form-label">{{ __('store.wilaya') }}</label>
                         <select id="inputWilaya" name="wilaya"
                             class="form-select @error('wilaya') is-invalid @enderror"
                             onchange="show_shipping_prices(this.value);">
-                            <option value="0" selected>{{ __("store.select_wilaya") }}</option>
+                            <option value="0" selected>{{ __('store.select_wilaya') }}</option>
                             @foreach ($wilayas as $wilaya)
                                 <option value="{{ $wilaya->wilaya_id }}"
                                     {{ old('wilaya') == $wilaya->wilaya_id ? 'selected' : '' }}>
@@ -766,10 +789,10 @@
                         @enderror
                     </div>
                     <div class="col-md-4">
-                        <label for="inputDayra" class="form-label">{{ __("store.dayra") }}</label>
+                        <label for="inputDayra" class="form-label">{{ __('store.dayra') }}</label>
                         <select id="inputDayra" name="dayra"
                             class="form-select @error('dayrea') is-invalid @enderror">
-                            <option value="0" selected>{{ __("store.select_dayra") }}</option>
+                            <option value="0" selected>{{ __('store.select_dayra') }}</option>
                             <option value="0">...</option>
                         </select>
                         @error('dayrea')
@@ -777,10 +800,10 @@
                         @enderror
                     </div>
                     <div class="col-md-4">
-                        <label for="inputBaladia" class="form-label">{{ __("store.baladia") }}</label>
+                        <label for="inputBaladia" class="form-label">{{ __('store.baladia') }}</label>
                         <select id="inputBaladia" name="baladia"
                             class="form-select @error('baladia') is-invalid @enderror">
-                            <option value="0" selected>{{ __("store.select_baladia") }}</option>
+                            <option value="0" selected>{{ __('store.select_baladia') }}</option>
                             <option value="0">...</option>
                         </select>
                         @error('baladia')
@@ -792,12 +815,12 @@
                             <div class="d-flex justify-content-between align-items-center mb-4">
                                 <h5>
                                     <i class="fas fa-truck"></i>
-                                    {{ __("store.shipping_type") }}
+                                    {{ __('store.shipping_type') }}
                                 </h5>
                                 @if ($product->free_shipping === 'yes')
-                                    <p id="show_shipping_price">{{ __("store.free_shipping") }}</p>
+                                    <p id="show_shipping_price">{{ __('store.free_shipping') }}</p>
                                 @else
-                                    <p id="show_shipping_price">{{ __("store.select_wilaya") }}</p>
+                                    <p id="show_shipping_price">{{ __('store.select_wilaya') }}</p>
                                 @endif
                             </div>
                             <div id="shipping_method" class="row d-flex justify-content-between align-items-center"
@@ -809,8 +832,9 @@
                                         <input class="form-check-input d-none" type="radio" id="to_home"
                                             name="shipping_and_point" value="home"
                                             {{ old('shipping_and_point', 'home') == 'home' ? 'checked' : '' }}>
-                                        <label class="form-check-label fw-bold" for="to_home">{{ __("store.home_delivery") }}</label>
-                                        <p id="to_home_price">00</p><sup> {{ __("store.currency") }}</sup>
+                                        <label class="form-check-label fw-bold"
+                                            for="to_home">{{ __('store.home_delivery') }}</label>
+                                        <p id="to_home_price">00</p><sup> {{ __('store.currency') }}</sup>
                                     </div>
                                 </div>
 
@@ -820,8 +844,9 @@
                                         <input class="form-check-input d-none" type="radio" id="to_descktop"
                                             name="shipping_and_point" value="descktop"
                                             {{ old('shipping_and_point') == 'descktop' ? 'checked' : '' }}>
-                                        <label class="form-check-label fw-bold" for="to_descktop">{{ __("store.desk_pickup") }}</label>
-                                        <p id="to_desck_price">00</p><sup> {{ __("store.currency") }}</sup>
+                                        <label class="form-check-label fw-bold"
+                                            for="to_descktop">{{ __('store.desk_pickup') }}</label>
+                                        <p id="to_desck_price">00</p><sup> {{ __('store.currency') }}</sup>
                                     </div>
                                 </div>
 
@@ -837,16 +862,18 @@
                         <div class="row mt-3 mb-3">
                             <div class="col-md-12">
                                 <h5 class="fw-bold text-dark sub-title mb-2.5 d-flex align-items-center gap-2">
-                                    <i class="fas fa-palette opacity-75"></i> {{ __("store.select_color") }}
+                                    <i class="fas fa-palette opacity-75"></i> {{ __('store.select_color') }}
                                 </h5>
                                 <div class="color-swatches-wrapper pt-1 pb-1">
                                     @foreach ($product_variations as $product_variation)
-                                        <label class="color-swatch-item" for="variation_{{ $product_variation->id }}" title="{{ $product_variation->color }}">
-                                            <input class="form-check-input color-swatch-radio" type="radio" name="product_varition"
-                                                id="variation_{{ $product_variation->id }}"
+                                        <label class="color-swatch-item" for="variation_{{ $product_variation->id }}"
+                                            title="{{ $product_variation->color }}">
+                                            <input class="form-check-input color-swatch-radio" type="radio"
+                                                name="product_varition" id="variation_{{ $product_variation->id }}"
                                                 value="{{ $product_variation->id }}"
                                                 onchange="get_varition_id(this);">
-                                            <span class="color-swatch-circle" style="background-color: {{ $product_variation->color }};">
+                                            <span class="color-swatch-circle"
+                                                style="background-color: {{ $product_variation->color }};">
                                                 <i class="fas fa-check color-check-icon"></i>
                                             </span>
                                         </label>
@@ -861,15 +888,16 @@
                                 @foreach ($product_attributes as $index => $product_attribute)
                                     @if ($index == 0)
                                         <h5 class="fw-bold text-dark sub-title mb-2.5 d-flex align-items-center gap-2">
-                                            <i class="fas fa-sliders-h opacity-75"></i> {{ __("store.select") }} {{ get_seller_attribute_name($product_attribute->attribute->id) }}
+                                            <i class="fas fa-sliders-h opacity-75"></i> {{ __('store.select') }}
+                                            {{ get_seller_attribute_name($product_attribute->attribute->id) }}
                                         </h5>
                                     @endif
                                 @endforeach
                                 <div class="attribute-pills-wrapper pt-1 pb-1">
                                     @foreach ($product_attributes as $product_attribute)
                                         <label class="attribute-pill-item" for="attr_{{ $product_attribute->id }}">
-                                            <input class="form-check-input attribute-pill-radio" type="radio" name="product_attribute"
-                                                id="attr_{{ $product_attribute->id }}"
+                                            <input class="form-check-input attribute-pill-radio" type="radio"
+                                                name="product_attribute" id="attr_{{ $product_attribute->id }}"
                                                 data-unit-price="{{ $product->price }}"
                                                 data-aditional-price="{{ $product_attribute->additional_price }}"
                                                 value="{{ $product_attribute->id }}"
@@ -878,7 +906,8 @@
                                                 <span>{{ $product_attribute->value }}</span>
                                                 @if ($product_attribute->additional_price > 0)
                                                     <span class="attribute-price-badge">
-                                                        +{{ number_format($product_attribute->additional_price, 0) }} {{ __("store.currency") }}
+                                                        +{{ number_format($product_attribute->additional_price, 0) }}
+                                                        {{ __('store.currency') }}
                                                     </span>
                                                 @endif
                                             </span>
@@ -893,7 +922,7 @@
                     <div class="row mb-4 mt-4">
                         <div class="col-md-12">
                             <h5 class="mb-3 fw-bold text-dark sub-title">
-                                <i class="fas fa-wallet me-2 opacity-75"></i>{{ __("store.payment_method") }}
+                                <i class="fas fa-wallet me-2 opacity-75"></i>{{ __('store.payment_method') }}
                             </h5>
                             @if ($has_physical_payment_methods)
                                 <div class="payment-options-grid">
@@ -901,16 +930,17 @@
                                         <!-- الدفع عند الاستلام -->
                                         <div class="payment-option">
                                             <label for="cod" class="payment-option-card w-100">
-                                                <input type="radio" name="payment_method" id="cod" value="cod"
-                                                    class="payment-radio" checked>
+                                                <input type="radio" name="payment_method" id="cod"
+                                                    value="cod" class="payment-radio" checked>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-cod">
                                                         <i class="fas fa-money-bill-wave"></i>
                                                     </div>
                                                     <div class="payment-info text-start">
-                                                        <div class="fw-bold text-dark fs-6">{{ __("store.cash_on_delivery") }}</div>
+                                                        <div class="fw-bold text-dark fs-6">
+                                                            {{ __('store.cash_on_delivery') }}</div>
                                                         <small class="text-muted d-block" style="font-size: 0.78rem;">
-                                                            {{ __("store.cash_on_delivery_desc") }}
+                                                            {{ __('store.cash_on_delivery_desc') }}
                                                         </small>
                                                     </div>
                                                     <div class="payment-radio-indicator"></div>
@@ -923,8 +953,9 @@
                                         <!-- Chargily Pay -->
                                         <div class="payment-option">
                                             <label for="chargily" class="payment-option-card w-100">
-                                                <input type="radio" name="payment_method" id="chargily" value="chargily"
-                                                    class="payment-radio" {{ !$is_cod_ready ? 'checked' : '' }}>
+                                                <input type="radio" name="payment_method" id="chargily"
+                                                    value="chargily" class="payment-radio"
+                                                    {{ !$is_cod_ready ? 'checked' : '' }}>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-chargily">
                                                         <i class="fas fa-credit-card"></i>
@@ -932,7 +963,7 @@
                                                     <div class="payment-info text-start">
                                                         <div class="fw-bold text-dark fs-6">Chargily Pay</div>
                                                         <small class="text-muted d-block" style="font-size: 0.78rem;">
-                                                            {{ __("store.chargily_pay") }}
+                                                            {{ __('store.chargily_pay') }}
                                                         </small>
                                                     </div>
                                                     <div class="payment-radio-indicator"></div>
@@ -945,8 +976,9 @@
                                         <!-- Slick Pay -->
                                         <div class="payment-option">
                                             <label for="slick_pay_physical" class="payment-option-card w-100">
-                                                <input type="radio" name="payment_method" id="slick_pay_physical" value="slick_pay"
-                                                    class="payment-radio" {{ (!$is_cod_ready && !$is_chargily_ready) ? 'checked' : '' }}>
+                                                <input type="radio" name="payment_method" id="slick_pay_physical"
+                                                    value="slick_pay" class="payment-radio"
+                                                    {{ !$is_cod_ready && !$is_chargily_ready ? 'checked' : '' }}>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-chargily">
                                                         <i class="fas fa-bolt"></i>
@@ -954,7 +986,7 @@
                                                     <div class="payment-info text-start">
                                                         <div class="fw-bold text-dark fs-6">Slick Pay</div>
                                                         <small class="text-muted d-block" style="font-size: 0.78rem;">
-                                                            {{ __("store.slick_pay") }}
+                                                            {{ __('store.slick_pay') }}
                                                         </small>
                                                     </div>
                                                     <div class="payment-radio-indicator"></div>
@@ -968,13 +1000,15 @@
                                         <div class="payment-option">
                                             <label for="bank_transfer" class="payment-option-card w-100">
                                                 <input type="radio" name="payment_method" id="bank_transfer"
-                                                    value="verments" class="payment-radio" {{ (!$is_cod_ready && !$is_chargily_ready && !$is_slick_pay_ready) ? 'checked' : '' }}>
+                                                    value="verments" class="payment-radio"
+                                                    {{ !$is_cod_ready && !$is_chargily_ready && !$is_slick_pay_ready ? 'checked' : '' }}>
                                                 <div class="payment-card-body">
                                                     <div class="payment-icon-wrapper payment-icon-bank">
                                                         <i class="fas fa-university"></i>
                                                     </div>
                                                     <div class="payment-info text-start">
-                                                        <div class="fw-bold text-dark fs-6">{{ __("store.bank_transfer") }}</div>
+                                                        <div class="fw-bold text-dark fs-6">
+                                                            {{ __('store.bank_transfer') }}</div>
                                                         <small class="text-muted d-block" style="font-size: 0.78rem;">
                                                             CCP / BaridiMob
                                                         </small>
@@ -987,13 +1021,15 @@
 
                                 </div>
                             @else
-                                <div class="alert alert-warning border border-warning-subtle shadow-sm rounded-4 p-3.5 text-center mb-0">
+                                <div
+                                    class="alert alert-warning border border-warning-subtle shadow-sm rounded-4 p-3.5 text-center mb-0">
                                     <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
                                         <i class="fas fa-wallet text-warning fs-4"></i>
-                                        <h6 class="fw-bold text-dark mb-0">{{ __("store.payment_methods_not_available") }}</h6>
+                                        <h6 class="fw-bold text-dark mb-0">
+                                            {{ __('store.payment_methods_not_available') }}</h6>
                                     </div>
                                     <p class="small text-muted mb-0" style="line-height: 1.6;">
-                                        {{ __("store.payment_methods_not_available_desc") }}
+                                        {{ __('store.payment_methods_not_available_desc') }}
                                     </p>
                                 </div>
                             @endif
@@ -1007,7 +1043,7 @@
                             <input type="text" name="coupon"
                                 class="form-control @error('coupon') is-invalid @enderror" id="coupon"
                                 value="{{ old('coupon') }}" data-product-id="{{ $product->id }}"
-                                placeholder="{{ __("store.coupon_placeholder") }}">
+                                placeholder="{{ __('store.coupon_placeholder') }}">
                             @error('coupon')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -1051,16 +1087,17 @@
                   @else
                   <input type="hidden" name="form_total_amount" id="form_total_amount" value="{{($product->minimum_order_qty * $product->price)+300}}" />
                   @endif --}}
-                        @if ($is_order_possible)
-                            <button id="buyNowButton" type="submit"
-                                class="form-control btn btn-primary bay-now-btn buy-btn-attention buy-btn"><i
-                                    class="fas fa-shopping-cart"></i>{{ $order_form->form_submit_button }}</button>
-                        @else
-                            <button id="buyNowButton" type="button" disabled
-                                class="form-control btn btn-secondary bay-now-btn opacity-50" style="cursor: not-allowed;">
-                                <i class="fas fa-lock me-1"></i> {{ __("store.purchase_not_available") }}
-                            </button>
-                        @endif
+                            @if ($is_order_possible)
+                                <button id="buyNowButton" type="submit"
+                                    class="form-control btn btn-primary bay-now-btn buy-btn-attention buy-btn"><i
+                                        class="fas fa-shopping-cart"></i>{{ $order_form->form_submit_button }}</button>
+                            @else
+                                <button id="buyNowButton" type="button" disabled
+                                    class="form-control btn btn-secondary bay-now-btn opacity-50"
+                                    style="cursor: not-allowed;">
+                                    <i class="fas fa-lock me-1"></i> {{ __('store.purchase_not_available') }}
+                                </button>
+                            @endif
                         </div>
                     </div>
                     <div class="col-12">
@@ -1070,7 +1107,7 @@
                                     <button class="accordion-button collapsed" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#flush-collapseOne"
                                         aria-expanded="false" aria-controls="flush-collapseOne">
-                                        <i class="fas fa-shopping-cart"></i> {{ __("store.order_summary") }}
+                                        <i class="fas fa-shopping-cart"></i> {{ __('store.order_summary') }}
                                     </button>
                                 </h2>
                                 <div id="flush-collapseOne" class="accordion-collapse collapse"
@@ -1091,53 +1128,55 @@
                                                 @if (seller_product_has_discount($product->id))
                                                     <span id="unit_price"
                                                         class="price">{{ $product->activeDiscount->discount_amount }}
-                                                    </span><sup>{{ __("store.currency") }}</sup>
+                                                    </span><sup>{{ __('store.currency') }}</sup>
                                                 @else
                                                     <span id="unit_price" class="price">{{ $product->price }}
-                                                    </span><sup>{{ __("store.currency") }}</sup>
+                                                    </span><sup>{{ __('store.currency') }}</sup>
                                                 @endif
                                             </div>
                                         </div>
                                         <hr>
                                         <div class="row">
                                             <div class="shipping" style="width: 80%;">
-                                                <i class="fas fa-calculator"></i> {{ __("store.subtotal") }}
+                                                <i class="fas fa-calculator"></i> {{ __('store.subtotal') }}
                                             </div>
                                             <div class="shipping-price" style="width: 20%;">
                                                 @if (seller_product_has_discount($product->id))
                                                     <span id="sub_total"
                                                         class="price">{{ $product->activeDiscount->discount_amount }}
-                                                    </span><sup>{{ __("store.currency") }}</sup>
+                                                    </span><sup>{{ __('store.currency') }}</sup>
                                                 @else
                                                     <span id="sub_total" class="price">{{ $product->price }}
-                                                    </span><sup>{{ __("store.currency") }}</sup>
+                                                    </span><sup>{{ __('store.currency') }}</sup>
                                                 @endif
                                             </div>
                                         </div>
                                         <hr>
                                         <div class="row">
                                             <div class="shipping" style="width: 80%;">
-                                                <i class="fas fa-truck"></i> {{ __("store.shipping_cost") }}
+                                                <i class="fas fa-truck"></i> {{ __('store.shipping_cost') }}
                                             </div>
                                             <div class="shipping-price" style="width: 20%;">
                                                 <span id="shipping_price"
-                                                    class="price">{{ number_format(00, 2) }}</span><sup> {{ __("store.currency") }}</sup>
+                                                    class="price">{{ number_format(00, 2) }}</span><sup>
+                                                    {{ __('store.currency') }}</sup>
                                             </div>
                                         </div>
                                         <hr>
                                         <div class="row">
                                             <div class="discount" style="width: 80%;">
-                                                <i class="fas fa-percentage"></i> {{ __("store.discount") }}
+                                                <i class="fas fa-percentage"></i> {{ __('store.discount') }}
                                             </div>
                                             <div class="shipping-price" style="width: 20%;">
                                                 <span id="discount"
-                                                    class="price">{{ number_format(00, 2) }}</span><sup> {{ __("store.currency") }}</sup>
+                                                    class="price">{{ number_format(00, 2) }}</span><sup>
+                                                    {{ __('store.currency') }}</sup>
                                             </div>
                                         </div>
                                         <hr>
                                         <div class="row">
                                             <div class="sum-text" style="width: 80%;">
-                                                <b><i class="fa fa-calculator"></i> {{ __("store.total") }} </b>
+                                                <b><i class="fa fa-calculator"></i> {{ __('store.total') }} </b>
                                             </div>
                                             <div class="sum-value" style="width: 20%;">
                                                 <b>
@@ -1155,7 +1194,7 @@
                                                         @if (seller_product_has_discount($product->id))
                                                             {{ number_format($product->minimum_order_qty * $product->activeDiscount->discount_amount, 2) }}@else{{ number_format($product->minimum_order_qty * $product->price, 2) }}
                                                         @endif
-                                                        <sup>{{ __("store.currency") }}</sup>
+                                                        <sup>{{ __('store.currency') }}</sup>
                                                     </span>
                                                 </b>
                                             </div>
@@ -1171,12 +1210,13 @@
             {{-- start test  --}}
             <div id="floatingBuyBar" class="floating-buy-bar">
 
-                <button id="floatingBuyButton" class="btn btn-primary w-100 buy-btn-attention buy-btn" @if(!$is_order_possible) disabled style="opacity: 0.5; cursor: not-allowed;" @endif>
+                <button id="floatingBuyButton" class="btn btn-primary w-100 buy-btn-attention buy-btn"
+                    @if (!$is_order_possible) disabled style="opacity: 0.5; cursor: not-allowed;" @endif>
 
                     <i class="fas fa-shopping-cart"></i>
 
-                    @if(!$is_order_possible)
-                        {{ __("store.purchase_not_available") }}
+                    @if (!$is_order_possible)
+                        {{ __('store.purchase_not_available') }}
                     @else
                         {{ $order_form->form_submit_button }}
                     @endif
@@ -1192,7 +1232,8 @@
                 <form method="post" action="{{ route('tenant.add-to-cart') }}" class="d-inline-block">
                     @csrf
                     <input type="hidden" name="product_id" value="{{ $product->id }}">
-                    <input id="cart_qty" type="hidden" name="quantity" value="{{ $product->minimum_order_qty }}">
+                    <input id="cart_qty" type="hidden" name="quantity"
+                        value="{{ $product->minimum_order_qty }}">
                     {{-- <input id="variation_id" type="hidden" name="variation_id"
                         value="@if (isset($product->variations[0]->id)) {{ $product->variations[0]->id }} @endif" />
                          --}}
@@ -1202,7 +1243,7 @@
                     <input id="attribute_id" type="hidden" name="attribute_id" value="0" />
                     @if ($product->qty > 0 && !is_cart_has_this_product($product->id) && $product->product_type == 'physical')
                         <button type="submit" class="btn btn-primary btn-sm add-to-cart-btn form-control p-2">
-                            <i class="fas fa-cart-plus"></i> {{ __("store.add_to_cart") }}
+                            <i class="fas fa-cart-plus"></i> {{ __('store.add_to_cart') }}
                         </button>
                     @endif
                 </form>
@@ -1222,7 +1263,7 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <i class="fas fa-video"></i> {{ __("store.product_videos") }}
+                                <i class="fas fa-video"></i> {{ __('store.product_videos') }}
                             </div>
                             @foreach ($product->videos as $video)
                                 @if ($video->type == 'youtube')
@@ -1272,10 +1313,14 @@
             {{-- end product videos section  --}}
 
         </div>
-        {{-- start products for you  --}}
-        @if (count($products_for_you) != 0)
+    </div>
+    {{-- end main product row so sticky carousel releases naturally --}}
+
+    {{-- start products for you  --}}
+    @if (count($products_for_you) != 0)
+        <div class="row mt-5">
             <div class="col-12 mt-3">
-                <h2 class="text-center mb-5 fade-in title">{{ __("store.other_products") }}</h2>
+                <h2 class="text-center mb-5 fade-in title">{{ __('store.other_products') }}</h2>
                 <div class="row g-4 justify-content-center">
                     <!-- Product Card Template -->
                     @foreach ($products_for_you as $key => $product)
@@ -1284,7 +1329,8 @@
 
                                 <!-- شارة نفاد الكمية -->
                                 @if ($product->qty == 0 && $product->product_type == 'physical')
-                                    <span class="badge bg-danger position-absolute top-0 start-0 m-2 z-2">{{ __("store.out_of_stock") }}</span>
+                                    <span
+                                        class="badge bg-danger position-absolute top-0 start-0 m-2 z-2">{{ __('store.out_of_stock') }}</span>
                                 @endif
 
                                 <!-- صورة المنتج -->
@@ -1330,15 +1376,16 @@
                                         @if (seller_product_has_discount($product->id))
                                             <p class="price fw-bold text-primary mb-3">
                                                 {{ $product->activeDiscount->discount_amount }}
-                                                <sup>{{ __("store.currency") }}</sup> <span class="text-decoration-line-through text-danger">
-                                                    {{ $product->price }}<sup>{{ __("store.currency") }}</sup></span><sup><span
+                                                <sup>{{ __('store.currency') }}</sup> <span
+                                                    class="text-decoration-line-through text-danger">
+                                                    {{ $product->price }}<sup>{{ __('store.currency') }}</sup></span><sup><span
                                                         class="text-success">
                                                         (-{{ $product->activeDiscount->discount_percentage }}%)
                                                     </span></sup>
                                             </p>
                                         @else
                                             <p class="price fw-bold text-primary mb-3">
-                                                {{ $product->price }} <sup>{{ __("store.currency") }}</sup>
+                                                {{ $product->price }} <sup>{{ __('store.currency') }}</sup>
                                             </p>
                                         @endif
                                     </div>
@@ -1346,7 +1393,7 @@
                                     <!-- أزرار الإجراءات -->
                                     <div class="d-flex justify-content-between align-items-center gap-2">
                                         <a href="/product/{{ $product->id }}"
-                                            class="btn btn-outline-primary btn-sm w-100">{{ __("store.view_details") }}</a>
+                                            class="btn btn-outline-primary btn-sm w-100">{{ __('store.view_details') }}</a>
 
                                         @if ($product->qty > 0 && $product->product_type == 'physical')
                                             <form method="post" action="{{ route('tenant.add-to-cart') }}"
@@ -1380,10 +1427,13 @@
                         </div>
                     @endforeach
                 </div>
-        @endif
-        @if (count($products_for_you) == 0 && count($other_products) != 0)
+            </div>
+        </div>
+    @endif
+    @if (count($products_for_you) == 0 && count($other_products) != 0)
+        <div class="row mt-5">
             <div class="col-12 mt-3">
-                <h2 class="text-center mb-5 fade-in title">{{ __("store.products_for_you") }}</h2>
+                <h2 class="text-center mb-5 fade-in title">{{ __('store.products_for_you') }}</h2>
                 <div class="row g-4 justify-content-center">
                     <!-- Product Card Template -->
                     @foreach ($other_products as $key => $product)
@@ -1392,7 +1442,8 @@
 
                                 <!-- شارة نفاد الكمية -->
                                 @if ($product->qty == 0 && $product->product_type == 'physical')
-                                    <span class="badge bg-danger position-absolute top-0 start-0 m-2 z-2">{{ __("store.out_of_stock") }}</span>
+                                    <span
+                                        class="badge bg-danger position-absolute top-0 start-0 m-2 z-2">{{ __('store.out_of_stock') }}</span>
                                 @endif
 
                                 <!-- صورة المنتج -->
@@ -1438,15 +1489,16 @@
                                         @if (seller_product_has_discount($product->id))
                                             <p class="price fw-bold text-primary mb-3">
                                                 {{ $product->activeDiscount->discount_amount }}
-                                                <sup>{{ __("store.currency") }}</sup> <span class="text-decoration-line-through text-danger">
-                                                    {{ $product->price }}<sup>{{ __("store.currency") }}</sup></span><sup><span
+                                                <sup>{{ __('store.currency') }}</sup> <span
+                                                    class="text-decoration-line-through text-danger">
+                                                    {{ $product->price }}<sup>{{ __('store.currency') }}</sup></span><sup><span
                                                         class="text-success">
                                                         (-{{ $product->activeDiscount->discount_percentage }}%)
                                                     </span></sup>
                                             </p>
                                         @else
                                             <p class="price fw-bold text-primary mb-3">
-                                                {{ $product->price }} <sup>{{ __("store.currency") }}</sup>
+                                                {{ $product->price }} <sup>{{ __('store.currency') }}</sup>
                                             </p>
                                         @endif
                                     </div>
@@ -1454,7 +1506,7 @@
                                     <!-- أزرار الإجراءات -->
                                     <div class="d-flex justify-content-between align-items-center gap-2">
                                         <a href="/product/{{ $product->id }}"
-                                            class="btn btn-outline-primary btn-sm w-100">{{ __("store.view_details") }}</a>
+                                            class="btn btn-outline-primary btn-sm w-100">{{ __('store.view_details') }}</a>
 
                                         @if ($product->qty > 0 && $product->product_type == 'physical')
                                             <form method="post" action="{{ route('tenant.add-to-cart') }}"
@@ -1488,10 +1540,10 @@
                         </div>
                     @endforeach
                 </div>
-        @endif
-    </div>
+            </div>
+        </div>
+    @endif
     {{-- end products for you  --}}
-</div>
 </div>
 
 

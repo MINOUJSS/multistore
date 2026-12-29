@@ -1,26 +1,19 @@
 <style>
-    /* Add this to your CSS file */
+    /* Product Carousel Container */
     #carouselExampleIndicators {
-        position: sticky;
-        top: 20px;
-        /* Adjust this value based on your header height */
-        z-index: 100;
-        background: white;
-        /* Optional: adds background so content behind isn't visible */
+        position: static;
+        background: #ffffff;
         padding: 10px;
-        /* Optional: adds some spacing */
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        /* Optional: adds subtle shadow */
-        max-height: 80vh;
-        /* Prevents the carousel from being too tall */
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
         overflow: hidden;
-        /* Keeps everything contained */
+        transition: box-shadow 0.25s ease;
     }
 
-    /* Optional: Make the carousel controls more visible when sticky */
+    /* Carousel controls */
     #carouselExampleIndicators .carousel-control-prev,
     #carouselExampleIndicators .carousel-control-next {
-        background-color: rgba(0, 0, 0, 0.2);
+        background-color: rgba(0, 0, 0, 0.25);
         width: 40px;
         height: 40px;
         border-radius: 50%;
@@ -28,32 +21,40 @@
         transform: translateY(-50%);
     }
 
-    /* For mobile responsiveness */
-    @media (max-width: 767.98px) {
-        #carouselExampleIndicators {
-            position: static;
-            /* Disable sticky on mobile if desired */
-            margin-bottom: 20px;
-        }
-        /* Make the entire left column sticky */
-        .col-md-6:first-child {
-            position: relative !important;
-            top: 0px;
-        }
-
-            /*bay-now-btn*/
-
-            .bay-now-btn {
-            margin-top: 20px; 
-            }
+    .product-gallery-sticky-col {
+        position: static;
+        margin-bottom: 20px;
     }
 
-    /* Make the entire left column sticky */
-    .col-md-6:first-child {
-        position: sticky;
-        margin-bottom: 10px;
-        align-self: flex-start;
-        height: fit-content;
+    /* Sticky carousel on Desktop/PC only (>= 992px) */
+    @media (min-width: 992px) {
+        section.main,
+        section.main > .container-fluid,
+        section.main > .container-fluid > .row,
+        .product-details-sticky-row {
+            overflow: visible !important;
+        }
+
+        .product-gallery-sticky-col {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 24px;
+            align-self: flex-start;
+            height: auto;
+            z-index: 10;
+            margin-bottom: 10px;
+        }
+
+        #carouselExampleIndicators {
+            max-height: calc(100vh - 48px);
+        }
+    }
+
+    /* For mobile responsiveness */
+    @media (max-width: 767.98px) {
+        .bay-now-btn {
+            margin-top: 20px;
+        }
     }
 
     /* test  */
@@ -381,8 +382,8 @@
 
 </style>
 <div class="container">
-    <div class="row mt-5 mb-5">
-        <div class="col-md-6">
+    <div class="row mt-5 mb-5 product-details-sticky-row">
+        <div class="col-md-6 product-gallery-sticky-col">
             <div id="carouselExampleIndicators" class="carousel slide border rounded" data-bs-ride="carousel">
                 <div class="carousel-indicators">
                     <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
@@ -1057,9 +1058,13 @@
             {{-- end product videos section  --}}
             @endif
         </div>
-        {{-- start products for you  --}}
-            @if(count($products_for_you)!=0)
-                <div class="col-12 mt-3">
+    </div>
+    {{-- end main product row so sticky carousel releases naturally --}}
+
+    {{-- start products for you  --}}
+    @if(count($products_for_you)!=0)
+        <div class="row mt-5">
+            <div class="col-12 mt-3">
                 <h2 class="text-center mb-5 fade-in title">{{ __("store.other_products") }}</h2>
                 <div class="row g-4 justify-content-center">
                 <!-- Product Card Template -->
@@ -1167,10 +1172,13 @@
                                 </div>
                             </div>
                         @endforeach
-                        </div>
-            @endif
-            @if(count($products_for_you)==0 && count($other_products)!=0)
-                <div class="col-12 mt-3">
+                </div>
+            </div>
+        </div>
+    @endif
+    @if(count($products_for_you)==0 && count($other_products)!=0)
+        <div class="row mt-5">
+            <div class="col-12 mt-3">
                 <h2 class="text-center mb-5 fade-in title">{{ __("store.products_for_you") }}</h2>
                 <div class="row g-4 justify-content-center">
                 <!-- Product Card Template -->
@@ -1278,11 +1286,11 @@
                                 </div>
                             </div>
                         @endforeach
-                        </div>
-            @endif          
+                </div>
+            </div>
         </div>
-        {{-- end products for you  --}}
-    </div>
+    @endif
+    {{-- end products for you  --}}
 </div>
 
 

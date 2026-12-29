@@ -2,6 +2,7 @@
 
 namespace App\Services\AI;
 
+use App\Models\Seller\SellerProductLandingPage;
 use App\Models\Seller\SellerProducts;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
@@ -13,11 +14,13 @@ class GeminiLandingPageService
     protected string $apiKey;
     protected string $model;
     protected int $creditsCost = 10;
+    protected ProductDescriptionExtractorService $extractor;
 
-    public function __construct()
+    public function __construct(?ProductDescriptionExtractorService $extractor = null)
     {
         $this->apiKey = (string) (config('services.gemini.api_key') ?: env('GEMINI_API_KEY', ''));
         $this->model = (string) env('GEMINI_MODEL', 'gemini-1.5-flash');
+        $this->extractor = $extractor ?? new ProductDescriptionExtractorService();
     }
 
     /**
@@ -34,9 +37,44 @@ class GeminiLandingPageService
     /**
      * Cost in credits per generation
      */
-    public function getCreditsCost(): int
+    public function getCreditsCost(string $mode = 'ai_enhanced'): int
     {
-        return $this->creditsCost;
+        return $mode === 'local_extract' ? 0 : $this->creditsCost;
+    }
+
+    /**
+     * Expose source extractor summary for UI preview before generating.
+     */
+    public function inspectProductSource(SellerProducts $product): array
+    {
+        return $this->extractor->extract($product);
+    }
+
+    /**
+     * Return default dynamic block order for a chosen landing template.
+     */
+    public function getDefaultBlocksOrder(string $template = 'classic'): array
+    {
+        return match ($template) {
+            'form_first_cod' => ['hero', 'order_form', 'benefits', 'pain_points', 'guarantees', 'testimonials', 'faqs'],
+            'luxury_dark' => ['hero', 'pain_points', 'benefits', 'testimonials', 'guarantees', 'order_form', 'faqs'],
+            default => ['hero', 'pain_points', 'benefits', 'guarantees', 'testimonials', 'order_form', 'faqs'],
+        };
+    }
+
+    /**
+     * Return default visibility toggles for dynamic landing page blocks.
+     */
+    public function getDefaultVisibility(): array
+    {
+        return [
+            'pain_points' => true,
+            'benefits' => true,
+            'guarantees' => true,
+            'testimonials' => true,
+            'order_form' => true,
+            'faqs' => true,
+        ];
     }
 
     /**
@@ -65,10 +103,15 @@ class GeminiLandingPageService
     }
 
     /**
-     * Generate structured landing page content using Gemini API (with smart fallback & extra images)
+     * Generate structured landing page content using Gemini API or zero-cost local extractor.
      */
-    public function generate(SellerProducts $product, string $marketingAngle = 'general', ?string $customPrompt = null, bool $generateExtraImages = true): array
-    {
+    public function generate(
+        SellerProducts $product,
+        string $marketingAngle = 'general',
+        ?string $customPrompt = null,
+        string $mode = 'ai_enhanced',
+        string $tone = 'ar_standard'
+    ): array {
         $angleLabel = match ($marketingAngle) {
             'pain_relief' => 'حل المشكلة وتخفيف الألم والراحة القصوى',
             'gift' => 'الهدية المثالية والفاخرة لشخص عزيز',
@@ -78,24 +121,62 @@ class GeminiLandingPageService
             default => 'التسويق الشامل المقنع وإبراز القيمة العالية للمنتج',
         };
 
+        $extractedFacts = $this->extractor->extract($product);
         $content = null;
 
-        if (!empty($this->apiKey)) {
+        if ($mode !== 'local_extract' && !empty($this->apiKey)) {
             try {
-                $response = $this->callGeminiApi($product, $angleLabel, $customPrompt);
+                $response = $this->callGeminiApi($product, $angleLabel, $customPrompt, $extractedFacts, $tone);
                 if (!empty($response)) {
                     $content = $response;
                 }
             } catch (\Throwable $e) {
-                Log::error('Gemini API call failed, using intelligent template fallback: ' . $e->getMessage());
+                Log::error('Gemini API call failed, using smart local extractor fallback: ' . $e->getMessage());
             }
         }
 
         if (!$content) {
-            $content = $this->generateIntelligentFallback($product, $angleLabel);
+            $content = $this->extractor->buildContentFromFacts($product, $marketingAngle, $customPrompt);
         }
 
-        // Build Product Image Gallery (Main + Existing Gallery + AI Generated)
+        $content['extracted_facts'] = $extractedFacts['source_preview'];
+        $content['gallery_images'] = $this->buildGalleryImages($product);
+
+        if (empty($content['specs']) && !empty($extractedFacts['specs'])) {
+            $content['specs'] = $extractedFacts['specs'];
+        }
+
+        return $content;
+    }
+
+    /**
+     * Synchronize specs, gallery images, and discount-aware bundles from the latest product record.
+     */
+    public function syncContentFromProduct(SellerProductLandingPage $landingPage, SellerProducts $product): array
+    {
+        $facts = $this->extractor->extract($product);
+        $content = $landingPage->content_json ?? [];
+
+        $productGallery = $this->buildGalleryImages($product);
+        if (!empty($productGallery)) {
+            $content['gallery_images'] = $productGallery;
+        }
+
+        if (!empty($facts['specs'])) {
+            $content['specs'] = $facts['specs'];
+        }
+
+        $content['extracted_facts'] = $facts['source_preview'];
+        $content['synced_at'] = now()->toDateTimeString();
+
+        return $content;
+    }
+
+    /**
+     * Assemble product gallery image URLs from the product's actual media.
+     */
+    protected function buildGalleryImages(SellerProducts $product): array
+    {
         $galleryImages = [];
         if ($product->image) {
             $galleryImages[] = asset($product->image);
@@ -108,142 +189,53 @@ class GeminiLandingPageService
             }
         }
 
-        if ($generateExtraImages) {
-            $aiImages = $this->generateAiImages($product, $angleLabel, $content['ai_image_prompts'] ?? null);
-            $content['ai_generated_images'] = $aiImages;
-            $galleryImages = array_merge($galleryImages, $aiImages);
-        }
-
-        $content['gallery_images'] = array_values(array_unique($galleryImages));
-
-        // Ensure infographic structure is present
-        if (empty($content['infographic'])) {
-            $content['infographic'] = $this->getInfographicDefault($product, $angleLabel);
-        }
-
-        return $content;
+        return array_values(array_unique($galleryImages));
     }
 
     /**
-     * Generate complementary AI images for the product using English photorealistic prompts
+     * Call Google Gemini API grounded strictly in extracted product facts and language tone.
      */
-    protected function generateAiImages(SellerProducts $product, string $angleLabel, ?array $customPrompts = null): array
-    {
-        $prompts = $customPrompts;
-        if (empty($prompts['studio']) || empty($prompts['lifestyle'])) {
-            $prompts = $this->buildFallbackEnglishPrompts($product);
-        }
+    protected function callGeminiApi(
+        SellerProducts $product,
+        string $angleLabel,
+        ?string $customPrompt = null,
+        array $extractedFacts = [],
+        string $tone = 'ar_standard'
+    ): ?array {
+        $toneInstruction = match ($tone) {
+            'ar_dz' => 'اكتب بالدارجة الجزائرية المهذبة والقريبة من المستهلك الجزائري بشكل احترافي ومقنع.',
+            'fr' => 'Write persuasive e-commerce copy in clean, natural French suitable for Algerian shoppers.',
+            default => 'اكتب باللغة العربية الفصحى التسويقية السلسة والمقنعة.',
+        };
 
-        $studio = trim(preg_replace('/[^\w\s,\-]/', '', $prompts['studio'] ?? ''));
-        $lifestyle = trim(preg_replace('/[^\w\s,\-]/', '', $prompts['lifestyle'] ?? ''));
-
-        if (empty($studio)) {
-            $studio = 'Professional commercial studio product photography on clean modern podium, soft studio lighting, 8k, photorealistic';
-        }
-        if (empty($lifestyle)) {
-            $lifestyle = 'Authentic aesthetic commercial lifestyle photography in contemporary setting, natural warm ambient lighting, 8k';
-        }
-
-        $promptStudio = urlencode("{$studio}, crisp focus, 8k resolution, photorealistic commercial shot, no text, no letters, no watermark");
-        $promptLifestyle = urlencode("{$lifestyle}, cinematic composition, 8k resolution, photorealistic commercial ad, no text, no letters, no watermark");
-
-        return [
-            "https://image.pollinations.ai/prompt/{$promptStudio}?width=800&height=800&nologo=true&seed=" . rand(1000, 9999),
-            "https://image.pollinations.ai/prompt/{$promptLifestyle}?width=800&height=800&nologo=true&seed=" . rand(1000, 9999),
-        ];
-    }
-
-    /**
-     * Build category-aware English photography prompts to avoid non-English diffusion hallucinations
-     */
-    protected function buildFallbackEnglishPrompts(SellerProducts $product): array
-    {
-        $searchSpace = mb_strtolower($product->name . ' ' . ($product->description ?? ''));
-        $isDigital = ($product->product_type === 'digital');
-
-        if ($isDigital || str_contains($searchSpace, 'كتاب') || str_contains($searchSpace, 'رواية') || str_contains($searchSpace, 'pdf') || str_contains($searchSpace, 'book') || str_contains($searchSpace, 'دليل')) {
-            return [
-                'studio' => 'Professional commercial photograph of an elegant hardcover book with embossed finish on clean minimalist wooden desk, soft studio rim lighting, 8k, photorealistic, sharp focus',
-                'lifestyle' => 'Cozy aesthetic lifestyle photography of a hardcover book beside a warm ceramic coffee cup and reading glasses in a sunlit modern interior, warm ambient light, 8k'
-            ];
-        }
-
-        if (str_contains($searchSpace, 'عطر') || str_contains($searchSpace, 'مسك') || str_contains($searchSpace, 'عود') || str_contains($searchSpace, 'parfum') || str_contains($searchSpace, 'perfume')) {
-            return [
-                'studio' => 'Luxury glass perfume bottle on black reflective marble podium, water droplets, dramatic studio spotlight, golden bokeh, 8k commercial cosmetic photography',
-                'lifestyle' => 'High-end aesthetic lifestyle shot of a premium perfume bottle on a luxury dressing table with soft silk fabric, elegant morning sunbeam, 8k'
-            ];
-        }
-
-        if (str_contains($searchSpace, 'ساعة') || str_contains($searchSpace, 'watch') || str_contains($searchSpace, 'montre')) {
-            return [
-                'studio' => 'Luxury chronograph wristwatch on dark slate background, professional macro product photography, crisp metallic reflections, 8k',
-                'lifestyle' => 'Lifestyle advertisement of a modern sleek wristwatch worn on wrist, elegant casual attire, blurred city background, warm sunset light, 8k'
-            ];
-        }
-
-        if (str_contains($searchSpace, 'حذاء') || str_contains($searchSpace, 'سنيكرز') || str_contains($searchSpace, 'shoes') || str_contains($searchSpace, 'sneaker') || str_contains($searchSpace, 'سبادري')) {
-            return [
-                'studio' => 'Premium athletic sneaker floating dynamically in air, studio lighting, clean pastel background, high detail texture, 8k commercial footwear photography',
-                'lifestyle' => 'Urban street style lifestyle shot of stylish footwear on urban asphalt pavement, cinematic natural daylight, 8k'
-            ];
-        }
-
-        if (str_contains($searchSpace, 'زيت') || str_contains($searchSpace, 'كريم') || str_contains($searchSpace, 'سيروم') || str_contains($searchSpace, 'بشرة') || str_contains($searchSpace, 'شعر') || str_contains($searchSpace, 'cream') || str_contains($searchSpace, 'serum') || str_contains($searchSpace, 'oil')) {
-            return [
-                'studio' => 'Organic cosmetic skincare bottle with glass dropper on smooth stone pedestal, fresh green eucalyptus leaves, soft daylight, commercial beauty photography, 8k',
-                'lifestyle' => 'Spa ambiance lifestyle photograph of luxury skincare serum bottle with soft white towels and water ripples, serene aesthetic, 8k'
-            ];
-        }
-
-        if (str_contains($searchSpace, 'حقيبة') || str_contains($searchSpace, 'محفظة') || str_contains($searchSpace, 'sac') || str_contains($searchSpace, 'bag') || str_contains($searchSpace, 'leather')) {
-            return [
-                'studio' => 'Luxury genuine leather handbag on polished wooden stand, elegant studio rim lighting, rich texture details, 8k',
-                'lifestyle' => 'Fashion lifestyle photography of an elegant handbag held by a chic person walking in an upscale boulevard, golden hour light, 8k'
-            ];
-        }
-
-        if (str_contains($searchSpace, 'سماعة') || str_contains($searchSpace, 'هاتف') || str_contains($searchSpace, 'شاحن') || str_contains($searchSpace, 'سماعات') || str_contains($searchSpace, 'airpod') || str_contains($searchSpace, 'phone') || str_contains($searchSpace, 'tech')) {
-            return [
-                'studio' => 'High-tech wireless gadget on matte black minimalist surface, subtle blue neon rim illumination, sleek industrial product photography, 8k',
-                'lifestyle' => 'Modern lifestyle shot of tech accessories neatly arranged on a clean workspace desk beside a laptop, clean bright ambient lighting, 8k'
-            ];
-        }
-
-        if (str_contains($searchSpace, 'قميص') || str_contains($searchSpace, 'فستان') || str_contains($searchSpace, 'عباية') || str_contains($searchSpace, 'سترة') || str_contains($searchSpace, 'shirt') || str_contains($searchSpace, 'dress')) {
-            return [
-                'studio' => 'Premium apparel elegantly displayed on a minimalist studio mannequin, soft directional lighting, neutral background, 8k',
-                'lifestyle' => 'Fashion editorial photography of modern stylish outfit outdoors, soft cinematic sunlight, high-end commercial ad, 8k'
-            ];
-        }
-
-        if (str_contains($searchSpace, 'مطبخ') || str_contains($searchSpace, 'طاحونة') || str_contains($searchSpace, 'خلاط') || str_contains($searchSpace, 'kitchen')) {
-            return [
-                'studio' => 'Modern culinary kitchen appliance on pristine white quartz countertop, professional product illumination, 8k',
-                'lifestyle' => 'Cozy bright modern kitchen scene with the appliance on counter, fresh culinary ingredients nearby, warm morning light, 8k'
-            ];
-        }
-
-        return [
-            'studio' => 'High-end commercial studio product photography on elegant minimalist podium, soft directional light, neutral modern backdrop, 8k, photorealistic, sharp focus',
-            'lifestyle' => 'Aesthetic commercial lifestyle photography in a modern bright contemporary setting, natural warm ambient lighting, 8k, photorealistic'
-        ];
-    }
-
-    /**
-     * Call Google Gemini API
-     */
-    protected function callGeminiApi(SellerProducts $product, string $angleLabel, ?string $customPrompt = null): ?array
-    {
         $systemInstruction = "أنت خبير محترف ومستشار عالمي في كتابة نصوص صفحات الهبوط الإعلانية والتسويقية فائقة التحويل (CRO Landing Page Copywriter).
-مهمتك هي كتابة محتوى تسويقي إقناعي لصفحة هبوط منتج باللغة العربية بناءً على البيانات المقدمة، والتركيز بدقة على الزاوية التسويقية المطلوبة مع توفير بيانات إنفوجرافيك مخصص للهواتف الذكية وبرومبتات إنجليزية احترافية لتوليد صور ترويجية واقعية بدون نصوص.
+مهمتك هي تحليل وصف المنتج الأصلي والمواصفات المستخرجة وتوليد محتوى صفحة هبوط دقيقة وملتزمة بالحقائق الحقيقية للمنتج بدون اختراع مواصفات مناقضة.
+{$toneInstruction}
 يجب أن ترجع المخرجات حصراً بتنسيق JSON نظيف وبدون أي وسوم markdown إضافية.";
 
-        $prompt = "بيانات المنتج:
+        $factsBullets = !empty($extractedFacts['bullets']) ? implode("\n- ", $extractedFacts['bullets']) : 'لا توجد نقاط مصفّاة';
+        $factsSpecs = !empty($extractedFacts['specs'])
+            ? collect($extractedFacts['specs'])->map(fn ($s) => "{$s['label']}: {$s['value']}")->implode(' | ')
+            : 'غير محددة';
+        $effectivePrice = $extractedFacts['effective_price'] ?? $product->price;
+        $discountNote = !empty($extractedFacts['has_discount'])
+            ? "يوجد خصم نشط بنسبة {$extractedFacts['discount_percentage']}% (السعر قبل الخصم {$product->price} د.ج، وبعد الخصم {$effectivePrice} د.ج)"
+            : "السعر الحالي: {$effectivePrice} د.ج";
+        $isDigital = ($product->product_type === 'digital');
+        $deliveryContext = $isDigital
+            ? 'المنتج رقمي بالكامل: التسليم فوري عبر البريد والتحميل المباشر، والدفع إلكتروني/تحويل ولا يوجد شحن ملموس أو دفع عند الاستلام.'
+            : 'المنتج ملموس فيزيائي: يدعم التوصيل السريع والدفع عند الاستلام مع إمكانية المعاينة.';
+
+        $prompt = "بيانات المنتج الأصلي المستخرجة:
 - اسم المنتج: {$product->name}
-- نوع المنتج: " . ($product->product_type === 'digital' ? 'رقمي (كتاب إلكتروني/ملف PDF/دورة)' : 'ملموس فيزيائي') . "
-- الوصف الأساسي: {$product->description}
-- السعر: {$product->price} د.ج
+- الفئة: " . ($extractedFacts['category_name'] ?? 'عامة') . "
+- نوع المنتج: {$deliveryContext}
+- {$discountNote}
+- الوصف المختصر: " . ($extractedFacts['short_description'] ?? '') . "
+- النقاط المستخرجة من الوصف الأصلي:
+- {$factsBullets}
+- المواصفات والسمات الحقيقية للمنتج: {$factsSpecs}
+- النص النظيف للوصف الأصلي: " . mb_substr((string) ($extractedFacts['plain_description'] ?? strip_tags((string) $product->description)), 0, 1500) . "
 - الزاوية التسويقية المطلوبة: {$angleLabel}
 " . ($customPrompt ? "- تعليمات إضافية من البائع: {$customPrompt}\n" : "") . "
 المطلوب صياغة محتوى صفحة هبوط بالتنسيق التالي في JSON:
@@ -261,29 +253,12 @@ class GeminiLandingPageService
     {\"title\": \"الميزة الثالثة\", \"description\": \"شرح فائدة الميزة الثالثة\"},
     {\"title\": \"الميزة الرابعة\", \"description\": \"شرح فائدة الميزة الرابعة\"}
   ],
-  \"ai_image_prompts\": {
-    \"studio\": \"English commercial studio photography prompt describing this exact product without any text/letters: e.g. Professional commercial studio photography of [translated English product subject], elegant studio lighting, neutral clean background, 8k resolution, crisp focus, photorealistic, no text, no watermark\",
-    \"lifestyle\": \"English lifestyle photography prompt showing this product in realistic scene without any text/letters: e.g. Aesthetic commercial lifestyle photography of [product in realistic context], natural ambient lighting, cinematic, 8k, photorealistic, no text, no watermark\"
-  },
-  \"infographic\": {
-    \"badge\": \"دليل ومواصفات المنتج المفصلة للهواتف\",
-    \"headline\": \"نظرة مقربة وشاملة على أدق تفاصيل المنتج\",
-    \"hotspots\": [
-      {\"label\": \"خامة أصلية متينة\", \"detail\": \"مصنوع بأعلى معايير الجودة ليدوم معك طويلاً\"},
-      {\"label\": \"تصميم مريح وعصري\", \"detail\": \"يلائم الاستخدام اليومي ويمنحك الراحة القصوى\"},
-      {\"label\": \"أداء فائق ونتائج مضمونة\", \"detail\": \"نتائج واضحة وملحوظة من أول تجربة استخدام\"}
-    ],
-    \"comparison\": {
-      \"our_product\": [\"منتج أصلي مضمون 100% مع فحص قبل الدفع\", \"خامات فاخرة غير مقلدة\", \"خدمة عملاء وتوصيل سريع وموثوق\"],
-      \"other_products\": [\"منتجات مقلدة سريعة التلف\", \"خامات رديئة تسبب الإحباط\", \"بدون ضمان ولا إمكانية معاينة\"]
-    },
-    \"specs\": [
-      {\"label\": \"النوع\", \"value\": \"أصلي معتمد\"},
-      {\"label\": \"التوافق\", \"value\": \"متعدد الاستخدامات ومناسب للجميع\"},
-      {\"label\": \"الضمان\", \"value\": \"ضمان المعاينة قبل الاستلام\"},
-      {\"label\": \"التوصيل\", \"value\": \"سريع ومباشر حتى باب منزلك\"}
-    ]
-  },
+  \"specs\": [
+    {\"label\": \"النوع\", \"value\": \"أصلي معتمد\"},
+    {\"label\": \"التوافق\", \"value\": \"متعدد الاستخدامات ومناسب للجميع\"},
+    {\"label\": \"الضمان\", \"value\": \"ضمان المعاينة قبل الاستلام\"},
+    {\"label\": \"التوصيل\", \"value\": \"سريع ومباشر حتى باب منزلك\"}
+  ],
   \"guarantees\": [
     \"الدفع عند الاستلام بعد معاينة المنتج وفحصه بكل أمان\",
     \"توصيل سريع وموثوق إلى باب منزلك\",
@@ -336,32 +311,6 @@ class GeminiLandingPageService
     }
 
     /**
-     * Get default infographic structure
-     */
-    protected function getInfographicDefault(SellerProducts $product, string $angleLabel): array
-    {
-        return [
-            'badge' => 'تفاصيل ومواصفات المنتج بدقة | دليل الموبايل',
-            'headline' => 'نظرة مقربة وشاملة على جودة وتفاصيل ' . $product->name,
-            'hotspots' => [
-                ['label' => 'خامة أصلية متينة', 'detail' => 'مصنوع بأعلى معايير الجودة ليدوم معك طويلاً'],
-                ['label' => 'تصميم مريح وعصري', 'detail' => 'يلائم الاستخدام اليومي ويمنحك الراحة القصوى'],
-                ['label' => 'أداء فائق ونتائج مضمونة', 'detail' => 'نتائج واضحة وملحوظة من أول تجربة استخدام']
-            ],
-            'comparison' => [
-                'our_product' => ['منتج أصلي مضمون 100% مع فحص قبل الدفع', 'خامات فاخرة تدوم طويلاً', 'خدمة عملاء وتوصيل سريع وموثوق'],
-                'other_products' => ['منتجات مقلدة سريعة التلف', 'خامات رديئة تسبب الإحباط', 'بدون أي ضمانات ولا إمكانية معاينة']
-            ],
-            'specs' => [
-                ['label' => 'النوع', 'value' => 'أصلي معتمد'],
-                ['label' => 'التوافق', 'value' => 'متعدد الاستخدامات ومناسب للجميع'],
-                ['label' => 'الضمان', 'value' => 'ضمان المعاينة قبل الاستلام'],
-                ['label' => 'التوصيل', 'value' => 'سريع ومباشر حتى باب منزلك']
-            ]
-        ];
-    }
-
-    /**
      * Generate high-quality marketing copy fallback based on proven CRO frameworks
      */
     protected function generateIntelligentFallback(SellerProducts $product, string $angleLabel): array
@@ -395,8 +344,12 @@ class GeminiLandingPageService
                     'description' => "احصل على كامل المميزات بسعر استثنائي يبلغ {$price} فقط مع خدمة دعم متميزة."
                 ],
             ],
-            'ai_image_prompts' => $this->buildFallbackEnglishPrompts($product),
-            'infographic' => $this->getInfographicDefault($product, $angleLabel),
+            'specs' => [
+                ['label' => 'النوع', 'value' => 'أصلي معتمد'],
+                ['label' => 'التوافق', 'value' => 'متعدد الاستخدامات ومناسب للجميع'],
+                ['label' => 'الضمان', 'value' => 'ضمان المعاينة قبل الاستلام'],
+                ['label' => 'التوصيل', 'value' => 'سريع ومباشر حتى باب منزلك']
+            ],
             'guarantees' => [
                 'الدفع عند الاستلام: لا تدفع أي دينار حتى تعاين وتفحص طلبك أمام الموزع',
                 'توصيل سريع ومضمون إلى 58 ولاية حتى باب منزلك أو مكتبك',
@@ -427,11 +380,14 @@ class GeminiLandingPageService
     }
 
     /**
-     * Get high-converting COD pricing bundles
+     * Get high-converting COD pricing bundles (discount-aware).
      */
     public function getDefaultBundles(SellerProducts $product): array
     {
-        $price = (float) $product->price;
+        $product->loadMissing('activeDiscount');
+        $price = ($product->activeDiscount && (float) $product->activeDiscount->discount_amount > 0)
+            ? (float) $product->activeDiscount->discount_amount
+            : (float) $product->price;
 
         return [
             [

@@ -802,6 +802,12 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <div id="editModalLoader" class="d-none text-center py-5">
+                        <div class="spinner-border mb-3" role="status" style="width: 2.75rem; height: 2.75rem; color: #1e293b;">
+                            <span class="visually-hidden">{{ __('dashboard.loading_data') }}</span>
+                        </div>
+                        <p class="text-muted fw-semibold mb-0">{{ __('dashboard.loading_data') }}</p>
+                    </div>
                     <div id="editFormErrors"></div>
                     <form id="editForm" method="POST" enctype="application/x-www-form-urlencoded" class="row g-3">
                         @csrf

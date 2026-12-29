@@ -50,6 +50,7 @@ Route::middleware([
             Route::get('/products-by-category/{id}', [TenantsController::class, 'products_by_category'])->name('products-by-category');
             Route::get('/products/products-search', [TenantsController::class, 'products_search'])->name('products-search');
             // store AI landing pages
+            Route::get('/lp/ab/{product_id}', [TenantsController::class, 'landing_page_ab'])->name('landing-page.ab');
             Route::get('/lp/{slug}', [TenantsController::class, 'landing_page'])->name('landing-page');
             // store cart
             Route::get('/cart', [TenantsController::class, 'cart'])->name('cart');

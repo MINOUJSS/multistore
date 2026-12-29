@@ -63,8 +63,10 @@
         });
 
         
+    let activeSellerEditRequest = null;
+
     //on click on edit button
-    $('.editproduct').click(function() {
+    $(document).on('click', '.editproduct', function() {
 
         //clear varitions from
     
@@ -74,6 +76,12 @@
         var p_id = $(this).val();
         // Clear previous errors
         $('.error-validation').text('');
+        $('#editFormErrors').html('');
+
+        if (activeSellerEditRequest && activeSellerEditRequest.readyState !== 4) {
+            activeSellerEditRequest.abort();
+        }
+
         //get product data
         // Set CSRF token for Laravel
         $.ajaxSetup({
@@ -81,9 +89,14 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        $.ajax({
+        activeSellerEditRequest = $.ajax({
             type: 'GET',
             url: '/seller-panel/product/edit/' + p_id,
+            beforeSend: function() {
+                $('#editModalLoader').removeClass('d-none');
+                $('#editForm').addClass('d-none');
+                $('#editModal #save').prop('disabled', true);
+            },
             success: function(response) {
                 //detecte if product is digital or not
                 var product_type =response.product.product_type; ;
@@ -429,6 +442,16 @@
                 var newRoute = '/seller-panel/product/update/' + p_id; // Define your new route
                 $('#editForm').attr('action', newRoute);
 
+                $('#editModalLoader').addClass('d-none');
+                $('#editForm').removeClass('d-none');
+                $('#editModal #save').prop('disabled', false);
+            },
+            error: function(xhr, status) {
+                if (status === 'abort') {
+                    return;
+                }
+                $('#editModalLoader').addClass('d-none');
+                $('#editFormErrors').html('<div class="alert alert-danger mb-0">' + @json(__('dashboard.error')) + '</div>');
             }
         });
 

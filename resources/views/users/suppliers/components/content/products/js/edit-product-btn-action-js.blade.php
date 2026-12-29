@@ -1,6 +1,8 @@
 <script>
+    let activeSupplierEditRequest = null;
+
     //on click on edit button
-    $('.editproduct').click(function() {
+    $(document).on('click', '.editproduct', function() {
 
         //clear varitions from
 
@@ -10,6 +12,12 @@
         var p_id = $(this).val();
         // Clear previous errors
         $('.error-validation').text('');
+        $('#editFormErrors').html('');
+
+        if (activeSupplierEditRequest && activeSupplierEditRequest.readyState !== 4) {
+            activeSupplierEditRequest.abort();
+        }
+
         //get product data
         // Set CSRF token for Laravel
         $.ajaxSetup({
@@ -17,9 +25,14 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        $.ajax({
+        activeSupplierEditRequest = $.ajax({
             type: 'GET',
             url: '/supplier-panel/product/edit/' + p_id,
+            beforeSend: function() {
+                $('#editModalLoader').removeClass('d-none');
+                $('#editForm').addClass('d-none');
+                $('#editModal #save').prop('disabled', true);
+            },
             success: function(response) {
 
                 //product variation variables
@@ -282,6 +295,16 @@
                 var newRoute = '/supplier-panel/product/update/' + p_id; // Define your new route
                 $('#editForm').attr('action', newRoute);
 
+                $('#editModalLoader').addClass('d-none');
+                $('#editForm').removeClass('d-none');
+                $('#editModal #save').prop('disabled', false);
+            },
+            error: function(xhr, status) {
+                if (status === 'abort') {
+                    return;
+                }
+                $('#editModalLoader').addClass('d-none');
+                $('#editFormErrors').html('<div class="alert alert-danger mb-0">' + @json(__('dashboard.error')) + '</div>');
             }
         });
 

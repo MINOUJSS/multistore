@@ -719,6 +719,13 @@ class TenantsController extends Controller
 
                 DB::commit(); // تأكيد العملية
 
+                if ($request->filled('landing_page_id')) {
+                    \App\Models\Seller\SellerProductLandingPage::where('id', (int) $request->input('landing_page_id'))
+                        ->where('seller_id', $sellerOrder->seller_id)
+                        ->where('product_id', $product->id)
+                        ->increment('orders_count');
+                }
+
                 // notify the supplier about this order
 
                 // with telegram api call
@@ -1062,6 +1069,13 @@ class TenantsController extends Controller
 
                 DB::commit(); // تأكيد العملية
 
+                if ($request->filled('landing_page_id')) {
+                    \App\Models\Seller\SellerProductLandingPage::where('id', (int) $request->input('landing_page_id'))
+                        ->where('seller_id', $sellerOrder->seller_id)
+                        ->where('product_id', $product->id)
+                        ->increment('orders_count');
+                }
+
                 // notify the seller about this order
 
                 // with telegram api call
@@ -1226,6 +1240,13 @@ class TenantsController extends Controller
 
                 DB::commit(); // تأكيد العملية
 
+                if ($request->filled('landing_page_id')) {
+                    \App\Models\Seller\SellerProductLandingPage::where('id', (int) $request->input('landing_page_id'))
+                        ->where('seller_id', $sellerOrder->seller_id)
+                        ->where('product_id', $product->id)
+                        ->increment('orders_count');
+                }
+
                 // notify the supplier about this order
 
                 // with telegram api call
@@ -1329,6 +1350,13 @@ class TenantsController extends Controller
                 }
 
                 DB::commit(); // تأكيد العملية
+
+                if ($request->filled('landing_page_id')) {
+                    \App\Models\Seller\SellerProductLandingPage::where('id', (int) $request->input('landing_page_id'))
+                        ->where('seller_id', $sellerOrder->seller_id)
+                        ->where('product_id', $product->id)
+                        ->increment('orders_count');
+                }
 
                 // notify the seller about this order
 
@@ -1649,6 +1677,13 @@ class TenantsController extends Controller
                 }
 
                 DB::commit(); // تأكيد العملية
+
+                if ($request->filled('landing_page_id')) {
+                    \App\Models\Seller\SellerProductLandingPage::where('id', (int) $request->input('landing_page_id'))
+                        ->where('seller_id', $sellerOrder->seller_id)
+                        ->where('product_id', $product->id)
+                        ->increment('orders_count');
+                }
 
                 session()->forget('cart');
                 // notify the supplier about this order
@@ -2028,6 +2063,13 @@ class TenantsController extends Controller
                 }
 
                 DB::commit(); // تأكيد العملية
+
+                if ($request->filled('landing_page_id')) {
+                    \App\Models\Seller\SellerProductLandingPage::where('id', (int) $request->input('landing_page_id'))
+                        ->where('seller_id', $sellerOrder->seller_id)
+                        ->where('product_id', $product->id)
+                        ->increment('orders_count');
+                }
 
                 session()->forget('cart');
                 // notify the seller about this order
@@ -2828,6 +2870,47 @@ class TenantsController extends Controller
     }
 
     /**
+     * Route /lp/ab/{product_id}: split traffic cleanly across A/B enabled landing pages for this product.
+     */
+    public function landing_page_ab(Request $request, $productId)
+    {
+        $sellerData = get_seller_data(tenant('id'));
+        if (!$sellerData) {
+            abort(404, 'المتجر غير موجود');
+        }
+
+        $model = \App\Models\Seller\SellerProductLandingPage::class;
+        $variants = $model::where('seller_id', $sellerData->id)
+            ->where('product_id', (int) $productId)
+            ->where('status', 'published')
+            ->where('ab_enabled', true)
+            ->orderBy('id')
+            ->get();
+
+        if ($variants->isEmpty()) {
+            $fallback = $model::where('seller_id', $sellerData->id)
+                ->where('product_id', (int) $productId)
+                ->where('status', 'published')
+                ->latest('id')
+                ->firstOrFail();
+
+            return $this->serveSellerLandingPage($fallback);
+        }
+
+        $cookieName = 'lp_ab_' . $sellerData->id . '_' . (int) $productId;
+        $cookieVariantId = (int) $request->cookie($cookieName, 0);
+        $selected = $variants->firstWhere('id', $cookieVariantId);
+        $assignedCookie = null;
+
+        if (!$selected) {
+            $selected = $this->pickWeightedVariant($variants);
+            $assignedCookie = cookie($cookieName, (string) $selected->id, 60 * 24 * 7);
+        }
+
+        return $this->serveSellerLandingPage($selected, $assignedCookie);
+    }
+
+    /**
      * Display AI-generated product landing page for tenant customers
      */
     public function landing_page($slug)
@@ -2842,7 +2925,14 @@ class TenantsController extends Controller
             ->where('status', 'published')
             ->firstOrFail();
 
-        // Increment visit counter
+        return $this->serveSellerLandingPage($landingPage);
+    }
+
+    /**
+     * Shared renderer for dynamic landing pages & A/B variants.
+     */
+    private function serveSellerLandingPage(\App\Models\Seller\SellerProductLandingPage $landingPage, $cookie = null)
+    {
         $landingPage->increment('views_count');
 
         $product = $landingPage->product;
@@ -2851,12 +2941,56 @@ class TenantsController extends Controller
         }
 
         $content = $landingPage->content_json ?? [];
+        $theme = $landingPage->theme_settings ?? [];
+        $template = $landingPage->template ?: ($theme['template'] ?? 'classic');
+        $aiService = app(\App\Services\AI\GeminiLandingPageService::class);
+        $blocksOrder = !empty($theme['blocks_order']) && is_array($theme['blocks_order'])
+            ? $theme['blocks_order']
+            : $aiService->getDefaultBlocksOrder($template);
+        $visibleSections = array_merge(
+            $aiService->getDefaultVisibility(),
+            is_array($theme['visible_sections'] ?? null) ? $theme['visible_sections'] : []
+        );
+
         $wilayas = \App\Models\Wilaya::orderBy('id', 'asc')->get();
         $user = get_user_data(tenant('id'));
         $store_settings = $user ? UserStoreSetting::where('user_id', $user->id)->get() : collect();
         [$activeDiscount, $discountEndsAtMs] = $this->resolveSellerDiscountData($product);
 
-        return view('stores.sellers.landing.show', compact('landingPage', 'product', 'content', 'wilayas', 'store_settings', 'activeDiscount', 'discountEndsAtMs'));
+        $response = response()->view('stores.sellers.landing.show', compact(
+            'landingPage',
+            'product',
+            'content',
+            'theme',
+            'template',
+            'blocksOrder',
+            'visibleSections',
+            'wilayas',
+            'store_settings',
+            'activeDiscount',
+            'discountEndsAtMs'
+        ));
+
+        return $cookie ? $response->withCookie($cookie) : $response;
+    }
+
+    /**
+     * Pick a landing page variant according to configured ab_weight percentages.
+     */
+    private function pickWeightedVariant($variants)
+    {
+        $totalWeight = max(1, (int) $variants->sum(fn ($v) => max(1, (int) ($v->ab_weight ?: 50))));
+        $roll = mt_rand(1, $totalWeight);
+        $cursor = 0;
+
+        foreach ($variants as $variant) {
+            $cursor += max(1, (int) ($variant->ab_weight ?: 50));
+            if ($roll <= $cursor) {
+                return $variant;
+            }
+        }
+
+        return $variants->first();
     }
 
     /**
